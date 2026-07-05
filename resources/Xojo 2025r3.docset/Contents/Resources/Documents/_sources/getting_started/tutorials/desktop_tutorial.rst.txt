@@ -1,0 +1,525 @@
+================
+Desktop Tutorial
+================
+
+This Desktop Tutorial is an introduction to the Xojo desktop development environment and will lead you through the development of a real desktop app. It should take you about an hour to complete this tutorial. If you would like a shorter introduction to Xojo for desktop, take a look at the :doc:`Desktop QuickStart</getting_started/quickstarts/desktop_quickstart>`.
+If you have experience with other programming languages, you'll also want to check out :doc:`Using the Xojo language</getting_started/using_the_xojo_language/index>` and the :doc:`API</api/index>` sections of the Documentation.
+
+.. _/getting_started/tutorials/desktop_tutorial/getting_started:
+
+Getting started
+---------------
+
+1. If you haven't done so already, now is the time to start Xojo. After it finishes loading, the Project Chooser window appears. If you already had Xojo running, choose File > New Project and click on Desktop in the Project Chooser.
+
+.. image:: images/desktop_tutorial/project_chooser.png
+   :scale: 50 %
+   :align: center
+
+Xojo lets you build several different types of apps (Desktop, Web, Console and iOS). For this Tutorial, you are building a desktop app, so click on Desktop.
+You should now see three fields that need values: Application Name, Company Name and Application Identifier.
+
+* **Application Name**: the name of your app. This will be the filename of the actual app file that gets created.
+* **Company Name**: the name of your company.
+* **Application Identifier**: a unique identifier for this app. It will automatically populate using what you enter for the Application and Company Names, but you can also change it to whatever you want.
+
+2. Enter ``Task Manager`` as the Application Name.
+3. You can leave Company Name as it is or change it.
+4. Click **Create** to open the main Xojo window (called the Workspace), where you will begin designing your app.
+
+.. _/getting_started/tutorials/desktop_tutorial/the_workspace:
+
+The Workspace
+-------------
+
+Xojo opens the Workspace with the default window for your app selected in the Navigator and displayed in the Layout Editor.
+
+There are three basic parts:
+
+.. image:: images/desktop_tutorial/desktop_ide_parts.png
+   :align: center
+
+* **Navigator**: The area on the top left shows you all the items in your project. By default you can see Window1 (which is selected), the App object and the MainMenuBar object. Use the Navigator to navigate within your project.
+* **Editor**: The center area is the Editor Area. Currently it's showing the Layout Editor. You use the Layout Editor to design the user interface for the windows in your app. It shows the window and previews how it looks when the app runs. In this image, the window is blank because you haven't yet added any user controls. The Editor Area however can also show other kinds of editors for editing code, icons and other things you might use in a project.
+* **Library**: The area on the right is the Library and shows the controls and interface elements that you can add to a window. You design the window by dragging controls from the Library to it. You can also add a control to the window by double-clicking it.
+
+.. note:: If your Library looks different than the one above, that's because it was set to show icons only. You can customize yours by clicking on the small gear icon near the top-left corner of the Library and then choosing a different setting.
+
+If the Library is not visible, click the Library button on the toolbar to show it.
+
+**Inspector**: Not shown in the above image is the Inspector, which allows you to see and change the various attributes (the height, width, name and more) of any control you've added to your webpage. This area of the window is shared with the Library. You can show the Inspector by clicking the Inspector button on the toolbar. The Inspector shows information about the selected item in the Navigator or Editor. The contents of the Inspector changes as you click on different items.
+
+.. _/getting_started/tutorials/desktop_tutorial/about_the_task_manager_app:
+
+About the app you're about to create
+------------------------------------
+
+In this tutorial you will create a Task Manager, an app to manage tasks.
+
+.. image:: images/desktop_tutorial/completed_app.png
+   :align: center
+
+.. _/getting_started/tutorials/desktop_tutorial/desktop_tutorial:_task_manager:
+
+Creating the Task Manager app
+*****************************
+
+For the Task Manager app, you enter tasks in the text field and click Add to add them to the list. You can click on individual tasks in the list to delete them or mark them as complete.
+
+Task Manager uses three types of controls:
+
+* List Box: A control that is a scrollable list. It can show both single and multiple-column lists and scroll horizontally and vertically.
+* Text Field: A control for entering a single line of text.
+* Button: A standard button. It is most often used to initiate an action.
+
+In the next sections, you'll create this app step-by-step.
+
+.. _/getting_started/tutorials/desktop_tutorial/designing_the_user_interface:
+
+Designing the user interface
+----------------------------
+
+.. _/getting_started/tutorials/desktop_tutorial/task_list:
+
+Creating the task list
+**********************
+
+You should have Xojo running and Window1 open in the Layout Editor. You are now going to add a Listbox to the window. The Listbox is used for storing the tasks.
+
+1. In the Control Library, click on the **Listbox** and drag it to the top-left corner of the Layout Editor. As you get close to the edges of the window, you will see alignment indicators that help you position the control. Drop the Listbox when you are happy with its position.
+#. Click on the **Listbox** so that the resizing handles appear. Grab the handle in the bottom-right corner and drag it to enlarge the Listbox to fill the top 2/3 of the window.
+
+.. _/getting_started/tutorials/desktop_tutorial/buttons:
+
+Adding buttons
+**************
+
+Now you will add the three buttons needed by Task Manager to the window.
+
+The Delete button removes tasks from the Listbox, the Add button adds tasks to the Listbox and the Complete button marks tasks in the Listbox as completed.
+
+1. In the Library, click on the **Button control**  |images/desktop_tutorial/button.png|  and drag it to the window below the lower-right corner of the Listbox. This will be the Delete button. Use the alignment indicators to help you position the button so that it lines up with the right edge of the Listbox.
+
+.. |images/desktop_tutorial/button.png| image:: images/desktop_tutorial/button.png
+   :scale: 25 %
+
+#. Drag another **Button** control it to the window near the bottom-left corner. This will be the Add button. Again, take advantage of the alignment indicators to help you position the button.
+#. Drag another **Button** control again and drag it to the window near the bottom-right corner. This will be the Complete button.
+
+.. _/getting_started/tutorials/desktop_tutorial/text_field:
+
+Adding a text field
+*******************
+
+The Text Field is where the user types the Task to add to the list.
+
+1. In the Library, click on **TextField** and drag it to the window so that it is between what will be the Delete and Add buttons.
+#. Resize the Task field by selecting the rightmost drag handle and drag-resize it until it's the same width as the Listbox. Use the alignment indicators as guides to help you line everything up correctly.
+
+After adding all the controls, your window layout should now look like this:
+
+.. image:: images/desktop_tutorial/initial_window_layout.png
+   :align: center
+
+.. _/getting_started/tutorials/desktop_tutorial/properties:
+
+Understanding Properties
+------------------------
+
+.. _/getting_started/tutorials/desktop_tutorial/what_is_a_property?:
+
+What is a property?
+*******************
+
+A property is a value of an object. Changing property values allows you to change the behavior of the object. For this project, you want to change various properties for the view and the controls you added. Some of the things you need to do are:
+
+* Rename all controls (and the window) so that they describe their behavior and are easy to refer to in code.
+* Add Captions to the Buttons.
+* Set Locking properties so that the controls resize properly when the window is resized.
+
+.. _/getting_started/tutorials/desktop_tutorial/inspector:
+
+The Inspector pane
+******************
+
+The Inspector is used to change view and control properties. It shares the same area on the right of the Workspace as the Library. In order to show the Inspector, click the Inspector button on the toolbar or press :kbd:`⌘ I` (:kbd:`Ctrl I` on Windows and Linux).
+
+.. _/getting_started/tutorials/desktop_tutorial/window_properties:
+
+Setting Window properties
+*************************
+
+1. If you haven't already, display the Inspector by clicking the Inspector button on the toolbar. You need to change the Name and Title properties of the window.
+
+2. First, in the Layout Editor, click on the **window** to select it. The Inspector now shows the properties for the window.
+
+.. tip:: To select the window, click anywhere on the window where there is no control. When you select selection handles appear around the window, you'll know you have selected it.
+
+3. In the Name field (located in the ID group), change the **name** from ``Window1`` to ``TaskManagerWindow``.
+#. Press :kbd:`Return` to see the name change in the Navigator.
+#. In the Title field (located in the Frame group), change the **name** from ``Untitled`` to ``Task Manager``.
+#. Press :kbd:`Return` to see the name change in the title bar of the window.
+
+.. _/getting_started/tutorials/desktop_tutorial/listbox_properties:
+
+Setting ListBox properties
+**************************
+
+The Listbox is where the tasks that your user enters are displayed and stored. You need to change the following properties: Name, Column Count, Initial Value, Column Widths and Locking.
+
+1. First, in the Layout Editor, click on the **Listbox** to select it. The Inspector now shows the properties for Listbox.
+#. Change the **Name property** from ``Listbox1`` to ``TaskList``. Press :kbd:`Return` to see the name change in the Navigator.
+#. The Listbox has two columns, one to show the completed status and another to show the name of the task. Change the **Column Count** property from ``1`` to ``2``. Press :kbd:`Return` to see the Listbox appear with two columns layout.
+#. You want to change the column headers to describe the data in the list. Find the **Initial Value** property and click the "pencil" icon to its right. This opens a small editor window where you can enter the column heading values.
+#. Type ``Completed``, press :kbd:`Tab`, and then type ``Task``.
+#. Click **OK**. You'll see the column headings for the ListBox change.
+#. Since the Completed column is only going to contain a simple checkmark when the task is marked as completed, it can be narrower. Set the **Column Widths** property to ``100,*``. Press :kbd:`Return` to see the column widths change. Using *100,** tells the Listbox that the first column should always be 100 pixels wide and that the rest of the columns share the available width.
+
+Lastly you need to make changes to the locking so that the Listbox gets larger or smaller as the window size changes. In the Locking group look at the image that shows the window with small locked icons for the top and left and small unlocked icons for bottom and right.
+
+8. Click the **locks** so that top, left, bottom and right are all locked.
+
+.. _/getting_started/tutorials/desktop_tutorial/button_properties:
+
+Setting Button properties
+*************************
+
+The three buttons are used to perform actions. You need to change the following properties for each button: Name, Caption and Locking.
+
+.. _/getting_started/tutorials/desktop_tutorial/configuring_the_delete_button:
+
+Configuring the Delete button
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The Delete button is used to remove tasks from the TaskList.
+
+1. First, in the Layout Editor, click on the **Delete button** to select it (this is the button directly below the Listbox). The Inspector now shows the properties for Button.
+#. Change the **Name property** from ``Button1`` to ``DeleteButton``. Press :kbd:`Return` to see the name change in the Navigator.
+#. In the Caption field (located in the Appearance group), change the **name** from ``Button`` to ``Delete``. Press :kbd:`Return` to see the name change on the button in the window.
+#. Now you need to make changes to the locking so that the Delete button stays on the right side of the window when the window resizes. In the Locking group, click the **locks** so that right and bottom are locked and left and top are unlocked.
+
+.. _/getting_started/tutorials/desktop_tutorial/configuring_the_add_button:
+
+Configuring the Add button
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The Add button is used to add the task entered in the TextField to the Task List.
+
+1. In the Layout Editor, click on the **Add button** to select it (this is the button on the far left of the window below the TextField). The Inspector now shows the properties for Button.
+#. Change the **Name property** from ``Button2`` to ``AddButton``. Press :kbd:`Return` to see the name change in the Navigator.
+#. Change the **Caption property** from ``Button`` to ``Add``. Press :kbd:`Return` to see the name change on the button in the window.
+#. Now you need to change the locking so that the Add button stays on the bottom of the window when the window resizes. In the Locking group, click the **locks** so that left and bottom are locked and top and right are unlocked.
+
+.. _/getting_started/tutorials/desktop_tutorial/configuring_the_complete_button:
+
+Configuring the Complete button
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The Complete button is used to mark a task as completed.
+
+1. In the Layout Editor, click on the **Complete button** to select it (this is the button directly below the TextField on the right). The Inspector now shows the properties for the Button.
+#. Change the **Name property** from ``Button3`` to ``CompleteButton``. Press :kbd:`Return` to see the name change in the Navigator.
+#. Change the **Caption property** from ``Button`` to ``Complete``. Press :kbd:`Return` to see the name change on the button in the window.
+#. Now you need to make changes to the locking so that the Complete button stays on the right side of the window when the window resizes. In the Locking group, click the **locks** so that right and bottom are locked and left and top are unlocked.
+
+In the Project List, the newly renamed controls show under the Controls for TaskManagerWindow.
+
+.. _/getting_started/tutorials/desktop_tutorial/text_field_properties:
+
+Setting TextField properties
+****************************
+
+The TextField is where your user will type the task to add to the list. You need to change the following properties: Name and Locking.
+
+1. In the Layout Editor, click on the TextField to select it. The Inspector now shows the properties for the TextField.
+#. Change the **Name property** from ``TextField1`` to ``TaskField``. Press :kbd:`Return` to see the name change in the Navigator.
+#. Now you need to make changes to the locking so that the TextField gets larger or smaller when the window resizes. In the Locking group, click the **locks** so that left, bottom and right are locked and top is unlocked.
+
+After adjusting all the properties for the window and its controls, your layout should look like this:
+
+.. image:: images/desktop_tutorial/final_window_layout.png
+   :align: center
+
+.. _/getting_started/tutorials/desktop_tutorial/saving_your_work:
+
+Saving your work
+----------------
+
+Your user interface layout is now complete, so it's time to try it out. But before you go further, you should first save your work.
+
+1. Save the project by choosing **File > Save**.
+#. Name the project ``“TutorialDesktop”`` and click **Save**. Now you can test your app.
+
+.. _/getting_started/tutorials/desktop_tutorial/running_your_app:
+
+Running your app
+----------------
+
+1. Click the **Run** button in the toolbar to run the project.
+#. When Task Manager is displayed, you can interact with the buttons by clicking on them, you can type in the TextField and you can resize the window to see the buttons reposition themselves.
+#. Select **Exit** (on Linux/Windows) or **Quit** (on macOS) from the app's menu to return to the Layout Editor.
+
+Of course, Task Manager doesn't do anything yet! For that you need to add some code, which is what you'll do next.
+
+.. _/getting_started/tutorials/desktop_tutorial/adding_code:
+
+Adding code to your app
+-----------------------
+
+.. _/getting_started/tutorials/desktop_tutorial/adding_code_to_the_add_button:
+
+Adding code to the Add button
+*****************************
+
+The Add button adds tasks to the list. The code you add to the button needs to take what was typed in TaskField and add it as a new row to the list.
+
+Follow these steps to add the code:
+
+1. In the Navigator, click on **TaskManagerWindow** to display it in the Layout Editor.
+
+2. On the window, double-click the **AddButton control**, labeled *Add*. The Add Event Handler window appears.
+
+When a button is pressed, the Pressed event handler is called. This means you want to add your code to the Pressed event handler.
+
+3. Make sure the Pressed event is selected in the Event Handler list and click **OK**. The Code Editor is displayed.
+
+.. note:: Notice the Navigator updates to show the Pressed event underneath the AddButton control.
+
+Now you need to get the task that was typed into the Task field. You might think you could get the task just by referring to the name of the field, TaskField. That is close, but not quite what you want. What you instead need is a property of TaskField. When you need to refer to a property of an object, you use the name of the object, followed by a dot, followed by the name of the property. In other words, you use this syntax: ObjectName.PropertyName. This is something called *dot* notation and is commonly used in object-oriented programming. In this case the object is TaskField and the property you want is **Text** (See the :doc:`DesktopTextField</api/user_interface/desktop/desktoptextfield>` to find out about all the properties available to TextFields). The syntax looks like this:
+
+.. code:: xojo
+    
+    TaskField.Text
+
+To actually add a row to a Listbox, you use the *AddRow* method. You just learned how to get the text in the Task field. As you have seen before, objects can have properties. And as you now see with TaskList, objects can also have methods. *AddRow* is one of many methods available to Listboxes and it adds values to the two columns in TaskList. The first column contains the completed status, so it is initially set to blank. The second column contains the name of the task.
+
+4. Enter this code:
+
+.. code:: xojo
+    
+    TaskList.AddRow("", TaskField.Text)
+
+5. Save the project by choosing **File > Save**.
+6. Run the app to test it out. Type tasks in the task field and click the Add button to see them appear in the task list.
+7. Select **Exit** (on Linux/Windows) or **Quit** (on macOS) from the app's menu to return to Xojo.
+8. In the Navigator, click on TaskManagerWindow to display it in the Layout Editor.
+
+.. note::  If you get an error message when you run your project, double-check the names you have given to the various controls. They need to match the names you are using in your code.
+
+.. _/getting_started/tutorials/desktop_tutorial/adding_code_to_the_complete_button:
+
+Adding code to the Complete button
+**********************************
+
+When the user presses the Complete button, the selected task in the Listbox should be marked as completed. This is indicated by showing a checkmark (✓) in the Completed column.
+
+Follow these steps to add the code:
+
+1. On the window, double-click the **CompleteButton control**, labelled *Complete*. The Add Event Handler window appears.
+2. Make sure the **Pressed** event is selected in the Event Handler list and click **OK**.
+
+To change a row, you first need to know what row is selected. In a Listbox, the currently selected row is contained in the SelectedRowIndex property.
+
+To set the value in a particular cell of a Listbox, you use the *Cell* property, specifying the row and column.
+
+3. This code puts the checkmark character in column 0 (the completed column) of the currently selected row (just select and copy the checkmark from this tutorial):
+
+.. code:: xojo
+    
+    TaskList.CellTextAt(TaskList.SelectedRowIndex, 0) = "✓"
+
+4. Run the app and add a few sample tasks.
+5. Click on a task and click the **Complete button**. A checkmark appears in the Completed column.
+6. Select **Exit** (on Linux/Windows) or **Quit** (on macOS) from the menu to return to the Code Editor.
+
+.. _/getting_started/tutorials/desktop_tutorial/adding_code_to_the_delete_button:
+
+Adding code to the Delete button
+********************************
+
+The Delete button is used to remove tasks from the list. The code you add to the button needs to determine the selected row in the list and remove it from the list.
+
+Follow these steps to add the code:
+
+1. In the Navigator, click on **TaskManagerWindow** to display it in the Layout Editor.
+2. On the window, double-click the **DeleteButton control**, labeled *Delete*. The Add Event Handler window appears.
+3. Make sure the **Pressed event** is selected in the Event Handler list and click **OK**.
+
+Since the selected row will be deleted, you again want to use the *SelectedRowIndex* property.
+
+#. Use the Listbox method *RemoveRowAt* to remove a row from the Listbox. You pass **RemoveRowAt** the row number to remove as a parameter. So your code looks like this:
+
+.. code:: xojo
+    
+    TaskList.RemoveRowAt(TaskList.SelectedRowIndex)
+
+1. Save the project by choosing **File > Save**.
+
+#. Run the app and add a few sample tasks. Now click on a task in the Task List and click the **Delete button**. The task is removed from the list.
+
+.. _/getting_started/tutorials/desktop_tutorial/debugging:
+
+Finding and fixing bugs 
+***********************
+
+Finding bugs is part of creating apps. A bug is when the app you've created doesn't behave as you intended. Although your Task Manager app works just fine, there are a couple of lingering bugs that need addressing. Have you figured out what the problem is?
+
+Here's a hint: What happens if you click on the Delete buttons but have not selected a task? Try it.
+
+1. With the app still running and no row selected, click on the **Delete button** without doing anything else. Your app will switch to the Debugger with a line of code highlighted. Your code generated an *OutOfBoundsException* and you are now in the debugger. The error occurred because you attempted to remove a row that does not exist. When no row is selected in the Listbox, the *SelectedRowIndex* property returns -1. Since this is not a valid row in the Listbox, when it's passed to the *RemoveRowAt* method, *RemoveRowAt* cannot use it. As a result, Xojo creates something called an *Exception*. This means that something unusual or *exceptional* has happened. In this case, because the value is out of bounds (given that -1 isn't a valid row number) an *OutOfBoundsException* occurs.
+#. Click the **Resume button** in the debugger toolbar, to see the actual error message.
+#. Click the **button** in the dialog to quit the app to return to the Editor.
+
+Nobody wants buggy code. Luckily it is easy to prevent this bug from occurring. Essentially, you want to make sure a row is selected before you attempt to Delete or Complete a task.
+
+1. The code to do this uses what you have already learned. Update the code for the **Pressed event handler** of the DeleteButton:
+
+.. code:: xojo
+    
+    If TaskList.SelectedRowIndex >= 0 Then
+      TaskList.RemoveRowAt(TaskList.SelectedRowIndex)
+    End If
+
+2. The code for the Complete button is similar. Update the code for the **Pressed event handler** of the Complete button:
+
+.. code:: xojo
+    
+    If TaskList.SelectedRowIndex >= 0 Then
+      TaskList.CellTextAt(TaskList.SelectedRowIndex, 0) = "✓"
+    End If
+
+3. In both cases, the code verifies that a row is selected by checking the *SelectedRowIndex* property to ensure that it contains a valid row before the actual method is called.
+
+#. Save the project by choosing **File > Save**.
+
+#. Run the project again and click the Complete button without selecting a row in the task list. Because the code now only removes the row if a valid row is selected, no OutOfBoundsException occurs.
+
+#. When you're done testing, select **Exit** (on Linux/Windows) or **Quit** (on macOS) from the menu to return to the Code Editor.
+
+.. _/getting_started/tutorials/desktop_tutorial/finishing_the_app:
+
+Finishing your app
+------------------
+
+.. _/getting_started/tutorials/desktop_tutorial/testing:
+
+Testing your app
+****************
+
+Just because your app seems to work, doesn't mean you are finished with it. A good developer always thoroughly tests their apps to look for possible problems.
+
+You already found and fixed two problems (pressing the Complete and Delete buttons when no row is selected). Do you think there are other problems to fix? Run the app and play around with it a bit. Make a note of things you want to change. In the next section, you will add some improvements to Task Manager.
+
+.. _/getting_started/tutorials/desktop_tutorial/improvements:
+
+Making improvements
+*******************
+
+Did you notice that there are times when the buttons in Task Manager probably should not do their action? For example, the Complete button should not try to mark a task as completed if one is not selected. Right now you can click it, but nothing happens. Also, you are not going to want to add a task to the list if nothing has been entered in the task field.
+
+There are several ways to accomplish this, but one way is to disable the buttons when they should not be used.
+
+Follow these steps to add this improvement:
+
+1. In the Navigator, click on **TaskManagerWindow** to display it in the Layout Editor.
+2. On the window, select **CompleteButton**, labeled *Complete*. In the Inspector, turn the **Enabled property** (in the Appearance group) to **Off**.
+#. Select **AddButton**, labeled *Add*. In the Inspector, turn the **Enabled property** (in the Appearance group) to **Off**.
+#. Select **DeleteButton**, labeled *Delete*. In the Inspector, turn the **Enabled property** (in the Appearance group) to **Off**.
+
+Now you will add code to enable the Add button when there is text in the Task Field.
+
+5. On the window, double-click the **TaskField control**. The Add Event Handler window appears.
+
+Here you are seeing yet another list of event handlers. Every control type has its own specific list of event handlers. In this case, we want to disable AddButton when there is no text in the task field and enable it when there is text. The TextChanged event is called whenever the text in the task field is changed, either by the user typing or by your code changing the Text property.
+
+6. Make sure the **TextChanged event** is selected in the Event Handler list and click **OK**.
+
+.. note:: Notice the Navigator on the left updates to show the TextChanged event underneath the TaskField control and the code editor displays.
+
+You now need code that checks the Text property of the TextField (Me.Text) to see if anything is there. If there is text there, then the AddButton is enabled by setting its Enabled property to :doc:`True</api/language/true>`. If there is no text, then it is disabled by setting its Enabled property to :doc:`False</api/language/false>`.
+
+7. Enter this code:
+
+.. code:: xojo
+    
+    If Me.Text.IsEmpty Then
+      AddButton.Enabled = False
+    Else
+      AddButton.Enabled = True
+    End If
+
+You already added code earlier to prevent the Delete and Complete buttons from doing anything if no row is selected in the Task List. Now you can also make those buttons enable when a row is selected and disable when no rows are selected. This is accomplished with the *SelectedRowIndex* property of the Listbox.
+
+8. In the Navigator, click on **TaskManagerWindow** to display it in the Layout Editor.
+
+9. Double-click the **TaskList control**. The Add Event Handler window appears.
+
+Here you are seeing the list of event handlers for ListBox. The SelectionChanged event is called whenever the selection in the TaskList control changes.
+
+10. Make sure the **SelectionChanged event** is selected in the Event Handler list and click **OK**.
+11. Add this code:
+
+.. code:: xojo
+    
+    If Me.SelectedRowIndex >= 0 Then
+      DeleteButton.Enabled = True
+      CompleteButton.Enabled = True
+    Else
+      DeleteButton.Enabled = False
+      CompleteButton.Enabled = False
+    End If
+
+12. Save the project by choosing **File > Save**.
+
+13. Run the app to test it out.
+
+14. When you're done testing, select **Exit** (on Linux/Windows) or **Quit** (on macOS) from the menu to return to the Code Editor.
+
+Notice that the Add button is initially disabled. But try typing some text in the Task field. The Add button immediately becomes enabled. And if you remove the text from the Task field, the buttons again become disabled. Similarly, when you click on a row in the Task List, the Delete and Complete buttons become enabled.
+
+Let's make the Add button remove the text from the TaskField after it creates a task out of it:
+
+1. Select the **AddButton** in the Navigator to both display the TextManagerWindow in the Layout Editor and select the AddButton at the same time. 
+2. Next we need to update the Add button's **Pressed** event handler so double-click it to get to the Pressed event.
+3. Now you should be staring at the first line of code you wrote. Click at the end of the line and press :kbd:`Return` to create new line.
+4. On that brand new line, enter this code to set the **Text** property of the TaskField to an empty text value. 
+
+.. code:: xojo
+    
+    TaskField.Text = ""
+
+5. Go ahead and save your project.
+6. Run your app to test out this newest version.
+   
+.. _/getting_started/tutorials/desktop_tutorial/deploying_/_building:
+
+Building a standalone app
+*************************
+
+Now that you have created this fine app, you probably want to share it with the world. To do so, you need to build a standalone app. Xojo lets you create desktop apps for macOS, Windows, and Linux (including the Raspberry Pi). The first thing you want to do is to decide which platforms you wish to build. You do this using the BUILD section of the Navigator.
+
+First, check the box next to the platforms you want to build. By default, *This Computer* is checked so that you will at least create a build for the platform you are currently using. To see settings specific to each platform, click on the platform name. The *Shared Build Settings* contain the version information and other settings.
+
+You can click around on these various build settings to look at them, but you do not need to change any in order to build this app.
+
+.. note:: To build a standalone app, you must have already purchased a Xojo license.
+
+1. To build the app, click the **Build button** in the toolbar (or choose **Project > Build Application** from the menu). Xojo creates a standalone app for each selected platform.
+
+In the folder containing your project, you will see a folder called *Builds - TutorialDesktop* and inside this folder will be folders for the builds for each platform. Navigate to the build folder for your current platform and double-click the app file to run it.
+
+.. _/getting_started/tutorials/desktop_tutorial/next_steps:
+
+Next steps
+**********
+
+Congratulations, you have successfully completed the Desktop Tutorial and now have a fully functional app. To continue on your journey of learning Xojo, you should next read the :doc:`What is Xojo?</getting_started/introduction/what_is_xojo>` topic, which covers Xojo in its entirety. You will also want to refer to the :doc:`API</api/index>` section of the documentation, which covers the specifics of language elements, classes and other details of Xojo.
+
+:download:`Download <desktop_task_manager_completed.xojo_binary_project.tar.gz>` the completed TaskManager project.
+
+.. _/getting_started/tutorials/desktop_tutorial/feedback:
+
+Feedback
+--------
+
+What did you think of this tutorial? We'd appreciate your feedback, `write to us <mailto:hello@xojo.com>`_.

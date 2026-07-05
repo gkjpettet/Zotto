@@ -1,0 +1,134 @@
+Keyword
+
+=========
+Do Loop
+=========
+
+
+----
+
+
+
+Description
+-----------
+Repeatedly executes a series of statements while a specified condition is :doc:`True</api/language/true>`. 
+
+.. _/api/language/loops/do...loop/usage:
+
+Usage
+-----
+
+.. code:: xojo
+   
+   Do [ Until Condition ]
+     [ Statements ]
+     [ Continue [ Do ] ]
+     [ Exit [ Do ] ]
+     [ Statements ]
+   Loop [ Until Condition ]
+
+
+.. csv-table::
+   :header: "Part", "Description"
+   :widths: auto
+
+   "Do [ Until *condition*]", "Begins the loop. If the optional **Until** and *condition* are included, the *condition* is evaluated to determine if the loop should exit."
+   "Condition", "Any valid :doc:`Boolean</api/data_types/boolean>` expression. When this expression evaluates to :doc:`True</api/language/true>`, the loop will exit."
+   "Statements", "Optional: Statements to be executed repeatedly (until *condition* evaluates to :doc:`False</api/language/false>`)."
+   ":doc:`Continue</api/language/loops/continue>`", "Optional: If a :doc:`Continue</api/language/loops/continue>` statement is present, execution will skip over the remaining statements in the loop and resume with a new iteration of the loop."
+   ":doc:`Exit</api/language/loops/exit>`", "Optional: If an :doc:`Exit</api/language/loops/exit>` statement is present, execution of the loop is terminated and resumes with the next line following the loop."
+   "Loop [ Until *condition*]", "Ends the loop. If the optional **Until** and *condition* are included, the *condition* is evaluated to determine if the loop should exit."
+
+
+
+
+
+
+Notes
+-----
+The `Do...Loop` statement continues to execute statements repeatedly until condition is :doc:`True</api/language/true>` or an :doc:`Exit</api/language/loops/exit>` statement within the loop is executed. 
+
+If *statements* should only be executed if *condition* is already :doc:`True</api/language/true>`, test for *condition* at the beginning of the loop. If statements should execute at least once, test *condition* at the end of the loop.
+
+If *condition* is not used to cause the loop to exit, your logic must call the :doc:`Exit</api/language/loops/exit>` statement somewhere inside the `Do...Loop` or the loop will never end.
+
+Do...Loop statements can be nested to any level. Each Loop statement goes with the previous Do statement.
+
+When a loop runs it takes over the interface, preventing the user from interacting with menus and controls. If the loop is very lengthy, you should move the code for the loop to a separate :doc:`Thread</api/language/threading/thread>`, allowing it to execute in the background. 
+
+You can declare variables using the :doc:`Var</api/language/var>` statement within the loop. However, such variables are local to the loop (rather than the method) and go out of scope after the last iteration of the loop. For example, 
+
+.. code:: xojo
+    
+    Var x As Integer
+    Do Until x > 100
+      Var a As Integer
+      x = x + 1
+      a = x + a
+    Loop
+    MessageBox(a.ToString) ' out of scope
+
+
+This code makes sense only if the variable "a" is declared prior to the loop.
+
+
+
+Sample code
+-----------
+This example uses the `Do...Loop` statement to increment a variable. If the variable is greater than 100 before the loop begins, the variable will not be modified.
+
+.. code:: xojo
+    
+    Do Until x > 100
+      x = x * 2
+    Loop
+
+
+----
+
+In this example, the variable will be modified at least once because *condition* is tested at the end of the loop.
+
+.. code:: xojo
+    
+    Do
+      x = x * 2
+    Loop Until x > 100
+
+
+----
+
+More sample code:
+
+.. code:: xojo
+    
+    Var x As Integer
+    Do
+      x = x + 1
+    Loop Until x = 100
+    ' x = 100
+    
+    x = 0
+    Do
+      x = x + 1
+      If x >= 100 Then Exit
+    Loop
+    ' x = 100
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Continue</api/language/loops/continue>`, :doc:`Exit</api/language/loops/exit>`, :doc:`For...Next</api/language/loops/for...next>`, :doc:`While...Wend</api/language/loops/while...wend>` statements; :doc:`DesktopApplication</api/user_interface/desktop/desktopapplication>`, :doc:`Thread</api/language/threading/thread>` classes.

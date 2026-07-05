@@ -1,0 +1,226 @@
+Class
+
+============
+IEnumVARIANT
+============
+
+
+----
+
+
+
+Description
+-----------
+`IEnumVARIANT` provides methods for enumerating a collection of OLE VARIANTS. Most collections can also be iterated through a common API for Item and Count, but not all collections support this. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Handle<ienumvariant.handle>`, :doc:`Ptr</api/data_types/additional_types/ptr>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`AddRef<ienumvariant.addref>`, "", ":doc:`UInt32</api/data_types/additional_types/uint32>`",
+   :ref:`Clone<ienumvariant.clone>`, ":doc:`ByRef</api/language/byref>` outEnum As :doc:`Ptr</api/data_types/additional_types/ptr>`", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`Constructor<ienumvariant.constructor0>`, "p As :doc:`Ptr</api/data_types/additional_types/ptr>`", "",
+   :ref:`Next_<ienumvariant.next_>`, "celt As :doc:`UInt32</api/data_types/additional_types/uint32>`, :doc:`ByRef</api/language/byref>` rgVar As :doc:`Variant</api/data_types/variant>`, :doc:`ByRef</api/language/byref>` pCeltFetched As :doc:`UInt32</api/data_types/additional_types/uint32>`", ":doc:`Integer</api/data_types/integer>`",
+   :ref:`QueryInterface<ienumvariant.queryinterface>`, "riid As :doc:`Ptr</api/data_types/additional_types/ptr>`, :doc:`ByRef</api/language/byref>` out As :doc:`Ptr</api/data_types/additional_types/ptr>`", ":doc:`Integer</api/data_types/integer>`",
+   :ref:`Release<ienumvariant.release>`, "", ":doc:`UInt32</api/data_types/additional_types/uint32>`",
+   :ref:`Reset<ienumvariant.reset>`, "", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`Skip<ienumvariant.skip>`, "numElements As :doc:`Integer</api/data_types/integer>`", ":doc:`Boolean</api/data_types/boolean>`",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _ienumvariant.handle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IEnumVARIANT.Handle
+
+**Handle** As :doc:`Ptr</api/data_types/additional_types/ptr>`
+
+   Returns the raw IUnknown pointer.
+
+
+
+Method descriptions
+-------------------
+
+
+.. _ienumvariant.addref:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IEnumVARIANT.AddRef
+
+**AddRef** As :doc:`UInt32</api/data_types/additional_types/uint32>`
+
+   Increments a reference count and returns the value of the reference count. 
+
+.. _ienumvariant.clone:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IEnumVARIANT.Clone
+
+**Clone**\(:doc:`ByRef</api/language/byref>` outEnum As :doc:`Ptr</api/data_types/additional_types/ptr>`) As :doc:`Boolean</api/data_types/boolean>`
+
+   Creates a copy of the current state of enumeration. Returns :doc:`True</api/language/true>` on success and assigns *outEnum* with the new enumerator, :doc:`False</api/language/false>` otherwise.
+
+.. _ienumvariant.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IEnumVARIANT.Constructor
+
+**Constructor**\(p As :doc:`Ptr</api/data_types/additional_types/ptr>`)
+
+   .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+   Creates a new IUnknown class from the supplied pointer. The constructor does not automatically add a reference count, but when the destructor is called a reference is released. 
+
+.. _ienumvariant.next_:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IEnumVARIANT.Next_
+
+**Next_**\(celt As :doc:`UInt32</api/data_types/additional_types/uint32>`, :doc:`ByRef</api/language/byref>` rgVar As :doc:`Variant</api/data_types/variant>`, :doc:`ByRef</api/language/byref>` pCeltFetched As :doc:`UInt32</api/data_types/additional_types/uint32>`) As :doc:`Integer</api/data_types/integer>`
+
+   Attempts to get the next "numElement" items in the enumeration sequence, and return them in "var". Returns :doc:`True</api/language/true>` if the number of elements returned matches "numElements", or False if the number of elements returned is less than "numElements" 
+
+.. _ienumvariant.queryinterface:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IEnumVARIANT.QueryInterface
+
+**QueryInterface**\(riid As :doc:`Ptr</api/data_types/additional_types/ptr>`, :doc:`ByRef</api/language/byref>` out As :doc:`Ptr</api/data_types/additional_types/ptr>`) As :doc:`Integer</api/data_types/integer>`
+
+   Retrieves the address of a specified interface. 
+
+   The following automates Internet Explorer and queries for a specific interface (each interface is identified by a unique IID)
+
+   .. code:: xojo
+      
+      Var ie As New OLEObject("InternetExplorer.Application")
+      ie.Visible = True
+      ie.Navigate("google.com")
+      
+      Var unk As New COM.IUnknown(ie.Handle)
+      
+      ' Query for the IID_IWebBrowser2 interface
+      Var iid As MemoryBlock = COM.IIDFromString("{D30C1661-CDAF-11D0-8A3E-00C04FC9E26E}")
+      Var out As Ptr
+      If 0 = unk.QueryInterface(iid, out) Then
+         ' Yay this interface exists
+         Break
+      End If
+
+
+.. _ienumvariant.release:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IEnumVARIANT.Release
+
+**Release** As :doc:`UInt32</api/data_types/additional_types/uint32>`
+
+   Decrements a reference count and returns the value of the reference count. 
+
+.. _ienumvariant.reset:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IEnumVARIANT.Reset
+
+**Reset** As :doc:`Boolean</api/data_types/boolean>`
+
+   Resets the enumeration sequence to the beginning. Returns :doc:`True</api/language/true>` on success, :doc:`False</api/language/false>` on failure. 
+
+.. _ienumvariant.skip:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IEnumVARIANT.Skip
+
+**Skip**\(numElements As :doc:`Integer</api/data_types/integer>`) As :doc:`Boolean</api/data_types/boolean>`
+
+   Skips over the next "numElements" in the enumeration sequence. Returns :doc:`True</api/language/true>` if successful, :doc:`False</api/language/false>` otherwise. 
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "Windows"
+
+
+
+.. seealso::
+
+    :doc:`IUnknown</api/windows/iunknown>` parent class; :doc:`COM</api/windows/com>` module; :doc:`IUnknown</api/windows/iunknown>`, :doc:`IPicture</api/windows/ipicture>`.

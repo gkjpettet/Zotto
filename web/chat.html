@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zotto Chat</title>
+  <style>
+    {{CSS}}
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Collapsible Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <button id="new-chat-btn" class="new-chat-button">New Chat</button>
+        <button id="edit-btn" class="edit-button" title="Select conversations">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293l6.5-6.5zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z"/>
+          </svg>
+        </button>
+        <button id="toggle-sidebar-btn" class="toggle-sidebar-btn" title="Collapse sidebar">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M10.354 3.646a.5.5 0 0 1 0 .708L6.707 8l3.647 3.646a.5.5 0 0 1-.708.708l-4-4a.5.5 0 0 1 0-.708l4-4a.5.5 0 0 1 .708 0z"/>
+          </svg>
+        </button>
+      </div>
+      <div id="search-section" class="search-section">
+        <input type="text" id="search-input" class="search-input" placeholder="Search conversations..." autocomplete="off" spellcheck="false">
+        <button id="clear-search-btn" class="clear-search-btn hidden" title="Clear search">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
+          </svg>
+        </button>
+      </div>
+      <div id="conversations-list" class="conversations-list">
+        <!-- Conversation items populated by JavaScript -->
+      </div>
+      <!-- Selection toolbar (visible in edit mode) -->
+      <div id="selection-toolbar" class="selection-toolbar hidden">
+        <button id="cancel-selection-btn" class="selection-toolbar-btn">Cancel</button>
+        <button id="delete-selected-btn" class="selection-toolbar-btn delete-btn" disabled>Delete</button>
+      </div>
+      <!-- IDE Connection Status -->
+      <div id="ide-status" class="ide-status">
+        <span class="ide-status-indicator disconnected"></span>
+        <span class="ide-status-text">IDE Disconnected</span>
+      </div>
+      <div id="sidebar-resize-handle" class="sidebar-resize-handle"></div>
+    </aside>
+
+    <!-- Toggle button when sidebar is collapsed -->
+    <button id="expand-sidebar-btn" class="expand-sidebar-btn hidden" title="Expand sidebar">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+        <path d="M5.646 3.646a.5.5 0 0 1 .708 0l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L9.293 8 5.646 4.354a.5.5 0 0 1 0-.708z"/>
+      </svg>
+    </button>
+
+    <!-- Find bar for in-conversation search -->
+    <div id="find-bar" class="find-bar hidden">
+      <input type="text" id="find-input" placeholder="Find in conversation..." autocomplete="off" spellcheck="false">
+      <span id="find-count" class="find-count"></span>
+      <button id="find-prev" class="find-nav-btn" title="Previous (Shift+Enter)">&#9650;</button>
+      <button id="find-next" class="find-nav-btn" title="Next (Enter)">&#9660;</button>
+      <button id="find-close" class="find-close-btn" title="Close (Escape)">&times;</button>
+    </div>
+
+    <!-- Main chat area -->
+    <main id="main-content">
+      <!-- Project mismatch notice banner (sticky at top) -->
+      <div id="project-mismatch-banner" class="project-mismatch-banner hidden">
+        <span class="project-mismatch-text">
+          This conversation was created with "<span id="mismatch-project-name"></span>". Connect to that project for consistent results.
+        </span>
+        <button id="project-mismatch-dismiss" class="project-mismatch-dismiss" title="Dismiss">&times;</button>
+      </div>
+      <div class="conversation-wrapper">
+        <section id="conversation" class="conversation">
+          <!-- Messages will be inserted here dynamically -->
+        </section>
+
+        <div class="input-spacer"></div>
+      </div>
+    </main>
+  </div>
+
+  <div class="input-area">
+    <div class="input-container">
+      <div class="input-wrapper">
+        <textarea id="input-field" class="input-field" placeholder="Connecting to provider..." rows="1" autocorrect="off" autocomplete="off" autocapitalize="off" spellcheck="false" disabled></textarea>
+      </div>
+      <button id="send-button" class="send-button" type="button" disabled>Send</button>
+    </div>
+  </div>
+
+  <!-- Context menu for conversation actions -->
+  <div id="context-menu" class="context-menu hidden">
+    <button class="context-menu-item" id="rename-conversation-btn">Rename</button>
+    <button class="context-menu-item delete-item" id="delete-conversation-btn">Delete</button>
+  </div>
+
+  <!-- Context menu for text selection -->
+  <div id="text-context-menu" class="context-menu hidden">
+    <button class="context-menu-item" id="copy-text-btn">Copy</button>
+  </div>
+
+  <!-- Context menu for links -->
+  <div id="link-context-menu" class="context-menu hidden">
+    <button class="context-menu-item" id="copy-link-btn">Copy Link</button>
+    <button class="context-menu-item" id="open-link-btn">Open in Browser</button>
+  </div>
+
+  <!-- Delete confirmation dialog -->
+  <div id="delete-dialog" class="dialog-overlay hidden">
+    <div class="dialog">
+      <div class="dialog-title">Delete Conversation</div>
+      <div class="dialog-message">Are you sure you want to delete this conversation? This action cannot be undone.</div>
+      <div class="dialog-buttons">
+        <button id="delete-cancel-btn" class="dialog-btn dialog-btn-cancel">Cancel</button>
+        <button id="delete-confirm-btn" class="dialog-btn dialog-btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rename conversation dialog -->
+  <div id="rename-dialog" class="dialog-overlay hidden">
+    <div class="dialog">
+      <div class="dialog-title">Rename Conversation</div>
+      <div class="dialog-input-wrapper">
+        <input type="text" id="rename-input" class="dialog-input" placeholder="Enter new title" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="dialog-buttons">
+        <button id="rename-cancel-btn" class="dialog-btn dialog-btn-cancel">Cancel</button>
+        <button id="rename-confirm-btn" class="dialog-btn dialog-btn-primary">Rename</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bulk delete confirmation dialog -->
+  <div id="bulk-delete-dialog" class="dialog-overlay hidden">
+    <div class="dialog">
+      <div class="dialog-title">Delete Conversations</div>
+      <div class="dialog-message">Are you sure you want to delete <span id="bulk-delete-count">0</span> conversations? This action cannot be undone.</div>
+      <div class="dialog-buttons">
+        <button id="bulk-delete-cancel-btn" class="dialog-btn dialog-btn-cancel">Cancel</button>
+        <button id="bulk-delete-confirm-btn" class="dialog-btn dialog-btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project switch warning dialog -->
+  <div id="project-switch-dialog" class="dialog-overlay hidden">
+    <div class="dialog">
+      <div class="dialog-title">Switch Project?</div>
+      <div class="dialog-message">
+        This conversation was started with "<span id="original-project-name"></span>".
+        Switching projects may cause inconsistent results as the AI's context
+        and tool responses will reference different codebases.
+      </div>
+      <div class="dialog-buttons">
+        <button id="project-switch-cancel-btn" class="dialog-btn dialog-btn-cancel">Cancel</button>
+        <button id="project-switch-new-btn" class="dialog-btn dialog-btn-cancel">New Conversation</button>
+        <button id="project-switch-anyway-btn" class="dialog-btn dialog-btn-danger">Switch Anyway</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project connection warning dialog (shown when IDE connects to different project mid-conversation) -->
+  <div id="project-connect-dialog" class="dialog-overlay hidden">
+    <div class="dialog">
+      <div class="dialog-title">Project Already Connected</div>
+      <div class="dialog-message">
+        This conversation is linked to "<span id="connected-project-name"></span>".
+        To work with a different project, please start a new conversation.
+      </div>
+      <div class="dialog-buttons">
+        <button id="project-connect-cancel-btn" class="dialog-btn dialog-btn-cancel">Cancel</button>
+        <button id="project-connect-new-btn" class="dialog-btn dialog-btn-primary">New Conversation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IDE Projects popup -->
+  <div id="ide-projects-popup" class="ide-projects-popup hidden">
+    <div class="ide-projects-header">Select Project</div>
+    <div id="ide-projects-list" class="ide-projects-list">
+      <!-- Project items populated by JavaScript -->
+    </div>
+  </div>
+
+  <!-- Compaction dialog (shown when context usage is high or user requests compaction) -->
+  <div id="compaction-dialog" class="hidden">
+    <div class="compaction-dialog-content">
+      <div class="compaction-dialog-title" id="compaction-title">Compact Conversation</div>
+      <div class="compaction-dialog-info" id="compaction-info">
+        Summarize <span id="compaction-count">0</span> older messages to reduce context usage (currently <span id="compaction-usage">0%</span>).
+      </div>
+    </div>
+    <div class="compaction-dialog-buttons">
+      <button id="compaction-cancel-btn" onclick="cancelCompaction()">Cancel</button>
+      <button id="compaction-compact-btn" onclick="confirmCompaction()">Compact</button>
+    </div>
+  </div>
+
+  <!-- Compaction progress indicator -->
+  <div id="compaction-progress" class="hidden">
+    <div class="compaction-spinner"></div>
+    <span id="compaction-status">Summarizing conversation...</span>
+  </div>
+
+  <script>
+    {{MARKED_JS}}
+  </script>
+  <script>
+    {{PRISM_JS}}
+  </script>
+  <script>
+    {{PRISM_XOJO_JS}}
+  </script>
+  <script>
+    {{JS}}
+  </script>
+</body>
+</html>

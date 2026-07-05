@@ -1,0 +1,188 @@
+Class
+
+======================
+StackOverflowException
+======================
+
+
+----
+
+
+
+Description
+-----------
+Occurs when the calling chain becomes too long. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`ErrorNumber<stackoverflowexception.errornumber>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`Message<stackoverflowexception.message>`, :doc:`String</api/data_types/string>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Constructor<stackoverflowexception.constructor0>`, "message As :doc:`String</api/data_types/string>` = \""\"", errorNumber As :doc:`Integer</api/data_types/integer>` = 0", "",
+   :ref:`Stack<stackoverflowexception.stack>`, "", ":doc:`String()</api/data_types/string>`",
+   :ref:`StackFrames<stackoverflowexception.stackframes>`, "", ":doc:`StackFrame()</api/exceptions/stackframe>`",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _stackoverflowexception.errornumber:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+StackOverflowException.ErrorNumber
+
+**ErrorNumber** As :doc:`Integer</api/data_types/integer>`
+
+  Used to contain an error number that describes the runtime error. 
+
+.. _stackoverflowexception.message:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+StackOverflowException.Message
+
+**Message** As :doc:`String</api/data_types/string>`
+
+  Used to contain descriptive text to display when the runtime exception is encountered. 
+
+
+
+Method descriptions
+-------------------
+
+
+.. _stackoverflowexception.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+StackOverflowException.Constructor
+
+**Constructor**\(message As :doc:`String</api/data_types/string>` = \"\", errorNumber As :doc:`Integer</api/data_types/integer>` = 0)
+
+  .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+  Used to raise your own :doc:`RuntimeException</api/exceptions/runtimeexception>` with a *message* and optional error number.
+
+.. _stackoverflowexception.stack:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+StackOverflowException.Stack
+
+**Stack** As :doc:`String()</api/data_types/string>`
+
+  Returns a :doc:`String</api/data_types/string>` array that contains a list of all of the methods in the stack from the main entrypoint to the point at which the exception was invoked. 
+
+  The stack contains all the method names up and including the current method name.
+
+  This feature only works if the **IncludeFunctionNames** property on the App object is selected in the Shared Build Settings.
+
+  In addition to your own method calls, you will also see framework method calls, but these may not always be completely accurate due to insufficient symbols for the OS to resolve.
+
+.. _stackoverflowexception.stackframes:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+StackOverflowException.StackFrames
+
+**StackFrames** As :doc:`StackFrame()</api/exceptions/stackframe>`
+
+  Returns an array containing the stack when the exception was first raised.
+
+
+
+Notes
+-----
+A `StackOverflowException` occurs when the :doc:`stack</getting_started/debugging/stack>` overflows. This happens when the calling chain gets too long. This can easily happen when your code makes a recursive call without providing a way to terminate the recursion-or the condition that terminates the recursive call takes too many calls to occur.
+
+
+
+Sample code
+-----------
+The following method calls itself until the stack overflows:
+ 
+.. code:: xojo
+    
+    Function Square (value As Integer) As Integer
+      Return Square(value)
+    End Function
+
+
+----
+
+You can handle the function with the following simple :doc:`Exception</api/exceptions/exception>` handler:
+
+.. code:: xojo
+    
+    Function Square (value As Integer) As Integer
+      Return Square(value)
+    
+    Exception err
+      If err IsA StackOverflowException Then
+        MessageBox("The stack has overflowed!")
+      End If
+    End Function
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`RuntimeException</api/exceptions/runtimeexception>` parent class; :doc:`Function</api/language/function>`, :doc:`Raise</api/language/raise>`, :doc:`Sub</api/language/sub>` statements, :doc:`Nil</api/language/nil>` datatype; :doc:`Exception</api/exceptions/exception>`, :doc:`Try</api/language/try>` statements.

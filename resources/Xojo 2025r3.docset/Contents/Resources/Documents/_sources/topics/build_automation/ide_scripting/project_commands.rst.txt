@@ -1,0 +1,646 @@
+================
+Project commands
+================
+
+
+
+----
+
+
+
+Description
+-----------
+
+These commands are related to working with the IDE workspace windows, creating new projects and to directly modify or get information about project items or Xojo.
+
+.. _/topics/build_automation/ide_scripting/project_commands/changedeclaration:
+
+ChangeDeclaration(name As String, parameters As String, returntype As String, scope As Integer, implements As String)
+---------------------------------------------------------------------------------------------------------------------
+
+Changes the declaration of the current property or method.
+
+The value for scope may be one of the following:
+
+* 0 = Public
+* 1 = Protected
+* 2 = Private
+
+Generally this is used to rename a property or method after it has been added to a project item. In the case of a property, the parameters value is used for the default value of the property.
+
+Sample code
+***********
+
+Add a new property to Window1 and set its values:
+
+.. code:: xojo
+    
+    If SelectProjectItem("Window1") Then
+      DoCommand("NewProperty")
+      ChangeDeclaration("UserName", "Bob Roberts", "String", 2, "")
+    End If
+
+.. _/topics/build_automation/ide_scripting/project_commands/closeproject:
+
+CloseProject(prompt As Boolean = True)
+--------------------------------------
+
+Close all Workspace windows associated with the project that is open in the front most Workspace window. If there are unsaved changes when you call this with prompt is True you will get a dialog asking if you want to save changes. Call it with prompt = False to close all projects without asking to save changes.
+
+Sample code
+***********
+
+.. code:: xojo
+    
+    CloseProject(False)
+
+.. _/topics/build_automation/ide_scripting/project_commands/constantvalue:
+
+ConstantValue(name As String) As String
+---------------------------------------
+
+Gets or sets the value of a project item constant.
+
+Sample code
+***********
+
+Change the value of an existing constant on App:
+
+.. code:: xojo
+    
+    If SelectProjectItem("App") Then
+      ' kBeta must already exist
+      ConstantValue("kBeta") = "True"
+    End If
+
+You can also refer to the full constant name like this:
+
+.. code:: xojo
+    
+    ' kBeta must already exist
+    ConstantValue("App.kBeta") = "True"
+
+.. _/topics/build_automation/ide_scripting/project_commands/decryptitem:
+
+DecryptItem(password As String) As Boolean
+------------------------------------------
+
+Decrypts the selected project item using the specified password. Returns :doc:`True</api/language/true>` if it succeeded.
+
+Sample code
+***********
+
+Decrypt the project items in the array:
+
+.. code:: xojo
+    
+    Var items() As String
+    items = Array("Class1", "Class2")
+    
+    Var name As String
+    For Each name In items
+      If SelectProjectItem(name) Then
+        If Not DecryptItem("pa55w0rd") Then
+          Print("Error encrypting " + name)
+          Exit For
+        End If
+      End If
+    Next
+
+.. _/topics/build_automation/ide_scripting/project_commands/dirtyallprojectitems:
+
+DirtyAllProjectItems
+--------------------
+
+Marks all items in a project, including external items, as needing to be saved.
+
+.. _/topics/build_automation/ide_scripting/project_commands/encryptitem:
+
+EncryptItem(password As String) As Boolean
+------------------------------------------
+
+Encrypts the selected project item using the specified password. Returns :doc:`True</api/language/true>` if it succeeded.
+
+Sample code
+***********
+
+Encrypt the project items in the array:
+
+.. code:: xojo
+    
+    Var items() As String
+    items = Array("Class1", "Class2")
+    
+    Var name As String
+    For Each name In items
+      If SelectProjectItem(name) Then
+        If Not EncryptItem("pa55w0rd") Then
+          Print("Error encrypting " + name)
+          Exit For
+        End If
+      End If
+    Next
+
+.. _/topics/build_automation/ide_scripting/project_commands/itemattribute:
+
+ItemAttribute(name As String) As String
+---------------------------------------
+
+Returns the value of the attribute specified by the name parameter on the currently selected item. Returns an empty string if the attribute does not exist. String values will have their quotation marks stripped off.
+
+ItemAttribute(name As String, Assigns value As String)
+---------------------------------------
+
+Sets the value of the attribute specified by the name parameter on the currently selected item. For string values, you must include the quotation marks.
+
+.. _/topics/build_automation/ide_scripting/project_commands/itemdescription:
+
+ItemDescription As String
+-------------------------
+
+Used to get or set the description of a events, methods, properties, etc.
+
+.. _/topics/build_automation/ide_scripting/project_commands/itemhasattribute:
+
+ItemHasAttribute(name As String) As Boolean
+-------------------------------------------
+Returns :doc:`True</api/language/true>` if the currently selected item has an attribute with the specified name.
+
+.. _/topics/build_automation/ide_scripting/project_commands/itemremoveattribute:
+
+ItemRemoveAttribute(name As String)
+-----------------------------------
+Removes all attributes with the specified name on the currently selected item.
+
+.. _/topics/build_automation/ide_scripting/project_commands/location:
+
+Location As String
+------------------
+
+Used to get or set a location in the project. This can be a project item or a property, method, event (etc.) or a project item. Separate each item with a period. When you set a location, the appropriate project item is selected in the Navigator.
+
+Sample code
+***********
+
+Get the selected project item:
+
+.. code:: xojo
+    
+    Var loc As String = Location
+
+
+Select "Window1" in the Navigator:
+
+.. code:: xojo
+    
+    Location = "Window1"
+
+
+To determine if a specific control is selected, add "Controls" to the object and follow it with the control name. For example, this checks if a button is selected on Window1:
+
+.. code:: xojo
+    
+    If Location = "Window1.Controls.Button1" Then
+      Print("Button1 is Selected!")
+    End If
+
+.. _/topics/build_automation/ide_scripting/project_commands/newandroidproject:
+
+NewAndroidProject
+-----------------
+
+Creates a new Android project and opens a new workspace window.
+
+.. _/topics/build_automation/ide_scripting/project_commands/newconsoleproject:
+
+NewConsoleProject
+-----------------
+
+Creates a new console project and opens a new workspace window.
+
+Sample code
+***********
+
+Create a new console project:
+
+.. code:: xojo
+    
+    NewConsoleProject
+
+.. _/topics/build_automation/ide_scripting/project_commands/newguiproject:
+
+NewGUIProject
+-------------
+
+Creates a new desktop project and opens a new workspace window.
+
+Sample code
+***********
+
+Create a new desktop project:
+
+.. code:: xojo
+    
+    NewGUIProject
+
+.. _/topics/build_automation/ide_scripting/project_commands/newiosproject:
+
+NewiOSProject
+-------------
+
+Creates a new iOS project and opens a new workspace window.
+
+Sample code
+***********
+
+Create a new iOS project:
+
+.. code:: xojo
+    
+    NewiOSProject
+
+.. _/topics/build_automation/ide_scripting/project_commands/newwebproject:
+
+NewWebProject
+-------------
+
+Creates a new web project and opens a new workspace window.
+
+Sample code
+***********
+
+Create a new web project:
+
+.. code:: xojo
+    
+    NewWebProject
+
+.. _/topics/build_automation/ide_scripting/project_commands/projectitem:
+
+ProjectItem As String
+---------------------
+
+Returns the name of the project item that is selected in the Navigator (of the current tab, if more than one tab is open).
+
+Sample code
+***********
+
+Display the name of the selected project item:
+
+.. code:: xojo
+    
+    Print(ProjectItem)
+
+.. _/topics/build_automation/ide_scripting/project_commands/projectshellpath:
+
+ProjectShellPath As String
+--------------------------
+
+Returns the shell path for the project currently being edited.
+
+If the project has not yet been saved, this returns the empty string.
+
+Sample code
+***********
+
+Displays the shell path for the current project:
+
+.. code:: xojo
+    
+    Print(ProjectShellPath)
+
+.. _/topics/build_automation/ide_scripting/project_commands/propertyvalue:
+
+PropertyValue(propName As String) As String
+-------------------------------------------
+
+
+PropertyValue(propName As String, Assigns value As String)
+----------------------------------------------------------
+
+Gets or sets the value of a project item property. This only works for properties of project items that are part of the Xojo framework (such as Window or App). You can only modify properties that are part of the framework (such as Window1.Title), not properties that you have added.
+
+You can specify just the property name which will use the currently selected project item. Or you can specify a project item, followed by the property name using dot notation. When referring to the App object, always use the name “App” even if you have renamed it in your project.
+
+The property value is always returned or set as a string, even if the property itself is not a string. For Boolean values use the string values "True" or "False".
+
+.. _/topics/build_automation/ide_scripting/project_commands/properties_of_app_that_can_be_changed:
+
+Properties of App that can be changed
+*************************************
+
+Be sure to use the "App." prefix in front of any of these properties.
+
+* DefaultWindow
+* DefaultWebPage
+* DefaultPhoneScreen
+* DefaultTabletScreen
+* MenuBar
+* MajorVersion
+* MinorVersion
+* BugVersion
+* StageCode
+* NonReleaseVersion
+* AutoIncrementVersionInformation
+* Version
+* Copyright
+* Description
+* WindowsAppName
+* MDI
+* MDICaption
+* CompanyName
+* ProductName
+* InternalName
+* FileDescription
+* LinuxAppName
+* MacOSXAppName
+* iOSAppName
+* AndroidAppName
+* AcceptFileTypes
+* Application Identifier (the space is necessary here)
+* IncludeFunctionNames
+* SupportsHiDPI
+* SupportsDarkMode
+* Port
+* LaunchMessage
+* HTMLHeader
+* DisconnectMessage
+* Identifier
+* CopyRedistNextToWindowsEXE
+* MacCreator
+* OptimizationLevel
+
+  * ' 0 = Default
+  * ' 4 = Aggressive
+  * ' 6 = Moderate 
+
+.. code:: xojo
+    
+    PropertyValue("App.OptimizationLevel") = "4"
+
+
+* WindowsRunAs (0 = User, 1 = Highest Available, 2 = Administrator)
+* CopyRedistNextToWindowsEXE
+* SupportsWindows10
+* SupportsWindows8
+* SupportsWindows8.1
+* SupportsWindows7
+
+Sample code
+***********
+
+Set the App.Version property to match the version numbers:
+
+.. code:: xojo
+    
+    Var version As String
+    version = PropertyValue("App.MajorVersion") + "." + _
+      PropertyValue("App.MinorVersion") + "." + _
+      PropertyValue("App.BugVersion") + " (" + _
+      PropertyValue("App.NonReleaseVersion") + ")"
+      
+    PropertyValue("App.Version") = version
+
+To set a Boolean value:
+
+.. code:: xojo
+    
+    PropertyValue("App.SupportsDarkMode") = "True"
+
+.. _/topics/build_automation/ide_scripting/project_commands/quitide:
+
+QuitIDE(saveChanges As Boolean)
+-------------------------------
+
+Quits the IDE, either ignoring any unsaved changes or saving changes without prompting.
+
+Sample code
+***********
+
+Quit and save changes:
+
+.. code:: xojo
+    
+    QuitIDE(True)
+
+.. _/topics/build_automation/ide_scripting/project_commands/selectwindow:
+
+SelectWindow(windowTitle As String)
+-----------------------------------
+
+SelectWindow(index As Integer)
+------------------------------
+
+Selects the IDE workspace window with the specified title or index (0-based), bringing it to the front.
+
+The title is the project filename without the extension.
+
+Sample code
+***********
+
+Bring the first workspace window to the front:
+
+.. code:: xojo
+    
+    SelectWindow(0)
+
+Bring the workspace named "Test" to the front:
+
+.. code:: xojo
+    
+    SelectWindow("Test")
+
+.. _/topics/build_automation/ide_scripting/project_commands/selectprojectitem:
+
+SelectProjectItem(itemPath As String) As Boolean
+------------------------------------------------
+
+Selects the project item specified by the path.
+
+Returns :doc:`True</api/language/true>` if the item was selected, False if not (usually because it does not exist). Specify the path using dot notation, with each level separated by a period.
+
+To select a method, property or other item within a project item, use the Location method.
+
+Sample code
+***********
+
+Select Method1 on Window1:
+
+.. code:: xojo
+    
+    Var selected As Boolean = SelectProjectItem("Window1.Method1")
+
+Select Class1 that is within Module1:
+
+.. code:: xojo
+    
+    Var selected As Boolean = SelectProjectItem("Module1.Class1")
+
+.. _/topics/build_automation/ide_scripting/project_commands/sublocations:
+
+SubLocations(baseLocation As String) As String
+----------------------------------------------
+
+Returns all the locations within the given base location (a module or folder) as a tab-delimited String (ChrB(9)). If baseLocation is an empty string, then all top-level project items are returned.
+
+The *baseLocation* must be a module or folder name.
+
+Sample code
+***********
+
+Display the name of each item in a folder:
+
+.. code:: xojo
+    
+    Var itemList As String
+    itemList = Sublocations("Folder1")
+      
+    Var items() As String
+    items = itemList.ToArray(ChrB(9))
+      
+    Var name As String
+    For Each name In items
+      Print("Item: " + name)
+    Next
+
+.. _/topics/build_automation/ide_scripting/project_commands/text:
+
+
+Text As String
+--------------
+
+Gets or sets the entire text of what is currently displayed in the current Code Editor.
+
+Sample code
+***********
+
+Add a comment header to the top of the currently displayed method:
+
+.. code:: xojo
+    
+    Var header As String
+    header = "// Copyright 2018 Acme, Inc."
+      
+    Text = header + EndOfLine + EndOfLine + Text
+
+.. _/topics/build_automation/ide_scripting/project_commands/typeofcurrentlocation:
+
+TypeOfCurrentLocation As String
+-------------------------------
+
+Returns a string that is the type of the item at the current location. This can either be a project item or a code item.
+
+The following types may be returned:
+
+.. csv-table::
+   :header: "Name"
+   :widths: auto
+   
+   "Attribute"
+   "Attribute List"
+   "Class"
+   "Computed Property"
+   "Constant"
+   "Cursor"
+   "Database"
+   "Debugger"
+   "Delegate"
+   "Enumeration"
+   "Event Declaration"
+   "Event Implementation"
+   "External Method"
+   "External Objective-C Method"
+   "FileType"
+   "Folder"
+   "Interface"
+   "Menu"
+   "Menu Handler"
+   "Method"
+   "Module"
+   "Movie"
+   "Note"
+   "Picture"
+   "Profiler"
+   "Property"
+   "Schema"
+   "Structure"
+   "Toolbar"
+   "Web Form"
+   "Window"
+   
+Sample code
+***********
+
+Show the type of the item at the current location:
+
+.. code:: xojo
+    
+    If SelectProjectItem("Window1.Method1") Then
+      Print(TypeOfCurrentLocation) ' displays Method
+    End If
+
+Displays the type (Super) of Window1:
+
+.. code:: xojo
+    
+    SelectWindow("Window1")
+    Print TypeOfCurrentLocation
+
+.. _/topics/build_automation/ide_scripting/project_commands/windowcount:
+
+WindowCount As Integer
+----------------------
+
+Returns the number of open workspace windows in the IDE.
+
+Sample code
+***********
+
+Get the number of workspace windows:
+
+.. code:: xojo
+    
+    Var count As Integer = WindowCount
+
+.. _/topics/build_automation/ide_scripting/project_commands/windowtitle:
+
+WindowTitle(index As Integer) As String
+---------------------------------------
+
+Returns the name of a workspace window using its index (0-based).
+
+Sample code
+***********
+
+Loop through all open workspaces and saves their contents:
+
+.. code:: xojo
+    
+    Var saved As String
+    Var comma As String
+    Var i As Integer
+    For i = 0 To WindowCount - 1
+      SelectWindow(i)
+      saved = saved + comma + WindowTitle(i)
+      DoCommand("SaveFile")
+      comma = ", "
+    Next
+    Print("Saved: " + saved)
+
+.. _/topics/build_automation/ide_scripting/project_commands/xojoversion:
+
+XojoVersion As Double
+---------------------
+
+Returns the version of Xojo as a Double. For example, Xojo 2019 Release 2 would return 2019.02.
+
+Note that “#if” requires a constant value and XojoVersion is a method on the Script context so cannot be used with #if. But in an IDE script or build script, using “if XojoVersion” to cause code to be skipped is the same as using “#if XojoVersion” to cause the code to be skipped.
+
+Sample code
+***********
+
+Display the version:
+
+.. code:: xojo
+    
+    Print("XojoVersion: " + Format(XojoVersion, "0000.00#"))

@@ -1,0 +1,361 @@
+==========================================
+Controlling Microsoft Office from your app
+==========================================
+
+
+Office Automation consists of a module and classes that are used to access the Microsoft Office Automation Object model for controlling Word, Excel and PowerPoint.
+You will need to copy the MSOfficeAutomation plugin (located in the Extras folder of the installation) to the Plugins folder before you can use these classes.
+
+
+.. note::  Office Automation only works on Microsoft Windows.
+
+
+.. _/topics/office_automation/controlling_microsoft_office_from_your_app/module_and_class_overview:
+
+
+
+Module and class overview
+-------------------------
+
+
+
+.. _/topics/office_automation/controlling_microsoft_office_from_your_app/office_module:
+
+
+
+Office module
+*************
+
+This module contains all the enums you'd need for Office automation.
+
+* Excel constants begin with xl
+* PowerPoint constants begin with pp
+* Word constants begin with wd
+* General Office constants begin with mso
+
+The classes below give you access to the Microsoft Office Automation Object model for controlling Word, Excel and PowerPoint. Refer to Microsoft's official documentation to learn about the Office Automation Object model:
+
+* `How to find and use the Office object model documentation <http://support.microsoft.com/kb/222101>`_
+* `Office Developer Documentation <https://msdn.microsoft.com/en-us/library/office/dn467914.aspx>`_
+
+
+.. _/topics/office_automation/controlling_microsoft_office_from_your_app/excelapplication_class:
+
+
+
+ExcelApplication class
+**********************
+
+The :doc:`ExcelApplication</api/windows/excelapplication>` class inherits from OLEObject and is used to automate Excel.
+
+
+.. _/topics/office_automation/controlling_microsoft_office_from_your_app/powerpointapplication_class:
+
+
+
+PowerPointApplication class
+***************************
+
+The :doc:`PowerPointApplication</api/windows/powerpointapplication>` class inherits from OLEObject and is used to automate PowerPoint.
+
+
+.. _/topics/office_automation/controlling_microsoft_office_from_your_app/wordapplication_class:
+
+
+
+WordApplication class
+*********************
+
+The :doc:`WordApplication</api/windows/wordapplication>` class inherits from OLEObject and is used to automate Word.
+
+
+.. _/topics/office_automation/controlling_microsoft_office_from_your_app/office_automation_under_xojo_versus_visual_basic_for_applications_(vba):
+
+
+
+Office automation under Xojo versus Visual Basic for Applications (VBA)
+-----------------------------------------------------------------------
+
+In most cases it ought to be fairly straightforward to port VBA Office Automation code to Xojo, but there are differences. Below are some ways that Xojo differs from VBA:
+
+* No implied Application instance
+* Xojo prefixes all Excel, PowerPoint and Word classes
+* Office constants live inside Office Module
+* Collection objects cannot be iterated using For Each loop
+* No named parameter support
+* Some keywords conflict with method names
+* Xojo provides better exception handling
+
+
+.. _/topics/office_automation/controlling_microsoft_office_from_your_app/working_from_the_application_class_in_vba:
+
+
+
+Working from the Application class in VBA
+*****************************************
+
+There is an implied Application instance when you write VBA code from within Excel, PowerPoint, or Word. For Example:
+
+
+.. code:: xojo
+    
+    ' This is VBA code
+    Var pres as Presentation
+    Var slide1 as Slide
+    
+    Set pres = Presentations.Add
+    ' The above is the same as saying:
+    ' Set pres = Application.Presentations.Add
+    
+    Set slide1 = pres.Slides.Add(1, ppLayoutText)
+
+
+If you are in PowerPoint itself, then the above code would run just fine since it knows what a Presentation object is. Obviously if you typed this code in either Word or Excel, it would generate errors. So what does this code look like in Xojo? Here's the Xojo code:
+
+
+.. code:: xojo
+    
+    Var powerPoint As New PowerPointApplication
+    Var pres As PowerPointPresentation
+    Var slide1 As PowerPointSlide
+    
+    pres = powerPoint.Presentations.Add
+    slide1 = pres.Slides.Add(1, Office.ppLayoutText)
+
+
+
+.. _/topics/office_automation/controlling_microsoft_office_from_your_app/using_collection_objects:
+
+
+
+Using Collection objects
+************************
+
+Xojo does not understand VB/OLE collection objects, therefore you cannot use the For Each...Next statement to iterate through the collection. This just means you need to use a counter variable in your For loop. Here is a VBA example:
+
+
+.. code:: xojo
+    
+    ' VBA code
+    For Each doc In Documents
+      doc.Range.Text = "Hello world!"
+    Next
+
+
+This is the above code translated to Xojo:
+
+
+.. code:: xojo
+    
+    ' Xojo code
+    For i As Integer = 1 To Word.Documents.Count
+      Word.Documents(i).Range.Text = "Hello world!"
+    Next
+
+
+
+.. _/topics/office_automation/controlling_microsoft_office_from_your_app/passing_parameters_by_name:
+
+
+
+Passing parameters by name
+**************************
+
+Xojo doesn't support passing parameters by name, however you can still achieve the equivalent behavior. First of all, you have to understand how to use the :doc:`OLEObject</api/windows/oleobject>`. You can read up on the docs, but for brevity here's a quick example you can use as a template.
+
+Here's a find and replace macro in Word VBA:
+
+
+.. code:: xojo
+    
+    ' This is VBA code
+    Selection.Find.ClearFormatting
+    Selection.Find.Replacement.ClearFormatting
+    With Selection.Find
+      .Text = "find this"
+      .Replacement.Text = "replace with"
+      .Wrap = wdFindContinue
+      .Format = false
+      .MatchCase = false
+      .MatchWholeWord = false
+      .MatchWildcards = false
+      .MatchSoundsLike = false
+      .MatchAllWordForms = false
+    End With
+    Selection.Find.Execute Replace:=wdReplaceAll
+
+
+Here's what the above code looks like in Xojo:
+
+
+.. code:: xojo
+    
+    Var word As New WordApplication
+    Var find As WordFind
+    
+    ' Setting the properties is largely the same
+    find = word.Selection.Find
+    find.ClearFormatting
+    find.Replacement.ClearFormatting
+    find.text = "find this"
+    find.Replacement.Text = "replace with"
+    find.Wrap = Office.wdFindContinue
+    find.Format = False
+    find.MatchCase = False
+    find.MatchWholeWord = False
+    find.MatchWildcards = False
+    find.MatchSoundsLike = False
+    find.MatchAllWordForms = False
+    
+    ' To execute the Find, you have to create an OLEParameter
+    ' and then set its position based on the MS Office model docs.
+    Var replaceParam As New OLEParameter
+    replaceParam.Value = Office.wdReplaceAll
+    ' According to the docs on Find.Execute the Replace parameter is the 11th
+    replaceParam.Position = 11
+    find.Execute(replaceParam)
+
+
+That's all there is to it. Obviously, finding the correct position of that named parameter is the trickiest part. But it's about the only time when you really need to launch VBA and look it up in its Object Browser.
+
+
+.. _/topics/office_automation/controlling_microsoft_office_from_your_app/conflicting_keywords:
+
+
+
+Conflicting keywords
+********************
+
+There are certain reserved keywords in Xojo (these will usually be hilighted in a different color, such as'select' or 'End') that cannot be used as method names or property names. Unfortunately, Excel, as an example, uses some of these names for its methods/properties. To get around this problem, you can suffix the method/property name that you want access to with an underscore character. Here's an example of how you'd call the "Select" method in Excel from Xojo:
+
+
+.. code:: xojo
+    
+    Excel.Range("A1", "A3").Select_
+
+
+Since the keyword'select' is reserved, you suffix it with an underscore character and Xojo will hand it off to Excel as "Select".
+
+
+.. _/topics/office_automation/controlling_microsoft_office_from_your_app/usage:
+
+
+
+Usage
+-----
+
+This simple example creates a new Word document and adds some text to it from a :doc:`TextArea</api/user_interface/desktop/desktoptextarea>` on the :doc:`Window</api/user_interface/desktop/desktopwindow>` called SampleTextArea:
+
+
+.. code:: xojo
+
+  Try
+    ' Creates a new Word document and
+    ' adds the text from SampleTextArea to the
+    ' document
+    Var doc As WordDocument
+    Var style As WordStyle
+    
+    Var wordApp As New WordApplication
+    wordApp.Visible = True
+    doc = wordApp.Documents.Add
+    doc.Range.Text = SampleTextArea.Value
+  Catch err As OLEException
+    MessageBox(err.Message)
+  End Try
+
+
+
+.. _/topics/office_automation/controlling_microsoft_office_from_your_app/trouble_shooting:
+
+
+
+Troubleshooting
+---------------
+
+
+
+.. _/topics/office_automation/controlling_microsoft_office_from_your_app/how_can_you_tell_if_windows_has_the_required_ole_libraries_installed?:
+
+
+
+How can you tell if Windows has the required OLE libraries installed?
+*********************************************************************
+
+One easy way is to load up Visual Basic Editor (under the Tools and Macros menu), and do some automation with VBA. Here are the steps you can use to automate PowerPoint from Word:
+1. Start Word.
+
+#. Start Visual Basic Editor in Word.
+
+#. Insert a UserForm.
+
+#. Add a CommandButton to the form.
+
+#. In the click event of the button, put in this code:
+
+.. code:: xojo
+    
+    Var obj As Object
+    Set obj = CreateObject("PowerPoint.Application")
+    obj.Activate
+
+1. Run the program and click on the button.
+
+#. If PowerPoint loads up and you don't get any errors, then the OLE libraries are installed.
+
+
+.. _/topics/office_automation/controlling_microsoft_office_from_your_app/what_are_the_possible_errors_that_can_be_caught?:
+
+
+
+What are the possible errors that can be caught?
+************************************************
+
+Errors come through OLE, so you need to catch :doc:`OLEException</api/exceptions/oleexception>`. This will report the last command that failed along with any additional information about the exception. You can use either the :doc:`Exception</api/exceptions/exception>` or :doc:`Try...Catch</api/language/try>` commands to catch exceptions.
+
+With Exception:
+
+
+.. code:: xojo
+
+  Try
+    Var word As New WordApplication
+    word.ShowClipboard
+  Catch err As OLEException
+    MessageBox(err.Message)
+  End Try
+
+
+With Try...Catch:
+
+
+.. code:: xojo
+
+  Try
+    Var word As New WordApplication
+    word.ShowClipboard
+  Catch e As OLEException
+    MessageBox(e.Message)
+  End Try
+
+
+
+.. _/topics/office_automation/controlling_microsoft_office_from_your_app/more_information:
+
+
+
+More information
+----------------
+
+
+* `Office Automation video <https://youtu.be/chCM1AaG2hQ>`_
+* Example projects can be found at Examples/Platforms/Desktop/Windows/Office Automation.
+* These 3rd party books are available:
+
+  * `Excel 2016 with Xojo <http://scispec.ca/index.php/books/27-excel-2016-with-xojo>`_
+  * `Program Word 2010-2016 with Xojo <http://scispec.ca/index.php/books/17-program-word-2010-with-xojo>`_
+
+
+
+
+

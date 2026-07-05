@@ -1,0 +1,204 @@
+Class
+
+==================
+NilObjectException
+==================
+
+
+----
+
+
+
+Description
+-----------
+Occurs when code tries to access an object that doesn't exist. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`ErrorNumber<nilobjectexception.errornumber>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`Message<nilobjectexception.message>`, :doc:`String</api/data_types/string>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Constructor<nilobjectexception.constructor0>`, "message As :doc:`String</api/data_types/string>` = \""\"", errorNumber As :doc:`Integer</api/data_types/integer>` = 0", "",
+   :ref:`Stack<nilobjectexception.stack>`, "", ":doc:`String()</api/data_types/string>`",
+   :ref:`StackFrames<nilobjectexception.stackframes>`, "", ":doc:`StackFrame()</api/exceptions/stackframe>`",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _nilobjectexception.errornumber:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+NilObjectException.ErrorNumber
+
+**ErrorNumber** As :doc:`Integer</api/data_types/integer>`
+
+  Used to contain an error number that describes the runtime error. 
+
+.. _nilobjectexception.message:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+NilObjectException.Message
+
+**Message** As :doc:`String</api/data_types/string>`
+
+  Used to contain descriptive text to display when the runtime exception is encountered. 
+
+
+
+Method descriptions
+-------------------
+
+
+.. _nilobjectexception.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+NilObjectException.Constructor
+
+**Constructor**\(message As :doc:`String</api/data_types/string>` = \"\", errorNumber As :doc:`Integer</api/data_types/integer>` = 0)
+
+  .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+  Used to raise your own :doc:`RuntimeException</api/exceptions/runtimeexception>` with a *message* and optional error number.
+
+.. _nilobjectexception.stack:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+NilObjectException.Stack
+
+**Stack** As :doc:`String()</api/data_types/string>`
+
+  Returns a :doc:`String</api/data_types/string>` array that contains a list of all of the methods in the stack from the main entrypoint to the point at which the exception was invoked. 
+
+  The stack contains all the method names up and including the current method name.
+
+  This feature only works if the **IncludeFunctionNames** property on the App object is selected in the Shared Build Settings.
+
+  In addition to your own method calls, you will also see framework method calls, but these may not always be completely accurate due to insufficient symbols for the OS to resolve.
+
+.. _nilobjectexception.stackframes:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+NilObjectException.StackFrames
+
+**StackFrames** As :doc:`StackFrame()</api/exceptions/stackframe>`
+
+  Returns an array containing the stack when the exception was first raised.
+
+
+
+Notes
+-----
+A `NilObjectException` occurs when you use a property or variable to access an object that doesn't exist. For example, when the :doc:`FolderItem.Constructor</api/files/folderitem>` method is passed an invalid pathname, it returns :doc:`Nil</api/language/nil>`. Certain functions that are designed to return :doc:`FolderItems</api/files/folderitem>` on one platform may return :doc:`Nil</api/language/nil>` when run on other platforms. If your code attempts to access or write to a property of a :doc:`Nil</api/language/nil>` :doc:`FolderItem</api/files/folderitem>`, a `NilObjectException` will occur. 
+
+A function also returns :doc:`Nil</api/language/nil>` if there isn't enough memory to load the object. For example, if you tried to load a large picture into memory but your application didn't have enough RAM left to load the picture, the function used to load the picture would return :doc:`Nil</api/language/nil>`.
+
+Immediately after calling a function that returns an object (like :doc:`FolderItem.Constructor</api/files/folderitem>`, for example) you should check the object to see if it is :doc:`Nil</api/language/nil>` or add an :doc:`Exception</api/exceptions/exception>` or :doc:`Try</api/language/try>` block to the end of the method that handles NilObjectExceptions. Any function's result that is not a data type is an object and should be checked.
+
+
+
+Sample code
+-----------
+This example tries to open a jpeg file using the :doc:`FolderItem's Constructor method</api/files/folderitem>` and display it in an :doc:`DesktopImageViewer</api/user_interface/desktop/desktopimageviewer>`. If the pathname passed to the :doc:`FolderItem</api/files/folderitem>` is invalid, it returns :doc:`Nil</api/language/nil>`. The `NilObjectException` is handled in the :doc:`Exception</api/exceptions/exception>` block which is after the last "regular" line of the method.
+
+If the pathname is valid, but the item does not exist, the :doc:`FolderItem's Constructor</api/files/folderitem>` returns a valid :doc:`FolderItem</api/files/folderitem>` whose NativePath property is equal to the pathname. You should check the Exists property of the :doc:`FolderItem</api/files/folderitem>` to determine whether the file exists before trying to do something with the :doc:`FolderItem</api/files/folderitem>`. 
+
+This code, in other words, checks for two different problems — invalid pathname and valid path to a nonexistent file.
+
+.. code:: xojo
+    
+    Var file As FolderItem
+    Try
+      file = New FolderItem("/Users/fred/Documents/Fluffy.jpeg", FolderItem.PathModes.Native)
+      If Not file.Exists Then
+        System.Beep
+        MessageBox("The file " + file.NativePath + "doesn't exist!")
+      Else ' document exists
+        ImageViewer1.Image = Picture.Open(file)
+      End If
+    Catch e As NilObjectException
+      MessageBox("Invalid pathname!")
+    End Try
+
+
+----
+
+The following example creates a new, empty picture. If there isn't enough memory to create the picture, :doc:`Nil</api/language/nil>` will be returned by the :doc:`Picture</api/graphics/picture>` constructor. The example code checks for this and informs the user:
+
+.. code:: xojo
+    
+    Var p As New Picture(10000, 10000)
+    If p = Nil Then
+      System.Beep
+      MessageBox("There isn't enough memory available to create the picture.")
+    Else
+      ' do something with the picture here
+    End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+    
+    :doc:`RuntimeException</api/exceptions/runtimeexception>` parent class; :doc:`Function</api/language/function>`, :doc:`Catch</api/language/catch>`, :doc:`Raise</api/language/raise>` statements; :doc:`Nil</api/language/nil>` datatype; :doc:`Exception</api/exceptions/exception>`, :doc:`Try</api/language/try>` statements; :doc:`Exception Handling</getting_started/debugging/exception_handling>` topic

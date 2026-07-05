@@ -1,0 +1,191 @@
+Keyword
+
+========
+Function
+========
+
+
+----
+
+
+
+Description
+-----------
+Declares the name, parameters, returned value, and code that form the body of a `Function` (method that returns a value). 
+
+.. _/api/language/function/usage:
+
+Usage
+-----
+For use in :doc:`XojoScript</api/language/xojo_script/xojoscript>` code:
+
+.. code:: xojo
+   
+   Function name ([ parameterList ]) As type
+     [ local variable declarations ]
+     [ statements ]
+     [ Return ... ]
+     [ statements ]
+     [ exception handlers ]
+     [ Finally ]
+       [ statements ]
+    End [ Function ]
+
+
+
+.. csv-table::
+   :header: "Part", "Description"
+   :widths: auto
+
+   "name", "Required. The name of the `function` (method); follows standard variable naming conventions."
+   "parameterList", "Optional list of values representing parameters that are passed to the `function` when it is called. Multiple parameters are separated by commas. You can optionally assign default values to parameters. The default value can be a literal, a :doc:`constant</api/language/const>`, or an :doc:`enum</api/data_types/enumeration>`."
+   "type", "The data type of the value returned by the `function`."
+
+
+
+
+
+
+Notes
+-----
+The `Function` statement is used to define a method that can be used on the right side of an expression just like the built-in functions such as :doc:`Abs</api/math/abs>`, :ref:`String.Length<string.length>`, etc. All executable code must be in a :doc:`Sub</api/language/sub>` or `Function` statement. A `Function` differs from a :doc:`Sub</api/language/sub>` in that a `Function` can be used on the right side of an expression and a :doc:`Sub</api/language/sub>` cannot. A `Function` cannot be defined inside another :doc:`Sub</api/language/sub>` or `Function`. A `Function` executes each line of code from the top down. Once the last line of code is executed, control returns to the line that called the `Function`.
+
+You call a `Function` by using its name followed by its parameters in parentheses.
+
+When you declare parameters, you declare the name of each parameter and its data type in the form:
+
+.. code:: xojo
+    
+    ParameterName As DataType
+
+
+If you declare more than one parameter, separate each declaration with a comma. You can optionally set a default value for the parameter using the syntax:
+
+.. code:: xojo
+    
+    ParameterName As DataType = DefaultValue
+
+
+For example, if you want to declare the parameter "startValue" as an Integer and give it value of 1, you would write
+
+.. code:: xojo
+    
+    startValue As Integer = 1
+
+
+You can provide default values for more than one parameter. For example, the following is valid:
+
+.. code:: xojo
+    
+    a As Integer = 10, b As Integer = 20
+
+
+When you pass a default value, you can use either a literal (as shown here), a :doc:`constant</api/language/const>`, or an :doc:`enum</api/data_types/enumeration>`. If you don't provide a default value, the parameter takes the default value for the data type, e.g., 0 for numbers, an empty string ("") for Strings, and Nil for objects.
+
+A constant is used as a default value using the same syntax. For example, suppose you define a global constant in a module, InitialValue. You can use it as a default value for a parameter like this:
+
+.. code:: xojo
+    
+    a As Integer = InitialValue
+
+
+Similarly, you can use an :doc:`enum</api/data_types/enumeration>` as a default value. Suppose you have created an :doc:`enum</api/data_types/enumeration>` in a module called SecurityLevel, with values None, Minimum, Maximum, and Forced. You can then assign the default value of a parameter using one of the enum values:
+
+.. code:: xojo
+    
+    a As Integer = SecurityLevel.Forced
+
+
+All variables used in a `Function` must be declared before they are used in a statement. Variables and parameters used in a `Function` are local. Properties can be accessed from within any :doc:`Sub</api/language/sub>` or `Function`. Local variables are variables that are created each time the `Function` is run and destroyed when the `Function` finishes. Consequently, they can only be accessed by the statements within the `Function`. They are created by using the :doc:`Var</api/language/var>` statement from within a :doc:`Sub</api/language/sub>` or `Function`. A :doc:`Var</api/language/var>` statement can be placed anywhere within the `Function`.
+
+The :doc:`Return</api/language/return>` statement can be used to immediately return control to the statement that called the `Function` and to pass back a value to the left side of the statement. If the :doc:`Return</api/language/return>` statement is not called, the default value of the data type returned by the `Function` is returned (Nil for objects).
+
+Exception handlers are statements that handle errors. See the :doc:`RuntimeException</api/exceptions/runtimeexception>`<nowiki/>class and the :doc:`Try</api/language/try>` and :doc:`Exception</api/exceptions/exception>` statements for more information.
+
+If your method does not need to return a value, you declare it as a :doc:`Sub</api/language/sub>`. A :doc:`Sub</api/language/sub>` is a method that does not return a value. See the :doc:`Sub</api/language/sub>` statement for more information.
+
+The variable that is returned by a `Function` can be a “regular” single-element variable or an array. When you want to return one value, enter the data type of that variable in the Return Type field. To declare the variable as an array, place empty parentheses after the data type. For example, if you want to return an array of integers instead of only one integer, write "Integer()" instead of "Integer" as the `Function`'s Return Type field.
+
+If you need to return several values but not in the form of an array, you can use the :doc:`ByRef</api/language/byref>` keyword when you define the routine's parameters. Using :doc:`ByRef</api/language/byref>`, you can return the results into the parameters.
+
+A `Function` method can call itself, resulting in recursion. Too much recursion can lead to stack overflow errors.
+
+Sometimes a `Function` needs to do some cleanup work whether it is finishing normally or aborting early because of an exception. The optional :doc:`Finally</api/language/finally>` block at the end of the `Function` serves this purpose. Code in this block will be executed even if an exception has occured, whether the exception was handled or not.
+
+----
+
+.. _/api/language/function/constants:
+
+Constants
+*********
+
+
+The built-in metaconstant :doc:`CurrentMethodName</api/language/currentmethodname>` is available in all methods and events. It automatically contains the fully qualified name of the method or event. It is the same as if the user had declared the constant manually:
+
+.. code:: xojo
+    
+    Const CurrentMethodName = "methodname"
+
+
+For example, if you create a method, MyNewMethod, belonging to Window1 that has the code:
+
+.. code:: xojo
+    
+    MessageBox(CurrentMethodName)
+
+
+A call to this method will display the name "Window1.MyNewMethod".
+
+
+
+Sample code
+-----------
+This example is a `Function` that calculates area based on the length and height passed.
+
+.. code:: xojo
+    
+    Function Area(length As Double, height As Double) As Double
+      Var theArea As Double
+      theArea = length * height
+      Return theArea
+    End Function
+
+
+----
+
+This example shows the Area `Function` above written in a simpler form (without the extra local variable).
+
+.. code:: xojo
+    
+    Function Area(length As Double, height As Double) As Double
+      Return length * height
+    End Function
+
+
+----
+
+This example shows the Area `Function` above being called and its returned value assigned to variable.
+
+.. code:: xojo
+    
+    Var a As Double
+    a = Area(10, 10) ' returns 100
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Break</api/language/break>`, :doc:`Catch</api/language/catch>`, :doc:`Exit</api/language/loops/exit>`, :doc:`Finally</api/language/finally>`, :doc:`Raise</api/language/raise>`, :doc:`Return</api/language/return>`, :doc:`Sub</api/language/sub>` statements; :doc:`RuntimeException</api/exceptions/runtimeexception>` class; :doc:`CurrentMethodName</api/language/currentmethodname>` constant.

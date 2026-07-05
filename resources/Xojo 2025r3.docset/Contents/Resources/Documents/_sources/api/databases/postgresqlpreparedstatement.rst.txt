@@ -1,0 +1,298 @@
+Class
+
+===========================
+PostgreSQLPreparedStatement
+===========================
+
+.. rst-class:: forsearch
+
+Database
+
+----
+
+
+
+Description
+-----------
+Used to create a PreparedSQLStatement for a PostgreSQL Database. 
+
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Bind<postgresqlpreparedstatement.bind>`, "index As :doc:`Integer</api/data_types/integer>`, value As :doc:`Variant</api/data_types/variant>`", "",
+   "", "index As :doc:`Integer</api/data_types/integer>`, value As :doc:`Variant</api/data_types/variant>`, type As :doc:`Integer</api/data_types/integer>`"
+   "", "values() As :doc:`Variant</api/data_types/variant>`"
+   :ref:`BindType<postgresqlpreparedstatement.bindtype>`, "index As :doc:`Integer</api/data_types/integer>`, type As :doc:`Integer</api/data_types/integer>`", "",
+   :ref:`ExecuteSQL<postgresqlpreparedstatement.executesql>`, ":doc:`ParamArray</api/language/paramarray>` bindValues() As :doc:`Variant</api/data_types/variant>`", "",
+   :ref:`SelectSQL<postgresqlpreparedstatement.selectsql>`, ":doc:`ParamArray</api/language/paramarray>` bindValues() As :doc:`Variant</api/data_types/variant>`", ":doc:`RowSet</api/databases/rowset>`",
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _postgresqlpreparedstatement.bind:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PostgreSQLPreparedStatement.Bind
+
+**Bind**\(index As :doc:`Integer</api/data_types/integer>`, value As :doc:`Variant</api/data_types/variant>`)
+
+  Binds a *value* at the parameter *index* for the prepared statement. 
+
+  Use :ref:`Database.Prepare<database.prepare>` to set up the bind.
+
+  This example creates a PostgreSQL prepared statement to retrieve data from a *Customers* table. It then displays the data in a Listbox:
+
+  .. code:: xojo
+      
+        Var stmt As PostgreSQLPreparedStatement
+        
+        ' note in a prepared statement you DO NOT put in the quotes
+        stmt = PostgreSQLPreparedStatement(db.Prepare("SELECT * FROM Customers WHERE FirstName like ? "))
+        
+        ' have to tell PostgreSQL what types the items being bound are so it does the right thing
+        stmt.BindType(0, PostgreSQLPreparedStatement.POSTGRESQL_TEXT)
+        stmt.Bind(0, TextField1.Text)
+        
+        ' perform the search
+        Var rs As RowSet = stmt.SelectSQL
+        
+        ListBox1.RemoveAllRows
+        ListBox1.ColumnCount = rs.ColumnCount
+        ListBox1.HasHeader = True
+        
+        Var hasHeadings As Boolean
+        
+        While Not rs.AfterLastRow
+          ListBox1.AddRow("")
+          
+          For i As Integer = 0 To rs.ColumnCount-1
+            If Not hasHeadings Then ListBox1.HeaderAt(i) = rs.ColumnAt(i+1).Name
+            ListBox1.CellTextAt(ListBox1.LastAddedRowIndex, i) = rs.ColumnAt(i+1).StringValue
+          Next
+          
+          rs.MoveToNextRow
+          hasHeadings = True
+        Wend
+
+
+**Bind**\(index As :doc:`Integer</api/data_types/integer>`, value As :doc:`Variant</api/data_types/variant>`, type As :doc:`Integer</api/data_types/integer>`)
+
+  Binds a *value* and its *type* at the parameter *index* for the prepared statement. 
+
+----
+
+**Bind**\(values() As :doc:`Variant</api/data_types/variant>`)
+
+  Binds multiple *values* for the prepared statement. 
+
+.. _postgresqlpreparedstatement.bindtype:
+
+----
+
+.. rst-class:: forsearch
+
+PostgreSQLPreparedStatement.BindType
+
+**BindType**\(index As :doc:`Integer</api/data_types/integer>`, type As :doc:`Integer</api/data_types/integer>`)
+
+  Use this to specify an exact *type* for the parameter *index*. Each Database plug-in will have its own values.
+
+.. _postgresqlpreparedstatement.executesql:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PostgreSQLPreparedStatement.ExecuteSQL
+
+**ExecuteSQL**\(:doc:`ParamArray</api/language/paramarray>` bindValues() As :doc:`Variant</api/data_types/variant>`)
+
+  Same as SelectSQL but does not return a result set. Executes and returns the result set of the prepared statement. 
+
+  BindValues is optional and is intended for convenience only. If bindValues is not empty, ExecuteSQL will use the passed in values instead of the ones specified by calling Bind.
+
+.. _postgresqlpreparedstatement.selectsql:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PostgreSQLPreparedStatement.SelectSQL
+
+**SelectSQL**\(:doc:`ParamArray</api/language/paramarray>` bindValues() As :doc:`Variant</api/data_types/variant>`) As :doc:`RowSet</api/databases/rowset>`
+
+  Executes and returns the result set of the prepared statement. 
+
+  The bindValues parameter is optional and is intended for convenience only. If bindValues is not empty SelectSQL will use the passed in values instead of the ones specified by calling Bind.
+
+.. _/api/databases/postgresqlpreparedstatement/interfaces:
+
+
+Interfaces
+----------
+
+This class implements the :doc:`PreparedSQLStatement</api/databases/preparedsqlstatement>` interface.
+
+
+
+Notes
+-----
+.. note::  The use of the prepared statement classes is rare because :ref:`Database.SelectSQL<database.selectsql>` and :ref:`Database.ExecuteSQL<database.executesql>` utilize them automatically. See :doc:`PreparedSQLStatement</api/databases/preparedsqlstatement>` for information on cases where using prepared statement classes is appropriate.
+
+PostgreSQL uses $1, $2, as its markers in the prepared statement, i.e. ``"SELECT * FROM Persons WHERE Name = $1"``.
+
+The type is generally set automatically. You only need to use the BindType method to set the type of a BYTEA column.
+
+These are the constants to use with the BindType method:
+
+.. csv-table::
+   :header: "Constants"
+   :widths: auto
+
+   "POSTGRESQL_BYTEA"
+
+
+.. code:: xojo
+    
+    insertPerson.Bind(1, 20)
+    insertPerson.BindType(1, PostgreSQLPreparedStatement.POSTGRESQL_BYTEA)
+
+
+
+
+Sample code
+-----------
+This sample connects to a PostgreSQL database, creates a table, add data to it and then queries it using a prepared statement:
+
+.. code:: xojo
+    
+    Var db As New PostgreSQLDatabase
+    db.Host = "127.0.0.0"
+    db.UserName = "admin"
+    db.Password = "admin"
+    
+    Try
+      db.Connect
+      db.ExecuteSQL("BEGIN TRANSACTION")
+      db.ExecuteSQL("CREATE TABLE Persons (Name TEXT, Age INTEGER)")
+    
+      Var insertPerson As PostgreSQLPreparedStatement = _
+      db.Prepare("INSERT INTO Persons (Name, Age) VALUES ($1, $2)")
+    
+      ' Add some sample data
+      insertPerson.Bind(0, "john")
+      insertPerson.Bind(1, 19)
+      insertPerson.ExecuteSQL
+    
+      insertPerson.Bind(0, "mary")
+      insertPerson.Bind(1, 20)
+      insertPerson.ExecuteSQL
+    
+      insertPerson.Bind(0, "jane")
+      insertPerson.Bind(1, 21)
+      insertPerson.ExecuteSQL
+    
+      insertPerson.Bind(0, "jim")
+      insertPerson.Bind(1, 22)
+      insertPerson.ExecuteSQL
+    
+      db.CommitTransaction
+    
+      Var ps As PostgreSQLPreparedStatement = _
+      db.Prepare("SELECT * FROM Persons WHERE Name LIKE $1 AND Age >= $2")
+    
+      ps.Bind(0, "j%")
+      ps.Bind(1, 20)
+    
+      Var rs As RowSet = ps.SelectSQL
+      Do Until rs.AfterLastRow
+        MessageBox("Name:" + rs.Column("Name").StringValue + _
+          " Age: " + rs.Column("Age").StringValue)
+        rs.MoveToNextRow
+      Loop
+    
+    Catch error As DatabaseException
+      MessageBox("DB Error: " + error.Message)
+      Return
+    End Try
+
+
+----
+
+This sample connects to a PostgreSQL database, creates a table and then queries it using a prepared statement. Rather than binding the values separately, it instead passes them in the call to SelectSQL:
+
+.. code:: xojo
+    
+    Var db As New PostgreSQLDatabase
+    db.Host = "127.0.0.0"
+    db.User = "admin"
+    db.Password = "admin"
+    
+    Try
+      db.Connect
+    
+      db.ExecuteSQL("BEGIN TRANSACTION")
+      db.ExecuteSQL("CREATE TABLE Persons (Name TEXT, Age INTEGER)")
+    
+      Var insertPerson As PostgreSQLPreparedStatement = _
+      db.Prepare("INSERT INTO Persons (Name, Age) VALUES ($1, $2)")
+    
+      insertPerson.ExecuteSQL("john", 20)
+      insertPerson.ExecuteSQL("mary", 21)
+      insertPerson.ExecuteSQL("jane", 22)
+      db.CommitTransaction
+    
+      Var ps As PostgreSQLPreparedStatement = _
+      db.Prepare("SELECT * FROM Persons WHERE Name LIKE $1 AND Age >= $2")
+    
+      Var rs As RowSet = ps.SelectSQL("j%", 20)
+      Do Until rs.AfterLastRow
+        MessageBox("Name:" + rs.Column("Name").StringValue + _
+          " Age: " + rs.Column("Age").StringValue)
+        rs.MoveToNextRow
+      Loop
+    Catch error As DatabaseException
+        MessageBox("DB Error: " + error.Message)
+        Return
+    End Try
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`Database</api/databases/database>`, :doc:`PostgreSQLDatabase</api/databases/postgresqldatabase>`, :doc:`PreparedSQLStatement</api/databases/preparedsqlstatement>`  classes.

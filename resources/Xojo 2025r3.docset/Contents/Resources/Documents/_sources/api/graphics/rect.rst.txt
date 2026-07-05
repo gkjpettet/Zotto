@@ -1,0 +1,672 @@
+Class
+
+====
+Rect
+====
+
+
+----
+
+
+
+Description
+-----------
+A way to represent an axis-aligned rectangular area. `Rect` can be used for window size/position, control size/position and drawing of controls. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Bottom<rect.bottom>`, :doc:`Double</api/data_types/double>`,,
+   :ref:`Center<rect.center>`, :doc:`Point</api/graphics/point>`,,
+   :ref:`Height<rect.height>`, :doc:`Double</api/data_types/double>`,,
+   :ref:`HorizontalCenter<rect.horizontalcenter>`, :doc:`Double</api/data_types/double>`,,
+   :ref:`Left<rect.left>`, :doc:`Double</api/data_types/double>`,,
+   :ref:`Origin<rect.origin>`, :doc:`Point</api/graphics/point>`,,
+   :ref:`Right<rect.right>`, :doc:`Double</api/data_types/double>`,,
+   :ref:`Size<rect.size>`, :doc:`Size</api/graphics/size>`,,
+   :ref:`Top<rect.top>`, :doc:`Double</api/data_types/double>`,,
+   :ref:`VerticalCenter<rect.verticalcenter>`, :doc:`Double</api/data_types/double>`,,
+   :ref:`Width<rect.width>`, :doc:`Double</api/data_types/double>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Clone<rect.clone>`, "", "Rect",
+   :ref:`Constructor<rect.constructor0>`, "X As :doc:`Double</api/data_types/double>`, Y As :doc:`Double</api/data_types/double>`, Width As :doc:`Double</api/data_types/double>`, Height As :doc:`Double</api/data_types/double>`", "",
+   :ref:`Constructor<rect.constructor1>`, "origin As :doc:`Point</api/graphics/point>`, size As :doc:`Size</api/graphics/size>`", "",
+   :ref:`Contains<rect.contains>`, "x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`", ":doc:`Boolean</api/data_types/boolean>`"
+   "", "p As :doc:`Point</api/graphics/point>`", ":doc:`Boolean</api/data_types/boolean>`"
+   "", other As `Rect`, :doc:`Boolean</api/data_types/boolean>`
+   :ref:`Intersection<rect.intersection>`, "Other As Rect", "Rect",
+   :ref:`Intersects<rect.intersects>`, "Other As Rect", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`LocalPoint<rect.localpoint>`, "P As :doc:`Point</api/graphics/point>`", ":doc:`Point</api/graphics/point>`",
+   :ref:`LocalRect<rect.localrect>`, "P As Rect", "Rect",
+   :ref:`Offset<rect.offset>`, "DeltaX As :doc:`Double</api/data_types/double>`, DeltaY As :doc:`Double</api/data_types/double>`", "",
+   :ref:`SplitHorizontal<rect.splithorizontal>`, "X As :doc:`Double</api/data_types/double>`", "Rect",
+   :ref:`SplitVertical<rect.splitvertical>`, "Y As :doc:`Double</api/data_types/double>`", "Rect",
+   :ref:`Union<rect.union>`, "Other As Rect", "Rect",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _rect.bottom:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Rect.Bottom
+
+**Bottom** As :doc:`Double</api/data_types/double>`
+
+    The bottom edge of the `Rect` on the Y axis. Changing this value will resize the `Rect`. 
+
+    This example enlarges the `Rect` by 50 points:
+
+    .. code:: xojo
+        
+        myRect.Bottom = myRect.Bottom + 50
+
+    .. note:: The value of Bottom is one point beyond the bounds of the `Rect`.
+
+.. _rect.center:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Rect.Center
+
+**Center** As :doc:`Point</api/graphics/point>`
+
+    The center of the `Rect`. Changing this value will move the `Rect`. 
+
+    This sample works in a Canvas.Paint event. It computes the center of a `Rect` that represents the union of two rects.
+
+    .. code:: xojo
+        
+        Var i, j As Integer
+        ' To demonstrate the Union feature, draw a Cyan rectangle
+        ' around both the draggable rects.
+        Var u As Rect = rectone.Union(recttwo)
+        buffer.Graphics.DrawingColor = CyanColor
+        buffer.Graphics.DrawRectangle(u.Left, u.Top, u.Width, u.Height)
+        theSize = u.Size
+        Var theCenter As Point = u.Center
+        i = theCenter.X
+        j = theCenter.Y
+
+
+.. _rect.height:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Rect.Height
+
+**Height** As :doc:`Double</api/data_types/double>`
+
+    The height of the `Rect`. 
+
+    This example increases the height of rectone by 50 points.
+
+    .. code:: xojo
+        
+        myRect.Height = myRect.Height + 50
+
+
+.. _rect.horizontalcenter:
+
+----
+
+.. rst-class:: forsearch
+
+Rect.HorizontalCenter
+
+**HorizontalCenter** As :doc:`Double</api/data_types/double>`
+
+    The center of the `Rect` on the X axis. Changing this value will move the `Rect`.
+
+    This example is in the MouseDrag event. It gets the horizontal and vertical centers of the `Rect` being dragged.
+
+    .. code:: xojo
+        
+        Var i, j As Double
+        i = DraggingRect.HorizontalCenter
+        j = DraggingRect.VerticalCenter
+
+
+.. _rect.left:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Rect.Left
+
+**Left** As :doc:`Double</api/data_types/double>`
+
+    The left edge of the `Rect` on the X axis.
+
+    This example moves the `Rect` to the left by 50 points, keeping its height and width intact.
+
+    .. code:: xojo
+        
+        myRect.Left = myRect.Left + 50
+
+
+.. _rect.origin:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Rect.Origin
+
+**Origin** As :doc:`Point</api/graphics/point>`
+
+    The upper left coordinate of the `Rect`.
+
+    This example is in the MouseDrag event. The position of the `Rect` being dragged is updated via by reseting the value of the Origin property.
+
+    .. code:: xojo
+        
+        ' Update our mouse position.
+        mouseposition = New Point(x, y)
+        
+        ' If we're actually dragging something, move the rect.
+        ' We update the rect's origin with a CLONE of the mouse position,
+        ' because MousePosition is an instance of the Point class.
+        ' Without the clone, when we call the offset function, we'll also update
+        ' the MousePosition property, since both DraggingRect.Origin and MousePosition
+        ' would point to the same variable.
+        
+        ' The offset function shifts the rect. Positive for right/down,
+        ' negative for left/up.
+        
+        If draggingrect <> Nil Then
+        draggingrect.Origin = mouseposition.Clone
+        draggingrect.Offset(mouseoffset.x, mouseoffset.y)
+        End If
+        
+        ' refresh, without erasing the background
+        Me.Refresh(False)
+
+
+.. _rect.right:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Rect.Right
+
+**Right** As :doc:`Double</api/data_types/double>`
+
+    The right edge of the `Rect` on the X axis. Changing this value will resize the `Rect`. 
+
+    This example moves the `Rect` to the right by 50 points, keeping its height and width intact:
+
+    .. code:: xojo
+        
+        myRect.Left = myRect.Left + 50
+
+    .. note:: The value of Right is one point beyond the bounds of the `Rect`.
+
+.. _rect.size:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Rect.Size
+
+**Size** As :doc:`Size</api/graphics/size>`
+
+    The dimensions of the `Rect`. 
+
+    This example is in the Paint event of a project. It computes the Size of the union of two rects.
+
+    .. code:: xojo
+        
+        ' To demonstrate the Union feature, we'll draw a Cyan rectangle
+        ' around both the draggable rects.
+        Var theSize As New Size
+        Var u As Rect = rectone.Union(recttwo)
+        buffer.Graphics.DrawingColor = CyanColor
+        buffer.Graphics.DrawRectangle(u.Left, u.Top, u.Width, u.Height)
+        theSize = u.Size
+
+
+.. _rect.top:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Rect.Top
+
+**Top** As :doc:`Double</api/data_types/double>`
+
+    The top edge of the `Rect` on the Y axis. 
+
+    This example is in the Paint event. It computes the top of a `Rect` that represents the union of two rects.
+
+    .. code:: xojo
+        
+        Var i, j As Integer
+        ' To demonstrate the Union feature, we'll draw a Cyan rectangle
+        ' around both the draggable rects.
+        Var u As Rect = rectone.Union(recttwo)
+        buffer.Graphics.DrawingColor = CyanColor
+        buffer.Graphics.DrawRectangle(u.Left, u.Top, u.Width, u.Height)
+        theSize = u.Size
+        Var theTop As Point = u.Top
+        i = theTop.x
+        j = theTop.y
+
+
+.. _rect.verticalcenter:
+
+----
+
+.. rst-class:: forsearch
+
+Rect.VerticalCenter
+
+**VerticalCenter** As :doc:`Double</api/data_types/double>`
+
+    The center of the `Rect` on the Y axis. Changing this value will move the `Rect`. 
+
+    This example is in the MouseDrag event. It gets the horizontal and vertical centers of the `Rect` being dragged.
+
+    .. code:: xojo
+        
+        Var i, j As Double
+        i = DraggingRect.HorizontalCenter
+        j = DraggingRect.VerticalCenter
+
+
+.. _rect.width:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Rect.Width
+
+**Width** As :doc:`Double</api/data_types/double>`
+
+    The width of the `Rect`. 
+
+    This example increases the width by 50 points:
+
+    .. code:: xojo
+        
+        myRect.Width = myWidth.Width + 50
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _rect.clone:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Rect.Clone
+
+**Clone**  As Rect
+
+    Creates a duplicate of the `Rect`. 
+
+.. _rect.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Rect.Constructor
+
+**Constructor**\(X As :doc:`Double</api/data_types/double>`, Y As :doc:`Double</api/data_types/double>`, Width As :doc:`Double</api/data_types/double>`, Height As :doc:`Double</api/data_types/double>`)
+
+    .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+    Creates a `Rect` object at X,Y and the passed width and height. 
+
+.. _rect.constructor1:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Rect.Constructor
+
+**Constructor**\(origin As :doc:`Point</api/graphics/point>`, size As :doc:`Size</api/graphics/size>`)
+
+    Creates a `Rect` object given the origin and size passed. 
+
+    Create a `Rect` at 100, 100 that is 50 tall and 50 wide.
+
+    .. code:: xojo
+        
+        Var p As New Point(100, 100)
+        Var s As New Size(50, 50)
+        Var myRect As New Rect(p, s)
+
+
+.. _rect.contains:
+
+----
+
+.. rst-class:: forsearch
+
+Rect.Contains
+
+**Contains**\(x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`) As :doc:`Boolean</api/data_types/boolean>`
+
+    :doc:`True</api/language/true>` if the `Rect` contains the point at the x/y coordinates passed.
+
+    .. note:: If you want to use Contains, make sure to set the *X* and *Y* properties and **do not** pass the these to the :ref:`Graphics.DrawObject<graphics.drawobject>` method. :ref:`Graphics.DrawObject<graphics.drawobject>` parameters are the offset where the object will be drawn.
+
+----
+
+.. rst-class:: forsearch
+
+Rect.Contains
+
+**Contains**\(p As :doc:`Point</api/graphics/point>`) As :doc:`Boolean</api/data_types/boolean>`
+
+    :doc:`True</api/language/true>` if the `Rect` completely contains the :doc:`Point</api/graphics/point>` passed.
+
+----
+
+
+.. rst-class:: forsearch
+
+Rect.Contains
+
+**Contains**\(other As Rect) As :doc:`Boolean</api/data_types/boolean>`
+
+    :doc:`True</api/language/true>` if the `Rect` completely contains the *other* `Rect`.
+
+    This Paint event contains code that handles all the cases in which the two rectangles interact. The code uses the Union, Contains, and Intersect methods to detect these conditions and applies a color to the picture, buffer. This code is in the Paint event of the :doc:`Canvas</api/user_interface/desktop/desktopcanvas>`.
+
+    .. code:: xojo
+        
+        Const RedColor = &cFF0000
+        Const GreenColor = &c00FF00
+        Const BlueColor = &c0000FF
+        Const CyanColor = &c00FFFF
+        Const WhiteColor = &cFFFFFF
+        
+        ' Create a pure white picture, to prevent flicker on Windows.
+        Var buffer As New Picture(g.Width, g.Height, 32)
+        buffer.Graphics.DrawingColor = WhiteColor
+        
+        ' To demonstrate the Union feature, we'll draw a Cyan rectangle
+        ' around both the draggable rects.
+        Var u As Rect = rectOne.Union(rectTwo)
+        buffer.Graphics.DrawingColor = CyanColor
+        buffer.Graphics.DrawRectangle(u.Left, u.Top, u.Width, u.Height)
+        
+        ' If the cursor is inside RectOne, and we're not dragging
+        ' RectTwo, then we'll use blue. Otherwise, the rect will be red.
+        If rectOne.Contains(MousePosition) And DraggingRect <> rectTwo Then
+        buffer.Graphics.DrawingColor = BlueColor
+        Else
+        buffer.Graphics.DrawingColor = RedColor
+        End If
+        buffer.Graphics.FillRectangle(rectOne.Left, rectOne.Top, rectOne.Width, rectOne.Height)
+        
+        ' Same as above, but for RectTwo
+        If rectTwo.Contains(MousePosition) And DraggingRect <> rectOne Then
+        buffer.Graphics.DrawingColor = BlueColor
+        Else
+        buffer.Graphics.DrawingColor = RedColor
+        End If
+        buffer.Graphics.FillRectangle(rectTwo.Left, rectTwo.Top, rectTwo.Width, rectTwo.Height)
+        
+        ' To demonstrate the Intersection feature, we'll draw a green rectangle
+        ' where the two draggable rects overlap. The Intersection function will
+        ' always return a rect, even if the two provided do not actually intersect.
+        ' That's why we use the Intersects function first. Remove the "If" block to
+        ' see a neat trick.
+        If rectOne.Intersects(rectTwo) Then
+        Var r As Rect = rectOne.Intersection(rectTwo)
+        buffer.Graphics.DrawingColor = GreenColor
+        buffer.Graphics.FillRectangle(r.Left, r.Top, r.Width, r.Height)
+        End If
+        
+        g.DrawPicture(buffer, 0, 0)
+
+
+.. _rect.intersection:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Rect.Intersection
+
+**Intersection**\(Other As Rect) As Rect
+
+    Returns a new `Rect` representing the area the two Rects overlap. 
+
+.. _rect.intersects:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Rect.Intersects
+
+**Intersects**\(Other As Rect) As :doc:`Boolean</api/data_types/boolean>`
+
+    Returns :doc:`True</api/language/true>` if the `Rect` overlaps the passed `Rect`. 
+
+.. _rect.localpoint:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Rect.LocalPoint
+
+**LocalPoint**\(p As :doc:`Point</api/graphics/point>`) As :doc:`Point</api/graphics/point>`
+
+    Returns a new Point whose coordinates are local to the calling `Rect`.
+
+    .. code:: xojo
+
+        Var r As New Rect(100, 100, 200, 200)
+        Var p As New point(100, 100)
+        Var p1 As point = r.LocalPoint(p)
+
+    p1 is 0, 0.
+
+.. _rect.localrect:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Rect.LocalRect
+
+**LocalRect**\(P As Rect) As Rect
+
+    Returns a new `Rect` whose coordinates are local to the calling `Rect`.
+
+.. _rect.offset:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Rect.Offset
+
+**Offset**\(DeltaX As :doc:`Double</api/data_types/double>`, DeltaY As :doc:`Double</api/data_types/double>`)
+
+    Moves the point the passed number of points. Positive numbers move the point down or to the right, negative move it up or to the left. 
+
+    .. code:: xojo
+
+        Var r As New Rect(100, 100, 200, 200)
+        r.OffSet(100, 100)
+
+    r is now at 200, 200. The width and height have not changed.
+
+.. _rect.splithorizontal:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Rect.SplitHorizontal
+
+**SplitHorizontal**\(X As :doc:`Double</api/data_types/double>`) As Rect
+
+    Divides the `Rect` into two rects at the given point on the X axis. 
+
+    For example, imagine a `Rect` that is 200 points wide by 100 points tall. With a call to SplitHorizontal(50), the `Rect` will become 50 points wide, and a new `Rect` will be returned that is 150x100, positioned exactly to the right of the original `Rect`.
+
+    This example is taken from the Paint event of a :doc:`Canvas</api/user_interface/desktop/desktopcanvas>`. It takes a `Rect` and splits it horizontally at the midpoint of the width.
+
+    .. code:: xojo
+        
+        Var uright As Rect = u.SplitHorizontal(theSize.Width / 2)
+
+
+.. _rect.splitvertical:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Rect.SplitVertical
+
+**SplitVertical**\(Y As :doc:`Double</api/data_types/double>`) As Rect
+
+    Divides the `Rect` into two rects at the given point on the Y axis. 
+
+    For example, imagine a `Rect` that is 200 points wide by 100 points tall.  A call to SplitVertical (50) on this `Rect`, the `Rect` will become 50 points wide, and a new `Rect` will be returned that is 150x100, positioned exactly to the top of the original `Rect`.
+
+    This example is taken from the Paint event of a :doc:`Canvas</api/user_interface/desktop/desktopcanvas>`. It takes a `Rect` and splits it horizontally at the midpoint of the height.
+
+    .. code:: xojo
+        
+        Var utop As Rect = u.SplitVertical(theSize.Height / 2)
+
+
+.. _rect.union:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Rect.Union
+
+**Union**\(Other As Rect) As Rect
+
+    Creates a new `Rect` containing both rects. 
+
+
+
+Notes
+-----
+
+If you subclass `Rect`, there's a comparison operation you should be aware of. Comparing instances of two different subclasses of `Rect` would seem invalid because they are two different classes. However, this is a valid comparison because the `Rect` class has an :doc:`Operator_Convert</api/language/operators/operator_overloads/operator_convert>` which returns a new instance of the `Rect` class. Thus despite the fact that two different classes are being compared, both instances being compared are from the same class. The downside to this of course is that what is returned is not an instance of your subclass. To resolve this there are two options. You can use your own class that is not a subclass of `Rect` or you can override the :doc:`Operator_Convert</api/language/operators/operator_overloads/operator_convert>` in your subclasses to return an instance of themselves.
+
+
+
+Sample code
+-----------
+
+.. code:: xojo
+    
+    Var myRect As New Rect(10, 10, 100, 50)
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    Object parent class; :doc:`DesktopCanvas</api/user_interface/desktop/desktopcanvas>` control; :doc:`DesktopWindow</api/user_interface/desktop/desktopwindow>`, :doc:`DesktopContainer</api/user_interface/desktop/desktopcontainer>`, :doc:`Point</api/graphics/point>`, :doc:`Size</api/graphics/size>` classes.

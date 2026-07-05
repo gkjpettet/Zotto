@@ -1,0 +1,352 @@
+<html class="writer-html5" lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remote debugging</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e38b776c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7">
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b">
+      <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=ee278ae5">
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/typesense-docsearch-css@0.3.0">
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.png">
+    <link rel="canonical" href="https://documentation.xojo.com/getting_started/debugging/remote_debugging.html">
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=b3ba4146"></script>
+      <script src="../../_static/doctools.js?v=888ff710"></script>
+      <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/js/custom.js?v=66c7f411"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/typesense-docsearch.js@3.0.1"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html">
+    <link rel="search" title="Search" href="../../search.html">
+    <link rel="next" title="Stack" href="stack.html">
+    <link rel="prev" title="Exception handling" href="exception_handling.html">
+<meta name="docsearch:docusaurus_tag" content="default">
+<meta name="docsearch:language" content="en">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0K88XP34FP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0K88XP34FP');
+</script>
+
+<style>footer {
+    display: none !important;
+}</style></head>
+
+<body class="wy-body-for-nav"> 
+  <!--   <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Xojo
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">GETTING STARTED</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstarts/index.html">QuickStarts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../using_the_ide/index.html">Using the IDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../using_the_xojo_language/index.html">Using the Xojo Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../object-oriented_programming/index.html">Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../example_projects/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">Debugging</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">TOPICS</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../topics/advanced_features/index.html">Advanced features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/api_design/index.html">API design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/application_deployment/index.html">Application deployment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/application_structure/index.html">Application structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/build_automation/index.html">Build automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/code_management/index.html">Code management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/communication/index.html">Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/custom_controls/index.html">Custom controls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/data_processing/index.html">Data processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/databases/index.html">Databases</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../topics/debugging/index.html">Debugging</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../topics/debugging/android/index.html">Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../topics/debugging/ios/index.html">iOS</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Remote Debugging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#remote-debugger-configuration">Remote debugger configuration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#remote-debugger-desktop">Remote debugger desktop</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#remote-debugger-console">Remote debugger console</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#development-machine-configuration">Development machine configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#getting-started-debugging-remote-debugging-remote-debugging">Remote debugging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#virtual-machines">Virtual machines</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../topics/debugging/how_xojo_manages_memory.html">How Xojo manages memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../topics/debugging/what_to_do_when_your_app_is_consistently_crashing.html">What to do when your app is consistently crashing</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/declares/index.html">Declares</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/file_management/index.html">File management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/graphics/index.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/linux/index.html">Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/localizing_your_apps/index.html">Localizing your apps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/migrating_from_other_tools/index.html">Migrating from other development tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/office_automation/index.html">Office Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/os_information/index.html">OS information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/raspberry_pi/index.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/text_handling/index.html">Text handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/threading/index.html">Threading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/xojo_cloud/index.html">Xojo Cloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/xojoscript/index.html">XojoScript</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/compiler_directives/index.html">Compiler directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/console/index.html">Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/cryptography/index.html">Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/data_types/index.html">Data types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/deprecated/index.html">Deprecated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/exceptions/index.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/files/index.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/graphics/index.html"><cite>Graphics</cite></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/hardware/index.html">Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/language/index.html">Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/math/index.html">Math</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/mobile/index.html">Mobile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/os/index.html">OS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/pdf/index.html">PDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/text/index.html">Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/xojocloud/index.html">Xojo Cloud</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">RESOURCES</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/deprecations.html">Deprecations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/learn_object-oriented_programming.html">Learn object-oriented programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/previous_releases/index.html">Previous releases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/programming_the_raspberry_pi_with_xojo.html">Programming the Raspberry Pi with Xojo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/release_notes/2025r3.html">Xojo 2025r3 Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/reporting_bugs_and_making_feature_requests.html">Reporting bugs and making feature requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/system_requirements_for_current_release.html">System requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/extras/index.html">Extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/updating_older_projects.html">Updating older projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/videos/index.html">Videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/xojotalk_podcast.html">XojoTalk podcast</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ESPAÑOL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/guia_rapida/index.html">Guía Rápida</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/iniciacion.html">Iniciación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/tutorial/index.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">FINE PRINT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/copyrights_and_trademarks.html">Copyrights and trademarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/end_user_license_agreement.html">End User License Agreement</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Xojo</a>
+      </nav>
+ -->
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+<!-- 
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Debugging</a></li>
+      <li class="breadcrumb-item active">Remote debugging</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+ -->
+<p>             
+  </p><section id="remote-debugging">
+<a name="//apple_ref/Section/Remote%20debugging" class="dashAnchor"></a><h1 id="Remotedebugging">Remote debugging</h1>
+<p class="forsearch">Remote Debugger</p>
+<p>When you run your project it runs on the same platform you are using. So if you develop on Mac, then clicking Run will run your project on macOS.</p>
+<p>Since Xojo is a cross-platform development tool, you are likely to want to also run your projects on other platforms for debugging purposes. You can do this using the Remote Debugger, which has two version: Desktop and Console.</p>
+<p>The desktop version is used to remotely debug to an OS that has a desktop UI. It can be used with desktop and console apps. The console version is used to remotely debug to an OS that does not have a UI (such as servers). It can debug console and web apps.</p>
+<section id="remote-debugger-configuration">
+<span id="getting-started-debugging-remote-debugging-remote-debugger-configuration"></span><h2>Remote debugger configuration</h2>
+<p>The Remote Debugger is a small app that lets you run your project on a different target platform. Xojo communicates with it so that when you run your project, it sends it to the target platform rather than running it locally. Normally when you run your project from within Xojo (Project &gt; Run), it runs the debug build locally. If you have the Remote Debugger configured, you can instead have Xojo send and run your debug build on a remote computer, which is incredibly useful for testing cross-platform apps. This remote build still communicates with Xojo, so you can access the debugger and test just as if you were running it locally.</p>
+<section id="remote-debugger-desktop">
+<span id="getting-started-debugging-remote-debugging-remote-debugger-desktop"></span><h3>Remote debugger desktop</h3>
+<p>On the remote machine, you need to run Remote Debugger Desktop, which is included with your Xojo installation in the Extras folder. Supported configurations are:</p>
+<ul class="simple">
+<li><p>macOS: 64-bit (ARM and x86)</p></li>
+<li><p>Windows: 32-bit and 64-bit (ARM and x86)</p></li>
+<li><p>Linux: 32-bit and 64-bit (ARM and x86)</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The x86 Remote Debugger for Windows runs in emulation mode on ARM.</p>
+</div>
+<img alt="../../_images/remote_debugging_remote_debugger_desktop.png" src="../../_images/remote_debugging_remote_debugger_desktop.png">
+<p>Copy the version you need to the platform you are using.</p>
+<img alt="../../_images/remote_debugging_remote_debugger_options.png" src="../../_images/remote_debugging_remote_debugger_options.png">
+<p>You can only use the 64-bit Remote Debugger on 64-bit operating systems. A 64-bit Remote Debugger can run either a 32-bit or a 64-bit app. When using a 64-bit Remote Debugger, the build settings for the target are used to determine if a 32-bit or a 64-bit build is sent.</p>
+<p>A 32-bit Remote Debugger can only run 32-bit apps.</p>
+<p>Remote Debugger Desktop has an Options window that lets you configure its settings.</p>
+<ul class="simple">
+<li><p>Name: The name of the machine. This appears on the Developer Machine in Xojo's Remote Debugger preferences.</p></li>
+<li><p>Password: An optional password used to connect to the Remote Debugger.</p></li>
+<li><p>Download Location: Click the Choose button to set the location where the app will be download to and run from. Be sure you have read/write access to this location.</p></li>
+<li><p>Network Interface: If you have more than one network interface, you can choose the one to use here. Typically you'll leave this as "Default".</p></li>
+<li><p>Port: The default port is 44553, which you'll need to make sure is open in the firewall for both UDP and TCP connections.</p></li>
+<li><p>Max Connections: This specifies how many concurrent connections to the Remote Debugger are allowed.</p></li>
+<li><p>Public: Allows the Remote Debugger to be displayed on the Developer Machine in Xojo's Remote Debugger preferences.</p></li>
+</ul>
+<p>After you have set the Options, click OK and leave Remote Debugger Desktop running.</p>
+<p>The "Launch executable after receiving" checkbox is used to disable the automatic running of your app after the Remote Debugger receives it. You may want to disable this if you have to manually set up specific things on the remote machine (copy files or folders, start a separate app, etc.) before your app should launch.</p>
+<p>If you are using a firewall on the remote machine, you need to make sure that port 44553 is open for both UDP and TCP connections.</p>
+<p>If you hold Shift when launching the Remote Debugger Stub, it creates a "Stub Log" file on the desktop that contains log information that can help you troubleshoot any Remote Debugger configuration issues.</p>
+<p>On Windows, the Remote Debugger Stub can be minimized into the System Tray.</p>
+</section>
+</section>
+<section id="remote-debugger-console">
+<span id="getting-started-debugging-remote-debugging-remote-debugger-console"></span><h2>Remote debugger console</h2>
+<p>The console version can debug console and web apps on remote machines that do not have a desktop interface (such as servers). Currently it can only be used across a local network (or VPN).</p>
+<p>On the remote machine, you need to run Remote Debugger Console, which is included with your Xojo installation in the Extras folder. Supported configurations are:</p>
+<ul class="simple">
+<li><p>macOS: 64-bit (ARM and x86)</p></li>
+<li><p>Windows: 32-bit and 64-bit (ARM and x86)</p></li>
+<li><p>Linux: 32-bit and 64-bit (ARM and x86)</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The x86 Remote Debugger for Windows runs in emulation mode on ARM.</p>
+</div>
+<p>Copy the version you need to the platform you are using.</p>
+<p>You can only use the 64-bit Remote Debugger on 64-bit operating systems. A 64-bit Remote Debugger can run either a 32-bit or a 64-bit app (macOS or Linux. You cannot remote debug 64-bit Windows apps at this time). When using a 64-bit Remote Debugger, the build settings for the target are used to determine if a 32-bit or a 64-bit build is sent.</p>
+<p>A 32-bit Remote Debugger can only run 32-bit apps.</p>
+<p>Remote Debugger Console runs from Terminal or the command line. The first time you launch it, you are prompted for the settings:</p>
+<ul class="simple">
+<li><p>Machine Name: The name of the machine.</p></li>
+<li><p>Download Directory: The location to download the app to and run from. Be sure you have read/write access to this location.</p></li>
+<li><p>IP Address: Specifies the IP address to listen on (must match an IP address available on the computer).</p></li>
+<li><p>Maximum Connections: Sets the maximum number of connections.</p></li>
+<li><p>Auto Launch: Have the remote debugger automatically launch the app being debugged.</p></li>
+<li><p>Public: Indicates if the remote debugger is publicly visible.</p></li>
+<li><p>Password: Specifies an optional connection password.</p></li>
+</ul>
+<p>These settings are saved in the RDS.config file in the same folder as the Console Remote Debugger.</p>
+<p>You can also provide these an other options via the command line. Use the “--help” argument to get a list of all available command line options.</p>
+</section>
+<section id="development-machine-configuration">
+<span id="getting-started-debugging-remote-debugging-development-machine-configuration"></span><h2>Development machine configuration</h2>
+<img alt="../../_images/remote_debugging_remote_debugger_ide_preferences.png" src="../../_images/remote_debugging_remote_debugger_ide_preferences.png">
+<p>On the development machine, you need to configure Xojo so that it can see the Remote Debugger. In Preferences, select Debugger. There you'll see a list of configured remote machines. You can also see this list by going to Project &gt; Run Remotely &gt; Setup.</p>
+<p>Click Add to add your remote machine. Depending on your network configuration, the remote machine may appear as a public remote machine. If it does, you can just click its name and then OK to add it. If it does not appear, you can enter the IP address (specified on the Remote Debugger App on the remote machine) and give it a name.</p>
+<p>If you are using a firewall on your development machine, you need to make sure that port 44553 is open for UDP and TCP connections and port 13897 is open for TCP connections.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Virtual machine software such as VMware Fusion, Parallels Desktop, VMware Desktop and Microsoft Virtual PC all work great with remote debugging, but you typically want to have their networking configured to use "Bridged Networking" so that they will have their own IP address.</p>
+</div>
+</section>
+<section id="getting-started-debugging-remote-debugging-remote-debugging">
+<span id="id1"></span><h2>Remote debugging</h2>
+<p>Now you can try running a project remotely. On the development machine, create a new desktop project.</p>
+<p>To run the project remotely, instead of selecting Project &gt; Run (or clicking the Run button on the toolbar), choose Project &gt; Run Remotely and click your remote machine name. Your project is compiled and linked as usual, but you will now see an additional step where this debug build is sent over to the Remote Debugger App on the remote machine.</p>
+<p>When the Remote Debugger App has received the debug build, it runs it. Interact with the running app on the remote machine. Any breakpoints you have set will jump to the debugger on the development machine.</p>
+</section>
+<section id="virtual-machines">
+<span id="getting-started-debugging-remote-debugging-virtual-machines"></span><h2>Virtual machines</h2>
+<p>Microsoft makes available several <a class="reference external" href="https://dev.windows.com/en-us/microsoft-edge/tools/vms/windows/">different versions of Windows</a> for testing purposes, which you can use with virtual machines to test your Xojo apps.</p>
+<div class="absolute_wrapper" style="height: 100%; margin-bottom: 25px; max-height: 100%; max-width: 100%; width: 100%">
+<div class="aspect_wrapper" style="height: 0; overflow: hidden; padding-bottom: 56.25%; padding-top: 0; position: relative">
+<iframe allowfullscreen="true" src="https://www.youtube.com/embed/o7cR983OJqs" style="height: 100%; left: 0; position: absolute; top: 0; width: 100%">
+</iframe></div></div><p>Linux distributions are generally free and work fine within most virtual machines.</p>
+<p>You are allowed to run macOS 10.7 and later within a virtual machine, but only if the VM is running on a Mac.</p>
+<p>Here are some commonly used Virtual Machine products:</p>
+<ul class="simple">
+<li><p>VirtualBox</p></li>
+<li><p>VMware Fusion</p></li>
+<li><p>Parallels Desktop</p></li>
+<li><p>Virtual PC</p></li>
+</ul>
+<div class="admonition seealso" id="getting-started-debugging-remote-debugging-see-also">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="debugger_usage.html"><span class="doc">Debugger Usage</span></a>, Remote Debugging topics; <a class="reference internal" href="../../api/compiler_directives/targetremotedebugger.html"><span class="doc">TargetRemoteDebugger</span></a> constant</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="exception_handling.html" class="btn btn-neutral float-left" title="Exception handling" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="stack.html" class="btn btn-neutral float-right" title="Stack" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p>© Copyright 2025, Xojo, Inc.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   <p>Have a suggestion about the docs? <a href="https://www.xojo.com/newissue">Let us know.</a></p><p>Docs for the Xojo programming language and IDE</p>
+<button onclick="topFunction()" class="btn btn-neutral" id="topbutton" title="Top" accesskey="t" rel="top" style="display: none;">Top <span class="fa fa-arrow-circle-up"></span></button>
+
+
+</footer>
+        
+      
+    
+  
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+
+</body></html>

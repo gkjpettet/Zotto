@@ -1,0 +1,207 @@
+Module
+
+=======
+Runtime
+=======
+
+
+----
+
+
+
+Description
+-----------
+Returns information about the current state of the `Runtime` environment. This information can be useful for debugging purposes. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`MemoryUsed<runtime.memoryused>`, :doc:`UInt64</api/data_types/additional_types/uint64>`, ✓,
+   :ref:`ObjectCount<runtime.objectcount>`, :doc:`Integer</api/data_types/integer>`, ✓,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`IterateObjects<runtime.iterateobjects>`, "", :doc:`ObjectIterator</api/language/introspection/objectiterator>`,
+   :ref:`ObjectClass<runtime.objectclass>`, index As :doc:`Integer</api/data_types/integer>`, :doc:`String</api/data_types/string>`
+   :ref:`ObjectID<runtime.objectid>`, index As :doc:`Integer</api/data_types/integer>`, :doc:`Integer</api/data_types/integer>`
+   :ref:`ObjectRefs<runtime.objectrefs>`, index As :doc:`Integer</api/data_types/integer>`, :doc:`Integer</api/data_types/integer>`
+
+
+Enumerations
+------------
+
+.. _runtime.iostreamhandletypes:
+
+.. rst-class:: forsearch
+
+Runtime.IOStreamHandleTypes
+
+IOStreamHandleTypes
+*******************
+
+   Specifies the type of Handle.
+
+   .. csv-table::
+      :header: "Enum"
+      :widths: auto
+      
+      "Win32"
+      "FilePointer"
+      "FileNumber"
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _runtime.memoryused:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Runtime.MemoryUsed
+
+**MemoryUsed** As :doc:`UInt64</api/data_types/additional_types/uint64>`
+
+   Returns the total amount of memory used (in bytes) by the allocated objects.
+
+   More specifically, this returns the number of malloc'd bytes. Since the OS does not immediately give back memory after it is released there is no guarantee that this number will match OS values that you see in Activity Monitor, Task Manager or top.
+
+   This property is read-only.
+
+.. _runtime.objectcount:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Runtime.ObjectCount
+
+**ObjectCount** As :doc:`Integer</api/data_types/integer>`
+
+   Returns the current number of objects in existence.  
+
+   This property is read-only.
+
+
+
+Method descriptions
+-------------------
+
+
+.. _runtime.iterateobjects:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Runtime.IterateObjects
+
+**IterateObjects** As :doc:`ObjectIterator</api/language/introspection/objectiterator>`
+
+   Iterates over the objects in the `Runtime` environment. Use it to get the :doc:`TypeInfo</api/language/introspection/typeinfo>` for each object. See the :doc:`ObjectIterator</api/language/introspection/objectiterator>` class for an example. 
+
+.. warning:: This method is not safe to use in a thread.
+
+.. _runtime.objectclass:
+
+----
+
+.. rst-class:: forsearch
+
+Runtime.ObjectClass
+
+**ObjectClass**\(index as :doc:`Integer</api/data_types/integer>`) As :doc:`String</api/data_types/string>`
+
+   ObjectClass returns the class of the passed object.
+
+   The *index* must be greater than or equal to zero and less than the :ref:`ObjectCount<runtime.objectcount>`.
+
+.. _runtime.objectid:
+
+----
+
+.. rst-class:: forsearch
+
+Runtime.ObjectID
+
+**ObjectID**\(index as :doc:`Integer</api/data_types/integer>`) As :doc:`Integer</api/data_types/integer>`
+
+   ObjectID returns a unique identifier for the passed object. 
+
+   The *index* must be greater than or equal to zero and less than the :ref:`ObjectCount<runtime.objectcount>`.
+
+.. _runtime.objectrefs:
+
+----
+
+.. rst-class:: forsearch
+
+Runtime.ObjectRefs
+
+**ObjectRefs**\(index as :doc:`Integer</api/data_types/integer>`) As :doc:`Integer</api/data_types/integer>`
+
+   ObjectRefs returns the number of references to the passed object. 
+
+   The *index* must be greater than or equal to zero and less than the :ref:`ObjectCount<runtime.objectcount>`.
+
+
+
+Sample code
+-----------
+The following code displays the properties related to individual objects in a multicolumn :doc:`ListBox</api/user_interface/desktop/desktoplistbox>` and the total amount of memory used in a :doc:`TextField</api/user_interface/desktop/desktoptextfield>`:
+
+.. code:: xojo
+    
+    Var lastObjectIndex As Integer = Runtime.ObjectCount - 1
+    For i As Integer = 0 To lastObjectIndex
+      Listbox1.AddRow(Runtime.ObjectID(i).ToString)
+      Listbox1.CellTextAt(ListBox1.LastAddedRowIndex, 1) = Runtime.ObjectClass(i)
+      Listbox1.CellTextAt(ListBox1.LastAddedRowIndex, 2) = Runtime.ObjectRefs(i).ToString
+    Next
+    TextField1.Text = Runtime.MemoryUsed.ToString
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Mobile, Web"
+  "**Operating Systems**", "iOS, Linux, macOS, Windows"
+
+
+
+.. seealso::
+
+    :doc:`ObjectIterator</api/language/introspection/objectiterator>` class; :doc:`System</api/os/system>` module.

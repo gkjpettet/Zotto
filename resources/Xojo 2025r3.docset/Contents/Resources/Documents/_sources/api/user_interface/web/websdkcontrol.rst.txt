@@ -1,0 +1,462 @@
+Class
+
+=============
+WebSDKControl
+=============
+
+----
+
+Description
+-----------
+
+`WebSDKControl` is a direct subclass of :doc:`WebControl</api/user_interface/web/webcontrol>`, 
+
+Properties
+----------
+
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`ControlID<websdkcontrol.controlid>`, :doc:`String</api/data_types/string>`, ✓
+   :ref:`Enabled<websdkcontrol.enabled>`, :doc:`Boolean</api/data_types/boolean>`
+   :ref:`Name<websdkcontrol.name>`, :doc:`String</api/data_types/string>`, ✓
+   :ref:`Page<websdkcontrol.page>`, :doc:`WebPage</api/user_interface/web/webpage>`, ✓
+   :ref:`PanelIndex<websdkcontrol.panelindex>`, :doc:`Integer</api/data_types/integer>`
+   :ref:`Parent<websdkcontrol.parent>`, :doc:`WebView</api/user_interface/web/webview>`, ✓
+
+Methods
+-------
+
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`BrowserCompatibility<websdkcontrol.browsercompatibility>`, "currentSession As :doc:`WebSession</api/web/websession>`, key As :doc:`String</api/data_types/string>`", :doc:`Variant</api/data_types/variant>`, ✓
+   :ref:`Close<websdkcontrol.close>`
+   :ref:`ExecuteJavaScript<websdkcontrol.executejavascript>`, "script As :doc:`String</api/data_types/string>`"
+   :ref:`FrameworkLibraryURL<websdkcontrol.frameworklibraryurl>`, "libraryFileName As :doc:`String</api/data_types/string>`"
+   :ref:`GoToURL<websdkcontrol.gotourl>`, "url As :doc:`String</api/data_types/string>`, inNewWindow As :doc:`Boolean</api/data_types/boolean>` = :doc:`False</api/language/false>`"
+   :ref:`LazyLoadDependencies<websdkcontrol.lazyloaddependencies>`, "", :doc:`Boolean</api/data_types/boolean>`
+   :ref:`UpdateBrowser<websdkcontrol.updatebrowser>`
+   :ref:`UpdateControl<websdkcontrol.updatecontrol>`, "sendImmediately As :doc:`Boolean</api/data_types/boolean>` = :doc:`False</api/language/false>`"
+
+Events
+------
+
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+
+   :ref:`Closed<websdkcontrol.closed>`
+   :ref:`ExecuteEvent<websdkcontrol.executeevent>`, "name As :doc:`string</api/data_types/string>`, parameters As :doc:`JSONItem</api/text/json/jsonitem>`", :doc:`Boolean</api/data_types/boolean>`
+   :ref:`HandleRequest<websdkcontrol.handlerequest>`, "request As :doc:`WebRequest</api/web/webrequest>`, response As :doc:`WebResponse</api/web/webresponse>`", :doc:`Boolean</api/data_types/boolean>`
+   :ref:`JavaScriptClassName<websdkcontrol.javascriptclassname>`, "", :doc:`String</api/data_types/string>`
+   :ref:`Opening<websdkcontrol.opening>`
+   :ref:`Serialize<websdkcontrol.serialize>`, "js As :doc:`JSONItem</api/text/json/jsonitem>`"
+   :ref:`SessionHead<websdkcontrol.sessionhead>`, "session As :doc:`WebSession</api/web/websession>`", :doc:`String</api/data_types/string>`
+   :ref:`SessionJavascriptURLs<websdkcontrol.sessionjavascripturls>`, "session As :doc:`WebSession</api/web/websession>`", :doc:`String()</api/data_types/string>`
+
+
+Constants
+---------
+
+  These constants are designed to be used with the `WebSDKControl`.
+
+  .. csv-table::
+    :header: "Name", "Description"
+    :widths: auto
+
+    "APIVersion", "WebSDK API version. 2020r1 = 7"
+
+
+Property descriptions
+---------------------
+
+.. _websdkcontrol.controlid:
+
+----
+
+.. rst-class:: forsearch
+
+WebSDKControl.ControlID
+
+**ControlID** As :doc:`String</api/data_types/string>`
+
+  Identifies the control on a per session basis.
+
+  This property is read-only.
+
+.. _websdkcontrol.enabled:
+
+----
+
+.. rst-class:: forsearch
+
+WebSDKControl.Enabled
+
+**Enabled** As :doc:`Boolean</api/data_types/boolean>`
+
+  When :doc:`True</api/language/true>` the **WebControl** is drawn enabled and responds to user action. When :doc:`False</api/language/false>`, the control appears as disabled and does not respond to user actions.
+
+  In the case of :doc:`WebTimer</api/web/webtimer>`, when set to :doc:`False</api/language/false>` this disables and stops the WebTimer. When set to :doc:`True</api/language/true>`, it starts the WebTimer.
+
+  Disable a button when a check box value changes:
+
+  .. code:: xojo
+      
+      If AllowSaveCheckBox.Value Then
+        SaveButton.Enabled = True
+      Else
+        AllowSaveButton.Enabled = False
+      End If
+
+.. _websdkcontrol.name:
+
+----
+
+.. rst-class:: forsearch
+
+WebSDKControl.Name
+
+**Name** As :doc:`String</api/data_types/string>`
+
+  The name of the control.
+
+  This property is read-only.
+
+.. _websdkcontrol.page:
+
+----
+
+.. rst-class:: forsearch
+
+WebSDKControl.Page
+
+**Page** As :doc:`WebPage</api/user_interface/web/webpage>`
+
+  Identifies the web page that contains the control.
+
+  This property is read-only.
+
+.. _websdkcontrol.panelindex:
+
+----
+
+.. rst-class:: forsearch
+
+WebSDKControl.PanelIndex
+
+**PanelIndex** As :doc:`Integer</api/data_types/integer>`
+
+  If the control has been placed on a `WebTabPanel` or :doc:`WebPagePanel</api/user_interface/web/webpagepanel>` control, this is the panel (page/tab) that the control is on. If the control is not on a panel, it returns -1. 
+
+  The first panel is numbered zero. If the control has been placed on a panel of a `WebTabPanel` or :doc:`WebPagePanel</api/user_interface/web/webpagepanel>` control, it returns the panel number. If the control is not on a :doc:`WebPagePanel</api/user_interface/web/webpagepanel>` or `WebTabPanel`, it returns -1. If you change the PanelIndex to a nonexistent panel, the control will disappear until you give it a PanelIndex value that corresponds to a panel that exists.
+
+  If you are looking to change the currently selected panel (page/tab), use :ref:`SelectedPanelIndex<webpagecontrol.selectedpanelindex>`.
+
+  This code displays the panel index of the control that is on the page.
+
+  .. code:: xojo
+        
+    MessageBox(Me.SelectedPanelIndex.ToString)
+
+.. _websdkcontrol.parent:
+
+----
+
+.. rst-class:: forsearch
+
+WebSDKControl.Parent
+
+**Parent** As :doc:`WebView</api/user_interface/web/webview>`
+
+  Used to get the control's parent control or page. If the parent control is a :doc:`WebContainer</api/user_interface/web/webcontainer>`, then it returns the :doc:`WebContainer</api/user_interface/web/webcontainer>`. If it is on a :doc:`WebPage</api/user_interface/web/webpage>`, it returns the :doc:`WebPage</api/user_interface/web/webpage>`. 
+
+  This property is read-only.
+
+
+
+Method descriptions
+-------------------
+
+.. _websdkcontrol.browsercompatibility:
+
+----
+
+.. rst-class:: forsearch
+
+WebSDKControl.BrowserCompatibility
+
+**BrowserCompatibility**\(currentSession As :doc:`WebSession</api/web/websession>`, key As :doc:`String</api/data_types/string>`) As :doc:`Variant</api/data_types/variant>`
+
+  Calling this method gives you access to the data that was returned by Modernizr on the user's browser.
+  
+  As an example, if you wanted to know if the browser supports XHR 2:
+
+  .. code:: xojo
+
+    Var value As Boolean = WebSDKControl.BrowserCompatibility(Session, "xhr2")
+
+  To see a list of available keys, run a web project and open the browser's developer tools. Go to the Console and type "Modernizr" and press return. You should get a list of all of the items that we check for (which is most of them except for a few which caused problems with several of our supported browsers).
+
+  This method is :doc:`shared</api/language/shared>`.
+
+.. _websdkcontrol.close:
+
+----
+
+.. rst-class:: forsearch
+
+WebSDKControl.Close
+
+**Close**
+
+  Removes the control from the page.
+
+.. _websdkcontrol.executejavascript:
+
+----
+
+.. rst-class:: forsearch
+
+WebSDKControl.ExecuteJavaScript
+
+**ExecuteJavaScript**\(script As :doc:`String</api/data_types/string>`)
+
+  Executes the JavaScript passed. The JavaScript passed can call a JavaScript function in a WebPageSource control. 
+
+  The Xojo web framework uses EcmaScript 6 which is more strict than previous versions of JavaScript. For more details, see the `EcmaScript 6 documentation <https://www.ecma-international.org/ecma-262/6.0/>`_.
+
+  This code in the Pressed event of a Button displays an alert using JavaScript:
+
+  .. code:: xojo
+      
+      Me.ExecuteJavaScript("alert('Hello!');")
+
+
+  This code will select the text in a WebTextField (or WebTextArea):
+
+  .. code:: xojo
+      
+      WebTextField1.ExecuteJavascript("document.getElementById('" + _
+        WebTextField1.ControlID + "_inner').select();")
+
+.. _websdkcontrol.frameworklibraryurl:
+
+----
+
+.. rst-class:: forsearch
+
+WebSDKControl.FrameworkLibraryURL
+
+**FrameworkLibraryURL**\(libraryFileName As :doc:`String</api/data_types/string>`)
+
+  Returns the URL for a library filename available in the Xojo Web Framework. It's meant to be used in the :ref:`SessionJavascriptURLs<websdkcontrol.sessionjavascripturls>` event. For example, the following code will return the URLs for the Moment.js library:
+
+  .. code:: xojo
+
+    Var result() As String
+
+    result.Add(FrameworkLibraryURL("moment-with-locales.min.js"))
+    result.Add(FrameworkLibraryURL("moment-timezone-with-data.min.js"))
+
+    Return result
+
+.. _websdkcontrol.gotourl:
+
+----
+
+.. rst-class:: forsearch
+
+WebSDKControl.GoToURL
+
+**GoToURL**\(url As :doc:`String</api/data_types/string>`, inNewWindow As :doc:`Boolean</api/data_types/boolean>` = :doc:`False</api/language/false>`)
+
+  Opens the passed *url* in place of the current web page or downloads a file. If *inNewWindow* is :doc:`True</api/language/true>`, the browser is asked to open the *url* in a new window. 
+
+  If the browser has popup windows disabled and *inNewWindow* is :doc:`True</api/language/true>`, the method silently fails and the page is not shown.
+
+  If *inNewWindow* is :doc:`False</api/language/false>`, the running web app is replaced with the specified *url*. If you want to display an external web site within your web app, use the :doc:`WebHTMLViewer</api/user_interface/web/webhtmlviewer>` control.
+
+  Display a web site in a new popup window:
+
+  .. code:: xojo
+      
+      Me.GoToURL("http://www.wikipedia.org", True)
+
+.. _websdkcontrol.lazyloaddependencies:
+
+----
+
+.. rst-class:: forsearch
+
+WebSDKControl.LazyLoadDependencies
+
+**LazyLoadDependencies** As :doc:`Boolean</api/data_types/boolean>`
+
+  This is a method that can be overridden by subclasses. By default it returns :doc:`False</api/language/false>`. Returning :doc:`True</api/language/true>` will lazy load CSS and JS dependencies for that control. If it's :doc:`False</api/language/false>` or the method hasn't been overridden, it won't do any lazy loading, everything will be downloaded when the framework creates the Session for that user.
+
+.. _websdkcontrol.updatebrowser:
+
+----
+
+.. rst-class:: forsearch
+
+WebSDKControl.UpdateBrowser
+
+**UpdateBrowser**
+
+  Similar to the method on :doc:`WebControl</api/user_interface/web/webcontrol>`, this method also sets the internal flag which indicates to the framework that your control needs a refresh on the browser and then immediately sends the update to the browser.
+
+.. _websdkcontrol.updatecontrol:
+
+----
+
+.. rst-class:: forsearch
+
+WebSDKControl.UpdateControl
+
+**UpdateControl**\(sendImmediately As :doc:`Boolean</api/data_types/boolean>` = :doc:`False</api/language/false>`)
+
+  Similar to the UpdateBrowser method, this method also sets the internal flag which indicates to the framework that your control needs a refresh on the browser. When *sendImmediately* is :doc:`False</api/language/false>`, any changes made are deferred until the event loop completes. When *sendImmediately* is :doc:`True</api/language/true>`, the changes will be sent at that very moment.
+  
+  .. note:: Calling this method with *sendImmediately* set to :doc:`True</api/language/true>` will override the "deferred" option of any changes before it was called.
+
+
+
+Event descriptions
+------------------
+
+.. _websdkcontrol.closed:
+
+----
+
+.. rst-class:: forsearch
+
+WebSDKControl.Closed
+
+**Closed**
+
+  The control has been removed from the browser either because the page has closed or the control's Close method was called.
+
+.. _websdkcontrol.executeevent:
+
+----
+
+.. rst-class:: forsearch
+
+WebSDKControl.ExecuteEvent
+
+**ExecuteEvent**\(name As :doc:`string</api/data_types/string>`, parameters As :doc:`JSONItem</api/text/json/jsonitem>`) As :doc:`Boolean</api/data_types/boolean>`
+
+  This event fires when an event is sent from the browser to the app using the triggerServerEvent JavaScript method. Return :doc:`True</api/language/true>` if your control has handled the event.
+
+.. _websdkcontrol.handlerequest:
+
+----
+
+.. rst-class:: forsearch
+
+WebSDKControl.HandleRequest
+
+**HandleRequest**\(request As :doc:`WebRequest</api/web/webrequest>`, response As :doc:`WebResponse</api/web/webresponse>`) As :doc:`Boolean</api/data_types/boolean>`
+
+  This event fires in the same way as App.HandleURL does except that it is for requests that are only for the current control.
+
+  To trigger this event you will need to create a specially formed URL:
+
+  .. code:: xojo
+
+    Var url As String = "https://www.yourdomain.com/sdk/" + Self.ControlID
+
+  See the documentation for :ref:`WebApplication.HandleURL<webapplication.handleURL>` for usage information.
+
+.. _websdkcontrol.javascriptclassname:
+
+----
+
+.. rst-class:: forsearch
+
+WebSDKControl.JavaScriptClassName
+
+**JavaScriptClassName** As :doc:`String</api/data_types/string>`
+
+  This event fires when the control is first created to send the JavaScript constructor for your control to the browser.
+
+.. _websdkcontrol.opening:
+
+----
+
+.. rst-class:: forsearch
+
+WebSDKControl.Opening
+
+**Opening**
+
+  The control has been created and the page is opening but has not been sent to the browser yet. 
+
+  The Opening event handler can be used to initialize non-visual properties and settings for controls.
+
+  In most cases, you should use the :ref:`Shown<webuicontrol.shown>` event to initialize controls.
+
+.. _websdkcontrol.serialize:
+
+----
+
+.. rst-class:: forsearch
+
+WebSDKControl.Serialize
+
+**Serialize**\(js As :doc:`JSONItem</api/text/json/jsonitem>`)
+
+  This event fires when the framework sends the first configuration to your control in the browser, whenever a property on WebControl is changed and whenever you call the Xojo UpdateBrowser method.
+
+.. _websdkcontrol.sessionhead:
+
+----
+
+.. rst-class:: forsearch
+
+WebSDKControl.SessionHead
+
+**SessionHead**\(session As :doc:`WebSession</api/web/websession>`) As :doc:`String</api/data_types/string>`
+
+  This event fires each time a new session starts. You should return a :doc:`String</api/data_types/string>` containing the items you wish to add to the ``<head>`` tag.
+
+.. _websdkcontrol.sessionjavascripturls:
+
+----
+
+.. rst-class:: forsearch
+
+WebSDKControl.SessionJavascriptURLs
+
+**SessionJavascriptURLs**\(session As :doc:`WebSession</api/web/websession>`) As :doc:`String()</api/data_types/string>`
+
+  This event fires each time a new session starts. You should return an array of URLs which point to any javascript you need for your control to function, whether it be a subclass of XojoControl or an external library. The Xojo framework will attempt to prevent duplicate URLs from being sent to the same session.
+
+  .. note:: One reason we supply the session object is so you can figure out whether or not items have already been delivered to a particular session.
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso:: :doc:`WebControl</api/user_interface/web/webcontrol>` parent class

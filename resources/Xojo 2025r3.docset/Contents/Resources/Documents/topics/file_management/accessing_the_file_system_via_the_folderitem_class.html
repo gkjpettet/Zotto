@@ -1,0 +1,795 @@
+<html class="writer-html5" lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessing the file system via the FolderItem class</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e38b776c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7">
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b">
+      <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=ee278ae5">
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/typesense-docsearch-css@0.3.0">
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.png">
+    <link rel="canonical" href="https://documentation.xojo.com/topics/file_management/accessing_the_file_system_via_the_folderitem_class.html">
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=b3ba4146"></script>
+      <script src="../../_static/doctools.js?v=888ff710"></script>
+      <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/js/custom.js?v=66c7f411"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/typesense-docsearch.js@3.0.1"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html">
+    <link rel="search" title="Search" href="../../search.html">
+    <link rel="next" title="Accessing text files" href="accessing_text_files.html">
+    <link rel="prev" title="Accessing files in a web application" href="accessing_files_in_a_web_application.html">
+<meta name="docsearch:docusaurus_tag" content="default">
+<meta name="docsearch:language" content="en">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0K88XP34FP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0K88XP34FP');
+</script>
+
+<style>footer {
+    display: none !important;
+}</style></head>
+
+<body class="wy-body-for-nav"> 
+  <!--   <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Xojo
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">GETTING STARTED</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/introduction/index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quickstarts/index.html">QuickStarts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/using_the_ide/index.html">Using the IDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/using_the_xojo_language/index.html">Using the Xojo Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/object-oriented_programming/index.html">Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/example_projects/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/debugging/index.html">Debugging</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">TOPICS</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../advanced_features/index.html">Advanced features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api_design/index.html">API design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../application_deployment/index.html">Application deployment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../application_structure/index.html">Application structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build_automation/index.html">Build automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code_management/index.html">Code management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../communication/index.html">Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../custom_controls/index.html">Custom controls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_processing/index.html">Data processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../declares/index.html">Declares</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">File management</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="accessing_files.html">Accessing files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="accessing_binary_files.html">Accessing binary files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="accessing_files_in_a_web_application.html">Accessing files in a web application</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Accessing the file system via the FolderItem class</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#shortcuts-and-aliases">Shortcuts and aliases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#file-locations">File locations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#accessing-a-file-from-a-specific-location">Accessing a file from a specific location</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#accessing-system-folders">Accessing system folders</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#verifying-the-folderitem">Verifying the FolderItem</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#creating-new-folderitems">Creating new FolderItems</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#creating-files-on-web-servers">Creating files on web servers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#deleting-folderitems">Deleting FolderItems</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#finding-the-default-folder">Finding the default folder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#iterating-through-folder-contents">Iterating through folder contents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#prompting-the-user-for-files-and-folders">Prompting the user for files and folders</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#opening-files">Opening files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#saving-files">Saving files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#selecting-folders">Selecting folders</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#file-formats">File formats</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="accessing_text_files.html">Accessing text files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reading_and_writing_data_in_json_format.html">Reading and writing data in JSON format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reading_and_writing_data_in_xml_format.html">Reading and writing data in XML format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="understanding_file_types.html">Understanding File Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="understanding_uniform_type_identifiers.html">Understanding Uniform Type Identifiers</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../graphics/index.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../linux/index.html">Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../localizing_your_apps/index.html">Localizing your apps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migrating_from_other_tools/index.html">Migrating from other development tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../office_automation/index.html">Office Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../os_information/index.html">OS information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../raspberry_pi/index.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../text_handling/index.html">Text handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../threading/index.html">Threading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../xojo_cloud/index.html">Xojo Cloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../xojoscript/index.html">XojoScript</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/compiler_directives/index.html">Compiler directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/console/index.html">Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/cryptography/index.html">Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/data_types/index.html">Data types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/deprecated/index.html">Deprecated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/exceptions/index.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/files/index.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/graphics/index.html"><cite>Graphics</cite></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/hardware/index.html">Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/language/index.html">Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/math/index.html">Math</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/mobile/index.html">Mobile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/os/index.html">OS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/pdf/index.html">PDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/text/index.html">Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/xojocloud/index.html">Xojo Cloud</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">RESOURCES</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/deprecations.html">Deprecations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/learn_object-oriented_programming.html">Learn object-oriented programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/previous_releases/index.html">Previous releases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/programming_the_raspberry_pi_with_xojo.html">Programming the Raspberry Pi with Xojo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/release_notes/2025r3.html">Xojo 2025r3 Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/reporting_bugs_and_making_feature_requests.html">Reporting bugs and making feature requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/system_requirements_for_current_release.html">System requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/extras/index.html">Extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/updating_older_projects.html">Updating older projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/videos/index.html">Videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/xojotalk_podcast.html">XojoTalk podcast</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ESPAÑOL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/guia_rapida/index.html">Guía Rápida</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/iniciacion.html">Iniciación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/tutorial/index.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">FINE PRINT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/copyrights_and_trademarks.html">Copyrights and trademarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/end_user_license_agreement.html">End User License Agreement</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Xojo</a>
+      </nav>
+ -->
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+<!-- 
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">File management</a></li>
+      <li class="breadcrumb-item active">Accessing the file system via the FolderItem class</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+ -->
+<p>             
+  </p><section id="accessing-the-file-system-via-the-folderitem-class">
+<a name="//apple_ref/Section/Accessing%20the%20file%20system%20via%20the%20FolderItem%20class" class="dashAnchor"></a><h1 id="AccessingthefilesystemviatheFolderItemclass">Accessing the file system via the FolderItem class</h1>
+<p>All file access use done using a class called <a class="reference internal" href="../../api/files/folderitem.html"><span class="doc">FolderItem</span></a>. A FolderItem is anything that can be stored on a drive such as volumes, folders, files, applications, and documents.</p>
+<p>Using the FolderItem class, you can get a reference to any such items on your drives. To read from a file, you need a FolderItem for it. To write to a file, you need a FolderItem. When you ask users to select a file using one of the file selectors, you get a FolderItem referring to the file they selected.</p>
+<p>Once you have a FolderItem, you can refer to its properties (such as Name or path) and perform actions on it such as deleting or copying it.</p>
+<section id="shortcuts-and-aliases">
+<span id="topics-file-management-accessing-the-file-system-via-the-folderitem-class-shortcuts-and-aliases"></span><h2>Shortcuts and aliases</h2>
+<p>Shortcuts (aliases on Mac) are files that actually represent a volume, app, folder, or file stored in another location and possibly under another name. The FolderItem class contains properties and methods that allow you to either resolve the shortcut and work with the actual object or work with the object directly. The FolderItem constructor, Child and ChildAt methods automatically resolves a shortcut when it encounters it. However, each also provides an option to work with the shortcut itself.</p>
+</section>
+<section id="file-locations">
+<span id="topics-file-management-accessing-the-file-system-via-the-folderitem-class-file-locations"></span><h2>File locations</h2>
+<p>When you create your own files, you should avoid creating them beside the app itself. Modern operating systems restrict permissions on apps in the Application (or Program Files) folders so you would get an error in most cases. In addition, when running your app from Xojo on Windows, the build folder is recreated each time you run so any files you place alongside the app will be deleted.</p>
+<p>You should instead use more appropriate locations for files such as the user's Documents folder or system folders such as Application Support or AppData. You can get access to these locations using <a class="reference internal" href="../../api/files/specialfolder.html"><span class="doc">SpecialFolder</span></a>.Documents or SpecialFolder.ApplicationData. Refer to the next section for more information.</p>
+</section>
+<section id="accessing-a-file-from-a-specific-location">
+<span id="topics-file-management-accessing-the-file-system-via-the-folderitem-class-accessing-a-file-from-a-specific-location"></span><h2>Accessing a file from a specific location</h2>
+<p>If you know the full path to a file and you wish to access the file, you can do so by specifying the path to the file.</p>
+<p>For example, suppose you have a document called “Schedule” stored in the same folder as your app. The relative path starts with the folder your app is in. The FolderItem.Constructor function can be used to quickly get a reference to a file as seen in the following code:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell0"><span></span><span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span>
+<span class="nv">f</span> <span class="o">=</span> <span class="kr">New</span> <span class="nv">FolderItem</span><span class="p">(</span><span class="s">"Schedule"</span><span class="p">,</span> <span class="nv">FolderItem</span><span class="p">.</span><span class="nv">PathModes</span><span class="p">.</span><span class="nv">Native</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>To get the folder where your app resides:
+The full path (sometimes called the native path) to a volume, folder, app, or document starts with the volume name followed by the path delimiter character (a backslash on Windows and a forward slash on Mac and Linux), the names of any folders in the path (each separated by the path delimiter) and ending with the name of the item.</p>
+<p>To create a native path to a file or folder, you should use the FolderItem.DriveAt shared method to build a full path to the item, starting with the drive it is on. You then use the Child method of the FolderItem class to navigate to the item. DriveAt returns a FolderItem for one of your mounted volumes. You specify the volume by passing an integer, indicating the volume. Volume 0 is the volume that contains the operating system — the “boot” volume.</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell1"><span></span><span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span>
+<span class="nv">f</span> <span class="o">=</span> <span class="nv">FolderItem</span><span class="p">.</span><span class="nv">DriveAt</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="c">' the boot volume</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The Parent property returns the FolderItem for the next item up in the path for the current FolderItem. It returns <a class="reference internal" href="../../api/language/nil.html"><span class="doc">Nil</span></a> if you try to get the parent of a volume. The Child and ChildAt methods let you access any items one level below the current FolderItem.</p>
+<p>You can build a full path starting from a volume with the Child method. For example, if you want to get a FolderItem for the file “Schedule” in the folder “Stuff” on the boot volume, the code would be:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell2"><span></span><span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span>
+<span class="nv">f</span> <span class="o">=</span> <span class="nv">FolderItem</span><span class="p">.</span><span class="nv">DriveAt</span><span class="p">(</span><span class="mi">0</span><span class="p">).</span><span class="nv">Child</span><span class="p">(</span><span class="s">"Stuff"</span><span class="p">).</span><span class="nv">Child</span><span class="p">(</span><span class="s">"Schedule"</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The following code works with a relative path. It uses the Parent property to get the FolderItem for the folder that contains the folder in which the app is located. Passing the empty string to the FolderItem.Constructor gets the current folder, so the parent of that folder is one level up in the hierarchy.</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell3"><span></span><span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">FolderItem</span><span class="p">(</span><span class="s">""</span><span class="p">,</span> <span class="nv">FolderItem</span><span class="p">.</span><span class="nv">PathModes</span><span class="p">.</span><span class="nv">Native</span><span class="p">)</span>
+<span class="nv">f</span> <span class="o">=</span> <span class="nv">f</span><span class="p">.</span><span class="nv">Parent</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Once you have a FolderItem, you can (depending on what type of item it is) copy it, delete it, rename it, read from it or write to it, etc. You will learn how to read and write to files using FolderItems later in this topic.</p>
+<p>The FolderItem.Constructor method has an optional parameter that allows you to pass a native path, a shell path, or a URL path. It uses the <a class="reference internal" href="../../api/files/folderitem.html#folderitem-pathmodes"><span class="std std-ref">PathModes</span></a> enumeration from the FolderItem class.</p>
+<p>You specify the type of path by passing one of the class constants as the second parameter in a call to FolderItem.Constructor. For example, the following uses a shell path on Linux. It returns a FolderItem for the “Documents” folder in the home folder for the user “Joe.”</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell4"><span></span><span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span>
+<span class="nv">f</span> <span class="o">=</span> <span class="kr">New</span> <span class="nv">FolderItem</span><span class="p">(</span><span class="s">"/home/Joe/Documents"</span><span class="p">,</span> <span class="nv">FolderItem</span><span class="p">.</span><span class="nv">PathModes</span><span class="p">.</span><span class="nv">Shell</span><span class="p">)</span>
+
+<span class="kr">If</span> <span class="nv">f</span><span class="p">.</span><span class="nv">Exists</span> <span class="kr">Then</span>
+  <span class="nv">TextField1</span><span class="p">.</span><span class="nv">Text</span> <span class="o">=</span> <span class="nv">f</span><span class="p">.</span><span class="nv">NativePath</span>
+<span class="kr">Else</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="s">"The FolderItem does not exist."</span><span class="p">)</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>A URL path must begin with “<a class="reference external" href="file:///">file:///</a>” The following example uses the URL path to the user's “Documents” folder on Windows:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell5"><span></span><span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span>
+<span class="nv">f</span> <span class="o">=</span> <span class="kr">New</span> <span class="nv">FolderItem</span><span class="p">(</span><span class="s">"file:///C:/Documents%20and%20Settings/"</span> <span class="p">_</span>
+  <span class="o">+</span> <span class="s">"Joe%20User/My%20Documents/"</span><span class="p">,</span> <span class="nv">FolderItem</span><span class="p">.</span><span class="nv">PathModes</span><span class="p">.</span><span class="nv">URL</span><span class="p">)</span>
+
+<span class="kr">If</span> <span class="nv">f</span><span class="p">.</span><span class="nv">Exists</span> <span class="kr">Then</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="nv">f</span><span class="p">.</span><span class="nv">NativePath</span><span class="p">)</span>
+<span class="kr">Else</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="s">"The FolderItem does not exist."</span><span class="p">)</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell5">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The FolderItem class's properties NativePath, URLPath, and ShellPath contain the types of paths.</p>
+<section id="accessing-system-folders">
+<span id="topics-file-management-accessing-the-file-system-via-the-folderitem-class-accessing-system-folders"></span><h3>Accessing system folders</h3>
+<p>Operating systems have specific locations for various folders that contain information, such as the Documents folder for the user.</p>
+<p>Use the <a class="reference internal" href="../../api/files/specialfolder.html"><span class="doc">SpecialFolder</span></a> module to get FolderItems representing these special system folders. The benefit of using this module rather than attempting to recreate the path manually, is that SpecialFolder always works and is correct across platforms (in most cases) and languages.</p>
+<p>You obtain the desired FolderItem using the syntax:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell6"><span></span><span class="nv">result</span> <span class="o">=</span> <span class="nv">SpecialFolder</span><span class="p">.</span><span class="nv">FolderName</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell6">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>where result is the FolderItem you want to obtain and FolderName is the name of the SpecialFolder function that returns that FolderItem. For example, the following gets a FolderItem for the "Application Support" folder on macOS and the "Application Data" directory on Windows:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell7"><span></span><span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span>
+<span class="nv">f</span> <span class="o">=</span> <span class="nv">SpecialFolder</span><span class="p">.</span><span class="nv">ApplicationData</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell7">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Refer to <a class="reference internal" href="../../api/files/specialfolder.html"><span class="doc">SpecialFolder</span></a> for the complete list of supported functions and the FolderItems that are available for macOS, Windows and Linux.</p>
+<p>Note that not all functions return FolderItems on all platforms. If a FolderItem is not defined on all platforms, you should use an alternative function that returns a FolderItem on every platform. Check that the result is not <a class="reference internal" href="../../api/language/nil.html"><span class="doc">Nil</span></a> before using the FolderItem. For example, SpecialFolder.Documents returns the current user's Documents folder on macOS and Windows but returns <a class="reference internal" href="../../api/language/nil.html"><span class="doc">Nil</span></a> on Linux. On Linux, you should call SpecialFolder.Home instead. For example:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell8"><span></span><span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span>
+
+<span class="kr">#If</span> <span class="ow">Not</span> <span class="nv">TargetLinux</span>
+  <span class="nv">f</span> <span class="o">=</span> <span class="nv">SpecialFolder</span><span class="p">.</span><span class="nv">Documents</span>
+<span class="kr">#Else</span>
+  <span class="nv">f</span> <span class="o">=</span> <span class="nv">SpecialFolder</span><span class="p">.</span><span class="nv">Home</span>
+<span class="kr">#EndIf</span>
+
+<span class="kr">If</span> <span class="nv">f</span> <span class="o">&lt;&gt;</span> <span class="kc">Nil</span> <span class="kr">Then</span>
+  <span class="kr">If</span> <span class="nv">f</span><span class="p">.</span><span class="nv">Exists</span> <span class="kr">Then</span>
+    <span class="c">' use the FolderItem</span>
+  <span class="kr">End</span> <span class="kr">If</span>
+<span class="kr">Else</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="s">"FolderItem is Nil!"</span><span class="p">)</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell8">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="verifying-the-folderitem">
+<span id="topics-file-management-accessing-the-file-system-via-the-folderitem-class-verifying-the-folderitem"></span><h3>Verifying the FolderItem</h3>
+<p>When you try to get a FolderItem, either of two things can go wrong. First, the path may be invalid. An invalid path contains a volume reference and/or a folder name that doesn't even exist. For example, if you use FolderItem.DriveAt and pass it 3 when the user has only one drive, the FolderItem.DriveAt function returns a <a class="reference internal" href="../../api/language/nil.html"><span class="doc">Nil</span></a> value in the FolderItem instance, f. If you try to use any of the FolderItem class's properties or methods on a <a class="reference internal" href="../../api/language/nil.html"><span class="doc">Nil</span></a> FolderItem, a NilObjectException error will occur. If the exception is not handled in some way, the app will quit.</p>
+<p>Second, the path may be valid, but the file you are trying to access may not exist. The following shell code checks for these two situations:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell9"><span></span><span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span>
+<span class="nv">f</span> <span class="o">=</span> <span class="nv">SpecialFolder</span><span class="p">.</span><span class="nv">Documents</span><span class="p">.</span><span class="nv">Child</span><span class="p">(</span><span class="s">"Schedule"</span><span class="p">)</span>
+
+<span class="kr">If</span> <span class="nv">f</span> <span class="o">&lt;&gt;</span> <span class="kc">Nil</span> <span class="kr">Then</span>
+  <span class="kr">If</span> <span class="nv">f</span><span class="p">.</span><span class="nv">Exists</span> <span class="kr">Then</span>
+    <span class="nv">MessageBox</span><span class="p">(</span><span class="nv">f</span><span class="p">.</span><span class="nv">NativePath</span><span class="p">)</span>
+  <span class="kr">Else</span>
+    <span class="nv">MessageBox</span><span class="p">(</span><span class="s">"File does not exist!"</span><span class="p">)</span>
+  <span class="kr">End</span> <span class="kr">If</span>
+<span class="kr">Else</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="s">"Invalid path!"</span><span class="p">)</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell9">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>If the path is valid, the code checks the Exists property of the FolderItem to be sure that the file already exists; if the file doesn't exist or the path is invalid, a warning message is displayed.</p>
+<p>You can also handle an invalid path using an Exception Block. They are discussed in the Exception Handling section in the Debugging chapter.</p>
+</section>
+<section id="creating-new-folderitems">
+<span id="topics-file-management-accessing-the-file-system-via-the-folderitem-class-creating-new-folderitems"></span><h3>Creating new FolderItems</h3>
+<p>You can create a FolderItem for an existing item by passing it the pathname. When you create a FolderItem with the New command, you can pass the path to the new FolderItem as an optional parameter. For example:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell10"><span></span><span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span>
+<span class="nv">f</span> <span class="o">=</span> <span class="kr">New</span> <span class="nv">FolderItem</span><span class="p">(</span><span class="s">"myDoc.txt"</span><span class="p">,</span> <span class="nv">FolderItem</span><span class="p">.</span><span class="nv">PathModes</span><span class="p">.</span><span class="nv">Native</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell10">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>specifies the name of the new FolderItem and it is located in the same folder as your application (if you 're running in the IDE) or the same folder as the built app.</p>
+<p>If you pass a FolderItem instead of a path, New will create a copy of the passed FolderItem. In this example, the FolderItem “f2” refers to a copy of the original FolderItem, not a reference to it.</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell11"><span></span><span class="kd">Var</span> <span class="nv">f</span><span class="p">,</span> <span class="nv">f2</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span>
+<span class="nv">f</span> <span class="o">=</span> <span class="nv">SpecialFolder</span><span class="p">.</span><span class="nv">Documents</span><span class="p">.</span><span class="nv">Child</span><span class="p">(</span><span class="s">"Schedule"</span><span class="p">)</span>
+
+<span class="kr">If</span> <span class="nv">f</span> <span class="o">&lt;&gt;</span> <span class="kc">Nil</span> <span class="kr">Then</span>
+  <span class="nv">f2</span> <span class="o">=</span> <span class="kr">New</span> <span class="nv">FolderItem</span><span class="p">(</span><span class="nv">f</span><span class="p">)</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell11">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="creating-files-on-web-servers">
+<span id="topics-file-management-accessing-the-file-system-via-the-folderitem-class-creating-files-on-web-servers"></span><h3>Creating files on web servers</h3>
+<p>If your web app creates files (or folders) on web servers, including Xojo Cloud, you have to ensure you set the appropriate permissions to that you can later write to (or delete) them.</p>
+<p>To do so, use the Permissions property of the FolderItem class. By default, files created on the web server get the permissions of the parent folder. This setting gives a file read/write access for all users:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell12"><span></span><span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">FolderItem</span><span class="p">(</span><span class="s">"myFile.txt"</span><span class="p">,</span> <span class="nv">FolderItem</span><span class="p">.</span><span class="nv">PathModes</span><span class="p">.</span><span class="nv">Native</span><span class="p">)</span>
+<span class="nv">f</span><span class="p">.</span><span class="nv">Permissions</span> <span class="o">=</span> <span class="mi">438</span> <span class="c">'Octal 666</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell12">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Refer to the <a class="reference internal" href="../../api/files/folderitem.html#folderitem-permissions"><span class="std std-ref">FolderItem.Permissions</span></a> property for specifics on how you can set permissions.</p>
+</section>
+<section id="deleting-folderitems">
+<span id="topics-file-management-accessing-the-file-system-via-the-folderitem-class-deleting-folderitems"></span><h3>Deleting FolderItems</h3>
+<p>Once you have a FolderItem that represents an item that can be deleted, you can call the Delete method. The following example deletes the file represented by the FolderItem:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell13"><span></span><span class="nv">myFile</span><span class="p">.</span><span class="nv">Remove</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell13">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>If the FolderItem is locked, an error will occur. You can check to see if the FolderItem is locked by checking the FolderItem's Locked property.
+Deleting a FolderItem does not move the FolderItem to the trash -- it is deleted permanently from the volume.</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell14"><span></span><span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span>
+<span class="nv">f</span> <span class="o">=</span> <span class="nv">SpecialFolder</span><span class="p">.</span><span class="nv">Documents</span><span class="p">.</span><span class="nv">Child</span><span class="p">(</span><span class="s">"Schedule"</span><span class="p">)</span>
+
+<span class="kr">If</span> <span class="nv">f</span> <span class="o">&lt;&gt;</span> <span class="kc">Nil</span> <span class="kr">Then</span>
+  <span class="kr">If</span> <span class="nv">f</span><span class="p">.</span><span class="nv">Exists</span> <span class="kr">Then</span>
+    <span class="nv">f</span><span class="p">.</span><span class="nv">Remove</span>
+  <span class="kr">End</span> <span class="kr">If</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell14">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+</section>
+<section id="finding-the-default-folder">
+<span id="topics-file-management-accessing-the-file-system-via-the-folderitem-class-finding-the-default-folder"></span><h2>Finding the default folder</h2>
+<p>Passing an empty string (two quotes with no characters in between them) to the FolderItem.Constructor function returns a FolderItem representing the folder your app is in. You can then use the FolderItem's Item method to access all the items in the folder your app is in. The Item method returns an array of FolderItems in the folder. The array is one-based. You get a FolderItem for an item by passing the Item method the index of the item.</p>
+<p>For example, the following method gets a FolderItem for the folder and populates a ListBox with the paths to each item in the Folder. It uses an iterator to loop through the FolderItems and the Child method to get a FolderItem for each item.</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell15"><span></span><span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">FolderItem</span><span class="p">(</span><span class="s">""</span><span class="p">,</span> <span class="nv">FolderItem</span><span class="p">.</span><span class="nv">PathModes</span><span class="p">.</span><span class="nv">Native</span><span class="p">)</span>
+
+<span class="kr">For</span> <span class="kr">Each</span> <span class="nv">file</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span> <span class="kr">In</span> <span class="nv">f</span><span class="p">.</span><span class="nv">Children</span>
+  <span class="kr">If</span> <span class="nv">file</span> <span class="o">&lt;&gt;</span> <span class="kc">Nil</span> <span class="kr">Then</span>
+    <span class="nv">ListBox1</span><span class="p">.</span><span class="nv">AddRow</span><span class="p">(</span><span class="nv">file</span><span class="p">.</span><span class="nv">NativePath</span><span class="p">)</span>
+  <span class="kr">End</span> <span class="kr">If</span>
+<span class="kr">Next</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell15">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The following code returns a FolderItem that represents a file called “My Template” in a folder called “Templates” that is located in the same folder as the app:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell16"><span></span><span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span>
+<span class="nv">f</span> <span class="o">=</span> <span class="kr">New</span> <span class="nv">FolderItem</span><span class="p">(</span><span class="s">"Templates"</span><span class="p">,</span> <span class="nv">FolderItem</span><span class="p">.</span><span class="nv">PathModes</span><span class="p">.</span><span class="nv">Native</span><span class="p">).</span><span class="nv">Child</span><span class="p">(</span><span class="s">"My Template"</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell16">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="iterating-through-folder-contents">
+<span id="topics-file-management-accessing-the-file-system-via-the-folderitem-class-iterating-through-folder-contents"></span><h2>Iterating through folder contents</h2>
+<p>You may find that you need to iterate through a folderitem (that is a folder) in order to process all the files in it. Here is an example that deletes all the files in a folder:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell17"><span></span><span class="c">' TargetFolder is a FolderItem that points to a folder.</span>
+
+<span class="kd">Var</span> <span class="nv">itemsToRemove</span><span class="p">()</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span>
+<span class="kd">Var</span> <span class="nv">n</span> <span class="kr">As</span> <span class="n n-XojoType">Integer</span> <span class="o">=</span> <span class="nv">TargetFolder</span><span class="p">.</span><span class="nv">Count</span>
+
+<span class="kr">If</span> <span class="nv">n</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="kr">Then</span>
+  <span class="kr">For</span> <span class="nv">i</span> <span class="kr">As</span> <span class="n n-XojoType">Integer</span> <span class="o">=</span> <span class="mi">1</span> <span class="kr">To</span> <span class="nv">n</span>
+    <span class="kr">For</span> <span class="kr">Each</span> <span class="nv">file</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span> <span class="kr">In</span> <span class="nv">TargetFolder</span><span class="p">.</span><span class="nv">Children</span>
+      <span class="kr">If</span> <span class="nv">file</span><span class="p">.</span><span class="nv">Exists</span> <span class="ow">And</span> <span class="ow">Not</span> <span class="nv">file</span><span class="p">.</span><span class="nv">IsFolder</span> <span class="kr">Then</span>
+        <span class="nv">itemsToRemove</span><span class="p">.</span><span class="nv">AddRow</span><span class="p">(</span><span class="nv">file</span><span class="p">)</span>
+      <span class="kr">End</span> <span class="kr">If</span>
+    <span class="kr">Next</span>
+  <span class="kr">Next</span>
+<span class="kr">End</span> <span class="kr">If</span>
+
+<span class="kr">For</span> <span class="nv">i</span> <span class="kr">As</span> <span class="n n-XojoType">Integer</span> <span class="o">=</span> <span class="mi">0</span> <span class="kr">To</span> <span class="nv">itemsToRemove</span><span class="p">.</span><span class="nv">LastIndex</span>
+  <span class="nv">itemsToRemove</span><span class="p">(</span><span class="nv">i</span><span class="p">).</span><span class="nv">Remove</span>
+<span class="kr">Next</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell17">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>This code saves the files that are to be deleted in an array so that they can be deleted after all the files have been processed in order to improve performance. A more complete example is available in the <a class="reference internal" href="../../api/files/folderitem.html#folderitem-remove"><span class="std std-ref">FolderItem.Remove</span></a> section of the <a class="reference internal" href="../../api/files/folderitem.html"><span class="doc">FolderItem</span></a> page.</p>
+</section>
+<section id="prompting-the-user-for-files-and-folders">
+<span id="topics-file-management-accessing-the-file-system-via-the-folderitem-class-prompting-the-user-for-files-and-folders"></span><h2>Prompting the user for files and folders</h2>
+<p>There are several methods available to allow the user to select files while using your apps. You may want to allow your user to specify a file to open, to specify the name of a file to save or you may want to let them choose a folder.</p>
+<p>These commands can only be used in desktop apps.</p>
+<section id="opening-files">
+<span id="topics-file-management-accessing-the-file-system-via-the-folderitem-class-opening-files"></span><h3>Opening files</h3>
+<p>The simplest method for prompting the user to select a file to open is to use the <a class="reference internal" href="../../api/files/folderitem.html#folderitem-showopenfiledialog"><span class="std std-ref">FolderItem.ShowOpenFileDialog</span></a> function as follows:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell18"><span></span><span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span>
+<span class="nv">f</span> <span class="o">=</span> <span class="nv">FolderItem</span><span class="p">.</span><span class="nv">ShowOpenFileDialog</span><span class="p">(</span><span class="s">""</span><span class="p">)</span>
+
+<span class="nv">MessageBox</span><span class="p">(</span><span class="nv">f</span><span class="p">.</span><span class="nv">ModificationDateTime</span><span class="p">.</span><span class="nv">ToString</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell18">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The FolderItem.ShowOpenFileDialog function displays the Open File selector and returns a FolderItem object that represents the file the user selected. One or more file types (that have been defined in the File Type Group Editor or with the FileType class via the language.) must be passed to the FolderItem.ShowOpenFileDialog function. It presents only those file types to the user in its browser. In this way, the user can only open files of the appropriate type. To pass more than one file type, separate them with semicolons.</p>
+<p>If the user clicks the Cancel button rather than the Open button in the Open File selector, FolderItem.ShowOpenFileDialog returns <a class="reference internal" href="../../api/language/nil.html"><span class="doc">Nil</span></a>. You will need to make sure the value returned is not <a class="reference internal" href="../../api/language/nil.html"><span class="doc">Nil</span></a> before using it. If you don't, your app will crash with a NilObjectException. The following code shows how the code from the previous example should be written to check for a <a class="reference internal" href="../../api/language/nil.html"><span class="doc">Nil</span></a> object:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell19"><span></span><span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span>
+<span class="nv">f</span> <span class="o">=</span> <span class="nv">FolderItem</span><span class="p">.</span><span class="nv">ShowOpenFileDialog</span><span class="p">(</span><span class="nv">FileTypes1</span><span class="p">.</span><span class="nv">jpeg</span><span class="p">)</span>
+
+<span class="kr">If</span> <span class="nv">f</span> <span class="o">&lt;&gt;</span> <span class="kc">Nil</span> <span class="kr">Then</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="nv">f</span><span class="p">.</span><span class="nv">ModificationDateTime</span><span class="p">.</span><span class="nv">ToString</span><span class="p">)</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell19">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>For more precise control, you can use the <a class="reference internal" href="../../api/user_interface/desktop/openfiledialog.html"><span class="doc">OpenFileDialog</span></a> class to create an Open File selector. The class allows you to create a customizable open-file dialog box in which you can specify the following aspects of the dialog:</p>
+<ul class="simple">
+<li><p>Position (Left and Top properties)</p></li>
+<li><p>Default folder (InitialFolder property)</p></li>
+<li><p>Valid file types to show (Filter property)</p></li>
+<li><p>Text of Validate and Cancel buttons (ActionButtonCaption and CancelButtonCaption properties)</p></li>
+<li><p>Text that appears above the file browser (Title property)</p></li>
+<li><p>Text that appears below the file browser (PromptText property)</p></li>
+</ul>
+<p>When you use the OpenFileDialog class, you create a new object based on this class and assign values to its properties to customize its appearance. The following example uses a custom prompt and displays only one file type:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell20"><span></span><span class="kd">Var</span> <span class="nv">dlg</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">OpenFileDialog</span>
+
+<span class="nv">dlg</span><span class="p">.</span><span class="nv">InitialFolder</span> <span class="o">=</span> <span class="nv">SpecialFolder</span><span class="p">.</span><span class="nv">Documents</span>
+<span class="nv">dlg</span><span class="p">.</span><span class="nv">Title</span> <span class="o">=</span> <span class="s">"Select a MIF file"</span>
+<span class="nv">dlg</span><span class="p">.</span><span class="nv">Filter</span> <span class="o">=</span> <span class="nv">FileTypes1</span><span class="p">.</span><span class="nv">pdf</span>
+
+<span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span>
+<span class="nv">f</span> <span class="o">=</span> <span class="nv">dlg</span><span class="p">.</span><span class="nv">ShowModal</span>
+
+<span class="kr">If</span> <span class="nv">f</span> <span class="o">&lt;&gt;</span> <span class="kc">Nil</span> <span class="kr">Then</span>
+  <span class="c">' Proceed normally</span>
+<span class="kr">Else</span>
+  <span class="c">' User Cancelled</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell20">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="saving-files">
+<span id="topics-file-management-accessing-the-file-system-via-the-folderitem-class-saving-files"></span><h3>Saving files</h3>
+<p>The Save As selector is used to let the user choose a location in which to save a file and give the file to be saved a name.</p>
+<p>The <a class="reference internal" href="../../api/files/folderitem.html#folderitem-showsavefiledialog"><span class="std std-ref">FolderItem.ShowSaveFileDialog</span></a> function presents the Save As dialog box. The <a class="reference internal" href="../../api/user_interface/desktop/savefiledialog.html"><span class="doc">SaveFileDialog</span></a> class allows you to create a customized version of this dialog. Both objects return a FolderItem that represents the file the user wishes to save. This is an important distinction because the file doesn't exist yet. You must provide additional code that will create the file and write the data to the file. You will learn about creating files and writing data later in the <a class="reference internal" href="accessing_text_files.html"><span class="doc">Accessing Text Files</span></a> and <a class="reference internal" href="accessing_binary_files.html"><span class="doc">Accessing Binary Files</span></a> topics.</p>
+<p>When you call the FolderItem.ShowSaveFileDialog function, you define the type of file and the default name for the file (that appears in the Name field in the Save As selector). The file type (which is the first parameter of the function) is the name of any file type defined for the project in the File Types dialog box.
+Like the other functions that return FolderItems, you should make sure the FolderItem returned by FolderItem.ShowSaveFileDialog is not <a class="reference internal" href="../../api/language/nil.html"><span class="doc">Nil</span></a> before using it (which can happen if the user clicked Cancel).</p>
+<p>This code displays a Save As selector with a default filename of “Untitled”:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell21"><span></span><span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span>
+<span class="nv">f</span> <span class="o">=</span> <span class="nv">FolderItem</span><span class="p">.</span><span class="nv">ShowSaveFileDialog</span><span class="p">(</span><span class="nv">FileTypes1</span><span class="p">.</span><span class="nv">jpeg</span><span class="p">,</span> <span class="s">"Untitled"</span><span class="p">)</span>
+
+<span class="kr">If</span> <span class="nv">f</span> <span class="o">&lt;&gt;</span> <span class="kc">Nil</span> <span class="ow">And</span> <span class="nv">f</span><span class="p">.</span><span class="nv">Exists</span> <span class="kr">Then</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="nv">f</span><span class="p">.</span><span class="nv">Name</span><span class="p">)</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell21">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>When you use the SaveFileDialog class, you create a new object based on this class and customize the dialog by assigning values to its properties. You can customize the following aspects of the dialog:</p>
+<ul class="simple">
+<li><p>Position (Left and Top properties)</p></li>
+<li><p>Default directory (InitialFolder property)</p></li>
+<li><p>Valid file types to show (Filter property)</p></li>
+<li><p>Default filename (SuggestedFileName property)</p></li>
+<li><p>Text of the Validate and Cancel buttons (ActionButtonCaption and CancelButtonCaption properties)</p></li>
+<li><p>Text that appears above the file browser (Title property)</p></li>
+<li><p>Text that appears below the file browser (PromptText property)</p></li>
+</ul>
+<p>The following code opens a customized save-file dialog box and displays the contents of the Documents directory in the browser area.</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell22"><span></span><span class="kd">Var</span> <span class="nv">dlg</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">SaveFileDialog</span>
+
+<span class="nv">dlg</span><span class="p">.</span><span class="nv">InitialFolder</span> <span class="o">=</span> <span class="nv">SpecialFolder</span><span class="p">.</span><span class="nv">Documents</span>
+<span class="nv">dlg</span><span class="p">.</span><span class="nv">Title</span> <span class="o">=</span> <span class="s">"Select a pdf file"</span>
+<span class="nv">dlg</span><span class="p">.</span><span class="nv">Filter</span> <span class="o">=</span> <span class="nv">FileTypes1</span><span class="p">.</span><span class="nv">Pdf</span>
+
+<span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span>
+<span class="nv">f</span> <span class="o">=</span> <span class="nv">dlg</span><span class="p">.</span><span class="nv">ShowModal</span>
+
+<span class="kr">If</span> <span class="nv">f</span> <span class="o">&lt;&gt;</span> <span class="kc">Nil</span> <span class="kr">Then</span>
+  <span class="c">' Proceed normally</span>
+<span class="kr">Else</span>
+  <span class="c">' User Cancelled</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell22">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="selecting-folders">
+<span id="topics-file-management-accessing-the-file-system-via-the-folderitem-class-selecting-folders"></span><h3>Selecting folders</h3>
+<p>Sometimes you need to have the user select a Folder rather than a file using the Folder selector. You can do this using the <a class="reference internal" href="../../api/files/folderitem.html#folderitem-showselectfolderdialog"><span class="std std-ref">FolderItem.ShowSelectFolderDialog</span></a> function:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell23"><span></span><span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span>
+<span class="nv">f</span> <span class="o">=</span> <span class="nv">FolderItem</span><span class="p">.</span><span class="nv">ShowSelectFolderDialog</span>
+
+<span class="kr">If</span> <span class="nv">f</span> <span class="o">&lt;&gt;</span> <span class="kc">Nil</span> <span class="kr">Then</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="nv">f</span><span class="p">.</span><span class="nv">Name</span><span class="p">)</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell23">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>If you need more control over this selector, you can use the <a class="reference internal" href="../../api/user_interface/desktop/selectfolderdialog.html"><span class="doc">SelectFolderDialog</span></a> class instead. The class has properties to modify the:</p>
+<ul class="simple">
+<li><p>Action button caption</p></li>
+<li><p>Cancel button caption</p></li>
+<li><p>Initial Folder</p></li>
+<li><p>Position on screen</p></li>
+<li><p>Prompt text</p></li>
+<li><p>Title</p></li>
+<li><p>Default folder name</p></li>
+</ul>
+<p>This code displays a customized Folder selector:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell24"><span></span><span class="kd">Var</span> <span class="nv">dlg</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">SelectFolderDialog</span>
+
+<span class="nv">dlg</span><span class="p">.</span><span class="nv">ActionButtonCaption</span> <span class="o">=</span> <span class="s">"Select"</span>
+<span class="nv">dlg</span><span class="p">.</span><span class="nv">Title</span> <span class="o">=</span> <span class="s">"Title Property"</span>
+<span class="nv">dlg</span><span class="p">.</span><span class="nv">PromptText</span> <span class="o">=</span> <span class="s">"Prompt Text"</span>
+<span class="nv">dlg</span><span class="p">.</span><span class="nv">InitialFolder</span> <span class="o">=</span> <span class="nv">SpecialFolder</span><span class="p">.</span><span class="nv">Documents</span>
+
+<span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span>
+<span class="nv">f</span> <span class="o">=</span> <span class="nv">dlg</span><span class="p">.</span><span class="nv">ShowModal</span>
+
+<span class="kr">If</span> <span class="nv">f</span> <span class="o">&lt;&gt;</span> <span class="kc">Nil</span> <span class="kr">Then</span>
+  <span class="c">' Use the FolderItem here</span>
+<span class="kr">Else</span>
+  <span class="c">' User cancelled</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell24">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+</section>
+<section id="file-formats">
+<span id="topics-file-management-accessing-the-file-system-via-the-folderitem-class-file-formats"></span><h2>File formats</h2>
+<p>When saving your own files, you have to decide on the file format. You can use a text-based format such as JSON or XML or choose a binary format where you can include whatever types of data you want.</p>
+<p>If you need to save a combination of data such as both text and graphics, here are some other options:</p>
+<ul class="simple">
+<li><p>You could use a text file and include the path to the related graphics files. This doesn't work great for transferring files around, though.</p></li>
+<li><p>Although a text file cannot contain graphics you could still use a text format using JSON or XML and then use the <a class="reference internal" href="../../api/text/encoding_text/encodebase64.html"><span class="doc">EncodeBase64</span></a> and <a class="reference internal" href="../../api/text/encoding_text/decodebase64.html"><span class="doc">DecodeBase64</span></a> functions to convert binary information such as pictures to text, inserting them into JSON/XML as appropriate, but this will make the files pretty large.</p></li>
+<li><p>You could save the file as a binary file and embed everything in the file at specific locations, but this is less common these days.</p></li>
+<li><p>You could use a SQLite database as the file format and create one or more tables to contain what you want to save. This is pretty useful and fully cross platform.</p></li>
+<li><p>On MacOS there is a concept called a “package” that is essentially a folder that is treated as a file. This is not cross platform but is a way to combine different types of data. More information from Apple: <a class="reference external" href="https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFBundles/DocumentPackages/DocumentPackages.html#//apple_ref/doc/uid/10000123i-CH106-SW1">Document Packages</a></p></li>
+</ul>
+<div class="admonition seealso" id="topics-file-management-accessing-the-file-system-via-the-folderitem-class-see-also">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="../../api/files/folderitem.html"><span class="doc">FolderItem</span></a> class; <a class="reference internal" href="../../api/files/specialfolder.html"><span class="doc">SpecialFolder</span></a> module; <a class="reference internal" href="../../api/files/folderitem.html"><span class="doc">FolderItem</span></a>, <a class="reference internal" href="../../api/files/folderitem.html#folderitem-showopenfiledialog"><span class="std std-ref">FolderItem.ShowOpenFileDialog</span></a>, <a class="reference internal" href="../../api/files/folderitem.html#folderitem-showsavefiledialog"><span class="std std-ref">FolderItem.ShowSaveFileDialog</span></a>, <a class="reference internal" href="../../api/files/folderitem.html#folderitem-showselectfolderdialog"><span class="std std-ref">FolderItem.ShowSelectFolderDialog</span></a>, <a class="reference internal" href="../../api/files/folderitem.html#folderitem-driveat"><span class="std std-ref">FolderItem.DriveAt</span></a>, <a class="reference internal" href="../../api/files/folderitem.html#folderitem-drivecount"><span class="std std-ref">FolderItem.DriveCount</span></a> functions</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="accessing_files_in_a_web_application.html" class="btn btn-neutral float-left" title="Accessing files in a web application" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="accessing_text_files.html" class="btn btn-neutral float-right" title="Accessing text files" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p>© Copyright 2025, Xojo, Inc.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   <p>Have a suggestion about the docs? <a href="https://www.xojo.com/newissue">Let us know.</a></p><p>Docs for the Xojo programming language and IDE</p>
+<button onclick="topFunction()" class="btn btn-neutral" id="topbutton" title="Top" accesskey="t" rel="top" style="display: none;">Top <span class="fa fa-arrow-circle-up"></span></button>
+
+
+</footer>
+        
+      
+    
+  
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+
+</body></html>

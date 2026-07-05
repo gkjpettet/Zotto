@@ -1,0 +1,727 @@
+Class
+
+========
+JSONItem
+========
+
+.. rst-class:: forsearch
+
+JSONItem
+
+.. rst-class:: forsearch
+
+JSON
+
+.. rst-class:: forsearch
+
+JSO
+
+----
+
+
+
+Description
+-----------
+Used for parsing and creating Javascript Object Notation (JSON) strings. A `JSONItem` can use either named keys or indexed values (like an array), but not both. See the Notes section for more information. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Compact<jsonitem.compact>`, :doc:`Boolean</api/data_types/boolean>`
+   :ref:`IndentSpacing<jsonitem.indentspacing>`, :doc:`Integer</api/data_types/integer>`
+   :ref:`ToString<jsonitem.tostring>`, :doc:`String</api/data_types/string>`
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Add<jsonitem.add>`, "value As :doc:`Variant</api/data_types/variant>`", "",
+   :ref:`AddAt<jsonitem.addat>`, "index As :doc:`Integer</api/data_types/integer>`, value As :doc:`Variant</api/data_types/variant>`", "",
+   :ref:`Child<jsonitem.child>`, "key As :doc:`String</api/data_types/string>`", "JSONItem"
+   "", "key As :doc:`String</api/data_types/string>`, :doc:`Assigns</api/language/assigns>` value As JSONItem"
+   :ref:`ChildAt<jsonitem.childat>`, "index As :doc:`Integer</api/data_types/integer>`", "JSONItem"
+   "", "index As :doc:`Integer</api/data_types/integer>`, :doc:`Assigns</api/language/assigns>` value As JSONItem"
+   :ref:`Constructor<jsonitem.constructor0>`, "", "",
+   :ref:`Constructor<jsonitem.constructor1>`, "JSONString As :doc:`String</api/data_types/string>`", "",
+   :ref:`Constructor<jsonitem.constructor2>`, "d As :doc:`Dictionary</api/language/dictionary>`", "",
+   :ref:`Count<jsonitem.count>`, "", ":doc:`Integer</api/data_types/integer>`",
+   :ref:`HasKey<jsonitem.haskey>`, "key As :doc:`String</api/data_types/string>`", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`IsArray<jsonitem.isarray>`, "", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`KeyAt<jsonitem.keyat>`, "Index As :doc:`Integer</api/data_types/integer>`", ":doc:`String</api/data_types/string>`",
+   :ref:`Keys<jsonitem.keys>`, "", ":doc:`String()</api/data_types/string>`",
+   :ref:`LastRowIndex<jsonitem.lastrowindex>`, "", ":doc:`Integer</api/data_types/integer>`",
+   :ref:`Load<jsonitem.load>`, "JSONString As :doc:`String</api/data_types/string>`", "",
+   :ref:`Lookup<jsonitem.lookup>`, "key As :doc:`String</api/data_types/string>`, DefaultValue As :doc:`Variant</api/data_types/variant>`", ":doc:`Variant</api/data_types/variant>`",
+   :ref:`Remove<jsonitem.remove>`, "key As :doc:`String</api/data_types/string>`", "",
+   :ref:`RemoveAll<jsonitem.removeall>`, "", "",
+   :ref:`RemoveAt<jsonitem.removeat>`, "Index As :doc:`Integer</api/data_types/integer>`", "",
+   :ref:`ToString<jsonitem.tostring2>`, "options As :doc:`JSONOptions</api/text/json/jsonoptions>`", ":doc:`String</api/data_types/string>`",
+   :ref:`Value<jsonitem.value>`, "key As :doc:`String</api/data_types/string>`", :doc:`Variant</api/data_types/variant>`
+   "", "key As :doc:`String</api/data_types/string>`, :doc:`Assigns</api/language/assigns>` value As :doc:`Variant</api/data_types/variant>`"
+   :ref:`ValueAt<jsonitem.valueat>`, "index As :doc:`Integer</api/data_types/integer>`", :doc:`Variant</api/data_types/variant>`
+   "", "index As :doc:`Integer</api/data_types/integer>`, :doc:`Assigns</api/language/assigns>` value As :doc:`Variant</api/data_types/variant>`"
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _jsonitem.compact:
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.Compact
+
+**Compact** As :doc:`Boolean</api/data_types/boolean>`
+
+    When getting the :doc:`String</api/data_types/string>` representation of a `JSONItem` using the :ref:`ToString<jsonitem.tostring>` method, setting this property to :doc:`True</api/language/true>` (the default) will remove unnecessary whitespace from the resulting string. A value of :doc:`False</api/language/false>` will result in a string with SPACEs and EndOfLines embedded to make the string more readable. 
+
+    This example sets Compact to :doc:`True</api/language/true>` before calling  :ref:`ToString<jsonitem.tostring>`.
+
+    .. code:: xojo
+        
+        Var person As New JSONItem
+        ' This object is manipulated like a dictionary
+        person.Value("Name") = "John Doe"
+        person.Value("Age") = 32
+        person.Value("Married") = True
+        person.Value("Spouse") = "Jane Doe"
+        
+        Var kids As New JSONItem
+        ' This object is manipulated like an array
+        kids.Add("John Jr")
+        kids.Add("Jamie")
+        kids.Add("Jack")
+        kids.Add("Josie")
+        kids.AddAt(0,"Jonah")
+        kids.RemoveAt(2)
+        person.Value("Kids") = kids
+        
+        Person.Compact = True
+        Var s As String = person.ToString
+
+.. _jsonitem.indentspacing:
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.IndentSpacing
+
+**IndentSpacing** As :doc:`Integer</api/data_types/integer>`
+
+    Controls the amount of spaces used for intending when you call the :ref:`ToString<jsonitem.tostring>` function. The default is 3.
+
+    .. important:: The property is supported for Android only.
+
+.. _jsonitem.tostring:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.ToString
+
+**ToString** As :doc:`String</api/data_types/string>`
+
+    Returns a JSON String representing the current object. 
+
+
+
+Method descriptions
+-------------------
+
+
+.. _jsonitem.add:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.Add
+
+**Add**\(value As :doc:`Variant</api/data_types/variant>`)
+
+    Adds the passed *value* to the end of a `JSONItem` array. 
+
+.. _jsonitem.addat:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.AddAt
+
+**AddAt**\(index As :doc:`Integer</api/data_types/integer>`, value As :doc:`Variant</api/data_types/variant>`)
+
+    Adds the passed *value* into a `JSONItem` array at the position specified by *index*. 
+
+.. _jsonitem.child:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.Child
+
+**Child**\(key As :doc:`String</api/data_types/string>`) As JSONItem
+
+    Returns the `JSONItem` matching the *key* passed.
+
+    .. important:: Keys in JSON are case-sensitive.
+
+----
+
+**Child**\(key As :doc:`String</api/data_types/string>`, :doc:`Assigns</api/language/assigns>` value As `JSONItem`)
+
+    Sets the `JSONItem` matching the *key* passed to the *value* passed.
+
+    .. important:: Keys in JSON are case-sensitive.
+
+.. _jsonitem.childat:
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.ChildAt
+
+**ChildAt**\(index As :doc:`Integer</api/data_types/integer>`) As `JSONItem`
+
+    Returns the `JSONItem` at the *index* passed.
+
+----
+
+**ChildAt**\(index As :doc:`Integer</api/data_types/integer>`, :doc:`Assigns</api/language/assigns>` value As `JSONItem`)
+
+    Assigns `JSONItem` *value* to the `JSONItem` at the *index* passed.
+
+    .. code:: xojo
+        
+        Var myChild As New JSONItem
+        myChildren.ChildAt(2) = myChild
+
+
+.. _jsonitem.constructor0:
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.Constructor
+
+**Constructor**
+
+    .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+    Creates an empty JSON object. 
+
+.. _jsonitem.constructor1:
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.Constructor
+
+**Constructor**\(JSONString As :doc:`String</api/data_types/string>`)
+
+    Parses the passed JSON string into the document. If any parsing errors occur, a :doc:`JSONException</api/exceptions/jsonexception>` will be thrown.
+
+    .. code:: xojo
+
+        Var js As String = "{""Name"":""John Doe"",""Age"":32,""Kids"":[""Jonah"",""John Jr""],""Married"":true,""Spouse"":""Jane Doe""}"
+        Var j As New JSONItem(js)
+
+.. _jsonitem.constructor2:
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.Constructor
+
+**Constructor**\(d As :doc:`Dictionary</api/language/dictionary>`)
+
+    Parses the passed Dictionary string into the document. If any parsing errors occur, a :doc:`JSONException</api/exceptions/jsonexception>` will be thrown. 
+
+.. _jsonitem.count:
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.Count
+
+**Count** As :doc:`Integer</api/data_types/integer>`
+
+    Returns the number of children. 
+
+    .. code:: xojo
+        
+        Var person As New JSONItem
+        Var i As Integer
+        
+        //This object is manipulated like a dictionary
+        person.Value("Name") = "John Doe"
+        person.Value("Age") = 32
+        person.Value("Married") = True
+        person.Value("Spouse") = "Jane Doe"
+        
+        i = person.Count
+
+
+.. _jsonitem.haskey:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.HasKey
+
+**HasKey**\(key As :doc:`String</api/data_types/string>`) As :doc:`Boolean</api/data_types/boolean>`
+
+    Returns :doc:`True</api/language/true>` if the child *key* exists. 
+
+    .. important:: Keys in JSON are case-sensitive.
+
+    The following example calls HasKey to check if the passed key exists.
+
+    .. code:: xojo
+        
+        If myUncle.HasKey("Name") Then
+        MessageBox("myUncle.Name has a name.")
+        End If
+
+
+.. _jsonitem.isarray:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.IsArray
+
+**IsArray** As :doc:`Boolean</api/data_types/boolean>`
+
+    Returns :doc:`True</api/language/true>` if the `JSONItem` is being treated as an array and :doc:`False</api/language/false>` if it acts as a :doc:`Dictionary</api/language/dictionary>`. 
+
+.. _jsonitem.keyat:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.KeyAt
+
+**KeyAt**\(Index As :doc:`Integer</api/data_types/integer>`) As :doc:`String</api/data_types/string>`
+
+    Returns the name of a child key by *Index*. Array items will return an empty string.
+
+    .. code:: xojo
+        
+        Var person As New JSONItem
+        
+        ' This object is manipulated like a dictionary
+        person.Value("Name") = "John Doe"
+        person.Value("Age") = 32
+        person.Value("Married") = True
+        person.Value("Spouse") = "Jane Doe"
+        
+        Var s2 As String
+        s2 = person.KeyAt(1) ' returns "Age"
+
+
+.. _jsonitem.keys:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.Keys
+
+**Keys** As :doc:`String()</api/data_types/string>`
+
+    Returns the keys of the children. Array items will not be included. 
+
+    This example populates a :doc:`String</api/data_types/string>` array with the keys of the person `JSONItem`.
+
+    .. code:: xojo
+        
+        Var person As New JSONItem
+        
+        //This object is manipulated like a dictionary
+        person.Value("Name") = "John Doe"
+        person.Value("Age") = 32
+        person.Value("Married") = True
+        person.Value("Spouse") = "Jane Doe"
+        
+        Var people() As String
+        people() = person.Keys ' the array will now contain the keys as used above
+
+
+.. _jsonitem.lastrowindex:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.LastRowIndex
+
+**LastRowIndex** As :doc:`Integer</api/data_types/integer>`
+
+    The number of the last row of the `JSONItem`.
+
+.. _jsonitem.load:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.Load
+
+**Load**\(JSONString As :doc:`String</api/data_types/string>`)
+
+    Loads and parses a JSON :doc:`String</api/data_types/string>`. If any parsing errors occur, a :doc:`JSONException</api/exceptions/jsonexception>` will be thrown. 
+
+    This example loads a JSON string, s, into a `JSONItem`.
+
+    .. code:: xojo
+        
+        Var r As New JSONItem
+        r.Load(s)
+
+
+.. _jsonitem.lookup:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.Lookup
+
+**Lookup**\(key As :doc:`String</api/data_types/string>`, defaultValue As :doc:`Variant</api/data_types/variant>`) As :doc:`Variant</api/data_types/variant>`
+
+    Looks up the passed value of *key*. Returns a :doc:`Variant</api/data_types/variant>`. 
+
+    If *key* is found, it returns the corresponding value. If *key* is not found, it returns the passed *defaultValue*.
+
+    .. important:: Keys in JSON are case-sensitive.
+
+    .. code:: xojo
+        
+        Var myChild As New JSONItem
+        
+        myChild.Value("Name") = "Fred"
+        myChild.value("Age") = 12
+        myChild.value("Married") = False
+        
+        Var v As Variant
+        v = myChild.Lookup("Age", "Data not found")
+        MessageBox(v) ' displays the value for Age
+
+
+.. _jsonitem.remove:
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.Remove
+
+**Remove**\(key As :doc:`String</api/data_types/string>`)
+
+    Removes the child with the passed *key*. 
+
+    .. important:: Keys in JSON are case-sensitive.
+
+    This example removes a value using its key:
+
+    .. code:: xojo
+        
+        Var person As New JSONItem
+        ' This object is manipulated like a dictionary
+        person.Value("Name") = "John Doe"
+        person.Value("Age") = 32
+        person.Value("Married") = True
+        person.Value("Spouse") = "Jane Doe"
+        person.Remove("Age")
+
+
+.. _jsonitem.removeall:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.RemoveAll
+
+**RemoveAll**
+
+    Removes all children and resets the `JSONItem` type (object or array). 
+
+    .. code:: xojo
+        
+        Var person As New JSONItem
+        .
+        .
+        person.RemoveAll
+
+
+.. _jsonitem.removeat:
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.RemoveAt
+
+**RemoveAt**\(Index As :doc:`Integer</api/data_types/integer>`)
+
+    Removes the child with the passed *Index*. 
+
+    This example removes a value using its index:
+
+    .. code:: xojo
+        
+        Var kids As New JSONItem
+        ' This object is manipulated like an array
+        kids.Add("John Jr")
+        kids.Add("Jamie")
+        kids.Add("Jack")
+        kids.Add("Josie")
+        kids.AddAt(0, "Jonah")
+        kids.RemoveAt(2)
+        
+        person.Value("Kids") = kids
+
+.. _jsonitem.tostring2:
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.ToString
+
+**ToString**\(options As :doc:`JSONOptions</api/text/json/jsonoptions>`) As :doc:`String</api/data_types/string>`
+
+    Returns a JSON String representing the current object which the *options* passed.
+
+    In this example, a :doc:`JSONItem</api/text/json/jsonitem>` with the name “product” is created and displayed in a MessageBox. The JSON string is formatted according to the set options:
+
+    .. code:: xojo
+            
+        Var product As New JSONItem
+        product.Value("Name") = "Chewing gum"
+        product.Value("Price") = 1.50
+        product.Value("Weight") = 0.5725
+            
+        Var options As New JSONOptions
+        options.Compact = True
+        options.DecimalPlaces = 2
+        options.IndentSpacing = 8
+
+        MessageBox(product.ToString(options))
+
+.. _jsonitem.value:
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.Value
+
+**Value**\(key As :doc:`String</api/data_types/string>`) As :doc:`Variant</api/data_types/variant>`
+
+    Returns the value associated with the *key* passed.
+
+    Values can be of any of the following types: :doc:`Boolean</api/data_types/boolean>`, Number, `JSONItem`, :doc:`String</api/data_types/string>`, Array (containing Strings, Numbers, Booleans, or JSONItems), or :doc:`Nil</api/language/nil>`.
+
+
+----
+
+**Value**\(key As :doc:`String</api/data_types/string>`, :doc:`Assigns</api/language/assigns>` value As :doc:`Variant</api/data_types/variant>`)
+
+    Sets the *value* passed to the *key* passed.
+
+    Values can be of any of the following types: :doc:`Boolean</api/data_types/boolean>`, Number, `JSONItem`, :doc:`String</api/data_types/string>`, Array (containing Strings, Numbers, Booleans, or JSONItems), or :doc:`Nil</api/language/nil>`.
+
+    .. important:: Keys in JSON are case-sensitive.
+    
+.. _jsonitem.valueat:
+
+----
+
+.. rst-class:: forsearch
+
+JSONItem.ValueAt
+
+**ValueAt**\(index As :doc:`Integer</api/data_types/integer>`) As :doc:`Variant</api/data_types/variant>`
+
+    Returns a named child's value by *index*.
+
+**ValueAt**\(index As :doc:`Integer</api/data_types/integer>`, :doc:`Assigns</api/language/assigns>` value As :doc:`Variant</api/data_types/variant>`)
+
+    Sets a named child's *value* by *index*.
+
+
+
+Notes
+-----
+JSON is a lightweight data exchange format. It is described at `here <http://json.org>`_. It is based on the Javascript language and uses two structures.
+
+JSON Objects can contain named data a collection of *name-value* pairs (like a :doc:`Dictionary</api/language/dictionary>`) as well as indexed data (like an array). To facilitate this, JSONItems can manipulate data in either way with the following restrictions:
+
+
+* The first element that you add to a `JSONItem` determines its type.
+* Array objects can be accessed only by index.
+* A `JSONItem`'s type cannot be changed without resetting the object with the Clear method.
+
+Names must be :doc:`Strings</api/data_types/string>`, must be unique within an object and are case-sensitive.
+
+Values can be any of the following types: :doc:`Strings</api/data_types/string>`, numbers, JSONItems, arrays (string, number or boolean), :doc:`Booleans</api/data_types/boolean>`, or :doc:`Nil</api/language/nil>`.
+
+Per the JSON spec, strings must be UTF8-encoded. Unless you are specifically encoding them differently, they will be UTF8 by default.
+
+
+
+Sample code
+-----------
+This code populates a `JSONItem` with data and then displays it in its raw form in a TextArea:
+
+.. code:: xojo
+    
+    Var person As New JSONItem
+    ' This object is manipulated like a dictionary
+    person.Value("Name") = "John Doe"
+    person.Value("Age") = 32
+    person.Value("Married") = True
+    person.Value("Spouse") = "Jane Doe"
+      
+    Var kids As New JSONItem
+    ' This object is manipulated like an array
+    kids.Add("John Jr")
+    kids.Add("Jamie")
+    kids.Add("Jack")
+    kids.Add("Josie")
+    kids.AddAt(0,"Jonah")
+    kids.RemoveAt(2)
+    person.Value("Kids") = kids
+      
+    Person.Compact = True
+    Var s As String = person.ToString
+      
+    TextArea1.Text = s 
+
+
+----
+
+Create a JSONItem from a JSON String:
+
+.. code:: xojo
+    
+    Var js As String = "{""Name"":""John Doe"",""Age"":32,""Kids"":[""Jonah"",""John Jr""],""Married"":true,""Spouse"":""Jane Doe""}"
+    Var j As New JSONItem(js)
+
+----
+
+Convert a Dictionary into a JSONItem:
+
+.. code:: xojo
+    
+    Var d As New Dictionary
+    d.Value("Name") = "John Doe"
+    d.Value("Age") = 32
+    d.Value("Married") = True
+    d.Value("Spouse") = "Jane Doe"
+    
+    Var j As JSONItem
+    j = d
+
+
+----
+
+Create a JSONItem with code and convert to a JSON String:
+
+.. code:: xojo
+    
+    Var person As New JSONItem
+    ' This object is manipulated like a dictionary
+    person.Value("Name") = "John Doe"
+    person.Value("Age") = 32
+    person.Value("Married") = True
+    person.Value("Spouse") = "Jane Doe"
+      
+    Var kids As New JSONItem
+    ' This object is manipulated like an array
+    kids.Add("John Jr")
+    kids.Add("Jamie")
+    kids.AddAt(0, "Jonah")
+    kids.RemoveAt(2)
+    
+    ' Add the Kids object to the Person object
+    person.Value("Kids") = kids
+    
+    ' Convert to a JSON String
+    Var s As String = person.ToString
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+     
+     Object parent class; :doc:`JSONOptions</api/text/json/jsonoptions>`, :doc:`Dictionary</api/language/dictionary>` class; :doc:`GenerateJSON</api/text/json/generatejson>`, :doc:`ParseJSON</api/text/json/parsejson>` methods; :doc:`JSONException</api/exceptions/jsonexception>`.

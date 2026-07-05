@@ -1,0 +1,195 @@
+Interface
+
+====================
+PreparedSQLStatement
+====================
+
+.. rst-class:: forsearch
+
+Database
+
+----
+
+
+
+Description
+-----------
+Provides the API for working with prepared statements. Use :ref:`Database.Prepare<database.prepare>` to create a `PreparedSQLStatement`.
+
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Bind<preparedsqlstatement.bind>`, "index As :doc:`Integer</api/data_types/integer>`, value As :doc:`Variant</api/data_types/variant>`"
+   "", "index As :doc:`Integer</api/data_types/integer>`, value As :doc:`Variant</api/data_types/variant>`, type As :doc:`Integer</api/data_types/integer>`"
+   "", "values() As :doc:`Variant</api/data_types/variant>`"
+   :ref:`BindType<preparedsqlstatement.bindtype>`, "index As :doc:`Integer</api/data_types/integer>`, type As :doc:`Integer</api/data_types/integer>`"
+   "", "types() As :doc:`Integer</api/data_types/integer>`"
+   :ref:`ExecuteSQL<preparedsqlstatement.executesql>`, ":doc:`ParamArray</api/language/paramarray>` bindItems As :doc:`Variant</api/data_types/variant>`", "",
+   :ref:`SelectSQL<preparedsqlstatement.selectsql>`, ":doc:`ParamArray</api/language/paramarray>` bindItems As :doc:`Variant</api/data_types/variant>`", ":doc:`RowSet</api/databases/rowset>`",
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _preparedsqlstatement.bind:
+
+----
+
+.. rst-class:: forsearch
+
+PreparedSQLStatement.Bind
+
+**Bind**\(index As :doc:`Integer</api/data_types/integer>`, value As :doc:`Variant</api/data_types/variant>`)
+
+  Binds a *value* at the parameter *index* for the prepared statement. 
+
+  Use :ref:`Database.Prepare<database.prepare>` to set up the bind.
+
+  This example creates a SQLite prepared statement to retrieve data from a *Customers* table. It then displays the data in a Listbox:
+
+  .. code:: xojo
+      
+        Var stmt As SQLitePreparedStatement
+        
+        ' note in a prepared statement you DO NOT put in the quotes
+        stmt = SQLitePreparedStatement(db.Prepare("SELECT * FROM Customers WHERE FirstName like ? "))
+        
+        ' have to tell sqlite what types the items being bound are so it does the right thing
+        stmt.BindType(0, SQLitePreparedStatement.SQLITE_TEXT)
+        stmt.Bind(0, TextField1.Text)
+        
+        ' perform the search
+        Var rs As RowSet = stmt.SelectSQL
+        
+        ListBox1.RemoveAllRows
+        ListBox1.ColumnCount = rs.ColumnCount
+        ListBox1.HasHeader = True
+        
+        Var hasHeadings As Boolean
+        
+        While Not rs.AfterLastRow
+          ListBox1.AddRow("")
+          
+          For i As Integer = 0 To rs.ColumnCount-1
+            If Not hasHeadings Then ListBox1.HeaderAt(i) = rs.ColumnAt(i+1).Name
+            ListBox1.CellTextAt(ListBox1.LastAddedRowIndex, i) = rs.ColumnAt(i+1).StringValue
+          Next
+          
+          rs.MoveToNextRow
+          hasHeadings = True
+        Wend
+
+----
+
+**Bind**\(index As :doc:`Integer</api/data_types/integer>`, value As :doc:`Variant</api/data_types/variant>`, type As :doc:`Integer</api/data_types/integer>`)
+
+  Binds a *value* and its *type* at the parameter *index* for the prepared statement. 
+
+----
+
+**Bind**\(values() As :doc:`Variant</api/data_types/variant>`)
+
+  Binds multiple *values* for the prepared statement. 
+
+.. _preparedsqlstatement.bindtype:
+
+----
+
+.. rst-class:: forsearch
+
+PreparedSQLStatement.BindType
+
+**BindType**\(index As :doc:`Integer</api/data_types/integer>`, type As :doc:`Integer</api/data_types/integer>`)
+
+  Use this to specify an exact *type* for the parameter *index*. Each Database plug-in will have its own values.
+
+----
+
+.. rst-class:: forsearch
+
+PreparedSQLStatement.BindType
+
+**BindType**\(types() As :doc:`Integer</api/data_types/integer>`)
+
+  Specify *types* for multiple bind values. Each Database plug-in will have its own values.
+
+.. _preparedsqlstatement.executesql:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PreparedSQLStatement.ExecuteSQL
+
+**ExecuteSQL**\(:doc:`ParamArray</api/language/paramarray>` bindItems As :doc:`Variant</api/data_types/variant>`)
+
+  Same as SelectSQL but does not return a result set. Executes and returns the result set of the prepared statement. 
+
+  BindItems is optional and is intended for convenience only. If bindItems is not empty, ExecuteSQL will use the passed in values instead of the ones specified by calling Bind.
+
+.. _preparedsqlstatement.selectsql:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PreparedSQLStatement.SelectSQL
+
+**SelectSQL**\(:doc:`ParamArray</api/language/paramarray>` bindItems As :doc:`Variant</api/data_types/variant>`) As :doc:`RowSet</api/databases/rowset>`
+
+  Executes and returns the result set of the prepared statement. 
+
+  The bindItems parameter is optional and is intended for convenience only. If bindItems is not empty SelectSQL will use the passed in values instead of the ones specified by calling Bind.
+
+
+
+Notes
+-----
+:ref:`Database.SelectSQL<database.selectsql>` and :ref:`Database.ExecuteSQL<database.executesql>` both support prepared statements without the need to use any of the prepared statement classes. These cover most cases.
+
+The reasons for using the prepared statement classes are:
+
+* When using an uncommon column type that is likely unique to a particular database server. In that case, :ref:`Database.SelectSQL<database.selectsql>` and :ref:`Database.ExecuteSQL<database.executesql>` may not function properly and your only choice would be to use the appropriate prepared statement class.
+
+* When repeatedly calling the same SQL statement in a loop. Using prepared statements in this case will increase performance as the prepared statement won't need to be recreated each time as is the case with :ref:`Database.SelectSQL<database.selectsql>` and :ref:`Database.ExecuteSQL<database.executesql>`.
+
+You do not typically need to work directly with this interface. Instead use the appropriate PreparedStatement class for the database you are using:
+
+* :doc:`MySQLPreparedStatement</api/databases/mysqlpreparedstatement>`
+* :doc:`ODBCPreparedStatement</api/databases/odbcpreparedstatement>`
+* :doc:`PostgreSQLPreparedStatement</api/databases/postgresqlpreparedstatement>`
+* :doc:`SQLitePreparedStatement</api/databases/sqlitepreparedstatement>`
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Mobile, Web"
+  "**Operating Systems**", "iOS, Linux, macOS, Windows"
+
+
+
+.. seealso::
+
+    :doc:`MySQLPreparedStatement</api/databases/mysqlpreparedstatement>`, :doc:`ODBCPreparedStatement</api/databases/odbcpreparedstatement>`, :doc:`PostgreSQLPreparedStatement</api/databases/postgresqlpreparedstatement>`, :doc:`SQLitePreparedStatement</api/databases/sqlitepreparedstatement>`

@@ -1,0 +1,250 @@
+DataType
+
+========
+Delegate
+========
+
+.. rst-class:: forsearch
+
+DataType
+
+----
+
+
+
+Description
+-----------
+A `Delegate` data type is an object representing a specific method. 
+
+.. _/api/language/delegate/usage:
+
+Usage
+-----
+For use in :doc:`XojoScript</api/language/xojo_script/xojoscript>` code:
+
+.. code:: xojo
+   
+   Delegate Sub name (parameterList)
+
+
+or
+
+.. code:: xojo
+   
+   Delegate Function name (parameterList) As DataType
+
+
+.. csv-table::
+   :header: "Part", "Description"
+   :widths: auto
+
+   "name", "Required. The name of the `delegate`."
+   "parameterList", "Optional: List of values representing parameters that are passed to the method when it is called. Multiple parameters are separated by commas."
+   "DataType", "Optional. The data type of the value returned by the function."
+
+
+
+.. Important:: Only Global `delegates` defined in a Module are currently supported with Android.
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Constructor<delegate.constructor0>`, "p As :doc:`Ptr</api/data_types/additional_types/ptr>`", "",
+   :ref:`Invoke<delegate.invoke>`, "[parameter1 As Type, parameterN As Type]", "Type",
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _delegate.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Delegate.Constructor
+
+**Constructor**\(p As :doc:`Ptr</api/data_types/additional_types/ptr>`)
+
+  .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+  The `Delegate` type's constructor takes a single Ptr, which is assumed to be correct for the `Delegate` type. 
+
+  .. Important:: This Constructor is not supported for Android.
+
+  Assume there is a `Delegate` declared as SimpleProc:
+
+  .. code:: xojo
+      
+      Var pp As Ptr = AnOSFunctionThatReturnsAFunctionPointer()
+      Var sp As New SimpleProc(pp)
+      sp.Invoke()
+
+
+.. _delegate.invoke:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Delegate.Invoke
+
+**Invoke**\([parameter1 As Type, parameterN As Type]) As Type
+
+  Call the method pointed by the `Delegate`. You must pass the same parameters as the method's ones and, if the method returns a value, you must use the return value as well. 
+
+  If you defined a `Delegate` as:
+
+  .. code:: xojo
+      
+      Delegate Sub myDelegateMethod(x As Integer, y As Integer, s As String)
+
+
+  then you must use Invoke with the same parameters' type, as in:
+
+  .. code:: xojo
+      
+      Var d As myDelegateMethod
+      ' <— Set d as your code requires
+      d.Invoke(1, 10, "An example string") ' Values are indicative
+
+
+  By contrast, if the `Delegate` is set to return a value as in:
+
+  .. code:: xojo
+      
+      Delegate Function myDelegateMethod(x As Integer, y As Integer, s As String ) As Boolean
+
+
+  then you must use the value returned by Invoke, as in:
+
+  .. code:: xojo
+      
+      Var d As myDelegateMethod
+      Var b As Boolean
+      ' <— Set d as your code requires
+      b = d.Invoke(1, 10, "An example string") ' Values are indicative
+
+
+  .. important:: This method does not support optional parameters.
+
+Notes
+-----
+A `Delegate` is a function pointer with a method signature. It has a single method, “Invoke” whose parameters and return value match the `Delegate`'s parameters and return type. The Invoke method calls the method the `Delegate` instance represents.
+
+.. note:: While `delegates` are objects, you cannot create a subclass of a `Delegate` type.
+
+Delegates decouple interface from implementation in a similar way to events or interfaces. This decoupling allows you to treat a method implementation as a variable that is changeable based on runtime conditions. They represent methods that are callable without knowledge of the target object. You can change the function the `Delegate` points to on the fly.
+
+A `Delegate` can be declared in either a module or a class. You use the Project > Add > `Delegate` menu command or the (optional) Add `Delegate` button in the Code Editor to create a `Delegate` entry.
+
+A `Delegate` must have a name and can have optional parameters and a return type.
+
+----
+
+.. _/api/language/delegate/creating_a_delegate_value:
+
+Creating a `delegate` value
+***************************
+
+Once you have added the `Delegate` as described above, create a variable or property of your `Delegate` type. For example, if you named your `Delegate` *MyDelegate*, you would declare a variable or property with *myProp As MyDelegate*.
+
+There are two ways to create values that can be stored in `delegates`:
+
+Usually, :doc:`AddressOf</api/language/addressof>` (and :doc:`WeakAddressOf</api/language/weakaddressof>`) are used, taking an existing method and returning a function pointer in form of a `Delegate`.
+
+The other way is to specify a function pointer address of type Ptr, passing it to a `Delegate` constructor. Assuming that there's a `Delegate` declared as *Sub SimpleProc()*, this could work as follows:
+
+.. code:: xojo
+    
+    Var pp As Ptr = AnOSFunctionThatReturnsAFunctionPointer()
+    Var sp As New SimpleProc(pp)
+    sp.Invoke()
+
+
+
+
+Sample code
+-----------
+Suppose you've added a `Delegate` named *MethodCaller* with no parameters or return type, and there is a checkbox *MethodCheck* that will determine which method to use.
+
+.. code:: xojo
+    
+    Var callMethod As MethodCaller
+    If MethodCheck.Value Then
+      callMethod = AddressOf TestMethod
+    Else
+      callMethod = AddressOf AnotherMethod
+    End If
+    callMethod.Invoke
+
+
+----
+
+If you've defined your `Delegate` with parameters and a return type, the code might look like this instead:
+
+.. code:: xojo
+    
+    someValue = callMethod.Invoke(param1, param2)
+
+
+----
+
+See the :ref:`Invoke<delegate.invoke>` method for more examples.
+
+A `Delegate` is a good way to allow one object to send the same message to various other objects. You can define a *Register* method that takes the `Delegate` as a parameter and adds it to an array of your `Delegate` type.
+
+.. code:: xojo
+    
+    Sub Register (d As MessageDelegate)
+      MessageDelegateArray.Add(d)
+    End Sub
+
+
+----
+
+When you need to send a message, you can call each `Delegate` in the array in a loop.
+
+.. code:: xojo
+    
+    Sub SendMessage (msg As String)
+      For Each d As MessageDelegate In MessageDelegateArray
+        If d <> Nil Then
+          d.Invoke(msg)
+        End If
+      Next d
+    End Sub
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+   :widths: auto
+   :header-rows: 0
+
+   "**Project Types**", "All"
+   "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Var</api/language/var>`, :doc:`Static</api/language/static>`, :doc:`Declare</api/language/declare>` statements; :doc:`-</api/language/operators/mathematical/->`, :doc:`+</api/language/operators/mathematical/+>`, :doc:`*</api/language/operators/mathematical/x>`, :doc:`/</api/language/operators/mathematical/division>`, :doc:`<</api/language/operators/comparison/less_than>`, :doc:`\<=</api/language/operators/comparison/less_than_or_equal>`, :doc:`=</api/language/operators/comparison/equals_operator>`, :doc:`\>=</api/language/operators/comparison/greater_than_or_equal>`, :doc:`\></api/language/operators/comparison/greater_than>`, :doc:`<></api/language/operators/comparison/not_equal>` :doc:`VarType</api/language/vartype>` functions; :doc:`AddHandler</api/language/addhandler>`, :doc:`Boolean</api/data_types/boolean>`, :doc:`Byte</api/data_types/additional_types/byte>`, :doc:`CFStringRef</api/data_types/additional_types/cfstringref>`, :doc:`Color</api/data_types/color>`, :doc:`CString</api/data_types/additional_types/cstring>`, :doc:`Currency</api/data_types/currency>`, :doc:`Double</api/data_types/double>`, :doc:`Int16</api/data_types/additional_types/int16>`, :doc:`Int32</api/data_types/additional_types/int32>`, :doc:`Int64</api/data_types/additional_types/int64>`, :doc:`Int8</api/data_types/additional_types/int8>`, :doc:`Integer</api/data_types/integer>`, :doc:`OSType</api/data_types/additional_types/ostype>`, :doc:`PString</api/data_types/additional_types/pstring>`, :doc:`Ptr</api/data_types/additional_types/ptr>`, :doc:`Int16</api/data_types/additional_types/int16>`, :doc:`Single</api/data_types/single>`, :doc:`String</api/data_types/string>`, :doc:`UInt16</api/data_types/additional_types/uint16>`, :doc:`UInt32</api/data_types/additional_types/uint32>`, :doc:`UInt64</api/data_types/additional_types/uint64>`, :doc:`UInt8</api/data_types/additional_types/uint8>`, :doc:`Variant</api/data_types/variant>`, :ref:`DesktopWindow.Handle<desktopwindow.handle>`, :doc:`WString</api/data_types/additional_types/wstring>` data types. :doc:`IsNumeric</api/language/isnumeric>`, :doc:`Mod</api/language/operators/mathematical/mod>`, :doc:`Str</api/text/str>`, :doc:`Val</api/text/val>`, :doc:`Vartype</api/language/vartype>`, functions.

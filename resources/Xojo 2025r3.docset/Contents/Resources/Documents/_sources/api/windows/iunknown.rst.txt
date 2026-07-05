@@ -1,0 +1,171 @@
+Class
+
+========
+IUnknown
+========
+
+
+----
+
+
+
+Description
+-----------
+`IUnknown` is the common interface supported by all COM objects. 
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`AddRef<iunknown.addref>`, "", ":doc:`UInt32</api/data_types/additional_types/uint32>`",
+   :ref:`Constructor<iunknown.constructor0>`, "p As :doc:`Ptr</api/data_types/additional_types/ptr>`", "",
+   :ref:`Handle<iunknown.handle>`, "", ":doc:`Ptr</api/data_types/additional_types/ptr>`",
+   :ref:`QueryInterface<iunknown.queryinterface>`, "riid As :doc:`Ptr</api/data_types/additional_types/ptr>`, :doc:`ByRef</api/language/byref>` out As :doc:`Ptr</api/data_types/additional_types/ptr>`", ":doc:`Integer</api/data_types/integer>`",
+   :ref:`Release<iunknown.release>`, "", ":doc:`UInt32</api/data_types/additional_types/uint32>`",
+
+
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _iunknown.addref:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IUnknown.AddRef
+
+**AddRef** As :doc:`UInt32</api/data_types/additional_types/uint32>`
+
+  Increments a reference count and returns the value of the reference count. 
+
+.. _iunknown.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IUnknown.Constructor
+
+**Constructor**\(p As :doc:`Ptr</api/data_types/additional_types/ptr>`)
+
+  .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+  Creates a new `IUnknown` class from the supplied pointer.  The constructor does not automatically add a reference count, but when the destructor is called a reference is released. 
+
+.. _iunknown.handle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IUnknown.Handle
+
+**Handle** As :doc:`Ptr</api/data_types/additional_types/ptr>`
+
+  Returns the raw `IUnknown` pointer.
+
+.. _iunknown.queryinterface:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IUnknown.QueryInterface
+
+**QueryInterface**\(riid As :doc:`Ptr</api/data_types/additional_types/ptr>`, :doc:`ByRef</api/language/byref>` out As :doc:`Ptr</api/data_types/additional_types/ptr>`) As :doc:`Integer</api/data_types/integer>`
+
+  Retrieves the address of a specified interface. 
+
+  The following automates Internet Explorer and queries for a specific interface (each interface is identified by a unique IID)
+
+  .. code:: xojo
+      
+      Var ie As New OLEObject("InternetExplorer.Application")
+      ie.Visible = True
+      ie.Navigate("google.com")
+      
+      Var unk As New COM.IUnknown(ie.Handle)
+      
+      ' Query for the IID_IWebBrowser2 interface
+      Var iid As MemoryBlock = COM.IIDFromString("{D30C1661-CDAF-11D0-8A3E-00C04FC9E26E}")
+      Var out As Ptr
+      If 0 = unk.QueryInterface(iid, out) Then
+        ' Yay this interface exists
+        Break
+      End If
+
+
+.. _iunknown.release:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IUnknown.Release
+
+**Release** As :doc:`UInt32</api/data_types/additional_types/uint32>`
+
+  Decrements a reference count and returns the value of the reference count. 
+
+
+
+Sample code
+-----------
+The following automates Internet Explorer and queries for a specific interface (each interface is identified by a unique IID)
+
+.. code:: xojo
+    
+    Var ie As New OLEObject("InternetExplorer.Application")
+    ie.Visible = True
+    ie.Navigate("google.com")
+    
+    Var unk As New COM.IUnknown(ie.Handle)
+    
+    ' Query for the IID_IWebBrowser2 interface
+    Var iid As MemoryBlock = COM.IIDFromString("{D30C1661-CDAF-11D0-8A3E-00C04FC9E26E}")
+    Var out As Ptr
+    If 0 = unk.QueryInterface(iid, out) Then
+      ' Yay this interface exists
+      Break
+    End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "Windows"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`COM</api/windows/com>` module; :doc:`IDispatch</api/windows/idispatch>`, :doc:`IEnumVARIANT</api/windows/ienumvariant>`, :doc:`IPicture</api/windows/ipicture>`.

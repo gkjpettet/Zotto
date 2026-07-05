@@ -1,0 +1,279 @@
+DataType
+
+======
+Double
+======
+
+.. rst-class:: forsearch
+
+DataType
+
+----
+
+
+
+Description
+-----------
+A `Double` is an intrinsic data type. A `Double` is a number that can contain a decimal value, i.e., a real number. In other languages, a `Double` may be referred to as a `Double` precision floating point number. Because **Doubles** are numbers, you can perform mathematical calculations on them. **Doubles** use 8 bytes of memory. The default value of a `Double` is 0.0. 
+
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Equals<double.equals>`, "numValue As Double, maxUIps As :doc:`Integer</api/data_types/integer>`", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`FromString<double.fromstring>`, "value As :doc:`String</api/data_types/string>`, locale As :doc:`Locale</api/os/locale>` = :doc:`Nil</api/language/nil>`", "Double", ✓
+   :ref:`IsInfinite<double.isinfinite>`, "", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`IsNotANumber<double.isnotanumber>`, "", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`Parse<double.parse>`, "value As :doc:`String</api/data_types/string>`, locale As :doc:`Locale</api/os/locale>` = :doc:`Nil</api/language/nil>`", "Double", ✓
+   :ref:`ToString<double.tostring>`, "locale As :doc:`Locale</api/os/locale>` = :doc:`Nil</api/language/nil>`, :doc:`Optional</api/language/optional>` format As :doc:`String</api/data_types/string>`", ":doc:`String</api/data_types/string>`",
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _double.equals:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Double.Equals
+
+**Equals**\(numValue As Double, maxUIps As :doc:`Integer</api/data_types/integer>`) As :doc:`Boolean</api/data_types/boolean>`
+
+    Tests whether two :doc:`Single</api/data_types/single>` or `Double` numbers are equal within a specified tolerance. 
+
+    Use Equals rather than :doc:`=</api/language/operators/comparison/equals_operator>` when you need to determine whether two floating point numbers are close enough in value to be considered “equal.” This can be used to account for the imprecision of floating point division on computers, for example. It allows for a user-specified rounding error. 
+
+    For maxUIps, the last position refers to the the last byte in the binary representation of the mantissa. maxUIps is the amount of difference between the last byte of the 2 numbers that is still acceptable. For example, consider these 2 numbers:
+
+    .. code:: xojo
+        
+        3.1415926535897932 ' last byte value is 0x18
+        3.141592653589795 ' last byte value is 0x1C
+
+    A maxUIps of 3 will result in "not equal", while a maxUIps of 4 will result in "equal".
+
+    More information: https://randomascii.wordpress.com/2012/02/25/comparing-floating-point-numbers-2012-edition/
+
+    Compare two values:
+
+    .. code:: xojo
+        
+        ' 2 double values that vary by a tiny bit
+        Var d1 As Double = 3.1415926535897935
+        Var d2 As Double = 3.1415926535897933
+        
+        If d1 = d2 Then
+        ' Will not get here because they are not an exact match
+        End If
+        
+        If d1.Equals(d2, 1) Then
+        ' Will get here because they are "close enough"
+        End If
+
+
+.. _double.fromstring:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Double.FromString
+
+**FromString**\(value As :doc:`String</api/data_types/string>`, locale As :doc:`Locale</api/os/locale>` = :doc:`Nil</api/language/nil>`) As Double
+
+    Converts a String value containing a number that can be represented as a `Double` to a `Double` value. 
+
+    This method is :doc:`shared</api/language/shared>`.
+
+    If no *locale* is specified, then :ref:`Locale.Raw<locale.raw>` is used.
+
+    .. important:: The *locale* parameter is not currently supported for Android.
+
+    Convert values to the `Double` type:
+
+    .. code:: xojo
+        
+        Var userValue As String
+        userValue = "123.45"
+        
+        Var d As Double
+        d = Double.FromString(userValue)
+        
+        Var locale As New Locale("en-US")
+        Var value As Double
+        
+        userValue = "123.45"
+        value = Double.FromString(userValue, locale) ' value = 123.45
+
+
+.. _double.isinfinite:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Double.IsInfinite
+
+**IsInfinite** As :doc:`Boolean</api/data_types/boolean>`
+
+    Returns :doc:`True</api/language/true>` if the value is infinite.
+
+.. _double.isnotanumber:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Double.IsNotANumber
+
+**IsNotANumber** As :doc:`Boolean</api/data_types/boolean>`
+
+    Returns :doc:`True</api/language/true>` if the value is Not-A-Number.
+
+.. _double.parse:
+
+----
+
+.. rst-class:: forsearch
+
+Double.Parse
+
+**Parse**\(value As :doc:`String</api/data_types/string>`, locale As :doc:`Locale</api/os/locale>` = :doc:`Nil</api/language/nil>`) As Double
+
+    Converts a String to a `Double` value.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+    If no *locale* is specified, then :ref:`Locale.Raw<locale.raw>` is used.
+
+    .. important:: The *locale* parameter is not currently supported for Android.
+
+    Numbers are converted only if they are found at the beginning of the text. Any numbers that follow a non-numeric value are ignored. Empty text returns 0.
+
+    .. code:: xojo
+        
+        Var d As Double
+        d = Double.Parse("123ABC")
+        ' d = 123
+
+.. _double.tostring:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Double.ToString
+
+**ToString**\(locale As :doc:`Locale</api/os/locale>` = :doc:`Nil</api/language/nil>`, :doc:`Optional</api/language/optional>` format As :doc:`String</api/data_types/string>`) As :doc:`String</api/data_types/string>`
+
+    Converts a `Double` value to a String value using the supplied locale and format.
+
+    If no locale is specified, then Locale.Raw is used.
+
+    Refer to `Unicode Number Format Patterns <http://unicode.org/reports/tr35/tr35-4.html#Number_Format_Patterns>`_ for a list of formats.
+
+    Convert `Double` values to String values:
+
+    .. code:: xojo
+        
+        Var d As Double = 123.45
+        
+        Var s As String
+        s = d.ToString ' s = "123.45"
+        
+        Var n As Double = 1239.4567
+        Var s1 As String = n.ToString(Locale.Current, "#,###.##") ' s1 = 1,239.46
+        
+        Var n2 As Double = 12
+        Var s2 As String = n.ToString(Locale.Current, "#.00") ' s2 = 12.00
+
+
+
+
+Notes
+-----
+
+`Double` is an IEEE `Double`-precision, floating-point value. This means it is speedy but has some limits for values it can contain. For more information, refer to the wikipedia page about floating point or the `Floating Point Primer blog post <https://blog.xojo.com/2015/12/10/but-its-not-precise-a-floating-point-values-primer/>`_.
+
+In most situations you should use :doc:`Currency</api/data_types/currency>` when dealing with monetary values.
+
+The :doc:`VarType</api/language/vartype>` function returns a value of 5 when passed a `Double`.
+
+----
+
+.. _/api/data_types/double/numerical_limits:
+
+Numerical limits
+****************
+
+
+* The maximum value of a `Double` is: ±1.79769313486231570814527423731704357e+308
+* The minimum value towards zero is: ±4.94065645841246544176568792868221372e-324
+
+----
+
+.. _/api/data_types/double/nan_and_infinity:
+
+Nan and infinity
+****************
+
+
+Doubles can hold some special values described below:
+* NaN (i.e. "Not a Number"): occurs if you attempted to perform an illegal mathematical operation, like getting the square root of a negative number. Any further calculation made with a NaN will lead to a NaN value. :doc:`Str</api/text/str>` or :doc:`Format</api/text/format>` methods return a string beginning with "NaN", e.g. "NaN(021)".
+* Infinity: some calculations lead to an infinite result (positive or negative), e.g. Log( 0 ), or you may exceed the maximum value which can be hold. In such a case, a `Double` will be set to a special value, whose :doc:`Str</api/text/str>` will return "INF" (for INFinity) or "-INF" (negative INFinity). Any further calculation will lead to a NaN or infinity value.
+
+You can test for these values using the :ref:`IsNotANumber<double.isnotanumber>` and :ref:`IsInfinite<double.isinfinite>` methods.
+
+
+
+Sample code
+-----------
+
+The `Double` data type allows you to store and manage floating point numbers.
+
+.. code:: xojo
+    
+    Var d As Double
+    d = 3.141592653
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+   :widths: auto
+   :header-rows: 0
+
+   "**Project Types**", "All"
+   "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Var</api/language/var>`, :doc:`Static</api/language/static>`, :doc:`Currency</api/data_types/currency>`, :doc:`Single</api/data_types/single>` data types; :doc:`Equals</api/language/equals>`, :doc:`IsNumeric</api/language/isnumeric>`, :doc:`Mod</api/language/operators/mathematical/mod>`, :doc:`Str</api/text/str>`, :doc:`Val</api/text/val>`, :doc:`VarType</api/language/vartype>` functions; `Double precision floating point format on Wikipedia <http://en.wikipedia.org/wiki/Double_precision_floating-point_format>`_, `Floating Point Primer <https://blog.xojo.com/2015/12/10/but-its-not-precise-a-floating-point-values-primer/>`_ topics.

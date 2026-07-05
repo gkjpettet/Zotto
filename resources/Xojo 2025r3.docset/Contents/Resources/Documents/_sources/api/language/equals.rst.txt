@@ -1,0 +1,93 @@
+Method
+
+======
+Equals
+======
+
+
+----
+
+
+
+Description
+-----------
+Tests whether two :doc:`Single</api/data_types/single>` or :doc:`Double</api/data_types/double>` numbers are equal within a specified tolerance. 
+
+.. _/api/language/equals/usage:
+
+Usage
+-----
+
+.. code:: xojo
+   
+   result = expression.Equals(numValue, maxUIps)
+
+
+.. csv-table::
+   :header: "Part", "Type", "Description"
+   :widths: auto
+
+   "expression", ":doc:`Single</api/data_types/single>` or :doc:`Double</api/data_types/double>`", "The numeric expression that your are testing against NumValue."
+   "maxUlps", ":doc:`Int32</api/data_types/additional_types/int32>`", "Maximum Units in the last place."
+   "numValue", ":doc:`Single</api/data_types/single>` or :doc:`Double</api/data_types/double>`", "The numeric expression that *Expression* is being compared to."
+   "Result", ":doc:`Boolean</api/data_types/boolean>`", ":doc:`True</api/language/true>` if *Expression* and *NumValue* are equal within the tolerance specified by *MaxUlps*."
+
+
+
+
+
+
+Notes
+-----
+Use `Equals` rather than :doc:`=</api/language/operators/comparison/equals_operator>` when you need to determine whether two floating point numbers are close enough in value to be considered “equal.” This can be used to account for the imprecision of floating point division on computers, for example. It allows for a user-specified rounding error. 
+
+For maxUIps, the last position refers to the the last byte in the binary representation of the mantissa. maxUIps is the amount of difference between the last byte of the 2 numbers that is still acceptable. For example, consider these 2 numbers:
+
+.. code:: xojo
+    
+    3.1415926535897932 ' last byte value is 0x18
+    3.141592653589795 ' last byte value is 0x1C
+
+A maxUIps of 3 will result in "not equal", while a maxUIps of 4 will result in "equal".
+
+More information: https://randomascii.wordpress.com/2012/02/25/comparing-floating-point-numbers-2012-edition/
+
+
+
+Sample code
+-----------
+
+Compare two values:
+
+.. code:: xojo
+    
+    ' 2 double values that vary by a tiny bit
+    Var d1 As Double = 3.1415926535897935
+    Var d2 As Double = 3.1415926535897933
+      
+    If d1 = d2 Then
+       ' Will not get here because they are not an exact match
+    End If
+      
+    If d1.Equals(d2, 1) Then
+       ' Will get here because they are "close enough"
+    End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`=</api/language/operators/comparison/equals_operator>` operator; :ref:`String.Compare<string.compare>` method.

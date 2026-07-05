@@ -1,0 +1,889 @@
+.. meta::
+   :robots: noindex
+
+Class
+
+==============
+OracleDatabase
+==============
+
+
+----
+
+.. warning:: This item was deprecated in version 2023r2. Please use :doc:`ODBCDatabase</api/databases/odbcdatabase>` as a replacement.
+
+
+Description
+-----------
+Use with the Oracle plug-in to connect to an Oracle database. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`DatabaseName<oracledatabase.databasename>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Debug<oracledatabase.debug>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`Host<oracledatabase.host>`, :doc:`String</api/data_types/string>`,,
+   :ref:`IsMultithreaded<oracledatabase.ismultithreaded>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`Password<oracledatabase.password>`, :doc:`String</api/data_types/string>`,,
+   :ref:`UserName<oracledatabase.username>`, :doc:`String</api/data_types/string>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`AddRow<oracledatabase.addrow>`, "tableName As :doc:`String</api/data_types/string>`, row As :doc:`DatabaseRow</api/databases/databaserow>`", "",
+   :ref:`BeginTransaction<oracledatabase.begintransaction>`, "", "",
+   :ref:`Close<oracledatabase.close>`, "", "",
+   :ref:`CommitTransaction<oracledatabase.committransaction>`, "", "",
+   :ref:`Connect<oracledatabase.connect>`
+   :ref:`ExecuteSQL<oracledatabase.executesql>`, "command As :doc:`String</api/data_types/string>`, :doc:`Optional</api/language/optional>` :doc:`ParamArray</api/language/paramarray>` values() As :doc:`Variant</api/data_types/variant>`"
+   :ref:`Prepare<oracledatabase.prepare>`, "statement As :doc:`String</api/data_types/string>`", ":doc:`OracleSQLPreparedStatement</api/deprecated/oraclesqlpreparedstatement>`",
+   :ref:`RollbackTransaction<oracledatabase.rollbacktransaction>`, "", "",
+   :ref:`SelectSQL<oracledatabase.selectsql>`, "query As :doc:`String</api/data_types/string>`, :doc:`Optional</api/language/optional>` :doc:`ParamArray</api/language/paramarray>` values() As :doc:`Variant</api/data_types/variant>`", ":doc:`RowSet</api/databases/rowset>`"
+   :ref:`TableColumns<oracledatabase.tablecolumns>`, "TableName As :doc:`String</api/data_types/string>`", ":doc:`RowSet</api/databases/rowset>`",
+   :ref:`TableIndexes<oracledatabase.tableindexes>`, "TableName As :doc:`String</api/data_types/string>`", ":doc:`RowSet</api/databases/rowset>`",
+   :ref:`Tables<oracledatabase.tables>`, "", ":doc:`RowSet</api/databases/rowset>`",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _oracledatabase.databasename:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OracleDatabase.DatabaseName
+
+**DatabaseName** As :doc:`String</api/data_types/string>`
+
+The name of the database to open. 
+
+The DatabaseName is typically used to identify the specific database to use on the server.
+
+This code connects to an Oracle database called "BaseballLeague":
+
+
+.. code:: xojo
+    
+    Var db As New OracleDatabase
+    db.Host = "192.168.1.172"
+    db.Port = 5432
+    db.DatabaseName = "BaseballLeague"
+    db.UserName = "broberts"
+    db.Password = "streborb"
+    Try
+      db.Connect
+      ' Use the database
+    Catch error As DatabaseException
+      ' DB Connection error
+      MessageBox(error.Message)
+    End Try
+
+
+.. _oracledatabase.debug:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OracleDatabase.Debug
+
+**Debug** As :doc:`Integer</api/data_types/integer>`
+
+Controls whether debugging is on. The default is 0 (debugging off). 
+
+When Debug = 1, debugging information is logged to the console.
+
+Enable debugging:
+
+
+
+.. code:: xojo
+    
+    ' db is an existing OracleDatabase connection
+    db.Debug = 1
+
+
+.. _oracledatabase.host:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OracleDatabase.Host
+
+**Host** As :doc:`String</api/data_types/string>`
+
+The database host name or IP address of the database server. 
+
+This examples connects to a database called "BaseballLeague":
+
+
+.. code:: xojo
+    
+    Var db As New OracleDatabase
+    db.Host = "192.168.1.172"
+    db.Port = 5432
+    db.DatabaseName = "BaseballLeague"
+    db.UserName = "broberts"
+    db.Password = "streborb"
+    Try
+      db.Connect
+      ' Use the database
+    Catch error As DatabaseException
+      ' DB Connection error
+      MessageBox(error.Message)
+    End Try
+
+
+.. _oracledatabase.ismultithreaded:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OracleDatabase.IsMultithreaded
+
+**IsMultithreaded** As :doc:`Boolean</api/data_types/boolean>`
+
+If :doc:`True</api/language/true>`, calls to SQLSelect and SQLExecute are threaded. The default is :doc:`True</api/language/true>`.
+
+When IsMultithreaded is true, database access does not block other threads (or otherwise lock your running application).
+
+However, performance is greatly improved if IsMultithreaded = :doc:`False</api/language/false>`
+
+
+
+.. code:: xojo
+    
+    ' db is an existing OracleDatabase connection
+    db.MultiThreaded = False
+
+
+.. _oracledatabase.password:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OracleDatabase.Password
+
+**Password** As :doc:`String</api/data_types/string>`
+
+The password that is required for access to the database. Typically used in conjunction with :ref:`UserName<database.username>`.
+
+This examples connects to a database called "BaseballLeague":
+
+
+.. code:: xojo
+    
+    Var db As New OracleDatabase
+    db.Host = "192.168.1.172"
+    db.Port = 5432
+    db.DatabaseName = "BaseballLeague"
+    db.UserName = "broberts"
+    db.Password = "streborb"
+    Try
+      db.Connect
+      ' Use the database
+    Catch error As DatabaseException
+      ' DB Connection error
+      MessageBox(error.Message)
+    End Try
+
+
+.. _oracledatabase.username:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OracleDatabase.UserName
+
+**UserName** As :doc:`String</api/data_types/string>`
+
+The username that is required for access to the database. 
+
+This code connects to a database called "BaseballLeague":
+
+
+.. code:: xojo
+    
+    Var db As New OracleDatabase
+    db.Host = "192.168.1.172"
+    db.Port = 5432
+    db.DatabaseName = "BaseballLeague"
+    db.UserName = "broberts"
+    db.Password = "streborb"
+    Try
+      db.Connect
+      ' Use the database
+    Catch error As DatabaseException
+      ' DB Connection error
+      MessageBox(error.Message)
+    End Try
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _oracledatabase.addrow:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OracleDatabase.AddRow
+
+**AddRow**\(tableName As :doc:`String</api/data_types/string>`, row As :doc:`DatabaseRow</api/databases/databaserow>`)
+
+Inserts *Data* (a populated :doc:`DatabaseRow</api/databases/databaserow>`) as a new row in *TableName*. 
+
+Always look for a :doc:`DatabaseException</api/exceptions/databaseexception>` to verify whether or not the data was added.
+
+This code adds a row to an existing Team table with the columns "Name", "Coach" and "City". It's assumed that the variable db contains an active database connection:
+
+
+.. code:: xojo
+    
+    Var row As New DatabaseRow
+    ' ID will be updated automatically
+    row.Column("Name") = "Penguins"
+    row.Column("Coach") = "Bob Roberts"
+    row.Column("City") = "Boston"
+    
+    Try  
+      db.AddRow("Team", row)
+    Catch error As DatabaseException
+      MessageBox("DB Error: " + error.Message)
+    End Try
+
+
+.. _oracledatabase.begintransaction:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OracleDatabase.BeginTransaction
+
+**BeginTransaction**
+
+Creates a new transaction. Changes to the database made after this call can be saved with :ref:`CommitTransaction<database.committransaction>` or undone with :ref:`RollbackTransaction<database.rollbacktransaction>`. 
+
+A :doc:`DatabaseException</api/exceptions/databaseexception>` will be raised if the transaction could not begin or another transaction is already in progress.
+
+You typically want to Commit changes after ensuring there were no database errors:
+
+
+.. code:: xojo
+    
+    ' Prior DB code has run
+    
+    Try
+      DB.BeginTransaction
+      DB.ExecuteSQL("CREATE TABLE AddressBook name VARCHAR, email VARCHAR")
+      DB.CommitTransaction
+    Catch error As DatabaseException
+      MessageBox("Error: " + error.Message)
+      DB.RollbackTransaction
+    End Try
+
+
+.. _oracledatabase.close:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OracleDatabase.Close
+
+**Close**
+
+Closes or disconnects the database. 
+
+Calling Close does not issue a Commit, but some databases will automatically Commit changes in a transaction when you Close the connection and some database will automatically Rollback changes in a transaction when the connection is closed.  Refer to the documentation for your database to check what its behavior is.
+
+For desktop apps, you will often Connect to the database when the app starts and Close it when the app quits.
+
+For web apps, you usually Connect to the database when the Session starts and Close it when the Session quits.
+
+This code in the App.Closing event handler closes a previously connected database:
+
+
+.. code:: xojo
+    
+    DB.Close ' DB is a property on App
+
+
+.. _oracledatabase.committransaction:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OracleDatabase.CommitTransaction
+
+**CommitTransaction**
+
+Commits an open transaction.  This permanently saves changes to the database. 
+
+A :doc:`DatabaseException</api/exceptions/databaseexception>` will be raised if the transaction could not be committed.
+
+You have to have an open transaction to be able to use CommitTransation. Use :ref:`BeginTransaction<database.begintransaction>` to begin a transaction:
+
+
+.. code:: xojo
+    
+    DB.BeginTransaction
+
+
+You typically want to commit changes after ensuring there were no database errors:
+
+
+.. code:: xojo
+    
+    ' Prior DB code has run
+    
+    Try
+      DB.CommitTransaction
+    Catch error As DatabaseException
+      MessageBox("Error: " + error.Message)
+      DB.RollbackTransaction
+    End Try
+
+
+.. _oracledatabase.connect:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OracleDatabase.Connect
+
+**Connect**
+
+
+
+Connects to the database so that you can begin using it.
+
+.. warning:: A :doc:`DatabaseException</api/exceptions/databaseexception>` will be raised if the connection could not be made.
+
+This example connects to the database object in the variable db:
+
+
+.. code:: xojo
+    
+    Try  
+      db.Connect
+      MessageBox("Connected!")
+    Catch error As DatabaseException
+      MessageBox("Error connecting to the database: " + error.Message)
+    End Try
+
+
+.. _oracledatabase.executesql:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OracleDatabase.ExecuteSQL
+
+**ExecuteSQL**\(command As :doc:`String</api/data_types/string>`, :doc:`Optional</api/language/optional>` :doc:`ParamArray</api/language/paramarray>` values() As :doc:`Variant</api/data_types/variant>`)
+
+Used to execute an SQL command.  Use this for commands that do not return any data, such as ``CREATE TABLE`` or ``INSERT``. The *command* parameter contains the SQL statement.
+
+.. tip:: You can also pass an :doc:`array</api/language/array>` of values as the first and only parameter instead of a :doc:`ParamArray</api/language/paramarray>`.
+
+.. warning:: A :doc:`DatabaseException</api/exceptions/databaseexception>` will be raised if the SQL passed is invalid or if an error occurs.
+
+Passing values as parameters protects your database by automatically creating a :doc:`OraclePreparedStatement</api/deprecated/oraclesqlpreparedstatement>`.
+
+In this example, the database is being updated without the use of parameters and thus leaves the database vulnerable to a :doc:`SQL injection attack</topics/databases/protecting_your_database_from_attack>`:
+
+
+.. code:: xojo
+    
+    ' Updates a table in a database (db)
+    Var sql As String
+    sql = "UPDATE Customer SET City='" + CityField.Text + "' WHERE PostalCode='" + PostalCodeField.Text + "'"
+    Try
+     db.ExecuteSQL(sql)
+    Catch error As DatabaseException
+      MessageBox("DB Error: " + error.Message)
+    End Try
+
+
+Here's the same example but using parameters which protects you against a :doc:`SQL injection attack</topics/databases/protecting_your_database_from_attack>`:
+
+
+.. code:: xojo
+    
+    ' Updates a table in a database (db)
+    Var sql As String
+    sql = "UPDATE Customer SET City=:city WHERE PostalCode=:postalcode"
+    Try
+     db.ExecuteSQL(sql, CityField.Text, PostalCode.Text)
+    Catch error As DatabaseException
+      MessageBox("DB Error: " + error.Message)
+    End Try
+
+
+The parameter values can also be passed in as a variant array:
+
+
+.. code:: xojo
+    
+    Var sql As String
+    sql = "UPDATE Customer SET City=:city WHERE PostalCode=:postalcode"
+    Var values(1) As Variant
+    values(0) = CityField.Text
+    values(1) = PostalCode.Text
+    Try
+     db.ExecuteSQL(sql, values)
+    Catch error As DatabaseException
+      MessageBox("DB Error: " + error.Message)
+    End Try
+
+
+This code creates the *Team* table:
+
+
+.. code:: xojo
+    
+    ' db is a database
+    Var sql As String
+    sql = "CREATE TABLE Team (ID INTEGER NOT NULL, Name TEXT, Coach TEXT, City TEXT, PRIMARY KEY(ID));"
+    Try  
+      db.ExecuteSQL(sql)
+      MessageBox("Team table created successfully.")
+    Catch error As DatabaseException
+      MessageBox("DB Error: " + error.Message)
+    End Try
+
+
+.. _oracledatabase.prepare:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OracleDatabase.Prepare
+
+**Prepare**\(statement As :doc:`String</api/data_types/string>`) As :doc:`PreparedStatement</api/deprecated/oraclesqlpreparedstatement>`
+
+Creates a PreparedStatement using the SQL *statement* for use with the :doc:`OracleSQLPreparedStatement</api/deprecated/oraclesqlpreparedstatement>` class. A prepared statement is an SQL statement with parameters that has been pre-processed by the database so that it can be executed more quickly if it is re-used with different parameters. Prepared statements also mitigate the risk of SQL injection in web apps.
+
+If the provided SQL statement has an error, a :doc:`DatabaseException</api/exceptions/databaseexception>` will occur when you call :ref:`SelectSQL<oracledatabase.selectsql>` or :ref:`ExecuteSQL<oracledatabase.executesql>`.
+
+`SQL Injection <http://en.wikipedia.org/wiki/SQL_injection>`_ is a way to attack database-driven applications.
+
+To create a prepared statement for Oracle:
+
+
+.. code:: xojo
+    
+    ' db is a previously connected OracleSQLDatabase object
+    
+    Var ps As OraclePreparedStatement
+    ps = db.Prepare("SELECT * FROM Country WHERE code = :code")
+
+
+.. _oracledatabase.rollbacktransaction:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OracleDatabase.RollbackTransaction
+
+**RollbackTransaction**
+
+Cancels an open transaction restoring the database to the state it was in before the transaction began. 
+
+A :doc:`DatabaseException</api/exceptions/databaseexception>` will be raised if the rollback could not be completed.
+
+You will generally want to rollback database changes if a :doc:`DatabaseException</api/exceptions/databaseexception>` occurs within the transaction.
+
+You have to have an open transaction to be able to use Rollback. Call :ref:`BeginTransaction<oracledatabase.begintransaction>` to begin a transaction:
+
+
+
+.. code:: xojo
+    
+    DB.BeginTransaction
+
+
+This code uses rollback to revert database changes in a transaction when an error occurs:
+
+
+.. code:: xojo
+    
+    ' Prior DB code has run
+    
+    Try
+      db.CommitTransaction
+    Catch error As DatabaseException
+      MessageBox("Error: " + error.Message)
+      db.RollbackTransaction
+    End If
+
+
+.. _oracledatabase.selectsql:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OracleDatabase.SelectSQL
+
+**SelectSQL**\(query As :doc:`String</api/data_types/string>`, :doc:`Optional</api/language/optional>` :doc:`ParamArray</api/language/paramarray>` values() As :doc:`Variant</api/data_types/variant>`) As :doc:`RowSet</api/databases/rowset>`
+
+Executes a SQL ``SELECT`` statement and returns the results in a :doc:`RowSet</api/databases/rowset>`. The *query* parameter contains the SQL statement. 
+
+.. tip:: You can also pass an :doc:`array</api/language/array>` of values as the first and only parameter instead of a :doc:`ParamArray</api/language/paramarray>`.
+
+.. warning:: A :doc:`DatabaseException</api/exceptions/databaseexception>` will be raised if the SQL passed is invalid or if an error occurs.
+
+Passing values as parameters protects your database by automatically creating a :doc:`OraclePreparedStatement</api/deprecated/oraclesqlpreparedstatement>`.
+
+This sample adds the names of all customers in a particular postal code to a ListBox. It passes the entire SQL select as a single statement and appends the value from a :doc:`TextField</api/user_interface/desktop/desktoptextfield>` called PostalCode, leaving the database vulnerable to a :doc:`SQL injection attack</topics/databases/protecting_your_database_from_attack>`:
+
+.. code:: xojo
+    
+    ' db is a valid connection to a database
+    Var rowsFound As RowSet
+    Try
+      rowsFound = db.SelectSQL("SELECT * FROM Customer WHERE PostalCode=" + PostalCode.Text)
+      For Each row As DatabaseRow In rowsFound
+        ListBox1.AddRow(row.Column("Name").StringValue)
+      Next
+      rowsFound.Close
+    Catch error As DatabaseException
+      MessageBox("Error: " + error.Message)
+    End Try
+
+This is the same code as above but instead it uses a **value identifier (:code)** and then passes the value in separately to avoid a  `SQL injection attack <https://en.wikipedia.org/wiki/SQL_injection>`_:
+
+.. code:: xojo
+    
+    ' db is a valid connection to a SQLite database
+    Var rowsFound As RowSet
+    Try
+      rowsFound = db.SelectSQL("SELECT * FROM Customer WHERE PostalCode=:code", PostalCode.Text)
+      For Each row As DatabaseRow In rowsFound
+        ListBox1.AddRow(row.Column("Name").StringValue)
+      Next
+      rowsFound.Close
+    Catch error As DatabaseException
+      MessageBox("Error: " + error.Message)
+    End Try
+
+
+Multiple values can be passed to SelectSQL. In this example, Age and PostalCode are both :doc:`DesktopTextField</api/user_interface/desktop/desktoptextfield>` controls:
+
+
+.. code:: xojo
+    
+    ' db is a valid connection to a SQLite database
+    Var rowsFound As RowSet
+    Try
+      rowsFound = db.SelectSQL("SELECT * FROM Customer WHERE Age=:age AND PostalCode=:code", Age.Value, PostalCode.Text)
+      For Each row As DatabaseRow In rowsFound
+        ListBox1.AddRow(row.Column("Name").StringValue)
+      Next
+      rowsFound.Close
+    Catch error As DatabaseException
+      MessageBox("Error: " + error.Message)
+    End Try
+
+
+.. _oracledatabase.tablecolumns:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OracleDatabase.TableColumns
+
+**TableColumns**\(TableName As :doc:`String</api/data_types/string>`) As :doc:`RowSet</api/databases/rowset>`
+
+Returns a :doc:`RowSet</api/databases/rowset>` with information about all the columns (fields) in the specified *TableName*.
+
+.. note:: If an error occurs, a :doc:`DatabaseException</api/exceptions/databaseexception>` will be raised.
+
+TableColumns returns a :doc:`RowSet</api/databases/rowset>` with these columns:
+
+* ColumnName: A string that is the name of the column.
+* FieldType: An integer that describes the type of the column (refer to the table below).
+* IsPrimary: A boolean that indicates if the column is part of the primary key.
+* NotNull: A boolean that indicates if the column can be set to NULL.
+* Length: An integer that describes the length of the field (for some text fields), the precision of numeric data (for some numeric fields) or the default value for a field (for SQLite columns).
+* cid: (SQLite Only) The ID of the column.
+
+This table identifies the Column Type based on the **FieldType** :doc:`Integer</api/data_types/integer>`:
+
+.. csv-table::
+   :header: "Field Type", "Value", "Description"
+   :widths: auto
+
+   Null, 0, "Denotes the absence of any value, i.e., a missing value."
+   Byte, 1, "Stores the byte representation of a character string."
+   SmallInt, 2, "A numeric data type with no fractional part. The maximum number of digits is implementation-specific, but is usually less than or equal to INTEGER. SQLite supports 4-byte smallints. If you are using another data source, check the documentation of your data source."
+   Integer, 3, "A numeric data type with no fractional part. The maximum number of digits is implementation-specific. SQLite supports 8-byte integer columns and the FieldType evaluates to 19 (64-bit integer)."
+   Char, 4, "Stores alphabetic data, in which you specify the maximum number of characters for the field, i.e., CHAR (20) for a 20 character field. If a record contains fewer than the maximum number of characters for the field, the remaining characters will be padded with blanks."
+   Text or VarChar, 5, "Stores alphabetic data, in which the number of characters vary from record to record, but you don't want to pad the unused characters with blanks. For example, VARCHAR (20) specifies a VARCHAR field with a maximum length of 20 characters."
+   Float, 6, "Stores floating-point numeric values with a precision that you specify, i.e., FLOAT (5)."
+   Double, 7, "Stores double-precision floating-point numbers."
+   Date, 8, "Stores year, month, and day values of a date in the format YYYY-MM-DD. The year value is four digits; the month and day values are two digits."
+   Time, 9, "Stores hour, minute, and second values of a time in the format HH:MM:SS. The hours and minutes are two digits. The seconds values is also two digits, may include a optional fractional part, e.g., 09:55:25.248. The default length of the fractional part is zero."
+   TimeStamp, 10, "Stores both date and time information in the format YYYY-MM-DD HH:MM:SS. The lengths of the components of a TimeStamp are the same as for Time and Date, except that the default length of the fractional part of the time component is six digits rather than zero. If a TimeStamp values has no fractional component, then its length is 19 digits If it has a fractional component, its length is 20 digits, plus the length of the fractional component."
+   Currency, 11, "This is a 64-bit fixed-point number format that holds 15 digits to the left of the decimal point and 4 digits to the right."
+   Boolean, 12, "Stores the values of TRUE or FALSE."
+   Decimal, 13, "Stores a numeric value that can have both an integral and fractional part. You specify the total number of digits and the number of digits to the right of the decimal place, i.e., DECIMAL (5.2) specifies a decimal field that can contain values up to 999.99. DECIMAL (5) specifies a field that can contain values up to 99,999."
+   Binary, 14, "Stores code, images, and hexadecimal data. Consult the documentation of your data source for information on the maximum size of a Binary field."
+   Long Text (Blob), 15, "Stores a text object. Consult the documentation of your data source for information on the maximum size of a Blob."
+   Long VarBinary (Blob), 16, "Stores a binary object. SQLite supports blobs of up to any size. Furthermore, a blob can be stored in a column of any declared data affinity. If you are using another data source, check the documentation of your data source."
+   MacPICT, 17, "Stores a Macintosh PICT image. SQLite does not support this data type. Use a Blob to store images."
+   String, 18, "Text up to about 2 billion bytes. The same as VarChar."
+   Int64, 19, "Stores a 64-bit integer. Integer fields in SQLite are 64 bits and FieldType returns 19."
+   Unknown, 255, "Unrecognized data type."
+
+.. note:: Depending upon the version you are using, only a subset of these types may be supported.
+
+The following code creates a table and then display each column name one at a time:
+
+
+.. code:: xojo
+    
+   'db is a valid connection to a database
+    Try
+      db.ExecuteSQL("CREATE TABLE Invoices (ID INTEGER, CustID INTEGER, Amount Double, Note TEXT)")
+      
+      Var columns As RowSet = db.TableColumns("Invoices")
+      
+      For Each c As DatabaseRow In columns
+        MessageBox("Column: " + c.Column("ColumnName").StringValue)
+      Next
+    Catch error As IOException
+      MessageBox("The database could not be created: " + error.Message)
+    Catch error As DatabaseException
+      MessageBox("Database error: " + error.Message)
+    End Try
+
+
+.. _oracledatabase.tableindexes:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OracleDatabase.TableIndexes
+
+**TableIndexes**\(TableName As :doc:`String</api/data_types/string>`) As :doc:`RowSet</api/databases/rowset>`
+
+Returns a :doc:`RowSet</api/databases/rowset>` containing the list of indexes for the passed TableName. Returns :doc:`Nil</api/language/nil>` if the table has no indexes or the database source does not support indexes. 
+
+A :doc:`DatabaseException</api/exceptions/databaseexception>` will be raised if an error occurs.
+
+The :doc:`RowSet</api/databases/rowset>` returns one row for each index on the table and it has one field: IndexName As :doc:`String</api/data_types/string>`.
+
+This code displays the indexes for the "Invoices" table (if it exists) in the specified database (db):
+
+
+.. code:: xojo
+    
+    Var dbFile As FolderItem
+    dbFile = FolderItem.ShowOpenFileDialog("")
+    
+    Try
+      db.Connect
+      Var indexRS As RowSet
+      indexRS = db.TableIndexes("Invoices") ' A table with indexes in the db
+      For Each row As DatabaseRow In indexRS
+        MessageBox("Index: " + row.ColumnAt(0).StringValue)
+      Next
+      indexRS.Close
+    Catch error As NilObjectException
+      MessageBox("This database has no indexes.")
+    Catch error As DatabaseException
+      MessageBox("Could not connect to database. Error: " + error.Message)
+    End Try
+
+.. _oracledatabase.tables:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OracleDatabase.Tables
+
+**Tables**  As :doc:`RowSet</api/databases/rowset>`
+
+Returns a :doc:`RowSet</api/databases/rowset>` with a list of all tables in the database. 
+
+A :doc:`DatabaseException</api/exceptions/databaseexception>` will be raised if an error occurs.
+
+Tables returns a :doc:`RowSet</api/databases/rowset>` with one field: TableName As :doc:`String</api/data_types/string>`.
+
+The following code gets and displays the table names for the connected database:
+
+
+.. code:: xojo
+    
+    ' App.db is a connected database
+    Var tables As RowSet
+    tables = App.db.Tables
+    
+    Try
+      For Each row As DatabaseRow In tables
+        MessageBox(row.ColumnAt(0).StringValue)
+      Next
+      tables.Close
+    Catch error As NilObjectException
+      MessageBox("This database has no tables.")
+    End Try
+
+
+
+
+Notes
+-----
+Oracle 8i and above are supported. The Oracle OCI client 9i or later must be installed.
+
+In order to use this class, you must have the OraclePlugin database plug-in in your plugins folder.
+
+The `OracleDatabase` engine supports all four :doc:`RowSet</api/databases/rowset>` navigation methods: MoveFirst, MoveNext, MovePrevious, and MoveLast.
+
+----
+
+.. _/api/databases/oracledatabase/threading:
+
+Threading
+*********
+
+
+SQLSelect and SQLExecute statements do not block when called from within :doc:`Threads</api/language/threading/thread>`.
+
+----
+
+.. _/api/databases/oracledatabase/xojo_cloud:
+
+Xojo Cloud
+**********
+
+
+Oracle databases cannot be accessed from Xojo Cloud.
+
+----
+
+.. _/api/databases/oracledatabase/downloads:
+
+Downloads
+*********
+
+
+In order to use `OracleDatabase`, you need to install the Oracle Instant Client which can be downloaded from here:
+
+* `Linux Instant Client Downloads x86 <http://www.oracle.com/technetwork/topics/linuxsoft-082809.html>`_  (Use version 10.1 for best results.)
+* `Windows Instant Client Downloads x86 <http://www.oracle.com/technetwork/topics/winsoft-085727.html>`_
+* `macOS Instant Client Downloads <http://www.oracle.com/technetwork/topics/intel-macsoft-096467.html>`_
+
+You'll also need to make sure that your system path contains the folder with the Oracle Instant Client.
+
+
+
+Sample code
+-----------
+The following code connects to an Oracle Express database hosted at 10.0.1.14:
+
+
+.. code:: xojo
+    
+    db = New OracleDatabase
+      
+    db.DatabaseName = "(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=10.0.1.14)(PORT=1521))(CONNECT_DATA=(SID=XE)))"
+    db.UserName = "SYSTEM"
+    db.Password = "dbexample"
+    db.Debug = 1
+      
+    Try
+      db.Connect
+      MessageBox("Connected to Oracle!")
+    Catch error As DatabaseException
+      MessageBox("Error connecting to Oracle: " + error.Message)
+    End Try
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+:doc:`Database</api/databases/database>` parent class; :doc:`DatabaseRow</api/databases/databaserow>`, :doc:`OracleSQLPreparedStatement</api/deprecated/oraclesqlpreparedstatement>`, :doc:`RowSet</api/databases/rowset>` classes.

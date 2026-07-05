@@ -1,0 +1,133 @@
+Keyword
+
+====
+Exit
+====
+
+
+----
+
+
+
+Description
+-----------
+The `Exit` statement causes control to `Exit` a loop and jump to another line of code without the loop conditions being satisfied. The optional keywords enable you to control where execution will resume. 
+
+.. _/api/language/loops/exit/usage:
+
+Usage
+-----
+
+.. code:: xojo
+   
+   Exit [ For | Do | While ]
+
+
+or
+
+.. code:: xojo
+   
+   Exit [ For loopVariable ]
+
+
+or
+
+.. code:: xojo
+   
+   Exit [ Sub | Function ]
+
+
+.. csv-table::
+   :header: "Part", "Type", "Description"
+   :widths: auto
+
+   "loopVariable", "Datatype of a loop variable: :doc:`Integer</api/data_types/integer>`, :doc:`Single</api/data_types/single>`, or :doc:`Double</api/data_types/double>`.", "The loop variable that controls iteration of the :doc:`For</api/language/loops/for...next>` statement that you want to exit."
+
+
+
+
+
+
+Notes
+-----
+If you use `Exit` without any optional keywords, whatever loop the `Exit` statement is in is exited.
+
+If you use `Exit` with the :doc:`Do</api/language/loops/do...loop>` keyword, the :doc:`Do</api/language/loops/do...loop>` loop it is in, even if it is also inside another type of loop, is exited.
+
+If you use `Exit` with the :doc:`While</api/language/loops/while...wend>` keyword, the :doc:`While</api/language/loops/while...wend>` loop it is in, even if it is also inside another type of loop, is exited.
+
+If you use `Exit` with the :doc:`For</api/language/loops/for...next>` keyword without passing a parameter, it exits the innermost :doc:`For</api/language/loops/for...next>` loop it is in, even if it is also inside another loop.
+
+If you have nested :doc:`For</api/language/loops/for...next>` statements, you can pass the :doc:`For</api/language/loops/for...next>` keyword the variable that controls the loop you want to `Exit`. For example, if you are testing all the elements of a two-dimensional array with nested :doc:`For</api/language/loops/for...next>` statements, you can use the loop variable for the outermost loop to `Exit` at that point.
+
+.. code:: xojo
+    
+    For i = 0 To 255
+      For j = 0 To 255
+        If myArray(i, j) = 23 Then
+          Exit For i
+        End If
+      Next
+    Next
+
+
+If you use `Exit` with the :doc:`Sub</api/language/sub>` or :doc:`Function</api/language/function>` keywords, then it will `Exit` the entire method or function as if you used :doc:`Return</api/language/return>`. `Exit` Function cannot specify a return value, so if you use it to `Exit` a function, the :doc:`function</api/language/function>` will return the default value for the data type of the function.
+
+
+
+Sample code
+-----------
+This example searches a :doc:`ListBox</api/user_interface/desktop/desktoplistbox>` for a value in the first column, highlighting the first row that is found and exiting the loop:
+
+.. code:: xojo
+    
+    Var searchString As String = "text to find"
+    
+    For i As Integer = 0 To ListBox1.LastRowIndex
+      If ListBox1.CellTextAt(i, 0) = searchString Then
+        ListBox1.SelectedRowIndex(i) = True
+        Exit
+      End If
+    Next
+
+
+----
+
+This is an example of a function that determines if the font named passed is installed on the user's computer. It uses `Exit` to get out of the loop when it finds the font that it was looking for.
+
+.. code:: xojo
+    
+    Function FontAvailable(FontName As String) As Boolean
+      Var fc As Integer
+      fc = System.FontCount - 1
+    
+      Var fontFound As Boolean = False
+    
+      For i As Integer = 0 To fc
+        If System.FontAt(i) = FontName Then
+          fontFound = True
+          Exit
+        End If
+      Next
+    
+      Return fontFound
+    End Function
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Continue</api/language/loops/continue>`, :doc:`Do...Loop</api/language/loops/do...loop>`, :doc:`For...Next</api/language/loops/for...next>`, :doc:`GoTo</api/language/goto>`, :doc:`Return</api/language/return>`, :doc:`While...Wend</api/language/loops/while...wend>` statements.

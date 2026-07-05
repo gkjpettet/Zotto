@@ -1,0 +1,573 @@
+Class
+
+==============
+MobileLocation
+==============
+
+
+----
+
+Description
+-----------
+The current location of the device.
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Accuracy<mobilelocation.accuracy>`, :ref:`Accuracies<mobilelocation.accuracies>`
+   :ref:`AllowBackgroundUpdates<mobilelocation.allowbackgroundupdates>`, :doc:`Boolean</api/data_types/boolean>`
+   :ref:`AuthorizationState<mobilelocation.authorizationstate>`, :ref:`AuthorizationStates<mobilelocation.authorizationstates>`, ✓
+   :ref:`Name<mobilelocation.name>`, :doc:`String</api/data_types/string>`, ✓
+   :ref:`VisitAwareness<mobilelocation.visitawareness>`, :doc:`Boolean</api/data_types/boolean>`
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`AddRegion<mobilelocation.addregion>`, "region As :doc:`MobileCircularRegion</api/mobile/mobilecircularregion>`"
+   :ref:`AddRegionAt<mobilelocation.addregionat>`, "index As :doc:`Integer</api/data_types/integer>`, region As :doc:`MobileCircularRegion</api/mobile/mobilecircularregion>`"
+   :ref:`AddAllRegions<mobilelocation.addallregions>`, "regions() As :doc:`MobileCircularRegion</api/mobile/mobilecircularregion>`"
+   :ref:`Handle<mobilelocation.handle>`, "", ":doc:`Ptr</api/data_types/additional_types/ptr>`",
+   :ref:`RegionAt<mobilelocation.regionat>`, "index As :doc:`Integer</api/data_types/integer>`"
+   :ref:`Regions<mobilelocation.regions>`, ":doc:`MobileCircularRegions()</api/mobile/mobilecircularregion>`"
+   :ref:`RemoveRegion<mobilelocation.removeregion>`, "region As :doc:`MobileCircularRegion</api/mobile/mobilecircularregion>`"
+   :ref:`RemoveRegionAt<mobilelocation.removeregionat>`, "index As :doc:`Integer</api/data_types/integer>`"
+   :ref:`RemoveAllRegions<mobilelocation.removeallregions>`
+   :ref:`RequestUsageAuthorization<mobilelocation.requestusageauthorization>`, "usageType As :ref:`MobileLocation.UsageTypes<mobilelocation.usagetypes>`", "",
+   :ref:`Start<mobilelocation.start>`, "", "",
+   :ref:`Stop<mobilelocation.stop>`, "", "",
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`AuthorizationStateChanged<mobilelocation.authorizationstatechanged>`, "state As :ref:`MobileLocation.AuthorizationStates<mobilelocation.authorizationstates>`", ""
+   :ref:`Closing<mobilelocation.closing>`, "", ""
+   :ref:`LocationChanged<mobilelocation.locationchanged>`, "latitude As :doc:`Double</api/data_types/double>`, longitude As :doc:`Double</api/data_types/double>`, accuracy As :doc:`Double</api/data_types/double>`, altitude As :doc:`Double</api/data_types/double>`, altitudeAccuracy As :doc:`Double</api/data_types/double>`, course As :doc:`Double</api/data_types/double>`, speed As :doc:`Double</api/data_types/double>`, timeStamp As :doc:`DateTime</api/data_types/datetime>`", ""
+   :ref:`Opening<mobilelocation.opening>`
+   :ref:`RegionEntered<mobilelocation.regionentered>`, "region As :doc:`MobileCircularRegion</api/mobile/mobilecircularregion>`"
+   :ref:`RegionExited<mobilelocation.regionexited>`, "region As :doc:`MobileCircularRegion</api/mobile/mobilecircularregion>`"
+   :ref:`VisitChanged<mobilelocation.visitchanged>`, "latitude As :doc:`Double</api/data_types/double>`, longitude As :doc:`Double</api/data_types/double>`, accuracy As :doc:`Double</api/data_types/double>`, arrival As :doc:`DateTime</api/data_types/datetime>`, departure As :doc:`DateTime</api/data_types/datetime>`"
+
+Enumerations
+------------
+
+
+
+
+.. _mobilelocation.accuracies:
+
+.. rst-class:: forsearch
+
+MobileLocation.Accuracies
+
+Accuracies
+**********
+
+   The available degrees of accuracy to track. Used by the Accuracy property.
+
+   .. csv-table::
+      :header: "Enum", "Description"
+      :widths: auto
+
+      "BestForNavigation", "Use the highest possible accuracy and combine it with additional sensor data. This level of accuracy is intended for use in navigation applications that require precise position information at all times and are intended to be used only while the device is plugged in."
+      "Best", "(Default) Use the highest-level of accuracy."
+      "Reduced", "Infrequent location change updates to greatly preserve battery life."
+      "Within10Meters", "Accurate to within 10 meters of the desired target."
+      "Within100Meters", "Accurate to within 100 meters."
+      "Within1Kilometer", "Accurate to within 1 kilometer."
+      "Within3Kilometers", "Accurate to within 3 kilometers."
+
+
+
+
+.. _mobilelocation.authorizationstates:
+
+.. rst-class:: forsearch
+
+MobileLocation.AuthorizationStates
+
+AuthorizationStates
+*******************
+
+   These are the available authorization states for an app. The AuthorizationState property contains the type of location the user has authorized.
+
+   .. csv-table::
+      :header: "Enum", "Description"
+      :widths: auto
+
+      "NotDetermined", "The user has not yet made a choice regarding whether this app can use location services."
+      "Restricted", "This app is not authorized to use location services. The user cannot change this app's status, possibly due to active restrictions such as parental controls being in place."
+      "Denied", "The user explicitly denied the use of location services for this app or location services are currently disabled in Settings."
+      "AuthorizedAlways", "This app is authorized to start location services at any time. This authorization allows you to use all location services, including those for monitoring regions and significant location changes."
+      "AuthorizedAppInUse", "This app is authorized to start most location services while running in the foreground. This authorization does not allow you to use APIs that could launch your app in response to an event, such as region monitoring and the significant location change services."
+
+
+
+
+.. _mobilelocation.usagetypes:
+
+.. rst-class:: forsearch
+
+MobileLocation.UsageTypes
+
+UsageTypes
+**********
+
+   Used to indicate when your app will need access to the device's location.
+
+   .. csv-table::
+      :header: "Enum", "Description"
+      :widths: auto
+
+      "Always", "You are requesting that the OS update your app on the device's location any time it changes."
+      "AppInUse", "You are requesting that the OS update your app on the device's location only when your app is in the foreground."
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+.. _mobilelocation.accuracy:
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.Accuracy
+
+**Accuracy** As :ref:`Accuracies<mobilelocation.accuracies>`
+
+   Specifies the level of accuracy you need for the location data.
+
+   You should assign a value to this property that is appropriate for your usage scenario. The default is Best. For example, if you need the current location only within a kilometer, you should specify Accuracies.Within1Kilometer and not Accuracies.BestForNavigation. Determining a location with greater accuracy requires more time and more power.
+
+   .. code:: xojo
+      
+      MyLocation.Accuracy = MobileLocation.Accuracies.Within1Kilometer
+
+.. _mobilelocation.allowbackgroundupdates:
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.AllowBackgroundUpdates
+
+**AllowBackgroundUpdates** As :doc:`Boolean</api/data_types/boolean>`
+
+   Allows the location to be updated by the OS even when the application is not the frontmost application.
+
+   .. important:: This property is not currently supported for Android.
+
+.. _mobilelocation.authorizationstate:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.AuthorizationState
+
+**AuthorizationState** As :ref:`AuthorizationStates<mobilelocation.authorizationstates>`
+
+   Returns the app's authorization state for using location services.
+
+   This property is read-only.
+
+.. _mobilelocation.name:
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.Name
+
+**Name** As :doc:`String</api/data_types/string>`
+
+   The name of the control.
+
+   This property is read-only.
+
+.. _mobilelocation.visitawareness:
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.VisitAwareness
+
+**VisitAwareness** As :doc:`Boolean</api/data_types/boolean>`
+
+   Tells the device to begin tracking arrivals and departures from locations.
+
+   This is a power-efficient way to track user location.
+
+   .. important:: This property is not currently supported for Android.
+
+Method descriptions
+-------------------
+
+.. _mobilelocation.addregion:
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.AddRegion
+
+**AddRegion**\(region As :doc:`MobileCircularRegion</api/mobile/mobilecircularregion>`)
+
+   Adds the *region* passed to the list of regions to be monitored for user entry and exit.
+
+   .. important:: This property is not currently supported for Android.
+
+.. _mobilelocation.addregionat:
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.AddRegion
+
+**AddRegion**\(index As :doc:`Integer</api/data_types/integer>`, region As :doc:`MobileCircularRegion</api/mobile/mobilecircularregion>`)
+
+   Adds the *region* passed at the *index* passed to the list of regions to be monitored for user entry and exit.
+
+   .. important:: This property is not currently supported for Android.
+
+.. _mobilelocation.addallregions:
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.AddAllRegions
+
+**AddAllRegions**\(regions() As :doc:`MobileCircularRegion</api/mobile/mobilecircularregion>`)
+
+   Adds all regions in the array of *regions* passed to the list of regions to be monitored for user entry and exit.
+
+   .. important:: This property is not currently supported for Android.
+
+.. _mobilelocation.handle:
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.Handle
+
+**Handle** As :doc:`Ptr</api/data_types/additional_types/ptr>`
+
+   The handle to the underlying native OS control.
+
+   .. important:: This method is supported for iOS only.
+
+.. _mobilelocation.regionat:
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.RegionAt
+
+**RegionAt**\(index As :doc:`Integer</api/data_types/integer>`) As :doc:`MobileCircularRegion</api/mobile/mobilecircularregion>`
+
+   Returns the region at the *index* passed.
+
+   .. important:: This property is not currently supported for Android.
+
+.. _mobilelocation.regions:
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.Regions
+
+**Regions** As :doc:`MobileCircularRegion()</api/mobile/mobilecircularregion>`
+
+   Returns an array of all regions that have been added.
+
+   .. important:: This property is not currently supported for Android.
+
+.. _mobilelocation.removeregion:
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.RemoveRegion
+
+**RemoveRegion**\(region As :doc:`MobileCircularRegion</api/mobile/mobilecircularregion>`)
+
+   Removes the *region* passed from the list of regions to be monitored for user entry and exit.
+
+   .. important:: This property is not currently supported for Android.
+
+.. _mobilelocation.removeregionat:
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.RemoveRegionAt
+
+**RemoveRegionAt**\(index As :doc:`Integer</api/data_types/integer>`)
+
+   Removes the region at the *index* passed from the list of regions to be monitored for user entry and exit.
+
+   .. important:: This property is not currently supported for Android.
+
+.. _mobilelocation.removeallregions:
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.RemoveAllRegions
+
+**RemoveAllRegions**
+
+   Removes all regions from the list of regions to be monitored for user entry and exit.
+
+   .. important:: This property is not currently supported for Android.
+
+.. _mobilelocation.requestusageauthorization:
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.RequestUsageAuthorization
+
+**RequestUsageAuthorization**\(usageType As :ref:`MobileLocation.UsageTypes<mobilelocation.usagetypes>`)
+
+   Request authorization for this app to use location information.
+
+   You can request authorization to obtain the device's location either only while your app is in use or at all times. See the :ref:`AuthorizationStates<mobilelocation.authorizationstates>` enumeration for details.
+
+   .. important:: This method is not currently supported for Android. Calling it will raise an :doc:`PlatformNotSupportedException</api/exceptions/platformnotsupportedexception>`.
+
+   .. code:: xojo
+      
+      If myLocation.AuthorizationState = MobileLocation.AuthorizationStates.AuthorizedAppInUse Then
+         ' we've got our requested authorization state, start getting LocationChanged events
+         MyLocation.Start
+      Else
+         ' we don't have authorization yet, so ask for it
+         MyLocation.RequestUsageAuthorization(MobileLocation.UsageTypes.AppInUse)
+      End If
+
+.. _mobilelocation.start:
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.Start
+
+**Start**
+
+   Start receiving location information. 
+
+   This causes the :ref:`LocationChanged<mobilelocation.locationchanged>` event to be called.
+
+.. _mobilelocation.stop:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.Stop
+
+**Stop**
+
+   Stops receiving location information. 
+
+
+
+Event descriptions
+------------------
+
+
+.. _mobilelocation.authorizationstatechanged:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.AuthorizationStateChanged
+
+**AuthorizationStateChanged**\(state As :ref:`MobileLocation.AuthorizationStates<mobilelocation.authorizationstates>`)
+
+   Called when the authorization state changes.
+
+.. _mobilelocation.closing:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.Closing
+
+**Closing**
+
+   Called when the control's layout is closing.
+
+.. _mobilelocation.locationchanged:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.LocationChanged
+
+**LocationChanged**\(latitude As :doc:`Double</api/data_types/double>`, longitude As :doc:`Double</api/data_types/double>`, accuracy As :doc:`Double</api/data_types/double>`, altitude As :doc:`Double</api/data_types/double>`, altitudeAccuracy As :doc:`Double</api/data_types/double>`, course As :doc:`Double</api/data_types/double>`, speed As :doc:`Double</api/data_types/double>`, timeStamp As :doc:`DateTime</api/data_types/datetime>`)
+
+   Called when a location update is received from the OS.
+
+   Display some of the location values in labels:
+
+   .. code:: xojo
+      
+      LatitudeLabel.Text = latitude.ToString
+      LongitudeLabel.Text = longitude.ToString
+      SpeedLabel.Text = speed.ToString
+
+
+.. _mobilelocation.opening:
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.Opening
+
+**Opening**
+
+   Called when the control's layout is opening.
+
+   This is where you typically put initialization code.
+
+   This example in the Opening event of a label sets its text to "Hello":
+
+   .. code:: xojo
+      
+      Me.Text = "Hello"
+
+.. _mobilelocation.regionentered:
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.RegionEntered
+
+**RegionEntered**\(region As :doc:`MobileCircularRegion</api/mobile/mobilecircularregion>`)
+
+   Called when the user enters a previously defined :doc:`region</api/mobile/mobilecircularregion>`.
+
+   .. important:: This event is not currently supported for Android.
+
+.. _mobilelocation.regionexited:
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.RegionExited
+
+**RegionExited**\(region As :doc:`MobileCircularRegion</api/mobile/mobilecircularregion>`)
+
+   Called when the user exits a previously defined :doc:`region</api/mobile/mobilecircularregion>`.
+
+   .. important:: This event is not currently supported for Android.
+
+.. _mobilelocation.visitchanged:
+
+----
+
+.. rst-class:: forsearch
+
+MobileLocation.VisitChanged
+
+**VisitChanged**\(latitude As :doc:`Double</api/data_types/double>`, longitude As :doc:`Double</api/data_types/double>`, accuracy As :doc:`Double</api/data_types/double>`, arrival As :doc:`DateTime</api/data_types/datetime>`, departure As :doc:`DateTime</api/data_types/datetime>`)
+
+   The user has either arrived at a new location or departed from their current location.
+
+   .. important:: This event is not currently supported for Android.
+
+
+
+
+Notes
+-----
+On iOS to test this in the Simulator, use the Debug > Location menu to provide fake locations.
+
+To use this class you must :ref:`enable the Location entitlement</topics/application_structure/ios/ios_apps/entitlements_and_additional_information>`.
+
+----
+
+.. _/api/mobile/mobilelocation/initial_setup:
+
+Initial setup
+*************
+
+In the Opening event handler of the screen, you will need to initialize the location like this:
+
+.. code:: xojo
+    
+    If MyLocation.AuthorizationState = MobileLocation.AuthorizationStates.AuthorizedAppInUse Then
+      ' we've got our requested authorization state, start getting LocationChanged events
+      MyLocation.Start
+    Else
+      ' we don't have authorization yet, so ask for it
+      MyLocation.RequestUsageAuthorization(MobileLocation.UsageTypes.AppInUse)
+    End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Mobile"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+    
+    :doc:`MobileControl</api/user_interface/mobile/mobilecontrol>` parent class; `CLLocationManager <https://developer.apple.com/library/ios/documentation/CoreLocation/Reference/CLLocationManager_Class/>`_

@@ -1,0 +1,208 @@
+Class
+
+===============
+WebUploadedFile
+===============
+
+
+----
+
+
+
+Description
+-----------
+A file that was processed by :doc:`WebFileUploader</api/user_interface/web/webfileuploader>`. The array of uploaded files is made available in the :ref:`WebFileUploader<webfileuploader.uploadfinished>` event handler. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Data<webuploadedfile.data>`, :doc:`MemoryBlock</api/language/memoryblock>`,,
+   :ref:`File<webuploadedfile.file>`, :doc:`FolderItem</api/files/folderitem>`,,
+   :ref:`MIMEType<webuploadedfile.mimetype>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Name<webuploadedfile.name>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Size<webuploadedfile.size>`, :doc:`UInt64</api/data_types/additional_types/uint64>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Save<webuploadedfile.save>`, "destination As :doc:`FolderItem</api/files/folderitem>`", "",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _webuploadedfile.data:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebUploadedFile.Data
+
+**Data** As :doc:`MemoryBlock</api/language/memoryblock>`
+
+  The contents of the file. 
+
+  If the file exists on disk, accessing this property loads the file into memory.
+
+  If the file does not exist on disk, then this property contains the file data which can be then written out to disk using a :doc:`BinaryStream</api/files/binarystream>`.
+
+.. _webuploadedfile.file:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebUploadedFile.File
+
+**File** As :doc:`FolderItem</api/files/folderitem>`
+
+  The path of the uploaded file if it exists in the temporary folder. 
+
+  If the uploaded file exists in the temporary folder, this property contains a reference to it.
+
+.. _webuploadedfile.mimetype:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebUploadedFile.MIMEType
+
+**MIMEType** As :doc:`String</api/data_types/string>`
+
+  The MIME type of the file, such as “application/octet-stream” or “image/png”. 
+
+.. _webuploadedfile.name:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebUploadedFile.Name
+
+**Name** As :doc:`String</api/data_types/string>`
+
+  Returns the name of the uploaded file.
+
+.. _webuploadedfile.size:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebUploadedFile.Size
+
+**Size** As :doc:`UInt64</api/data_types/additional_types/uint64>`
+
+  The number of bytes in the file. 
+
+
+
+Method descriptions
+-------------------
+
+
+.. _webuploadedfile.save:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebUploadedFile.Save
+
+**Save**\(destination As :doc:`FolderItem</api/files/folderitem>`)
+
+  Saves the uploaded file out to a permanent location.Internally uses BinaryStream, so this can cause an IOException. Be sure to use a :doc:`Try/Catch</api/language/try>` block to handle the :doc:`IOException</api/exceptions/ioexception>` in case disk is full. 
+
+
+
+Notes
+-----
+If the temporary folder is writable, the File property will point to the temporary file and the Save method will allow you to save the file elsewhere. You can also use the Data property to load the file into memory.
+
+Any temporary files that are created by the upload process are deleted when the :ref:`WebFileUploader<webfileuploader.uploadfinished>` event handler returns.
+
+If the temporary folder is not writable, the files are kept in memory and accessed using the Data property.
+
+
+
+Sample code
+-----------
+This code in :ref:`WebFileUploader<webfileuploader.uploadfinished>` will process all the files that were uploaded and save only the pictures to the UploadFolder on the server.
+
+.. code:: xojo
+    
+    Var source As Picture
+    Var pictureFile As FolderItem
+      
+    Var uploadFolder As FolderItem = New FolderItem("UploadFolder", FolderItem.PathModes.Native)
+      
+    If Not uploadFolder.Exists Then
+      uploadFolder.CreateFolder
+    End If
+      
+    For Each file As WebUploadedFile In Files
+      Try
+        source = Picture.FromData(file.Data)
+          
+        ' Create a file on the server
+        pictureFile = uploadFolder.Child(file.Name)
+          
+        source.Save(pictureFile, Picture.SaveAsPNG)
+          
+      Catch e As UnsupportedFormatException
+        Continue ' Skip this file
+      End Try
+    Next
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`WebFileUploader</api/user_interface/web/webfileuploader>`, :doc:`FolderItem</api/files/folderitem>`

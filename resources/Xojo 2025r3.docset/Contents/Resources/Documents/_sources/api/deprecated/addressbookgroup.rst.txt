@@ -1,0 +1,271 @@
+.. meta::
+   :robots: noindex
+
+Class
+
+================
+AddressBookGroup
+================
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2019r2. There is no replacement.
+
+
+
+Description
+-----------
+Manages an Address Book group.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`CreationDate<addressbookgroup.creationdate>`, :doc:`Date</api/deprecated/date>`,,
+   :ref:`ModificationDate<addressbookgroup.modificationdate>`, :doc:`Date</api/deprecated/date>`,,
+   :ref:`Name<addressbookgroup.name>`, :doc:`String</api/data_types/string>`,,
+   :ref:`UniqueID<addressbookgroup.uniqueid>`, :doc:`String</api/data_types/string>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Add<addressbookgroup.add>`, "Record As :doc:`AddressBookRecord</api/deprecated/addressbookrecord>`", "",
+   :ref:`Contacts<addressbookgroup.contacts>`, "", ":doc:`AddressBookContact</api/deprecated/addressbookcontact>`",
+   :ref:`Groups<addressbookgroup.groups>`, "", "AddressBookGroup",
+   :ref:`Remove<addressbookgroup.remove>`, "Record As :doc:`AddressBookRecord</api/deprecated/addressbookrecord>`", "",
+   :ref:`RemoveValue<addressbookgroup.removevalue>`, "PropertyName As :doc:`String</api/data_types/string>`", "",
+   :ref:`Value<addressbookgroup.value>`, "PropertyName As :doc:`String</api/data_types/string>`", ":doc:`Variant</api/data_types/variant>`",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _addressbookgroup.creationdate:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+AddressBookGroup.CreationDate
+
+**CreationDate** As :doc:`Date</api/deprecated/date>`
+
+Returns the creation date of the record.
+
+.. _addressbookgroup.modificationdate:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+AddressBookGroup.ModificationDate
+
+**ModificationDate** As :doc:`Date</api/deprecated/date>`
+
+Returns the last modification date of the record.
+
+.. _addressbookgroup.name:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+AddressBookGroup.Name
+
+**Name** As :doc:`String</api/data_types/string>`
+
+
+
+.. _addressbookgroup.uniqueid:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+AddressBookGroup.UniqueID
+
+**UniqueID** As :doc:`String</api/data_types/string>`
+
+Returns the unique ID corresponding to the record.
+
+
+
+Method descriptions
+-------------------
+
+
+.. _addressbookgroup.add:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+AddressBookGroup.Add
+
+**Add**\(Record As :doc:`AddressBookRecord</api/deprecated/addressbookrecord>`)
+
+Adds the record or group to the Address Book. 
+
+
+If *Record* is a group, it adds it as a subgroup. If it is a contact, it adds it as a member of the group.
+
+.. _addressbookgroup.contacts:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+AddressBookGroup.Contacts
+
+**Contacts**  As :doc:`AddressBookContact</api/deprecated/addressbookcontact>`
+
+
+
+Returns an :doc:`AddressBookContact</api/deprecated/addressbookcontact>` array of people in the group. 
+
+.. _addressbookgroup.groups:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+AddressBookGroup.Groups
+
+**Groups**  As AddressBookGroup
+
+
+
+Returns an `AddressBookGroup` array of subgroups in the group. 
+
+.. _addressbookgroup.remove:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+AddressBookGroup.Remove
+
+**Remove**\(Record As :doc:`AddressBookRecord</api/deprecated/addressbookrecord>`)
+
+Removes the passed record, whether it is a contact or a subgroup. 
+
+.. _addressbookgroup.removevalue:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+AddressBookGroup.RemoveValue
+
+**RemoveValue**\(PropertyName As :doc:`String</api/data_types/string>`)
+
+Removes the value for the specified property.
+
+.. _addressbookgroup.value:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+AddressBookGroup.Value
+
+**Value**\(PropertyName As :doc:`String</api/data_types/string>`) As :doc:`Variant</api/data_types/variant>`
+
+
+
+Sets the value for the specified property as a :doc:`Variant</api/data_types/variant>`.
+
+
+
+Sample code
+-----------
+This example gets the names of the groups in the current user's Address Book and displays them in a :doc:`ListBox</api/deprecated/listbox>`.
+
+
+.. code:: xojo
+    
+    Dim book As AddressBook
+    Dim groups() As AddressBookGroup
+    Dim i As Integer
+    
+    book = System.AddressBook
+    groups = book.Groups
+    For i = 0 To Ubound(groups)
+      ListBox1.addrow groups(i).Name
+    Next
+
+
+----
+
+This code gets two Contact fields from the first group and displays them in a :doc:`ListBox</api/deprecated/listbox>`.
+
+
+.. code:: xojo
+    
+    Dim book As AddressBook
+    Dim groups() As AddressBookGroup
+    Dim contacts() As AddressBookContact
+    Dim i As Integer
+    
+    book = System.AddressBook
+    groups = book.Groups ' get the array of groups, assume at least one group
+    
+    contacts = groups(0).Contacts ' get array of contacts in first group
+    For i = 0 To Ubound(contacts)
+      ListBox1.AddRow(contacts(i).CompanyName)
+      ListBox1.Cell(i, 1) = contacts(i).LastName
+    Next
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+:doc:`AddressBookRecord</api/deprecated/addressbookrecord>` parent class; :doc:`AddressBook</api/deprecated/addressbook>`, :doc:`AddressBookAddress</api/deprecated/addressbookaddress>`, :doc:`AddressBookContact</api/deprecated/addressbookcontact>`, :doc:`AddressBookData</api/deprecated/addressbookdata>`, :doc:`AddressBookRecord</api/deprecated/addressbookrecord>` classes.

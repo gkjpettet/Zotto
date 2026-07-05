@@ -1,0 +1,196 @@
+Class
+
+================
+GameInputElement
+================
+
+.. rst-class:: forsearch
+
+Gaming
+
+.. rst-class:: forsearch
+
+Hardware
+
+----
+
+
+
+Description
+-----------
+Manages an element of a :doc:`GameInputDevice</api/hardware/gameinputdevice>`. Not supported on Linux.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Device<gameinputelement.device>`, :doc:`GameInputDevice</api/hardware/gameinputdevice>`, ✓,
+   :ref:`Name<gameinputelement.name>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`Value<gameinputelement.value>`, :doc:`Integer</api/data_types/integer>`, ✓,
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _gameinputelement.device:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+GameInputElement.Device
+
+**Device** As :doc:`GameInputDevice</api/hardware/gameinputdevice>`
+
+  The device that owns this input element. 
+
+  This property is read-only.
+
+  This example displays the name of the device that owns the selected element.
+
+  .. code:: xojo
+      
+      Var i, maxi As Integer
+      Var device As GameInputDevice
+      Var deviceElement As GameInputDevice
+
+      ElementPop.RemoveAllRows
+      device = mManager.Device(Listbox1.SelectedRowIndex) ' selected device in Device popup
+      deviceElement = device.Element(Listbox1.SelectedRowIndex).Device
+      
+      MessageBox(deviceElement.Name)
+
+
+.. _gameinputelement.name:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+GameInputElement.Name
+
+**Name** As :doc:`String</api/data_types/string>`
+
+  The human-readable name of the input element. 
+
+  This property is read-only.
+
+  This example loads the list of elements belonging to the selected device into a :doc:`PopupMenu</api/user_interface/desktop/desktoppopupmenu>` named ElementPop. 
+
+  .. code:: xojo
+      
+      Var i, maxi As Integer
+      Var device As GameInputDevice
+        
+      ElementPop.RemoveAllRows
+      device = mManager.Device(Listbox1.SelectedRowIndex) ' selected device in Device ListBox
+
+      If device <> Nil then
+
+        maxi = device.ElementCount - 1
+
+        For i = 0 To maxi
+          ElementPop.AddRow(device.Element(i).Name)
+        Next
+
+      End If
+
+
+.. _gameinputelement.value:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+GameInputElement.Value
+
+**Value** As :doc:`Integer</api/data_types/integer>`
+
+  The current value of this element. 
+
+  This property is read-only.
+
+  This example loads the names and values corresponding to the selected device into a :doc:`PopupMenu</api/user_interface/desktop/desktoppopupmenu>` named ElementPop.
+
+  .. code:: xojo
+      
+      Var i, maxi As Integer
+      Var device As GameInputDevice
+        
+      ElementPop.RemoveAllRows
+      device = mManager.Device(Listbox1.SelectedRowIndex) ' selected device in Device ListBox
+
+      If device <> Nil Then
+
+        maxi = device.ElementCount - 1
+
+        For i = 0 To maxi
+          ElementPop.AddRow(device.Element(i).Name + device.Element(i).Value.ToString)
+        Next
+
+      End If
+
+
+
+
+Notes
+-----
+A `GameInputElement` is a control on an input device used for gaming (or general user input via the keyboard and mouse). For example, the Fire button on a joystick control is an element, as are the standard mouse button and each of the keys on a keyboard. The Element method of the :doc:`GameInputDevice</api/hardware/gameinputdevice>` class give you access to the elements of a specified device. You use the WaitForElement method of the :doc:`GameInputManager</api/hardware/gameinputmanager>` class to detect input from an element.
+
+
+
+Sample code
+-----------
+This example loads the list of elements belonging to the selected device into a :doc:`PopupMenu</api/user_interface/desktop/desktoppopupmenu>` named ElementPop. The connected devices are shown in a :doc:`ListBox</api/user_interface/desktop/desktoplistbox>`.
+
+.. code:: xojo
+    
+    Var i, maxi As Integer
+    Var device As GameInputDevice
+      
+    ElementPop.RemoveAllRows
+    device = mManager.Device(Listbox1.SelectedRowIndex) ' selected device in Device ListBox
+
+    If device <> Nil Then
+
+      maxi = device.ElementCount - 1
+
+      For i = 0 To maxi
+        ElementPop.AddRow(device.Element(i).Name)
+      Next
+
+    End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Desktop"
+  "**Operating Systems**", "macOS, Windows"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`GameInputDevice</api/hardware/gameinputdevice>`, :doc:`GameInputManager</api/hardware/gameinputmanager>` classes.

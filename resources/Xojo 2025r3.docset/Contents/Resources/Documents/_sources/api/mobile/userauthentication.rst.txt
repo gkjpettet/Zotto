@@ -1,0 +1,288 @@
+Class
+
+==================
+UserAuthentication
+==================
+
+.. rst-class:: forsearch
+
+Authentication
+
+.. rst-class:: forsearch
+
+TouchID
+
+.. rst-class:: forsearch
+
+FaceID
+
+----
+
+
+
+Description
+-----------
+Allows the user to authenticate either with FaceID or TouchID.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Name<userauthentication.name>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`SensorType<userauthentication.sensortype>`, :ref:`SensorTypes<userauthentication.sensortypes>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Handle<userauthentication.handle>`, "", ":doc:`Ptr</api/data_types/additional_types/ptr>`", ""
+   :ref:`Request<userauthentication.request>`, "reason As :doc:`String</api/data_types/string>`, includePasscode As :doc:`Boolean</api/data_types/boolean>` = :doc:`False</api/language/false>`", ""
+   :ref:`Reset<userauthentication.reset>`, "", ""
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`AuthenticationSucceeded<userauthentication.authenticationsucceeded>`, "", ""
+   :ref:`Closing<userauthentication.closing>`, "", ""
+   :ref:`Error<userauthentication.error>`, "error As :doc:`RuntimeException</api/exceptions/runtimeexception>`", ""
+   :ref:`Opening<userauthentication.opening>`, "", ""
+
+
+
+
+
+
+Enumerations
+------------
+
+
+.. _userauthentication.sensortypes:
+
+.. rst-class:: forsearch
+
+UserAuthentication.SensorTypes
+
+SensorTypes
+***********
+
+   Specifies the type of sensor the device has for authentication.
+
+   .. csv-table::
+      :header: "Enum", "Description"
+      :widths: auto
+
+      "None", "The device has no sensor for user authentication."
+      "Fingerprint", "The device has a fingerprint sensor."
+      "Face", "The device has a facial recognition sensor."
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _userauthentication.name:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+UserAuthentication.Name
+
+**Name** As :doc:`String</api/data_types/string>`
+
+   The name of the control.
+
+   This property is read-only.
+
+.. _userauthentication.sensortype:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+UserAuthentication.SensorType
+
+**SensorType** As :ref:`SensorTypes<userauthentication.sensortypes>`
+
+   The type of sensor the device provides for authentication.
+
+
+
+Method descriptions
+-------------------
+
+
+.. _userauthentication.handle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+UserAuthentication.Handle
+
+**Handle** As :doc:`Ptr</api/data_types/additional_types/ptr>`
+
+   The handle is used to get a reference to the object for interfacing directly with the Android or iOS API.
+
+.. _userauthentication.request:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+UserAuthentication.Request
+
+**Request**\(reason As :doc:`String</api/data_types/string>`, includePasscode As :doc:`Boolean</api/data_types/boolean>` = :doc:`False</api/language/false>`)
+
+   Requests that the OS display its user interface that requires the user to authenticate as being the owner of the device.
+
+   The *reason* parameter is text displayed to the user explaining why they are required to authenticate. The *includePasscode* parameter indicates whether or not the user should be allowed to enter the device passcode should the primary means of authentication (typically face or fingerprint) fail.
+
+.. _userauthentication.reset:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+UserAuthentication.Reset
+
+**Reset**
+
+   Cancels the request for user authentication.
+
+   This will also allow you to request authentication a second time if necessary after the user successfully authenticates.
+
+
+
+Event descriptions
+------------------
+
+
+.. _userauthentication.authenticationsucceeded:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+UserAuthentication.AuthenticationSucceeded
+
+**AuthenticationSucceeded**
+
+   The user successfully authenticated with the device.
+
+.. _userauthentication.closing:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+UserAuthentication.Closing
+
+**Closing**
+
+   Called when the control's layout is closing.
+   
+.. _userauthentication.error:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+UserAuthentication.Error
+
+**Error**\(error As :doc:`RuntimeException</api/exceptions/runtimeexception>`)
+
+   An *error* occurred during authentication. The most common error would be that the user failed to authenticate. The error number and message in the :doc:`RuntimeException</api/exceptions/runtimeexception>` are provided directly from the OS itself.
+
+
+.. _userauthentication.opening:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+UserAuthentication.Opening
+
+**Opening**
+
+   Called when the control's layout is opening.
+
+   This is where you typically put initialization code.
+
+   This example in the Opening event of a label sets its text to "Hello":
+
+   .. code:: xojo
+      
+      Me.Text = "Hello"
+
+
+
+
+Notes
+-----
+.. warning:: To use this class on iOS you must turn on the User Authentication switch by selecting iOS in the Build Settings of the Navigator and then clicking the Advanced tab in the Inspector.
+
+When an application or a particular function of an application should be used only by the authorized user of the device, the `UserAuthentication` class can be used to ensure this. By requiring the user to authenticate, the device's operating system takes responsibility for this. Calling the Request method will begin the process. If it's successful, the AuthenticationSucceeded event will fire. If it fails, the Error event will fire. Keep in mind that this is an asynchronous process.
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Mobile"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+    
+    :doc:`MobileControl</api/user_interface/mobile/mobilecontrol>` parent class; :doc:`RuntimeException</api/exceptions/runtimeexception>` class.

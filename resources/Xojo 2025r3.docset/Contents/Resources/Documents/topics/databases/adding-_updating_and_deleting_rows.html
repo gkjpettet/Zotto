@@ -1,0 +1,731 @@
+<html class="writer-html5" lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adding, updating and deleting rows</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e38b776c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7">
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b">
+      <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=ee278ae5">
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/typesense-docsearch-css@0.3.0">
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.png">
+    <link rel="canonical" href="https://documentation.xojo.com/topics/databases/adding-_updating_and_deleting_rows.html">
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=b3ba4146"></script>
+      <script src="../../_static/doctools.js?v=888ff710"></script>
+      <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/js/custom.js?v=66c7f411"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/typesense-docsearch.js@3.0.1"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html">
+    <link rel="search" title="Search" href="../../search.html">
+    <link rel="next" title="Transactions" href="transactions.html">
+    <link rel="prev" title="Database basics for beginners" href="database_basics_for_beginners.html">
+<meta name="docsearch:docusaurus_tag" content="default">
+<meta name="docsearch:language" content="en">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0K88XP34FP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0K88XP34FP');
+</script>
+
+<style>footer {
+    display: none !important;
+}</style></head>
+
+<body class="wy-body-for-nav"> 
+  <!--   <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Xojo
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">GETTING STARTED</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/introduction/index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quickstarts/index.html">QuickStarts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/using_the_ide/index.html">Using the IDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/using_the_xojo_language/index.html">Using the Xojo Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/object-oriented_programming/index.html">Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/example_projects/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/debugging/index.html">Debugging</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">TOPICS</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../advanced_features/index.html">Advanced features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api_design/index.html">API design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../application_deployment/index.html">Application deployment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../application_structure/index.html">Application structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build_automation/index.html">Build automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code_management/index.html">Code management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../communication/index.html">Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../custom_controls/index.html">Custom controls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_processing/index.html">Data processing</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Databases</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="getting_started_accessing_databases.html">Getting started accessing databases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="connecting_to_a_database.html">Connecting to a database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="database_basics_for_beginners.html">Database basics for beginners</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Adding, updating and deleting rows</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#retrieve-data">Retrieve data</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#rowset">RowSet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sql">SQL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#prepared-sql-statements-and-database-binding">Prepared SQL statements and database binding</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#add-data">Add data</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#databaserow">DatabaseRow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#insert-sql">INSERT SQL</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#change-data">Change data</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#edit-and-updating-a-rowset">Edit and updating a RowSet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#update-sql">UPDATE SQL</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#delete-data">Delete data</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#delete-using-a-rowset">Delete using a RowSet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#delete-sql">DELETE SQL</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#error-handling">Error handling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#database-schema-information">Database schema information</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#tables-method">Tables method</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tablecolumns">TableColumns</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tableindexes">TableIndexes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#data-types">Data types</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="transactions.html">Transactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="supported_engines/index.html">Supported engines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="protecting_your_database_from_attack.html">Protecting your database from attack</a></li>
+<li class="toctree-l2"><a class="reference internal" href="considerations_when_using_a_database_with_a_web_application.html">Considerations when using a database with a web application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dbkit.html">DBKit: An easy way to quickly connect a database to your user interface</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../declares/index.html">Declares</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../file_management/index.html">File management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../graphics/index.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../linux/index.html">Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../localizing_your_apps/index.html">Localizing your apps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migrating_from_other_tools/index.html">Migrating from other development tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../office_automation/index.html">Office Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../os_information/index.html">OS information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../raspberry_pi/index.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../text_handling/index.html">Text handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../threading/index.html">Threading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../xojo_cloud/index.html">Xojo Cloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../xojoscript/index.html">XojoScript</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/compiler_directives/index.html">Compiler directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/console/index.html">Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/cryptography/index.html">Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/data_types/index.html">Data types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/deprecated/index.html">Deprecated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/exceptions/index.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/files/index.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/graphics/index.html"><cite>Graphics</cite></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/hardware/index.html">Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/language/index.html">Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/math/index.html">Math</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/mobile/index.html">Mobile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/os/index.html">OS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/pdf/index.html">PDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/text/index.html">Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/xojocloud/index.html">Xojo Cloud</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">RESOURCES</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/deprecations.html">Deprecations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/learn_object-oriented_programming.html">Learn object-oriented programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/previous_releases/index.html">Previous releases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/programming_the_raspberry_pi_with_xojo.html">Programming the Raspberry Pi with Xojo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/release_notes/2025r3.html">Xojo 2025r3 Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/reporting_bugs_and_making_feature_requests.html">Reporting bugs and making feature requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/system_requirements_for_current_release.html">System requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/extras/index.html">Extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/updating_older_projects.html">Updating older projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/videos/index.html">Videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/xojotalk_podcast.html">XojoTalk podcast</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ESPAÑOL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/guia_rapida/index.html">Guía Rápida</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/iniciacion.html">Iniciación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/tutorial/index.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">FINE PRINT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/copyrights_and_trademarks.html">Copyrights and trademarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/end_user_license_agreement.html">End User License Agreement</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Xojo</a>
+      </nav>
+ -->
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+<!-- 
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Databases</a></li>
+      <li class="breadcrumb-item active">Adding, updating and deleting rows</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+ -->
+<p>             
+  </p><section id="adding-updating-and-deleting-rows">
+<a name="//apple_ref/Section/Adding%2C%20updating%20and%20deleting%20rows" class="dashAnchor"></a><h1 id="Addingupdatinganddeletingrows">Adding, updating and deleting rows</h1>
+<p>Once you have connected to a database (refer to the previous sections for the database you are using), the process of doing common database operations is nearly always the same regardless of the database engine you are using. Typically you need to do these actions:</p>
+<ul class="simple">
+<li><p>Retrieve data</p></li>
+<li><p>Add data</p></li>
+<li><p>Change data</p></li>
+<li><p>Delete data</p></li>
+</ul>
+<p>The SQL for these operations was briefly described in <a class="reference internal" href="database_basics_for_beginners.html"><span class="doc">Database Basics for beginners</span></a> and this topic has more details.</p>
+<section id="retrieve-data">
+<span id="topics-databases-adding-updating-and-deleting-rows-retrieve-data"></span><h2>Retrieve data</h2>
+<section id="rowset">
+<span id="topics-databases-adding-updating-and-deleting-rows-rowset"></span><h3>RowSet</h3>
+<p>The <a class="reference internal" href="../../api/databases/rowset.html"><span class="doc">RowSet</span></a> class is used to retrieve data from a database. You supply the SQL SELECT command to get data from one or more tables and then use RowSet to loop through the results.</p>
+<p>This code gets the name of all the teams and adds them to an array:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell0"><span></span><span class="kd">Var</span> <span class="nv">teams</span><span class="p">()</span> <span class="kr">As</span> <span class="n n-XojoType">String</span>
+<span class="kd">Var</span> <span class="nv">rs</span> <span class="kr">As</span> <span class="n n-XojoType">RowSet</span>
+
+<span class="kr">Try</span>
+  <span class="nv">rs</span> <span class="o">=</span> <span class="nv">db</span><span class="p">.</span><span class="nv">SelectSQL</span><span class="p">(</span><span class="s">"SELECT * FROM Team;"</span><span class="p">)</span>
+  <span class="kr">For</span> <span class="kr">Each</span> <span class="nv">Row</span> <span class="kr">As</span> <span class="n n-XojoType">DatabaseRow</span> <span class="kr">In</span> <span class="nv">rs</span>
+    <span class="nv">teams</span><span class="p">.</span><span class="nv">AddRow</span><span class="p">(</span><span class="nv">rs</span><span class="p">.</span><span class="nv">Column</span><span class="p">(</span><span class="s">"Name"</span><span class="p">).</span><span class="nv">StringValue</span><span class="p">)</span>
+  <span class="kr">Next</span>
+  <span class="nv">rs</span><span class="p">.</span><span class="nv">Close</span>
+<span class="kr">Catch</span> <span class="nv">error</span> <span class="kr">As</span> <span class="n n-XojoType">DatabaseException</span>
+   <span class="nv">MessageBox</span><span class="p">(</span><span class="nv">error</span><span class="p">.</span><span class="nv">Message</span><span class="p">)</span>
+<span class="kr">End</span> <span class="kr">Try</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The SelectSQL method returns a <a class="reference internal" href="../../api/databases/rowset.html"><span class="doc">RowSet</span></a>. You should always use a <a class="reference internal" href="../../api/language/try.html"><span class="doc">Try..Catch</span></a> statement to check for errors when using SelectSQL. A <a class="reference internal" href="../../api/exceptions/databaseexception.html"><span class="doc">DatabaseException</span></a> could be because of a database error or something as simple as a typo in your SELECT statement.</p>
+<p>The For Each loop iterates through the rows in the RowSet until you reach the end.</p>
+<p>The Column method is used to get the <a class="reference internal" href="../../api/databases/databasecolumn.html"><span class="doc">DatabaseColumn</span></a> for the column. This contains a column value for the current row in the <a class="reference internal" href="../../api/databases/rowset.html"><span class="doc">RowSet</span></a>, in this case the Name column.</p>
+<p>The <a class="reference internal" href="../../api/databases/databasecolumn.html"><span class="doc">Column</span></a> method is used to get column values based on the column name. You can also use the <a class="reference internal" href="../../api/databases/rowset.html#rowset-columnat"><span class="std std-ref">ColumnAt</span></a> method to get column values based on the position of the column in the SELECT statement.</p>
+</section>
+<section id="sql">
+<span id="topics-databases-adding-updating-and-deleting-rows-sql"></span><h3>SQL</h3>
+<p>Since you use SelectSQL to get <a class="reference internal" href="../../api/databases/rowset.html"><span class="doc">RowSets</span></a>, your SQL mostly consists of SELECT statements.</p>
+<p>The syntax for SELECT statements is generally like this:</p>
+<div class="highlight-SQL notranslate"><div class="highlight"><pre id="codecell1"><span></span><span class="k">SELECT</span><span class="w"> </span><span class="n">column1</span><span class="p">,</span><span class="w"> </span><span class="n">column2</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">table</span>
+<span class="w">  </span><span class="k">WHERE</span><span class="w"> </span><span class="k">column</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value</span>
+<span class="w">  </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">sortColumn</span><span class="p">;</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>While the syntax of SELECT statements is similar across databases, there can be some variation depending on the specific database being used. Be sure to refer to the documentation for the database you are using to learn about its SELECT statement.</p>
+<p>You can just supply the SQL directly as a string (as done in the code above), which works fine for desktop apps. But you do not want to do that with web apps. Because of a hacking technique called <a class="reference internal" href="protecting_your_database_from_attack.html"><span class="doc">Protecting your database from attack</span></a>, you instead want to make use of Prepared SQL Statements to make your SQL more secure.</p>
+</section>
+<section id="prepared-sql-statements-and-database-binding">
+<span id="topics-databases-adding-updating-and-deleting-rows-prepared-sql-statements-and-database-binding"></span><h3>Prepared SQL statements and database binding</h3>
+<p>All of the database class support prepared statements that work generally the same way. A Prepared SQL Statement passes the SQL and its arguments separately to the database which then binds them together to create an SQL statement that cannot be affected by SQL Injection.</p>
+<p>This code shows how you would get the names of all the players on the Seagulls team without using Prepared SQL Statements:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell2"><span></span><span class="kd">Var</span> <span class="nv">sql</span> <span class="kr">As</span> <span class="n n-XojoType">String</span> <span class="nv">sql</span> <span class="o">=</span> <span class="s">"SELECT * FROM Player WHERE Team = 'Seagulls';"</span>
+<span class="kd">Var</span> <span class="nv">rs</span> <span class="kr">As</span> <span class="n n-XojoType">RowSet</span>
+
+<span class="nv">rs</span> <span class="o">=</span> <span class="nv">db</span><span class="p">.</span><span class="nv">SelectSQL</span><span class="p">(</span><span class="nv">sql</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>With a Prepared SQL Statement, you instead only supply a placeholder for the'seagulls' parameter value (usually a "?", but it varies depending on the database you are using). The actuae'seagulls' value is supplied later:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell3"><span></span><span class="kd">Var</span> <span class="nv">sql</span> <span class="kr">As</span> <span class="n n-XojoType">String</span> <span class="o">=</span> <span class="s">"SELECT * FROM Player WHERE Team = ?;"</span>
+<span class="kd">Var</span> <span class="nv">rs</span> <span class="kr">As</span> <span class="n n-XojoType">RowSet</span>
+
+<span class="nv">rs</span> <span class="o">=</span> <span class="nv">db</span><span class="p">.</span><span class="nv">SQLSelect</span><span class="p">(</span><span class="nv">sql</span><span class="p">,</span> <span class="s">"Seagulls"</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>As you can see, it takes slightly more thought to create but this is worthwhile because it is much safer than just using straight SQL.</p>
+<p>The replacement character (usually a "?" but it varies by database type) can only be used to replace a single value. For usage with an "IN" clause or with other statements that take multiple values, you'll need to provide the appropriate number of replacement characters.</p>
+<p>For example, to use with an "IN" clause:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell4"><span></span><span class="kd">Var</span> <span class="nv">sql</span> <span class="kr">As</span> <span class="n n-XojoType">String</span> <span class="o">=</span> <span class="s">"SELECT * FROM Player WHERE Team IN (?, ?);"</span>
+<span class="kd">Var</span> <span class="nv">rs</span> <span class="kr">As</span> <span class="n n-XojoType">RowSet</span>
+
+<span class="nv">rs</span> <span class="o">=</span> <span class="nv">db</span><span class="p">.</span><span class="nv">SelectSQL</span><span class="p">(</span><span class="nv">sql</span><span class="p">,</span> <span class="s">"Seagulls"</span><span class="p">,</span> <span class="s">"Pigeons"</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>You can also use Prepared Statements with INSERT and UPDATE commands.</p>
+</section>
+</section>
+<section id="add-data">
+<span id="topics-databases-adding-updating-and-deleting-rows-add-data"></span><h2>Add data</h2>
+<p>You can add new data to your database using two different methods. You can use the <a class="reference internal" href="../../api/databases/databaserow.html"><span class="doc">DatabaseRow</span></a> class to add new rows to the database. Or you can directly use the SQL INSERT statement.</p>
+<section id="databaserow">
+<span id="topics-databases-adding-updating-and-deleting-rows-databaserow"></span><h3>DatabaseRow</h3>
+<p>The DatabaseRow class is used to add new rows to a specific table.</p>
+<p>Use the various "Column" methods on the class to assign values to the columns. Then call the <a class="reference internal" href="../../api/databases/database.html#database-addrow"><span class="std std-ref">Database.AddRow</span></a> method of the Database class to insert the record into the specified table. This code adds a team to the Team table:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell5"><span></span><span class="kd">Var</span> <span class="nv">row</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">DatabaseRow</span>
+
+<span class="nv">row</span><span class="p">.</span><span class="nv">Column</span><span class="p">(</span><span class="s">"Name"</span><span class="p">)</span> <span class="o">=</span> <span class="s">"Seagulls"</span>
+<span class="nv">row</span><span class="p">.</span><span class="nv">Column</span><span class="p">(</span><span class="s">"Coach"</span><span class="p">)</span> <span class="o">=</span> <span class="s">"Mike"</span>
+<span class="nv">row</span><span class="p">.</span><span class="nv">Column</span><span class="p">(</span><span class="s">"City"</span><span class="p">)</span> <span class="o">=</span> <span class="s">"Albandy"</span>
+
+<span class="kr">Try</span>
+  <span class="nv">db</span><span class="p">.</span><span class="nv">AddRow</span><span class="p">(</span><span class="s">"Team"</span><span class="p">,</span> <span class="nv">row</span><span class="p">)</span>
+<span class="kr">Catch</span> <span class="nv">error</span> <span class="kr">As</span> <span class="n n-XojoType">DatabaseException</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="nv">error</span><span class="p">.</span><span class="nv">Message</span><span class="p">)</span>
+<span class="kr">End</span> <span class="kr">Try</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell5">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p><a class="reference internal" href="../../api/databases/databaserow.html"><span class="doc">DatabaseRow</span></a> works on any database and does not require changes should you change your project to use a different database engine.</p>
+</section>
+<section id="insert-sql">
+<span id="topics-databases-adding-updating-and-deleting-rows-insert-sql"></span><h3>INSERT SQL</h3>
+<p>You can also create the SQL for the INSERT statement manually, but you need to use the correct INSERT syntax for the database you are using. Generally speaking, INSERT syntax looks like this:</p>
+<div class="highlight-SQL notranslate"><div class="highlight"><pre id="codecell6"><span></span><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="p">(</span><span class="n">column1</span><span class="p">,</span><span class="w"> </span><span class="n">column2</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="n">value1</span><span class="p">,</span><span class="w"> </span><span class="n">value2</span><span class="p">);</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell6">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>You can build up this INSERT command using string concatenation. This code adds a team to the Team table:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell7"><span></span><span class="kd">Var</span> <span class="nv">tableName</span> <span class="o">=</span> <span class="s">"Team"</span>
+<span class="kd">Var</span> <span class="nv">teamName</span> <span class="o">=</span> <span class="s">"Seagulls"</span>
+<span class="kd">Var</span> <span class="nv">coachName</span> <span class="o">=</span> <span class="s">"Mike"</span>
+<span class="kd">Var</span> <span class="nv">cityName</span> <span class="o">=</span> <span class="s">"Albany"</span>
+<span class="kd">Var</span> <span class="nv">insertSQL</span> <span class="kr">As</span> <span class="n n-XojoType">String</span>
+
+<span class="nv">insertSQL</span> <span class="o">=</span> <span class="s">"INSERT INTO "</span> <span class="o">+</span> <span class="nv">tableName</span> <span class="o">+</span> <span class="s">"("</span> <span class="o">+</span> <span class="p">_</span>
+  <span class="s">"Name, Coach, City) VALUES ('"</span> <span class="o">+</span> <span class="p">_</span>
+  <span class="nv">teamName</span> <span class="o">+</span> <span class="s">"', '"</span> <span class="o">+</span> <span class="nv">coachName</span> <span class="o">+</span> <span class="s">"',"</span> <span class="o">+</span> <span class="nv">cityName</span> <span class="o">+</span> <span class="p">_</span>
+  <span class="s">");"</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell7">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>But you should really use a prepared SQL statement for better results, more security and simpler code. This is how the above code looks for SQLite using a prepared statement:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell8"><span></span><span class="kd">Var</span> <span class="nv">tableName</span> <span class="o">=</span> <span class="s">"Team"</span>
+<span class="kd">Var</span> <span class="nv">teamName</span> <span class="o">=</span> <span class="s">"Seagulls"</span>
+<span class="kd">Var</span> <span class="nv">coachName</span> <span class="o">=</span> <span class="s">"Mike"</span>
+<span class="kd">Var</span> <span class="nv">cityName</span> <span class="o">=</span> <span class="s">"Albany"</span>
+<span class="kd">Var</span> <span class="nv">insertSQL</span> <span class="kr">As</span> <span class="n n-XojoType">String</span>
+
+<span class="nv">insertSQL</span> <span class="o">=</span> <span class="s">"INSERT INTO "</span> <span class="o">+</span> <span class="nv">tableName</span> <span class="o">+</span> <span class="s">"(Name, Coach, City) VALUES (?, ?, ?);"</span>
+
+<span class="kr">Try</span>
+  <span class="nv">db</span><span class="p">.</span><span class="nv">ExecuteSQL</span><span class="p">(</span><span class="nv">insertSQL</span><span class="p">,</span> <span class="nv">teamName</span><span class="p">,</span> <span class="nv">coachName</span><span class="p">,</span> <span class="nv">cityName</span><span class="p">)</span>
+<span class="kr">Catch</span> <span class="nv">error</span> <span class="kr">As</span> <span class="n n-XojoType">DatabaseException</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="nv">error</span><span class="p">.</span><span class="nv">Message</span><span class="p">)</span>
+<span class="kr">End</span> <span class="kr">Try</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell8">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>As you can see, this is simpler to read because you don't have as much string concatenation code to manage. It's also less error-prone as you won't have to worry about making sure you get all the quotes correct.</p>
+</section>
+</section>
+<section id="change-data">
+<span id="topics-databases-adding-updating-and-deleting-rows-change-data"></span><h2>Change data</h2>
+<p>You can change data in two ways. The first way is to directly modify the data in a <a class="reference internal" href="../../api/databases/rowset.html"><span class="doc">RowSet</span></a> that your retrieved from a SELECT. Or you can directly use the SQL UPDATE command.</p>
+<section id="edit-and-updating-a-rowset">
+<span id="topics-databases-adding-updating-and-deleting-rows-edit-and-updating-a-rowset"></span><h3>Edit and updating a RowSet</h3>
+<p>You can choose to edit the current row of a <a class="reference internal" href="../../api/databases/rowset.html"><span class="doc">RowSet</span></a> and then save those changes back to the database. You do this by calling the <a class="reference internal" href="../../api/databases/rowset.html#rowset-editrow"><span class="std std-ref">RowSet.EditRow</span></a> method. This makes the current row editable so that you can change any of the column values.</p>
+<p>After you have changed the values, you can update the database with the changes. This code gets a <a class="reference internal" href="../../api/databases/rowset.html"><span class="doc">RowSet</span></a> with the values for the Pigeons team and then changes the team name to the Eagles:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell9"><span></span><span class="kd">Var</span> <span class="nv">rs</span> <span class="kr">As</span> <span class="n n-XojoType">RowSet</span>
+
+<span class="kr">Try</span>
+  <span class="nv">rs</span> <span class="o">=</span> <span class="nv">db</span><span class="p">.</span><span class="nv">SelectSQL</span><span class="p">(</span><span class="s">"SELECT * FROM Team WHERE Name = 'Pigeons';"</span><span class="p">)</span>
+  <span class="nv">rs</span><span class="p">.</span><span class="nv">EditRow</span>
+  <span class="nv">rs</span><span class="p">.</span><span class="nv">Column</span><span class="p">(</span><span class="s">"Name"</span><span class="p">).</span><span class="nv">StringValue</span> <span class="o">=</span> <span class="s">"Eagles"</span>
+  <span class="nv">rs</span><span class="p">.</span><span class="nv">SaveRow</span>
+  <span class="nv">rs</span><span class="p">.</span><span class="nv">Close</span>
+<span class="kr">Catch</span> <span class="nv">error</span> <span class="kr">As</span> <span class="n n-XojoType">DatabaseException</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="nv">error</span><span class="p">.</span><span class="nv">Message</span><span class="p">)</span>
+<span class="kr">End</span> <span class="kr">Try</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell9">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Note that if you use the <a class="reference internal" href="../../api/databases/rowset.html#rowset-movetopreviousrow"><span class="std std-ref">RowSet.MoveToPreviousRow</span></a> method to go back in the <a class="reference internal" href="../../api/databases/rowset.html"><span class="doc">RowSet</span></a>, the value it contains will be what you have changed. The RowSet will still contain the original values. Another restriction is that MySQL will reset the <a class="reference internal" href="../../api/databases/rowset.html"><span class="doc">RowSet</span></a> when you call the <a class="reference internal" href="../../api/databases/rowset.html#rowset-saverow"><span class="std std-ref">RowSet.SaveRow</span></a> method. For these reasons, most of the time you will only use <a class="reference internal" href="../../api/databases/rowset.html#rowset-editrow"><span class="std std-ref">RowSet.EditRow</span></a> and <a class="reference internal" href="../../api/databases/rowset.html#rowset-saverow"><span class="std std-ref">RowSet.SaveRow</span></a> with <a class="reference internal" href="../../api/databases/rowset.html"><span class="doc">RowSets</span></a> that have a single row.</p>
+</section>
+<section id="update-sql">
+<span id="topics-databases-adding-updating-and-deleting-rows-update-sql"></span><h3>UPDATE SQL</h3>
+<p>Of course, you can also use direct SQL for this. Like with other SQL, you need to use the UPDATE command and match the syntax required by your database. Generally, it looks like this:</p>
+<div class="highlight-SQL notranslate"><div class="highlight"><pre id="codecell10"><span></span><span class="k">UPDATE</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">column1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value1</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">column2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value2</span><span class="p">;</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell10">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>You use ExecuteSQL to run the UPDATE command. This code changes the team named "Pigeons" to "Eagles":</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell11"><span></span><span class="kd">Var</span> <span class="nv">updateSQL</span> <span class="kr">As</span> <span class="n n-XojoType">String</span> <span class="o">=</span> <span class="s">"UPDATE Team SET Name = 'Eagles' WHERE Name = 'Pigeons';"</span>
+
+<span class="kr">Try</span>
+  <span class="nv">db</span><span class="p">.</span><span class="nv">ExecuteSQL</span><span class="p">(</span><span class="nv">updateSQL</span><span class="p">)</span>
+<span class="kr">Catch</span> <span class="nv">error</span> <span class="kr">As</span> <span class="n n-XojoType">DatabaseException</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="nv">error</span><span class="p">.</span><span class="nv">Message</span><span class="p">)</span>
+<span class="kr">End</span> <span class="kr">Try</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell11">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+</section>
+<section id="delete-data">
+<span id="topics-databases-adding-updating-and-deleting-rows-delete-data"></span><h2>Delete data</h2>
+<p>You can delete data from a table in two ways. If you have a <a class="reference internal" href="../../api/databases/rowset.html"><span class="doc">RowSet</span></a> you can use its <a class="reference internal" href="../../api/databases/rowset.html#rowset-removerow"><span class="std std-ref">RemoveRow</span></a> method, or you can directly use the DELETE SQL command.</p>
+<section id="delete-using-a-rowset">
+<span id="topics-databases-adding-updating-and-deleting-rows-delete-using-a-rowset"></span><h3>Delete using a RowSet</h3>
+<p>You can delete the current row in a RowSet by calling the <a class="reference internal" href="../../api/databases/rowset.html#rowset-removerow"><span class="std std-ref">RowSet.RemoveRow</span></a> method:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell12"><span></span><span class="nv">rs</span><span class="p">.</span><span class="nv">RemoveRow</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell12">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="delete-sql">
+<span id="topics-databases-adding-updating-and-deleting-rows-delete-sql"></span><h3>DELETE SQL</h3>
+<p>The SQL for deleting data is relatively simple:</p>
+<div class="highlight-SQL notranslate"><div class="highlight"><pre id="codecell13"><span></span><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="k">column</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell13">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>You use ExecuteSQL to delete data:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell14"><span></span><span class="kd">Var</span> <span class="nv">deleteSQL</span> <span class="kr">As</span> <span class="n n-XojoType">String</span> <span class="o">=</span> <span class="s">"DELETE FROM Team WHERE Name = 'Seagulls';"</span>
+
+<span class="kr">Try</span>
+  <span class="nv">db</span><span class="p">.</span><span class="nv">ExecuteSQL</span><span class="p">(</span><span class="nv">deleteSQL</span><span class="p">)</span>
+<span class="kr">Catch</span> <span class="nv">error</span> <span class="kr">As</span> <span class="n n-XojoType">DatabaseException</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="nv">error</span><span class="p">.</span><span class="nv">Message</span><span class="p">)</span>
+<span class="kr">End</span> <span class="kr">Try</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell14">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>It is important that you always include the "WHERE" clause when deleting data. If you forget it then you will end up deleting <strong>all</strong> the rows in the table!</p>
+</section>
+</section>
+<section id="error-handling">
+<span id="topics-databases-adding-updating-and-deleting-rows-error-handling"></span><h2>Error handling</h2>
+<p>As you may have noticed in many of the code samples, proper error handling is essential when dealing with databases. Without error handling, you will have no way to know if your database commands completed successfully. An error might result in invalid data and possible app crashes.</p>
+<p>Always use the <a class="reference internal" href="../../api/language/try.html"><span class="doc">Try..Catch</span></a> statement so you can check a <a class="reference internal" href="../../api/exceptions/databaseexception.html"><span class="doc">DatabaseException</span></a> after every set of database commands. If a <a class="reference internal" href="../../api/exceptions/databaseexception.html"><span class="doc">DatabaseException</span></a> occurs, then the Message property of the <a class="reference internal" href="../../api/exceptions/databaseexception.html"><span class="doc">DatabaseException</span></a> contains a description of the error, which you should display or log.</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell15"><span></span><span class="kr">Try</span>
+  <span class="nv">db</span><span class="p">.</span><span class="nv">ExecuteSQL</span><span class="p">(</span><span class="s">"DELETE FROM Team WHERE Name = 'Seagulls';"</span><span class="p">)</span>
+<span class="kr">Catch</span> <span class="nv">error</span> <span class="kr">As</span> <span class="n n-XojoType">DatabaseException</span>
+  <span class="nv">System</span><span class="p">.</span><span class="nv">DebugLog</span><span class="p">(</span><span class="nv">error</span><span class="p">.</span><span class="nv">Message</span><span class="p">)</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="nv">error</span><span class="p">.</span><span class="nv">Message</span><span class="p">)</span>
+<span class="kr">End</span> <span class="kr">Try</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell15">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="database-schema-information">
+<span id="topics-databases-adding-updating-and-deleting-rows-database-schema-information"></span><h2>Database schema information</h2>
+<p>The database schema is the definition of the tables, it columns, indexing and other things related to how the database is implemented. At times it can be useful to get this information directly from the database. The <a class="reference internal" href="../../api/databases/database.html"><span class="doc">Database</span></a> class has three methods to return this information: <a class="reference internal" href="../../api/databases/database.html#database-tables"><span class="std std-ref">Tables</span></a>, <a class="reference internal" href="../../api/databases/database.html#database-tablecolumns"><span class="std std-ref">TableColumns</span></a> and <a class="reference internal" href="../../api/databases/database.html#database-tableindexes"><span class="std std-ref">TableIndexes</span></a>.</p>
+<section id="tables-method">
+<span id="topics-databases-adding-updating-and-deleting-rows-tables-method"></span><h3>Tables method</h3>
+<p>The <a class="reference internal" href="../../api/databases/database.html#database-tables"><span class="std std-ref">Tables</span></a> method of the <a class="reference internal" href="../../api/databases/database.html"><span class="doc">Database</span></a> class returns a <a class="reference internal" href="../../api/databases/rowset.html"><span class="doc">RowSet</span></a> with one column containing the names of all the tables in the database.</p>
+<p>This code adds the table names to a ListBox:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell16"><span></span><span class="kd">Var</span> <span class="nv">tables</span> <span class="kr">As</span> <span class="n n-XojoType">RowSet</span> <span class="o">=</span> <span class="nv">db</span><span class="p">.</span><span class="nv">Tables</span>
+
+<span class="kr">If</span> <span class="nv">tables</span> <span class="o">&lt;&gt;</span> <span class="kc">Nil</span> <span class="kr">Then</span>
+  <span class="kr">While</span> <span class="ow">Not</span> <span class="nv">tables</span><span class="p">.</span><span class="nv">AfterLastRow</span>
+    <span class="nv">ListBox1</span><span class="p">.</span><span class="nv">AddRow</span><span class="p">(</span><span class="nv">tables</span><span class="p">.</span><span class="nv">ColumnAt</span><span class="p">(</span><span class="mi">1</span><span class="p">).</span><span class="nv">StringValue</span><span class="p">)</span>
+    <span class="nv">tables</span><span class="p">.</span><span class="nv">MoveToNextRow</span>
+  <span class="kr">Wend</span>
+  <span class="nv">tables</span><span class="p">.</span><span class="nv">Close</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell16">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="tablecolumns">
+<span id="topics-databases-adding-updating-and-deleting-rows-tablecolumns"></span><h3>TableColumns</h3>
+<p>Similarly, <a class="reference internal" href="../../api/databases/database.html#database-tablecolumns"><span class="std std-ref">TableColumns</span></a> returns a <a class="reference internal" href="../../api/databases/rowset.html"><span class="doc">RowSet</span></a> with information for all the columns (fields) on the specified table. The <a class="reference internal" href="../../api/databases/rowset.html"><span class="doc">RowSet</span></a> results can vary depending on the database, but these columns are typically available: ColumnName, FieldType, IsPrimary, NotNull and Length.</p>
+<p>This code displays the information for each column in the Team table in a ListBox:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell17"><span></span><span class="kd">Var</span> <span class="nv">columns</span> <span class="kr">As</span> <span class="n n-XojoType">RowSet</span> <span class="o">=</span> <span class="nv">db</span><span class="p">.</span><span class="nv">TableColumns</span><span class="p">(</span><span class="s">"Team"</span><span class="p">)</span>
+
+<span class="kr">If</span> <span class="nv">columns</span> <span class="o">&lt;&gt;</span> <span class="kc">Nil</span> <span class="kr">Then</span>
+  <span class="kr">While</span> <span class="ow">Not</span> <span class="nv">columns</span><span class="p">.</span><span class="nv">AfterLastRow</span>
+    <span class="nv">ListBox1</span><span class="p">.</span><span class="nv">AddRow</span><span class="p">(</span><span class="nv">columns</span><span class="p">.</span><span class="nv">ColumnAt</span><span class="p">(</span><span class="mi">1</span><span class="p">).</span><span class="nv">StringValue</span><span class="p">,</span> <span class="nv">columns</span><span class="p">.</span><span class="nv">ColumnAt</span><span class="p">(</span><span class="mi">2</span><span class="p">).</span><span class="nv">StringValue</span><span class="p">,</span> <span class="nv">columns</span><span class="p">.</span><span class="nv">ColumnAt</span><span class="p">(</span><span class="mi">3</span><span class="p">).</span><span class="nv">StringValue</span><span class="p">,</span> <span class="nv">columns</span><span class="p">.</span><span class="nv">ColumnAt</span><span class="p">(</span><span class="mi">4</span><span class="p">).</span><span class="nv">StringValue</span><span class="p">,</span> <span class="nv">columns</span><span class="p">.</span><span class="nv">ColumnAt</span><span class="p">(</span><span class="mi">5</span><span class="p">).</span><span class="nv">StringValue</span><span class="p">)</span>
+    <span class="nv">columns</span><span class="p">.</span><span class="nv">MoveToNextRow</span>
+  <span class="kr">Wend</span>
+  <span class="nv">columns</span><span class="p">.</span><span class="nv">Close</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell17">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Note: FieldType is an Integer that describes the data type of the column. Refer to the Data Types section below for a table that maps the integer to a data type.</p>
+</section>
+<section id="tableindexes">
+<span id="topics-databases-adding-updating-and-deleting-rows-tableindexes"></span><h3>TableIndexes</h3>
+<p><a class="reference internal" href="../../api/databases/database.html#database-tableindexes"><span class="std std-ref">TableIndexes</span></a> returns a <a class="reference internal" href="../../api/databases/rowset.html"><span class="doc">RowSet</span></a> with the name of the indexes on a table. The <a class="reference internal" href="../../api/databases/rowset.html"><span class="doc">RowSet</span></a> has one column, the name of the index.</p>
+</section>
+<section id="data-types">
+<span id="topics-databases-adding-updating-and-deleting-rows-data-types"></span><h3>Data types</h3>
+<p>Each database has its own set of data types that it uses. These types are identified as an Integer in the <a class="reference internal" href="../../api/databases/database.html#database-tablecolumns"><span class="std std-ref">Database.TableColumns</span></a> FieldType column. These integer values are also used when defining your own data source for use with Reports.</p>
+<p>The following table is a complete list of data types and their corresponding values. Note that not all databases use every data type.</p>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Column Data Type</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Null</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>Byte</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>SmallInt</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>Integer</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>Char</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p>Text / VarChar</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p>Float</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>Double</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-even"><td><p>Date</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-odd"><td><p>Time</p></td>
+<td><p>9</p></td>
+</tr>
+<tr class="row-even"><td><p>TimeStamp</p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-odd"><td><p>Currency</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-even"><td><p>Boolean</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>Decimal</p></td>
+<td><p>13</p></td>
+</tr>
+<tr class="row-even"><td><p>Binary</p></td>
+<td><p>14</p></td>
+</tr>
+<tr class="row-odd"><td><p>Long Text / BLOB</p></td>
+<td><p>15</p></td>
+</tr>
+<tr class="row-even"><td><p>Long VarBinary / BLOB</p></td>
+<td><p>16</p></td>
+</tr>
+<tr class="row-odd"><td><p>String</p></td>
+<td><p>18</p></td>
+</tr>
+<tr class="row-even"><td><p>Int64</p></td>
+<td><p>19</p></td>
+</tr>
+<tr class="row-odd"><td><p>Unknown</p></td>
+<td><p>255</p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition seealso" id="topics-databases-adding-updating-and-deleting-rows-see-also">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="../../api/databases/database.html"><span class="doc">Database</span></a>, <a class="reference internal" href="../../api/databases/databasecolumn.html"><span class="doc">DatabaseColumn</span></a>, <a class="reference internal" href="../../api/databases/databaserow.html"><span class="doc">DatabaseRow</span></a>, <a class="reference internal" href="../../api/databases/rowset.html"><span class="doc">RowSet</span></a> classes; <a class="reference internal" href="database_basics_for_beginners.html"><span class="doc">Database Basics for beginners</span></a> topic</p>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="database_basics_for_beginners.html" class="btn btn-neutral float-left" title="Database basics for beginners" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="transactions.html" class="btn btn-neutral float-right" title="Transactions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p>© Copyright 2025, Xojo, Inc.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   <p>Have a suggestion about the docs? <a href="https://www.xojo.com/newissue">Let us know.</a></p><p>Docs for the Xojo programming language and IDE</p>
+<button onclick="topFunction()" class="btn btn-neutral" id="topbutton" title="Top" accesskey="t" rel="top" style="display: none;">Top <span class="fa fa-arrow-circle-up"></span></button>
+
+
+</footer>
+        
+      
+    
+  
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+
+</body></html>

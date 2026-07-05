@@ -1,0 +1,369 @@
+DataType
+
+=======
+Integer
+=======
+
+.. rst-class:: forsearch
+
+DataType
+
+----
+
+
+
+Description
+-----------
+Used to store `Integer` values. The default value is 0. Generally you will use the `Integer` data type (equivalent to :doc:`Int32</api/data_types/additional_types/int32>` on 32-bit apps or :doc:`Int64</api/data_types/additional_types/int64>` on 64-bit apps) or :doc:`UInteger</api/data_types/additional_types/uinteger>` (equivalent to :doc:`UInt32</api/data_types/additional_types/uint32>` on 32-bit apps or :doc:`UInt64</api/data_types/additional_types/uint64>` on 64-bit apps). There are also other size-specific `Integer` data types that are available for use with external OS APIs. 
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`FromBinary<integer.frombinary>`, "value As :doc:`String</api/data_types/string>`", "Integer", ✓
+   :ref:`FromHex<integer.fromhex>`, "value As :doc:`String</api/data_types/string>`", "Integer", ✓
+   :ref:`FromOctal<integer.fromoctal>`, "value As :doc:`String</api/data_types/string>`", "Integer", ✓
+   :ref:`FromString<integer.fromstring>`, "value As :doc:`String</api/data_types/string>`, :doc:`Optional</api/language/optional>` locale As :doc:`Locale</api/os/locale>` = :doc:`Nil</api/language/nil>`", "Integer", ✓
+   :ref:`Parse<integer.parse>`, "value As :doc:`String</api/data_types/string>`, :doc:`Optional</api/language/optional>` locale As :doc:`Locale</api/os/locale>`", "Integer", ✓
+   "", "value As :doc:`String</api/data_types/string>`, locale As :doc:`Locale</api/os/locale>` = :doc:`Nil</api/language/nil>`", "Integer", ✓
+   :ref:`ToBinary<integer.tobinary>`, ":doc:`Optional</api/language/optional>` minimumDigits As Integer", ":doc:`String</api/data_types/string>`",
+   :ref:`ToHex<integer.tohex>`, ":doc:`Optional</api/language/optional>` minimumDigits As Integer", ":doc:`String</api/data_types/string>`",
+   :ref:`ToOctal<integer.tooctal>`, ":doc:`Optional</api/language/optional>` minimumDigits As Integer", ":doc:`String</api/data_types/string>`",
+   :ref:`ToString<integer.tostring>`, "locale As :doc:`Locale</api/os/locale>` = :doc:`Nil</api/language/nil>`", ":doc:`String</api/data_types/string>`",
+   "", "locale As :doc:`Locale</api/os/locale>` = :doc:`Nil</api/language/nil>`, format As :doc:`String</api/data_types/string>`", ":doc:`String</api/data_types/string>`",
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _integer.frombinary:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Integer.FromBinary
+
+**FromBinary**\(value As :doc:`String</api/data_types/string>`) As Integer
+
+    Converts a text form of a binary number to an `Integer`.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+    Convert "0110" to the `Integer` value of 6:
+
+    .. code:: xojo
+        
+        Var value As Integer
+        value = Integer.FromBinary("0110") ' value = 6
+
+
+.. _integer.fromhex:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Integer.FromHex
+
+**FromHex**\(value As :doc:`String</api/data_types/string>`) As Integer
+
+    Converts a text form of a hexadecimal number to an `Integer`.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+    Convert "ff" to the `Integer` value of 255:
+
+    .. code:: xojo
+        
+        Var value As Integer
+        value = Integer.FromHex("ff") ' value = 255
+
+
+.. _integer.fromoctal:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Integer.FromOctal
+
+**FromOctal**\(value As :doc:`String</api/data_types/string>`) As Integer
+
+    Converts a text form of an octal number to an `Integer`.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+    Convert "755" to the `Integer` value 493:
+
+    .. code:: xojo
+        
+        Var value As Integer
+        value = Integer.FromOctal("755") ' value = 493
+
+
+.. _integer.fromstring:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Integer.FromString
+
+**FromString**\(value As :doc:`String</api/data_types/string>`, :doc:`Optional</api/language/optional>` locale As :doc:`Locale</api/os/locale>` = :doc:`Nil</api/language/nil>`) As Integer
+
+    Converts a string form of a decimal number to an `Integer`. Specify a locale to convert thousands separator.
+
+    If no locale is specified, then :ref:`Locale.Raw<locale.raw>` is used.
+
+    An :doc:`InvalidArgumentException</api/exceptions/invalidargumentexception>` will be raised when **value** contains anything other than an `Integer` (including when it is empty). Use Parse if you need to parse text that might contain non-numeric data or might be empty.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+    Convert a number in text to an `Integer`:
+
+    .. code:: xojo
+        
+        Var value As Integer
+        value = Integer.FromString("42") ' value = 42
+
+
+    This code converts a number using the US locale:
+
+    .. code:: xojo
+        
+        Var locale As New Locale("en-US")
+        Var value As Integer
+        value = Integer.FromString("1,234", locale) ' value = 1234
+
+
+    You can also use an exception to catch invalid data:
+
+    .. code:: xojo
+        
+        ' Exception raised for invalid text, so you can handle your own
+        ' special cases.
+        Var value As Integer
+        Try
+        value = Integer.FromString("123ABC")
+        Catch e As InvalidArgumentException
+        value = -1 ' if data is invalid, just use -1
+        End Try
+
+
+.. _integer.parse:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Integer.Parse
+
+**Parse**\(value As :doc:`String</api/data_types/string>`, :doc:`Optional</api/language/optional>` locale As :doc:`Locale</api/os/locale>`) As Integer
+
+    Converts the Text to an `Integer` value.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+----
+
+.. rst-class:: forsearch
+
+Integer.Parse
+
+**Parse**\(value As :doc:`String</api/data_types/string>`, locale As :doc:`Locale</api/os/locale>` = :doc:`Nil</api/language/nil>`) As Integer
+
+    Converts the Text to an `Integer` value.
+
+    If no *locale* is specified, then :ref:`Locale.Raw<locale.raw>` is used.
+
+    Numbers are converted only if they are found at the beginning of the text. Any numbers that follow a non-numeric value are ignored. Empty text returns 0.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+    Convert String/Text to an `Integer`:
+
+    .. code:: xojo
+        
+        Var i As Integer
+        i = Integer.Parse("123ABC")
+        ' i = 123
+
+
+.. _integer.tobinary:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Integer.ToBinary
+
+**ToBinary**\(:doc:`Optional</api/language/optional>` minimumDigits As Integer) As :doc:`String</api/data_types/string>`
+
+    Converts the `Integer` value to a String containing its binary representation.
+
+    Convert an `Integer` value to the binary text value:
+
+    .. code:: xojo
+        
+        Var i As Integer = 8
+        Var binary As String = i.ToBinary(4) ' binary = "1000"
+
+
+.. _integer.tohex:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Integer.ToHex
+
+**ToHex**\(:doc:`Optional</api/language/optional>` minimumDigits As Integer) As :doc:`String</api/data_types/string>`
+
+    Converts the `Integer` value to a String containing its hexadecimal representation.
+
+    Convert an `Integer` value to the hexadecimal text value:
+
+    .. code:: xojo
+        
+        Var i As Integer = 255
+        Var hex As String = i.ToHex(4) ' hex = "00FF"
+
+
+.. _integer.tooctal:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Integer.ToOctal
+
+**ToOctal**\(:doc:`Optional</api/language/optional>` minimumDigits As Integer) As :doc:`String</api/data_types/string>`
+
+    Converts the `Integer` value to a String containing its octal representation.
+
+    Convert an `Integer` value to the octal text value:
+
+    .. code:: xojo
+        
+        Var i As Integer = 10
+        Var octal As String = i.ToOctal(4) ' octal = "0012"
+
+
+.. _integer.tostring:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Integer.ToString
+
+**ToString**\(locale As :doc:`Locale</api/os/locale>` = :doc:`Nil</api/language/nil>`) As :doc:`String</api/data_types/string>`
+
+    Converts the `Integer` to a String value using the specified *locale* and format.
+
+----
+
+.. rst-class:: forsearch
+
+Integer.ToString
+
+**ToString**\(locale As :doc:`Locale</api/os/locale>` = :doc:`Nil</api/language/nil>`, format As :doc:`String</api/data_types/string>`) As :doc:`String</api/data_types/string>`
+
+    Converts the `Integer` to a String value using the specified locale and format.
+
+    If no *locale* is specified, then :ref:`Locale.Raw<locale.raw>` is used.
+
+    Refer to the `Unicode Technical Standard #35, appendix G (Number Format Patterns) <http://unicode.org/reports/tr35/tr35-4.html#Number_Format_Patterns>`_ for information on how to specify a format.
+
+    Convert an `Integer` value to a String:
+
+    .. code:: xojo
+        
+        Var i As Integer = 42
+        Var t As String = "The number is " + i.ToString
+
+
+    Add to an `Integer` directly and convert the new value:
+
+    .. code:: xojo
+        
+        Var n As Integer = 5
+        Var t As String = Integer(n + 1).ToString ' t = "6"
+
+
+    Formats the `Integer` value:
+
+    .. code:: xojo
+        
+        value = 1245
+        Var t As String = value.ToString ' t = "1245"
+        t = value.ToString(Locale.Current, "#,###") ' t = "1,245"
+
+
+
+
+Notes
+-----
+
+Integer values use 4 bytes for 32-bit apps and 8 bytes for 64-bit apps.
+
+Integer values range from -2,147,483,648 to 2,147,483,647 (32-bit apps) or -9,223,372,036,854,775,808 to +9,223,372,036,854,775,807 (64-bit apps).
+
+If you assign a value that is larger (or smaller) than what the specific `Integer` type can hold, then the value will "overflow". This means the value will wrap around to the corresponding largest or smallest value and continue from there.
+
+All integers on Android are 64-bit integers.
+
+Sample code
+-----------
+
+
+.. code:: xojo
+    
+    Var value As Integer
+    value = 42
+    value = value * 2
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+   :widths: auto
+   :header-rows: 0
+
+   "**Project Types**", "All"
+   "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Var</api/language/var>` command; :doc:`UInteger</api/data_types/additional_types/uinteger>` data type

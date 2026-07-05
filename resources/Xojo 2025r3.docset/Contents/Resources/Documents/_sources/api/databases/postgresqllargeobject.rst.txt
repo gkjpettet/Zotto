@@ -1,0 +1,338 @@
+Class
+
+=====================
+PostgreSQLLargeObject
+=====================
+
+.. rst-class:: forsearch
+
+Database
+
+----
+
+
+
+Description
+-----------
+Stores a PostgreSQL large object. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Length<postgresqllargeobject.length>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`Position<postgresqllargeobject.position>`, :doc:`Integer</api/data_types/integer>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Close<postgresqllargeobject.close>`, "", "",
+   :ref:`Read<postgresqllargeobject.read>`, "Count As :doc:`Integer</api/data_types/integer>`", ":doc:`String</api/data_types/string>`",
+   :ref:`Seek<postgresqllargeobject.seek>`, "Offset As :doc:`Integer</api/data_types/integer>`, Whence As :doc:`Integer</api/data_types/integer>`", "",
+   :ref:`Tell<postgresqllargeobject.tell>`, "", ":doc:`Integer</api/data_types/integer>`",
+   :ref:`Write<postgresqllargeobject.write>`, "Data As :doc:`String</api/data_types/string>`", "",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _postgresqllargeobject.length:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PostgreSQLLargeObject.Length
+
+**Length** As :doc:`Integer</api/data_types/integer>`
+
+    Reads the length of the large object. 
+
+    This property is read-only.
+
+    Gets the size of a large object:
+
+    .. code:: xojo
+        
+        ' db is a previously connected PostgreSQLDatabase
+        ' objectID is an integer referring to a previously created large object
+        Var largeObject As PostgreSQLLargeObject
+        largeObject = db.OpenLargeObject(objectID)
+        
+        MessageBox("Object size in bytes: " + largeObject.Length.ToString)
+
+
+.. _postgresqllargeobject.position:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PostgreSQLLargeObject.Position
+
+**Position** As :doc:`Integer</api/data_types/integer>`
+
+    Gets or sets the current position of the large object. The beginning of a large object is position 0. 
+
+    Displays the current position within the large object:
+
+    .. code:: xojo
+        
+        ' db is a previously connected PostgreSQLDatabase
+        ' objectID is an integer referring to a previously created large object
+        Var largeObject As PostgreSQLLargeObject
+        largeObject = db.OpenLargeObject(objectID)
+        
+        Var currentPos As Integer = largeObject.Position
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _postgresqllargeobject.close:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PostgreSQLLargeObject.Close
+
+**Close**
+
+    Closes the large object. 
+
+.. _postgresqllargeobject.read:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PostgreSQLLargeObject.Read
+
+**Read**\(Count As :doc:`Integer</api/data_types/integer>`) As :doc:`String</api/data_types/string>`
+
+    Reads *Count* bytes from the large object and returns them as a :doc:`String</api/data_types/string>`. 
+
+    Read the data in a large object:
+
+    .. code:: xojo
+        
+        ' db is a previously connected PostgreSQLDatabase
+        ' objectID is an integer referring to a previously created large object
+        Var largeObject As PostgreSQLLargeObject
+        largeObject = db.OpenLargeObject(objectID)
+        
+        Var data As String = largeObject.Read(largeObject.Length)
+
+
+.. _postgresqllargeobject.seek:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PostgreSQLLargeObject.Seek
+
+**Seek**\(Offset As :doc:`Integer</api/data_types/integer>`, Whence As :doc:`Integer</api/data_types/integer>`)
+
+    Positions the large object at *offset* relative to the beginning, end, or current position of the large object, as determined by the value of *whence*. 
+
+    Possible values for *whence* are as follows:
+
+    .. csv-table::
+        :header: "Value", "Description"
+        :widths: auto
+
+        "0", "Offset is relative to the beginning of the large object."
+        "1", "Offset is relative to the current position of the large object."
+        "2", "Offset is relative to the end of the large object."
+
+
+    Seek to the beginning of the large object:
+
+    .. code:: xojo
+        
+        largeObject.Seek(0, 0)
+
+
+    Seek to the end of the large object:
+
+    .. code:: xojo
+        
+        largeObject.Seek(0, 2)
+
+
+    Seek to the 10 bytes before the current position in the large object:
+
+    .. code:: xojo
+        
+        largeObject.Seek(10, 1)
+
+
+.. _postgresqllargeobject.tell:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PostgreSQLLargeObject.Tell
+
+**Tell** As :doc:`Integer</api/data_types/integer>`
+
+    Returns the current position of the large object. The same as :ref:`Position<postgresqllargeobject.position>`. 
+
+    Displays the current position within the large object:
+
+    .. code:: xojo
+        
+        ' db is a previously connected PostgreSQLDatabase
+        ' objectID is an integer referring to a previously created large object
+        Var largeObject As PostgreSQLLargeObject
+        largeObject = db.OpenLargeObject(objectID)
+        
+        Var currentPos As Integer = largeObject.Tell
+
+
+.. _postgresqllargeobject.write:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PostgreSQLLargeObject.Write
+
+**Write**\(Data As :doc:`String</api/data_types/string>`)
+
+    Writes *Data* to the large object. 
+
+    Writes data to a large object:
+
+    .. code:: xojo
+        
+        ' db is a previously connected PostgreSQLDatabase
+        ' objectID is identifies a previously created large object
+        
+        Var largeObject As PostgreSQLLargeObject
+        largeObject = db.OpenLargeObject(objectID)
+        
+        Var data As String = "misc data"
+        
+        Try
+        largeObject.Write(data)
+        Catch error As DatabaseException
+        MessageBox("DB Error: " + error.Message)
+        End Try
+
+
+
+
+Notes
+-----
+PostgreSQL requires that all large object operations be performed inside of a transaction. Therefore, you must start a transaction before you perform your first large object operation, like this:
+
+.. code:: xojo
+    
+    db.ExecuteSQL "BEGIN TRANSACTION"
+
+
+After you have performed your last large object operation, you should close the transaction, like this:
+
+.. code:: xojo
+    
+    db.ExecuteSQL "END TRANSACTION"
+
+
+Most large object operations will be performed using an instance of the `PostgreSQLLargeObject` class, which you will obtain by calling the OpenLargeObject method of the :doc:`PostgreSQLDatabase</api/databases/postgresqldatabase>` class. There is no reason to ever create your own `PostgreSQLLargeObject` instance using :doc:`New</api/language/new>`.
+
+The `PostgreSQLLargeObject` class works similarly to :doc:`BinaryStream</api/files/binarystream>`. As with BinaryStreams, PostgreSQLLargeObjects are always positioned at a certain location in the large object. Whenever you read or write to the large object, the position moves to just after the read or write. You can also set the position using the Position property. You can have more control over the position by using the Seek method.
+
+For example, if you wanted to position a large object at its end, you could call Seek as follows:
+
+.. code:: xojo
+    
+    largeObject.Seek(0, 2)
+
+
+The following Seek positions the large object at its beginning:
+
+.. code:: xojo
+    
+    largeObject.Seek(0, 0)
+
+
+Offsets can be negative as well, For example, the following call of Seek positions the large object 10 bytes before its current position:
+
+.. code:: xojo
+    
+    largeObject.Seek(-10, 1)
+
+
+
+
+Sample code
+-----------
+Read the data in a large object:
+
+.. code:: xojo
+    
+    ' db is a previously connected PostgreSQLDatabase
+    ' objectID is an integer referring to a previously created large object
+    Var largeObject As PostgreSQLLargeObject
+    largeObject = db.OpenLargeObject(objectID)
+    
+    Var data As String = largeObject.Read(largeObject.Length)
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+    
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`PostgreSQLDatabase</api/databases/postgresqldatabase>` class.

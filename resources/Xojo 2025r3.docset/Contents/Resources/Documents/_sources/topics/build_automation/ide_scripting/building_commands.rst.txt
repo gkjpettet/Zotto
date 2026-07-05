@@ -1,0 +1,411 @@
+=================
+Building commands
+=================
+
+
+
+----
+
+
+
+Description
+-----------
+
+These commands are related to building projects.
+
+
+
+Properties
+----------
+
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`BuildCurrentPlatform<ide_scripting_building_commands.buildcurrentplatform>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`BuildLanguage<ide_scripting_building_commands.buildlanguage>`, :doc:`String</api/data_types/string>`,,
+   :ref:`BuildLinux<ide_scripting_building_commands.buildlinux>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`BuildMac<ide_scripting_building_commands.buildmac>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`BuildWebDebugPort<ide_scripting_building_commands.buildwebdebugport>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`BuildWebPort<ide_scripting_building_commands.buildwebport>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`BuildWin32<ide_scripting_building_commands.buildwin32>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`CurrentBuildAppName<ide_scripting_building_commands.currentbuildappname>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`CurrentBuildLocation<ide_scripting_building_commands.currentbuildlocation>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`CurrentBuildLocationNative<ide_scripting_building_commands.currentbuildlocationnative>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`CurrentBuildTarget<ide_scripting_building_commands.currentbuildtarget>`, :doc:`Integer</api/data_types/integer>`, ✓,
+
+
+Methods
+-------
+
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`BuildApp<ide_scripting_building_commands.buildapp>`, "buildType As :doc:`Integer</api/data_types/integer>`, reveal As :doc:`Boolean</api/data_types/boolean>` = :doc:`False</api/language/false>`", ":doc:`String</api/data_types/string>`", ""
+   :ref:`CancelBuild<ide_scripting_building_commands.cancelbuild>`, "", "", ""
+   :ref:`PropertyValue<ide_scripting_building_commands.propertyvalue>`, "attribute As :doc:`String</api/data_types/string>`", ":doc:`String</api/data_types/string>`", ""
+   "", "attribute As :doc:`String</api/data_types/string>`, :doc:`Assigns</api/language/assigns>` value As :doc:`String</api/data_types/string>`", "", ""
+
+
+Property descriptions
+---------------------
+
+.. _ide_scripting_building_commands.buildcurrentplatform:
+
+----
+
+.. rst-class:: forsearch
+
+BuildCurrentPlatform
+
+**BuildCurrentPlatform** As :doc:`Boolean</api/data_types/boolean>`
+
+    Gets or sets whether to build the project for the current OS platform.
+
+
+.. _ide_scripting_building_commands.buildlanguage:
+
+----
+
+.. rst-class:: forsearch
+
+BuildLanguage
+
+**BuildLanguage** As :doc:`String</api/data_types/string>`
+
+    Used to get or set the build language. This is the “Language” property on the Shared Build Settings.
+
+    Change the language to English:
+
+    .. code:: xojo
+        
+        If BuildLanguage = "Default" Then
+          BuildLanguage = "English"
+        End If
+
+
+.. _ide_scripting_building_commands.BuildLinux:
+
+----
+
+.. rst-class:: forsearch
+
+BuildLinux
+
+**BuildLinux** As :doc:`Boolean</api/data_types/boolean>`
+
+    Gets or sets whether to build the project for Linux.
+
+    This is also set to true when "This Computer" is selected and Xojo is running on Linux.
+
+    Create a Linux build:
+
+    .. code:: xojo
+        
+        BuildLinux = True
+        DoCommand("BuildApp")
+
+
+.. _ide_scripting_building_commands.buildmac:
+
+----
+
+.. rst-class:: forsearch
+
+BuildMac
+
+**BuildMac** As :doc:`Boolean</api/data_types/boolean>`
+
+    Gets or sets whether to build the project for macOS.
+
+    This is also set to true when "This Computer" is selected and Xojo is running on macOS.
+
+    Build for macOS, but not Windows:
+
+    .. code:: xojo
+        
+        BuildMac = True
+        BuildWin32 = False
+        DoCommand("BuildApp")
+
+
+.. _ide_scripting_building_commands.buildwebdebugport:
+
+----
+
+.. rst-class:: forsearch
+
+BuildWebDebugPort
+
+**BuildWebDebugPort** As :doc:`Integer</api/data_types/integer>`
+
+    Gets or sets the web port for running debug apps.
+
+    Set the debug port:
+
+    .. code:: xojo
+        
+        BuildWebDebugPort = 8100
+
+
+.. _ide_scripting_building_commands.buildwebport:
+
+----
+
+.. rst-class:: forsearch
+
+BuildWebPort
+
+**BuildWebPort** As :doc:`Integer</api/data_types/integer>`
+
+    Gets or sets the web port for built apps.
+
+    Use a value of -1 to choose a port automatically.
+
+    Set the port:
+
+    .. code:: xojo
+        
+        BuildWebPort = 8080
+
+
+.. _ide_scripting_building_commands.buildwin32:
+
+----
+
+.. rst-class:: forsearch
+
+BuildWin32
+
+**BuildWin32** As :doc:`Boolean</api/data_types/boolean>`
+
+    Gets or sets whether to build the project for Windows.
+
+    This is also set to :doc:`True</api/language/true>` when "This Computer" is selected and Xojo is running on Windows.
+
+    Build for Windows, but not macOS:
+
+    .. code:: xojo
+        
+        BuildMac = False
+        BuildWin32 = True
+        DoCommand("BuildApp")
+
+
+.. _ide_scripting_building_commands.currentbuildappname:
+
+----
+
+.. rst-class:: forsearch
+
+CurrentBuildAppName
+
+**CurrentBuildAppName** As :doc:`String</api/data_types/string>`
+
+    Returns the name of the app that was built. This can only be used in a Build Automation IDE Script that runs after the Build Step. This just the app name, so spaces and other special characters are not escaped.
+
+    This property is read-only.
+
+    .. note:: For macOS apps, this includes the full appname and extension.
+
+    Display the built app's name:
+
+    .. code:: xojo
+        
+        Print(CurrentBuildAppName)
+
+
+
+.. _ide_scripting_building_commands.currentbuildlocation:
+
+----
+
+.. rst-class:: forsearch
+
+CurrentBuildLocation
+
+**CurrentBuildLocation** As :doc:`String</api/data_types/string>`
+
+    Returns the shell path to the app that was built. This can only be used in a Build Automation IDE Script that runs after the Build Step. Since this is a shell path, spaces and other special characters are properly escaped.
+
+    This property is read-only.
+
+    Display the built app's shell path:
+
+    .. code:: xojo
+        
+        Print(CurrentBuildLocation)
+
+
+
+.. _ide_scripting_building_commands.currentbuildlocationnative:
+
+----
+
+.. rst-class:: forsearch
+
+CurrentBuildLocationNative
+
+**CurrentBuildLocationNative** As :doc:`String</api/data_types/string>`
+
+    Returns the native (unescaped) path to the app that was built. This can only be used in a Build Automation IDE Script that runs after the Build Step.
+
+    This property is read-only.
+
+    Display the built app's native path:
+
+    .. code:: xojo
+        
+        Print(CurrentBuildLocationNative)
+
+
+.. _ide_scripting_building_commands.currentbuildtarget:
+
+----
+
+.. rst-class:: forsearch
+
+CurrentBuildTarget
+
+**CurrentBuildTarget** As :doc:`Integer</api/data_types/integer>`
+
+    Returns an :doc:`Integer</api/data_types/integer>` that specifies the type of app that was built. This can only be used in a Build Automation IDE Script that runs after the Build Step.
+
+    This property is read-only.
+
+    The return value is one of these values:
+
+    .. csv-table::
+        :header: "Value", "Build Target", "32/64-bit", "Architecture"
+        :widths: auto
+
+        3, Windows, 32-bit, Intel
+        4, Linux, 32-bit, Intel
+        9, macOS Universal, 64-bit, Intel & ARM
+        10, iOS Simulator, 64-bit, ARM
+        12, Xojo Cloud, 64-bit, Intel
+        14, iOS Simulator, 64-bit, Intel
+        15, iOS Device, 64-bit, ARM
+        16, macOS (all), 64-bit, Intel
+        17, Linux, 64-bit, Intel
+        18, Linux, 32-bit, ARM
+        19, Windows, 64-bit, Intel
+        21, Android Emulator, 64-bit, Intel & ARM
+        23, Android Device, 64-bit, ARM
+        24, macOS, 64-bit, ARM
+        25, Windows, 64-bit, ARM
+        26, Linux, 64-bit, ARM
+
+    Get the value for the target that was built:
+
+    .. code:: xojo
+        
+        Var result As Integer = CurrentBuildTarget
+
+
+Method descriptions
+-------------------
+
+.. _ide_scripting_building_commands.buildapp:
+
+----
+
+.. rst-class:: forsearch
+
+BuildApp
+
+**BuildApp**\(buildType As :doc:`Integer</api/data_types/integer>`, reveal As :doc:`Boolean</api/data_types/boolean>` = :doc:`False</api/language/false>`) As :doc:`String</api/data_types/string>`
+
+    Starts building the current project.
+
+    The *buildType* can be one of these values:
+
+    .. csv-table::
+        :header: "Value", "Build Target", "32/64-bit", "Architecture"
+        :widths: auto
+
+        3, Windows, 32-bit, Intel
+        4, Linux, 32-bit, Intel
+        9, macOS Universal, 64-bit, Intel & ARM
+        10, iOS Simulator, 64-bit, ARM
+        12, Xojo Cloud, 64-bit, Intel
+        13, iOS Simulator, 64-bit, Intel
+        14, iOS Device, 64-bit, ARM
+        16, macOS (all), 64-bit, Intel
+        17, Linux, 64-bit, Intel
+        18, Linux, 32-bit, ARM
+        19, Windows, 64-bit, Intel
+        21, Android Emulator, 64-bit, Intel & ARM
+        23, Android Device, 64-bit, ARM
+        24, macOS, 64-bit, ARM
+        25, Windows, 64-bit, ARM
+        26, Linux, 64-bit, ARM
+
+    If *reveal* is :doc:`True</api/language/true>`, the built app is displayed using the OS file manager.
+
+    Returns a :doc:`String</api/data_types/string>` containing the Shell path of the built app.
+
+    BuildApp cannot be used in an IDE Script that is called by a Build Automation Script.
+
+    The code displays the location of a Mac build:
+
+    .. code:: xojo
+        
+        Var appPath As String
+        appPath = BuildApp(16) ' Mac 64-bit build
+        Print("Built: " + appPath)
+
+
+.. _ide_scripting_building_commands.cancelbuild:
+
+----
+
+.. rst-class:: forsearch
+
+CancelBuild
+
+**CancelBuild**
+
+    Cancels the current build in IDE Pre-Build Scripts. In a Post-Build script this is ignored.
+
+    Cancel a build:
+
+    .. code:: xojo
+        
+        CancelBuild
+
+
+.. _ide_scripting_building_commands.propertyvalue:
+
+----
+
+.. rst-class:: forsearch
+
+PropertyValue
+
+**PropertyValue**\(attribute As :doc:`String</api/data_types/string>`) As :doc:`String</api/data_types/string>`
+
+**PropertyValue**\(attribute As :doc:`String</api/data_types/string>`, :doc:`Assigns</api/language/assigns>` value As :doc:`String</api/data_types/string>`)
+
+    Allows you to set some attributes of the build target.
+
+    .. csv-table::
+        :header: "Names", "Values"
+        :widths: auto
+
+        "App.MacArchitecture, App.WindowsArchitecture, App.LinuxArchitecture", "x32, x64, ARM32, ARM64"
+        "macOSMinimumVersion", "A version string - for example: 13.0.1"
+
+    If the property doesn't support the *value* passed, the build target will be unchanged.
+
+    This example sets the macOS architecture to x64:
+
+    .. code:: xojo
+        
+        PropertyValue("App.MacArchitecture") = "x64"
+

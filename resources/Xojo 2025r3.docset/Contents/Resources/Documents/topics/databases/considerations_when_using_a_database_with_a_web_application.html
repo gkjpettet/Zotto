@@ -1,0 +1,389 @@
+<html class="writer-html5" lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Considerations when using a database with a web application</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e38b776c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7">
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b">
+      <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=ee278ae5">
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/typesense-docsearch-css@0.3.0">
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.png">
+    <link rel="canonical" href="https://documentation.xojo.com/topics/databases/considerations_when_using_a_database_with_a_web_application.html">
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=b3ba4146"></script>
+      <script src="../../_static/doctools.js?v=888ff710"></script>
+      <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/js/custom.js?v=66c7f411"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/typesense-docsearch.js@3.0.1"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html">
+    <link rel="search" title="Search" href="../../search.html">
+    <link rel="next" title="DBKit" href="dbkit.html">
+    <link rel="prev" title="Protecting your database from attack" href="protecting_your_database_from_attack.html">
+<meta name="docsearch:docusaurus_tag" content="default">
+<meta name="docsearch:language" content="en">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0K88XP34FP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0K88XP34FP');
+</script>
+
+<style>footer {
+    display: none !important;
+}</style></head>
+
+<body class="wy-body-for-nav"> 
+  <!--   <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Xojo
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">GETTING STARTED</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/introduction/index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quickstarts/index.html">QuickStarts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/using_the_ide/index.html">Using the IDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/using_the_xojo_language/index.html">Using the Xojo Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/object-oriented_programming/index.html">Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/example_projects/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/debugging/index.html">Debugging</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">TOPICS</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../advanced_features/index.html">Advanced features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api_design/index.html">API design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../application_deployment/index.html">Application deployment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../application_structure/index.html">Application structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build_automation/index.html">Build automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code_management/index.html">Code management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../communication/index.html">Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../custom_controls/index.html">Custom controls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_processing/index.html">Data processing</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Databases</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="getting_started_accessing_databases.html">Getting started accessing databases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="connecting_to_a_database.html">Connecting to a database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="database_basics_for_beginners.html">Database basics for beginners</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adding-_updating_and_deleting_rows.html">Adding, updating and deleting rows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transactions.html">Transactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="supported_engines/index.html">Supported engines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="protecting_your_database_from_attack.html">Protecting your database from attack</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Considerations when using a database with a web application</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#protecting-your-database-from-hackers-with-prepared-statements">Protecting your database from hackers with Prepared Statements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#using-sqlite-instead-of-a-database-server">Using SQLite instead of a database server</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#permissions">Permissions</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#learn-more">Learn more</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="dbkit.html">DBKit: An easy way to quickly connect a database to your user interface</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../declares/index.html">Declares</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../file_management/index.html">File management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../graphics/index.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../linux/index.html">Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../localizing_your_apps/index.html">Localizing your apps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migrating_from_other_tools/index.html">Migrating from other development tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../office_automation/index.html">Office Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../os_information/index.html">OS information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../raspberry_pi/index.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../text_handling/index.html">Text handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../threading/index.html">Threading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../xojo_cloud/index.html">Xojo Cloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../xojoscript/index.html">XojoScript</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/compiler_directives/index.html">Compiler directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/console/index.html">Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/cryptography/index.html">Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/data_types/index.html">Data types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/deprecated/index.html">Deprecated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/exceptions/index.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/files/index.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/graphics/index.html"><cite>Graphics</cite></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/hardware/index.html">Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/language/index.html">Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/math/index.html">Math</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/mobile/index.html">Mobile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/os/index.html">OS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/pdf/index.html">PDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/text/index.html">Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/xojocloud/index.html">Xojo Cloud</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">RESOURCES</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/deprecations.html">Deprecations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/learn_object-oriented_programming.html">Learn object-oriented programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/previous_releases/index.html">Previous releases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/programming_the_raspberry_pi_with_xojo.html">Programming the Raspberry Pi with Xojo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/release_notes/2025r3.html">Xojo 2025r3 Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/reporting_bugs_and_making_feature_requests.html">Reporting bugs and making feature requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/system_requirements_for_current_release.html">System requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/extras/index.html">Extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/updating_older_projects.html">Updating older projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/videos/index.html">Videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/xojotalk_podcast.html">XojoTalk podcast</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ESPAÑOL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/guia_rapida/index.html">Guía Rápida</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/iniciacion.html">Iniciación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/tutorial/index.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">FINE PRINT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/copyrights_and_trademarks.html">Copyrights and trademarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/end_user_license_agreement.html">End User License Agreement</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Xojo</a>
+      </nav>
+ -->
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+<!-- 
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Databases</a></li>
+      <li class="breadcrumb-item active">Considerations when using a database with a web application</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+ -->
+<p>             
+  </p><section id="considerations-when-using-a-database-with-a-web-application">
+<a name="//apple_ref/Section/Considerations%20when%20using%20a%20database%20with%20a%20web%20application" class="dashAnchor"></a><h1 id="Considerationswhenusingadatabasewithawebapplication">Considerations when using a database with a web application</h1>
+<p>Using databases with web apps is not much different than using them with desktop apps, but there are a few things to keep in mind. The most important change is that a web app allows multiple users. This means you'll want your database connection to be unique for each user that connects to the web app, rather than global to the app itself (as is common in desktop apps). The simplest way to ensure this is to create the connection to your database in the <a class="reference internal" href="../../api/web/websession.html#websession-opening"><span class="std std-ref">WebSession.Opening</span></a> event handler, saving a reference to the connection as a property that you add to <a class="reference internal" href="../../api/web/websession.html"><span class="doc">WebSession</span></a>.</p>
+<p>Here is an example. In the Session object, add this property:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell0"><span></span><span class="nv">DB</span> <span class="kr">As</span> <span class="n n-XojoType">SQLiteDatabase</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>In the Opening event handler, connect to the database:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell1"><span></span><span class="kd">Var</span> <span class="nv">dbFile</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span> <span class="o">=</span> <span class="kr">New</span> <span class="nv">FolderItem</span><span class="p">(</span><span class="s">"MyDatabase.sqlite"</span><span class="p">,</span> <span class="nv">FolderItem</span><span class="p">.</span><span class="nv">PathModes</span><span class="p">.</span><span class="nv">Native</span><span class="p">)</span>
+
+<span class="nv">DB</span> <span class="o">=</span> <span class="kr">New</span> <span class="nv">SQLiteDatabase</span>
+<span class="nv">DB</span><span class="p">.</span><span class="nv">DatabaseFile</span> <span class="o">=</span> <span class="nv">dbFile</span>
+
+<span class="kr">Try</span>
+  <span class="nv">db</span><span class="p">.</span><span class="nv">Connect</span>
+<span class="kr">Catch</span> <span class="nv">error</span> <span class="kr">As</span> <span class="n n-XojoType">DatabaseException</span>
+  <span class="c">' Display an error page and log the error</span>
+  <span class="c">' You should not show specifics of the error to users</span>
+  <span class="nv">ErrorPage</span><span class="p">.</span><span class="nv">Show</span>
+<span class="kr">End</span> <span class="kr">Try</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Although the above code is connecting to a SQLite database, you would use the same technique when you are connecting to a different database such as PostgreSQL or MySQL.</p>
+<p>By having the DB property isolated to the session, you ensure that that database transactions are specific to each connected user's session and you reduce the risk of data being exposed to the wrong session.</p>
+<p>Once you have your project set up like this, you can refer to the database like this:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell2"><span></span><span class="nv">Session</span><span class="p">.</span><span class="nv">DB</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<div class="absolute_wrapper" style="height: 100%; margin-bottom: 25px; max-height: 100%; max-width: 100%; width: 100%">
+<div class="aspect_wrapper" style="height: 0; overflow: hidden; padding-bottom: 56.25%; padding-top: 0; position: relative">
+<iframe allowfullscreen="true" src="https://www.youtube.com/embed/Cshtk7VmEqw" style="height: 100%; left: 0; position: absolute; top: 0; width: 100%">
+</iframe></div></div><p>So to retrieve data, you would do something like this:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell3"><span></span><span class="kd">Var</span> <span class="nv">rs</span> <span class="kr">As</span> <span class="n n-XojoType">RowSet</span>
+
+<span class="kr">Try</span>
+  <span class="nv">rs</span> <span class="o">=</span> <span class="nv">Session</span><span class="p">.</span><span class="nv">DB</span><span class="p">.</span><span class="nv">SelectSQL</span><span class="p">(</span><span class="s">"SELECT * FROM Person"</span><span class="p">)</span>
+<span class="kr">Catch</span> <span class="nv">error</span> <span class="kr">As</span> <span class="n n-XojoType">DatabaseException</span>
+  <span class="c">' Save and log error in error.ErrorNumber and error.Message</span>
+  <span class="c">' You should not display specifics of the error to your users</span>
+  <span class="kr">Return</span>
+<span class="kr">End</span> <span class="kr">Try</span>
+
+<span class="kr">For</span> <span class="kr">Each</span> <span class="nv">row</span> <span class="kr">As</span> <span class="n n-XojoType">DatabaseRow</span> <span class="kr">In</span> <span class="nv">rs</span>
+  <span class="nv">ListBox1</span><span class="p">.</span><span class="nv">AddRow</span><span class="p">(</span><span class="nv">row</span><span class="p">.</span><span class="nv">ColumnAt</span><span class="p">(</span><span class="mi">1</span><span class="p">).</span><span class="nv">StringValue</span><span class="p">)</span>
+<span class="kr">Next</span>
+
+<span class="nv">rs</span><span class="p">.</span><span class="nv">Close</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<section id="protecting-your-database-from-hackers-with-prepared-statements">
+<span id="topics-databases-considerations-when-using-a-database-with-a-web-application-protecting-your-database-from-hackers-with-prepared-statements"></span><h2>Protecting your database from hackers with Prepared Statements</h2>
+<p>Whether you are using SQLite or another database server, to avoid a security risk called SQL Injection you should always use Prepared Statements with any SQL statements that have parameters supplied by user input. With Prepared Statements you supply the SQL statement and any user-provided data separately allowing the database engine to them determine if the data contains any SQL commands and reject it is that's the case.</p>
+<p>The <a class="reference internal" href="../../api/databases/database.html#database-selectsql"><span class="std std-ref">SelectSQL</span></a> method has built-in support for Prepared Statements. However, there are two situations where they won't work. First, if you need to perform the same Select repeatedly (in a loop for example), then it's not efficient to use the Prepared Statements that are built-in to the <a class="reference internal" href="../../api/databases/database.html#database-selectsql"><span class="std std-ref">SelectSQL</span></a> method because your code would be setting them up every time it did a Select. The second would be if you need to access a special column type specific to a particular database engine. In either of these cases, use the Prepared Statement classes. They are a little more work to use but are far more efficient when quickly and repeatedly performing the same query over and over:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../../api/databases/sqlitepreparedstatement.html"><span class="doc">SQLitePreparedStatement</span></a></p></li>
+<li><p><a class="reference internal" href="../../api/databases/mysqlpreparedstatement.html"><span class="doc">MySQLPreparedStatement</span></a></p></li>
+<li><p><a class="reference internal" href="../../api/databases/postgresqlpreparedstatement.html"><span class="doc">PostgreSQLPreparedStatement</span></a></p></li>
+<li><p><a class="reference internal" href="../../api/databases/odbcpreparedstatement.html"><span class="doc">ODBCPreparedStatement</span></a></p></li>
+</ul>
+<p>For example, to query the Person table for specific values you would use a PreparedStatement like this:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell4"><span></span><span class="c">' Code for SQLiteDatabase</span>
+<span class="c">' SQL statement uses ? in place of parameters to be supplied later</span>
+<span class="nv">ps</span> <span class="o">=</span> <span class="nv">Session</span><span class="p">.</span><span class="nv">DB</span><span class="p">.</span><span class="nv">Prepare</span><span class="p">(</span><span class="s">"SELECT * FROM Person WHERE Name = ? AND Age &gt;= ?"</span><span class="p">)</span>
+
+<span class="nv">ps</span><span class="p">.</span><span class="nv">BindType</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nv">SQLitePreparedStatement</span><span class="p">.</span><span class="nv">SQLITE_TEXT</span><span class="p">)</span> <span class="c">' Name type</span>
+<span class="nv">ps</span><span class="p">.</span><span class="nv">BindType</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nv">SQLitePreparedStatement</span><span class="p">.</span><span class="nv">SQLITE_INTEGER</span><span class="p">)</span> <span class="c">' Age type</span>
+
+<span class="kr">Try</span>
+  <span class="kd">Var</span> <span class="nv">rs</span> <span class="kr">As</span> <span class="n n-XojoType">RowSet</span> <span class="o">=</span> <span class="nv">ps</span><span class="p">.</span><span class="nv">SelectSQL</span><span class="p">(</span><span class="s">"john"</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span> <span class="c">' values for parameters</span>
+
+  <span class="kr">For</span> <span class="kr">Each</span> <span class="nv">row</span> <span class="kr">As</span> <span class="n n-XojoType">DatabaseRow</span> <span class="kr">In</span> <span class="nv">rs</span>
+    <span class="nv">MessageBox</span><span class="p">(</span><span class="s">"Name: "</span> <span class="o">+</span> <span class="nv">row</span><span class="p">.</span><span class="nv">Column</span><span class="p">(</span><span class="s">"Name"</span><span class="p">).</span><span class="nv">StringValue</span> <span class="o">+</span> <span class="p">_</span>
+      <span class="s">" Age: "</span> <span class="o">+</span> <span class="nv">row</span><span class="p">.</span><span class="nv">Column</span><span class="p">(</span><span class="s">"Age"</span><span class="p">).</span><span class="nv">StringValue</span><span class="p">)</span>
+  <span class="kr">Next</span>
+
+<span class="kr">Catch</span> <span class="nv">error</span> <span class="kr">As</span> <span class="n n-XojoType">DatabaseException</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="nv">error</span><span class="p">.</span><span class="nv">Message</span><span class="p">)</span>
+<span class="kr">End</span> <span class="kr">Try</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="using-sqlite-instead-of-a-database-server">
+<span id="topics-databases-considerations-when-using-a-database-with-a-web-application-using-sqlite-instead-of-a-database-server"></span><h2>Using SQLite instead of a database server</h2>
+<p>SQLite is a file-based database and can be a great alternative to a database server for small to medium web sites that do not have a significant amount of database writing. Because SQLite is file-based, multiple users connected to your web app cannot write to the file at the same time. If your database writes are infrequent, short and fast this may never be a problem.</p>
+<p>One way to help mitigate this is to enable Write-Ahead Logging by setting the <a class="reference internal" href="../../api/databases/sqlitedatabase.html#sqlitedatabase-writeaheadlogging"><span class="std std-ref">SQLiteDatabase.WriteAheadLogging</span></a> property to True for your SQLite database. This improves performance for database writes.</p>
+<p>The <a class="reference external" href="https://www.sqlite.org/whentouse.html">When to Use section of the SQLite web site</a> has this to say about using SQLite with web sites:</p>
+<ul class="simple">
+<li><p>SQLite works great as the database engine for most low to medium traffic websites (which is to say, most websites). The amount of web traffic that SQLite can handle depends on how heavily the website uses its database. Generally speaking, any site that gets fewer than 100K hits/day should work fine with SQLite. The 100K hits/day figure is a conservative estimate, not a hard upper bound. SQLite has been demonstrated to work with 10 times that amount of traffic.</p></li>
+<li><p>The SQLite website (<a class="reference external" href="https://www.sqlite.org/">https://www.sqlite.org/</a>) uses SQLite itself, of course, and as of this writing (2015) it handles about 400K to 500K HTTP requests per day, about 15-20% of which are dynamic pages touching the database. Dynamic content uses about 200 SQL statements per webpage. This setup runs on a single VM that shares a physical server with 23 others and yet still keeps the load average below 0.1 most of the time.</p></li>
+</ul>
+<section id="permissions">
+<span id="topics-databases-considerations-when-using-a-database-with-a-web-application-permissions"></span><h3>Permissions</h3>
+<p>With SQLite, the database file exists on the database server alongside your web app (or in a related folder). Be sure that you have the correct permissions applied to the database file or you will not be able to save changes to it. For most Linux web servers, you will typically use "755" permissions, but this can vary depending on the server. When you are connected to the server, this can be done with a terminal command like this:</p>
+<blockquote>
+<div><p>chmod 755 MyDatabase.sqlite</p>
+</div></blockquote>
+</section>
+</section>
+<section id="learn-more">
+<span id="topics-databases-considerations-when-using-a-database-with-a-web-application-learn-more"></span><h2>Learn more</h2>
+<p>To learn more about databases to use with web apps, refer to the topics below:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="database_basics_for_beginners.html"><span class="doc">Database Basics for beginners</span></a></p></li>
+<li><p><a class="reference internal" href="adding-_updating_and_deleting_rows.html"><span class="doc">Adding, updating and deleting rows</span></a></p></li>
+<li><p><a class="reference internal" href="supported_engines/sqlite/overview.html"><span class="doc">Overview</span></a></p></li>
+<li><p><a class="reference internal" href="supported_engines/postgresql.html"><span class="doc">PostgreSQL</span></a></p></li>
+<li><p><a class="reference internal" href="supported_engines/mysql.html"><span class="doc">MySQL</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="protecting_your_database_from_attack.html" class="btn btn-neutral float-left" title="Protecting your database from attack" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="dbkit.html" class="btn btn-neutral float-right" title="DBKit" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p>© Copyright 2025, Xojo, Inc.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   <p>Have a suggestion about the docs? <a href="https://www.xojo.com/newissue">Let us know.</a></p><p>Docs for the Xojo programming language and IDE</p>
+<button onclick="topFunction()" class="btn btn-neutral" id="topbutton" title="Top" accesskey="t" rel="top" style="display: none;">Top <span class="fa fa-arrow-circle-up"></span></button>
+
+
+</footer>
+        
+      
+    
+  
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+
+</body></html>

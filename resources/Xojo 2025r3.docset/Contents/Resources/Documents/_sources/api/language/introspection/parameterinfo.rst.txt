@@ -1,0 +1,118 @@
+Class
+
+=============
+ParameterInfo
+=============
+
+.. rst-class:: forsearch
+
+Introspection
+
+----
+
+
+
+Description
+-----------
+Used to get information about the parameters of a method via the :doc:`Introspection</api/language/introspection/introspection>` system. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`IsByRef<parameterinfo.isbyref>`, :doc:`Boolean</api/data_types/boolean>`, ✓,
+   :ref:`ParameterType<parameterinfo.parametertype>`, :doc:`TypeInfo</api/language/introspection/typeinfo>`, ✓,
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _parameterinfo.isbyref:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ParameterInfo.IsByRef
+
+**IsByRef** As :doc:`Boolean</api/data_types/boolean>`
+
+  :doc:`True</api/language/true>` if the parameter is passed :doc:`Byref</api/language/byref>`. 
+
+  This property is read-only.
+
+.. _parameterinfo.parametertype:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ParameterInfo.ParameterType
+
+**ParameterType** As :doc:`TypeInfo</api/language/introspection/typeinfo>`
+
+  Contains the parameter's datatype. 
+
+  This property is read-only.
+
+
+
+Notes
+-----
+You obtain an array of `ParameterInfo` by calling the :doc:`MethodInfo</api/language/introspection/methodinfo>`.GetParameters method. Get the number of parameters for a method by getting the :ref:`Arrays.LastIndex<arrays.lastindex>` of the resulting array and cycle through the parameters by examining the ith element. Examine the ParameterType of each element to get its datatype.
+
+
+
+Sample code
+-----------
+This code displays signatures for all methods of a class:
+
+.. code:: xojo
+    
+    Var cls As Introspection.TypeInfo = GetTypeInfo(Dictionary)
+    For Each method As Introspection.MethodInfo In cls.GetMethods
+      ' Collect parameter types
+      Var paramTypes() As String
+      For Each paramInfo As Introspection.ParameterInfo In method.GetParameters
+        paramTypes.Add(paramInfo.ParameterType.Name)
+      Next
+      
+      ' Build the method signature
+      If method.ReturnType <> Nil Then
+        Listbox1.AddRow("Function " + method.Name + "(" + String.FromArray(paramTypes, ", ") + ") As " + method.ReturnType.Name)
+      Else
+        Listbox1.AddRow("Sub " + method.Name + "(" + String.FromArray(paramTypes, ", ") + ")")
+      End If
+    Next
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`Introspection</api/language/introspection/introspection>` module; :doc:`AttributeInfo</api/language/introspection/attributeinfo>`, :doc:`ConstructorInfo</api/language/introspection/constructorinfo>`, :doc:`MemberInfo</api/language/introspection/memberinfo>`, :doc:`MethodInfo</api/language/introspection/methodinfo>`, :doc:`ObjectIterator</api/language/introspection/objectiterator>`, :doc:`PropertyInfo</api/language/introspection/propertyinfo>`, :doc:`TypeInfo</api/language/introspection/typeinfo>` classes; :doc:`GetTypeInfo</api/language/introspection/gettypeinfo>` function.

@@ -1,0 +1,920 @@
+Class
+
+========
+Database
+========
+
+
+----
+
+
+
+Description
+-----------
+The `Database` class is the base class for the `Database` subclasses that communicate with a variety of databases. Use one of the subclasses to connect to your `Database`. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+  :header: "Name", "Type", "Read-Only", "Shared"
+  :widths: auto
+
+  :ref:`DatabaseName<database.databasename>`, :doc:`String</api/data_types/string>`
+  :ref:`Host<database.host>`, :doc:`String</api/data_types/string>`
+  :ref:`Password<database.password>`, :doc:`String</api/data_types/string>`
+  :ref:`Tag<database.tag>`, :doc:`Variant</api/data_types/variant>`
+  :ref:`UserName<database.username>`, :doc:`String</api/data_types/string>`
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+  :header: "Name", "Parameters", "Returns", "Shared"
+  :widths: auto
+
+  :ref:`AddRow<database.addrow>`, "tableName As :doc:`String</api/data_types/string>`, row As :doc:`DatabaseRow</api/databases/databaserow>`"
+  "", "tableName As :doc:`String</api/data_types/string>`, row As :doc:`DatabaseRow</api/databases/databaserow>`, idColumnName As :doc:`String</api/data_types/string>` = \"""" ", ":doc:`Integer</api/data_types/integer>`"
+  :ref:`BeginTransaction<database.begintransaction>`
+  :ref:`Close<database.close>`
+  :ref:`CommitTransaction<database.committransaction>`
+  :ref:`Connect<database.connect>`
+  :ref:`ExecuteSQL<database.executesql>`, "command As :doc:`String</api/data_types/string>`, :doc:`ParamArray</api/language/paramarray>` values() As :doc:`Variant</api/data_types/variant>`"
+  :ref:`Prepare<database.prepare>`, statement As :doc:`String</api/data_types/string>`, :doc:`PreparedSQLStatement</api/databases/preparedsqlstatement>`
+  :ref:`RollbackTransaction<database.rollbacktransaction>`
+  :ref:`SelectSQL<database.selectsql>`, "query As :doc:`String</api/data_types/string>`, :doc:`ParamArray</api/language/paramarray>` values() As :doc:`Variant</api/data_types/variant>`", :doc:`RowSet</api/databases/rowset>`
+  :ref:`TableColumns<database.tablecolumns>`, "tableName As :doc:`String</api/data_types/string>`", :doc:`RowSet</api/databases/rowset>`
+  :ref:`TableIndexes<database.tableindexes>`, "tableName As :doc:`String</api/data_types/string>`", :doc:`RowSet</api/databases/rowset>`
+  :ref:`Tables<database.tables>`, "", :doc:`RowSet</api/databases/rowset>`
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _database.databasename:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Database.DatabaseName
+
+**DatabaseName** As :doc:`String</api/data_types/string>`
+
+  The name of the `Database` to open. 
+
+  The *DatabaseName* is typically used with server databases (such as MySQL or PostgreSQL) to identify the specific `Database` to use on the server.
+
+  This code connects to a PostgreSQL `Database` called "BaseballLeague":
+
+  .. code:: xojo
+      
+    Var db As New PostgreSQLDatabase
+
+    db.Host = "192.168.1.172"
+    db.Port = 5432
+    db.DatabaseName = "BaseballLeague"
+    db.UserName = "broberts"
+    db.Password = "streborb"
+
+    Try
+      db.Connect
+      ' Use the database
+    Catch error As DatabaseException
+      ' DB Connection error
+      MessageBox(error.Message)
+    End Try
+
+
+.. _database.host:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Database.Host
+
+**Host** As :doc:`String</api/data_types/string>`
+
+  The `Database` host name or IP address of the `Database` server. 
+
+  This examples connects to a PostgreSQL `Database` called "BaseballLeague":
+
+  .. code:: xojo
+      
+    Var db As New PostgreSQLDatabase
+    
+    db.Host = "192.168.1.172"
+    db.Port = 5432
+    db.DatabaseName = "BaseballLeague"
+    db.UserName = "broberts"
+    db.Password = "streborb"
+
+    Try
+      db.Connect
+      ' Use the database
+    Catch error As DatabaseException
+      ' DB Connection error
+      MessageBox(error.Message)
+    End Try
+
+
+.. _database.password:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Database.Password
+
+**Password** As :doc:`String</api/data_types/string>`
+
+  The password that is required for access to the `Database`. Typically used in conjunction with :ref:`UserName<database.username>`.
+
+  This examples connects to a PostgreSQL `Database` called "BaseballLeague":
+
+  .. code:: xojo
+      
+    Var db As New PostgreSQLDatabase
+    
+    db.Host = "192.168.1.172"
+    db.Port = 5432
+    db.DatabaseName = "BaseballLeague"
+    db.UserName = "broberts"
+    db.Password = "streborb"
+
+    Try
+      db.Connect
+      ' Use the database
+    Catch error As DatabaseException
+      ' DB Connection error
+      MessageBox(error.Message)
+    End Try
+
+
+.. _database.username:
+
+----
+
+.. rst-class:: forsearch
+
+Database.UserName
+
+**UserName** As :doc:`String</api/data_types/string>`
+
+  The username that is required for access to the `Database`. 
+
+  This code connects to a PostgreSQL `Database` called "BaseballLeague":
+
+  .. code:: xojo
+      
+    Var db As New PostgreSQLDatabase
+    
+    db.Host = "192.168.1.172"
+    db.Port = 5432
+    db.DatabaseName = "BaseballLeague"
+    db.UserName = "broberts"
+    db.Password = "streborb"
+
+    Try
+      db.Connect
+      ' Use the database
+    Catch error As DatabaseException
+      ' DB Connection error
+      MessageBox(error.Message)
+    End Try
+
+.. _database.tag:
+
+----
+
+.. rst-class:: forsearch
+
+Database.Tag
+
+**Tag** As :doc:`Variant</api/data_types/variant>`
+
+  Used to store any value you wish to associated with this instance of the `database`.
+
+
+
+Method descriptions
+-------------------
+
+
+.. _database.addrow:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Database.AddRow
+
+**AddRow**\(tableName As :doc:`String</api/data_types/string>`, row As :doc:`DatabaseRow</api/databases/databaserow>`)
+
+  Inserts *row* as a new row in *tableName*. 
+
+**AddRow**\(tableName As :doc:`String</api/data_types/string>`, row As :doc:`DatabaseRow</api/databases/databaserow>`, idColumnName As :doc:`String</api/data_types/string>` = \"\") As :doc:`Integer</api/data_types/integer>`
+
+  Inserts *row* as a new row in *tableName* returning the newly assigned ID in the *idColumnName* column.
+
+  Always look for a :doc:`DatabaseException</api/exceptions/databaseexception>` to verify whether or not the data was added.
+
+  This code adds a row to an existing Team table with the columns "Name", "Coach" and "City". It's assumed that the variable db contains an active `Database` connection:
+
+  .. code:: xojo
+      
+    Var row As New DatabaseRow
+    
+    ' ID will be updated automatically
+    row.Column("Name") = "Penguins"
+    row.Column("Coach") = "Bob Roberts"
+    row.Column("City") = "Boston"
+      
+    Try  
+      db.AddRow("Team", row)
+    Catch error As DatabaseException
+      MessageBox("DB Error: " + error.Message)
+    End Try
+
+
+.. _database.begintransaction:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Database.BeginTransaction
+
+**BeginTransaction**
+
+  Creates a new transaction. Changes to the `Database` made after this call can be saved with :ref:`CommitTransaction<database.committransaction>` or undone with :ref:`RollbackTransaction<database.rollbacktransaction>`. 
+
+  A :doc:`DatabaseException</api/exceptions/databaseexception>` will be raised if the transaction could not begin or another transaction is already in progress.
+
+  You typically want to Commit changes after ensuring there were no `Database` errors:
+
+  .. code:: xojo
+      
+    ' Prior DB code has run
+    Try
+      DB.BeginTransaction
+      DB.ExecuteSQL("CREATE TABLE AddressBook name VARCHAR, email VARCHAR")
+      DB.CommitTransaction
+    Catch error As DatabaseException
+      MessageBox("Error: " + error.Message)
+      DB.RollbackTransaction
+    End Try
+
+
+.. _database.close:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Database.Close
+
+**Close**
+
+  Closes or disconnects the `Database`. 
+
+  Calling Close does not issue a Commit, but some databases will automatically Commit changes in a transaction when you Close the connection and some `Database` will automatically Rollback changes in a transaction when the connection is closed.  Refer to the documentation for your `Database` to check what its behavior is.
+
+  For desktop apps, you will often Connect to the `Database` when the app starts and Close it when the app quits.
+
+  For web apps, you usually Connect to the `Database` when the Session starts and Close it when the Session quits.
+
+  This code in the App.Closing event handler closes a previously connected `Database`:
+
+  .. code:: xojo
+      
+    DB.Close ' DB is a property on App
+
+
+.. _database.committransaction:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Database.CommitTransaction
+
+**CommitTransaction**
+
+  Commits an open transaction. This permanently saves changes to the `Database`. 
+
+  A :doc:`DatabaseException</api/exceptions/databaseexception>` will be raised if the transaction could not be committed.
+
+  You have to have an open transaction to be able to use CommitTransation. Use :ref:`BeginTransaction<database.begintransaction>` to begin a transaction:
+
+  .. code:: xojo
+      
+    DB.BeginTransaction
+
+
+  You typically want to commit changes after ensuring there were no `Database` errors:
+
+  .. code:: xojo
+      
+    ' Prior DB code has run
+    Try
+      DB.CommitTransaction
+    Catch error As DatabaseException
+      MessageBox("Error: " + error.Message)
+      DB.RollbackTransaction
+    End Try
+
+
+.. _database.connect:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Database.Connect
+
+**Connect**
+
+  Connects to the `Database` so that you can begin using it.
+
+  .. warning:: A :doc:`DatabaseException</api/exceptions/databaseexception>` will be raised if the connection could not be made.
+
+  This example connects to the `Database` object in the variable db:
+
+  .. code:: xojo
+      
+    Try  
+      db.Connect
+      MessageBox("Connected!")
+    Catch error As DatabaseException
+      MessageBox("Error connecting to the database: " + error.Message)
+    End Try
+
+
+.. _database.executesql:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Database.ExecuteSQL
+
+**ExecuteSQL**\(command As :doc:`String</api/data_types/string>`, :doc:`ParamArray</api/language/paramarray>` values() As :doc:`Variant</api/data_types/variant>`)
+
+  Used to execute an SQL command.  Use this for commands that do not return any data, such as ``CREATE TABLE`` or ``INSERT``. The *command* parameter contains the SQL statement.
+
+  Passing values as parameters protects your `database` by automatically creating a :doc:`PreparedSQLStatement</api/databases/preparedsqlstatement>`.
+
+  .. tip:: You can also pass an :doc:`array</api/language/array>` of values as the first and only parameter instead of a :doc:`ParamArray</api/language/paramarray>`. This array **must** be of type :doc:`Variant</api/data_types/variant>`.
+
+  In this example, the `Database` is being updated without the use of parameters and thus leaves the `Database` vulnerable to a :doc:`SQL injection attack</topics/databases/protecting_your_database_from_attack>`:
+
+  .. code:: xojo
+      
+    ' Updates a table in a SQLite database (db)
+    Var sql As String = "UPDATE Customer SET City='" + CityField.Text + "' WHERE PostalCode='" + PostalCodeField.Text + "'"
+    
+    Try
+      db.ExecuteSQL(sql)
+    Catch error As DatabaseException
+      MessageBox("DB Error: " + error.Message)
+    End Try
+
+
+  Here's the same example but using parameters which protects you against a :doc:`SQL injection attack</topics/databases/protecting_your_database_from_attack>`:
+
+  .. code:: xojo
+      
+    ' Updates a table in a SQLite database (db)
+    Var sql As String = "UPDATE Customer SET City=? WHERE PostalCode=?"
+    
+    Try
+      db.ExecuteSQL(sql, CityField.Text, PostalCode.Text)
+    Catch error As DatabaseException
+      MessageBox("DB Error: " + error.Message)
+    End Try
+
+
+  The parameter values can also be passed in as a variant array:
+
+  .. code:: xojo
+      
+    Var sql As String = "UPDATE Customer SET City=? WHERE PostalCode=?"
+    Var values(1) As Variant
+
+    values(0) = CityField.Text
+    values(1) = PostalCode.Text
+
+    Try
+      db.ExecuteSQL(sql, values)
+    Catch error As DatabaseException
+      MessageBox("DB Error: " + error.Message)
+    End Try
+
+
+  This code creates the *Team* table:
+
+  .. code:: xojo
+      
+    ' db is a SQLite database
+    Var sql As String = "CREATE TABLE Team (ID INTEGER NOT NULL, Name TEXT, Coach TEXT, City TEXT, PRIMARY KEY(ID));"
+    
+    Try  
+      db.ExecuteSQL(sql)
+      MessageBox("Team table created successfully.")
+    Catch error As DatabaseException
+      MessageBox("DB Error: " + error.Message)
+    End Try
+
+
+.. _database.prepare:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Database.Prepare
+
+**Prepare**\(statement As :doc:`String</api/data_types/string>`) As :doc:`PreparedSQLStatement</api/databases/preparedsqlstatement>`
+
+  Creates a PreparedSQLStatement using the SQL *statement* for use with the various `Database` prepared statement classes. A prepared statement is an SQL statement with parameters that has been pre-processed by the `Database` so that it can be executed more quickly if it is re-used with different parameters. Prepared statements also mitigate the risk of SQL injection in web apps.
+
+  To create a prepared statement, you assign the value of Prepare to appropriate class for the `Database` you are using.
+
+  Refer to the specific PreparedStatement class for the `Database` you are using to learn how to specify and bind parameters:
+
+  * :doc:`MySQLPreparedStatement</api/databases/mysqlpreparedstatement>`
+  * :doc:`ODBCPreparedStatement</api/databases/odbcpreparedstatement>`
+  * :doc:`PostgreSQLPreparedStatement</api/databases/postgresqlpreparedstatement>`
+  * :doc:`SQLitePreparedStatement</api/databases/sqlitepreparedstatement>`
+
+  If the provided SQL statement has an error, a :doc:`DatabaseException</api/exceptions/databaseexception>` will occur when you call :ref:`SelectSQL<database.selectsql>` or :ref:`ExecuteSQL<database.executesql>`.
+
+  `SQL Injection <http://en.wikipedia.org/wiki/SQL_injection>`_ is a way to attack `Database`-driven applications.
+
+  .. important:: This method is not currently supported for Android.
+    
+    :ref:`Database.SelectSQL<database.selectsql>` and :ref:`Database.ExecuteSQL<database.executesql>` both support prepared statements without the need to use any of the prepared statement classes. These cover most cases.
+
+  To create a prepared statement, you use the appropriate class for the `Database` you are using. For example, to create a prepared statement for PostgreSQL:
+
+  .. code:: xojo
+      
+    ' db is a previously connected PostgreSQLDatabase object
+    Var ps As PostgreSQLPreparedStatement = db.Prepare("SELECT * FROM Country WHERE code = $1")
+
+
+.. _database.rollbacktransaction:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Database.RollbackTransaction
+
+**RollbackTransaction**
+
+  Cancels an open transaction restoring the `Database` to the state it was in before the transaction began. 
+
+  A :doc:`DatabaseException</api/exceptions/databaseexception>` will be raised if the rollback could not be completed.
+
+  You will generally want to rollback `Database` changes if a :doc:`DatabaseException</api/exceptions/databaseexception>` occurs within the transaction.
+
+  .. important:: While rolling back a transaction restores the `database` to its previous state, it has no impact on the data you access in a :doc:`RowSet</api/databases/rowset>`. To update the :doc:`RowSet</api/databases/rowset>` so that its data matches the `database`, you will need to re-query the `database` to recreate the :doc:`RowSet</api/databases/rowset>`.
+
+  You have to have an open transaction to be able to use Rollback. Call :ref:`BeginTransaction<database.begintransaction>` to begin a transaction:
+
+  .. code:: xojo
+      
+    DB.BeginTransaction
+
+
+  This code uses rollback to revert `Database` changes in a transaction when an error occurs:
+
+  .. code:: xojo
+      
+    ' Prior DB code has run
+    Try
+      db.CommitTransaction
+    Catch error As DatabaseException
+      MessageBox("Error: " + error.Message)
+      db.RollbackTransaction
+    End If
+
+
+.. _database.selectsql:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Database.SelectSQL
+
+**SelectSQL**\(query As :doc:`String</api/data_types/string>`, :doc:`ParamArray</api/language/paramarray>` values() As :doc:`Variant</api/data_types/variant>`) As :doc:`RowSet</api/databases/rowset>`
+
+  Executes a SQL SELECT statement and returns the results in a :doc:`RowSet</api/databases/rowset>`. *query* contains the SQL statement.
+
+  Passing values as parameters protects your `database` by automatically creating a :doc:`PreparedSQLStatement</api/databases/preparedsqlstatement>`.
+
+  .. tip:: You can also pass an :doc:`array</api/language/array>` of values as the first and only parameter instead of a :doc:`ParamArray</api/language/paramarray>`. This array **must** be of type :doc:`Variant</api/data_types/variant>`.
+
+  .. warning:: A :doc:`DatabaseException</api/exceptions/databaseexception>` will be raised if the SQL passed is invalid or if an error occurs.
+
+  Typically only SQL ``SELECT`` statements return a :doc:`RowSet</api/databases/rowset>`, but some databases return a :doc:`RowSet</api/databases/rowset>` for SQL commands such as ``INSERT``, ``UPDATE`` or stored procedures.
+
+  .. warning:: While you can pass an entire valid SQL statement to SelectSQL with all values included, doing so can leave your `database` open to a :doc:`SQL injection attack</topics/databases/protecting_your_database_from_attack>`.
+
+  To avoid SQL injection attacks, use parameters in your SQL statement and then pass the values in as an array or parameter array. See the examples below.
+
+  .. csv-table::
+    :header: "Database", "Parameter Format"
+    :widths: auto
+
+    :doc:`MySQLCommunityServer</api/databases/mysqlcommunityserver>`, "?"
+    :doc:`ODBCDatabase</api/databases/odbcdatabase>`, "?"
+    :doc:`PostgreSQLDatabase</api/databases/postgresqldatabase>`, "$1, $2, etc."
+    :doc:`SQLiteDatabase</api/databases/sqlitedatabase>`, "? (also ?NNN, :VVV, @VVV, $VVV - `see docs <https://www.sqlite.org/lang_expr.html#varparam>`_)"
+
+  This sample adds the names of all customers in a particular postal code to a ListBox. It passes the entire SQL select as a single statement and appends the value from a :doc:`TextField</api/user_interface/desktop/desktoptextfield>` called PostalCode, leaving the `Database` vulnerable to an :doc:`SQL injection attack</topics/databases/protecting_your_database_from_attack>`:
+
+  .. code:: xojo
+      
+    ' db is a valid connection to a SQLite database
+    Var rowsFound As RowSet
+    
+    Try
+      rowsFound = db.SelectSQL("SELECT * FROM Customer WHERE PostalCode=" + PostalCode.Text)
+      
+      For Each row As DatabaseRow In rowsFound
+        ListBox1.AddRow(row.Column("Name").StringValue)
+      Next
+      
+      rowsFound.Close
+    Catch error As DatabaseException
+      MessageBox("Error: " + error.Message)
+    End Try
+
+  This is the same code as above but instead it uses a value identifier (?) and then passes the value in separately to avoid a  `SQL injection attack <https://en.wikipedia.org/wiki/SQL_injection>`_:
+
+  .. code:: xojo
+      
+    ' db is a valid connection to a SQLite database
+    Var rowsFound As RowSet
+    
+    Try
+      rowsFound = db.SelectSQL("SELECT * FROM Customer WHERE PostalCode=?", PostalCode.Text)
+      
+      For Each row As DatabaseRow In rowsFound
+        ListBox1.AddRow(row.Column("Name").StringValue)
+      Next
+      
+      rowsFound.Close
+    Catch error As DatabaseException
+      MessageBox("Error: " + error.Message)
+    End Try
+
+  Multiple values can be passed to SelectSQL. In this example, Age and PostalCode are both :doc:`DesktopTextField</api/user_interface/desktop/desktoptextfield>` controls:
+
+  .. code:: xojo
+      
+    ' db is a valid connection to a SQLite database
+    Var rowsFound As RowSet
+    
+    Try
+      rowsFound = db.SelectSQL("SELECT * FROM Customer WHERE Age=? AND PostalCode=?", Age.Value, PostalCode.Text)
+      
+      For Each row As DatabaseRow In rowsFound
+        ListBox1.AddRow(row.Column("Name").StringValue)
+      Next
+      
+      rowsFound.Close
+    Catch error As DatabaseException
+      MessageBox("Error: " + error.Message)
+    End Try
+
+
+.. _database.tablecolumns:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Database.TableColumns
+
+**TableColumns**\(tableName As :doc:`String</api/data_types/string>`) As :doc:`RowSet</api/databases/rowset>`
+
+  Returns a :doc:`RowSet</api/databases/rowset>` with information about all the columns (fields) in the specified *tableName*.
+
+  .. note:: If an error occurs, a :doc:`DatabaseException</api/exceptions/databaseexception>` will be raised.
+
+  TableColumns returns a :doc:`RowSet</api/databases/rowset>` with these columns:
+
+  * ColumnName: A string that is the name of the column.
+  * FieldType: An integer that describes the type of the column (refer to the table below).
+  * IsPrimary: A boolean that indicates if the column is part of the primary key.
+  * NotNull: A boolean that indicates if the column can be set to NULL.
+  * Length: An integer that describes the length of the field (for some text fields), the precision of numeric data (for some numeric fields) or the default value for a field (for SQLite columns).
+  * cid: (SQLite Only) The ID of the column.
+
+  :doc:`ODBC Databases</api/databases/odbcdatabase>` may return different columns depending upon the `database` to which you are connecting.
+
+  This table identifies the Column Type based on the **FieldType** :doc:`Integer</api/data_types/integer>`:
+
+  .. csv-table::
+    :header: "Field Type", "Value", "Description"
+    :widths: auto
+
+    Null, 0, "Denotes the absence of any value, i.e., a missing value."
+    Byte, 1, "Stores the byte representation of a character string."
+    SmallInt, 2, "A numeric data type with no fractional part. The maximum number of digits is implementation-specific, but is usually less than or equal to INTEGER. SQLite supports 4-byte smallints. If you are using another data source, check the documentation of your data source."
+    Integer, 3, "A numeric data type with no fractional part. The maximum number of digits is implementation-specific. SQLite supports 8-byte integer columns and the FieldType evaluates to 19 (64-bit integer)."
+    Char, 4, "Stores alphabetic data, in which you specify the maximum number of characters for the field, i.e., CHAR (20) for a 20 character field. If a record contains fewer than the maximum number of characters for the field, the remaining characters will be padded with blanks."
+    Text or VarChar, 5, "Stores alphabetic data, in which the number of characters vary from record to record, but you don't want to pad the unused characters with blanks. For example, VARCHAR (20) specifies a VARCHAR field with a maximum length of 20 characters."
+    Float, 6, "Stores floating-point numeric values with a precision that you specify, i.e., FLOAT (5)."
+    Double, 7, "Stores double-precision floating-point numbers."
+    Date, 8, "Stores year, month, and day values of a date in the format YYYY-MM-DD. The year value is four digits; the month and day values are two digits."
+    Time, 9, "Stores hour, minute, and second values of a time in the format HH:MM:SS. The hours and minutes are two digits. The seconds values is also two digits, may include a optional fractional part, e.g., 09:55:25.248. The default length of the fractional part is zero."
+    TimeStamp, 10, "Stores both date and time information in the format YYYY-MM-DD HH:MM:SS. The lengths of the components of a TimeStamp are the same as for Time and Date, except that the default length of the fractional part of the time component is six digits rather than zero. If a TimeStamp values has no fractional component, then its length is 19 digits If it has a fractional component, its length is 20 digits, plus the length of the fractional component."
+    Currency, 11, "This is a 64-bit fixed-point number format that holds 15 digits to the left of the decimal point and 4 digits to the right."
+    Boolean, 12, "Stores the values of TRUE or FALSE."
+    Decimal, 13, "Stores a numeric value that can have both an integral and fractional part. You specify the total number of digits and the number of digits to the right of the decimal place, i.e., DECIMAL (5.2) specifies a decimal field that can contain values up to 999.99. DECIMAL (5) specifies a field that can contain values up to 99,999."
+    Binary, 14, "Stores code, images, and hexadecimal data. Consult the documentation of your data source for information on the maximum size of a Binary field."
+    Long Text (Blob), 15, "Stores a text object. Consult the documentation of your data source for information on the maximum size of a Blob."
+    Long VarBinary (Blob), 16, "Stores a binary object. SQLite supports blobs of up to any size. Furthermore, a blob can be stored in a column of any declared data affinity. If you are using another data source, check the documentation of your data source."
+    MacPICT, 17, "Stores a Macintosh PICT image. SQLite does not support this data type. Use a Blob to store images."
+    String, 18, "Text up to about 2 billion bytes. The same as VarChar."
+    Int64, 19, "Stores a 64-bit integer. Integer fields in SQLite are 64 bits and FieldType returns 19."
+    Unknown, 255, "Unrecognized data type."
+
+  .. note:: Depending upon the version you are using, only a subset of these types may be supported.
+    
+  The following code creates a table and then display each column name one at a time:
+
+  .. code:: xojo
+      
+    Var dbFile As FolderItem = New FolderItem("mydb.sqlite", FolderItem.PathModes.Native)
+    
+    If dbFile.Exists Then
+      dbFile.Remove
+    End If
+    
+    Var db As SQLiteDatabase = New SQLiteDatabase
+    db.DatabaseFile = dbFile
+      
+    Try
+      db.CreateDatabase
+      db.ExecuteSQL("CREATE TABLE Invoices (ID INTEGER, CustID INTEGER, Amount Double, Note TEXT)")
+        
+      Var columns As RowSet = db.TableColumns("Invoices")
+        
+      For Each c As DatabaseRow In columns
+        MessageBox("Column: " + c.Column("ColumnName").StringValue)
+      Next
+    Catch error As IOException
+      MessageBox("The database could not be created: " + error.Message)
+    Catch error As DatabaseException
+      MessageBox("Database error: " + error.Message)
+    End Try
+
+
+.. _database.tableindexes:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Database.TableIndexes
+
+**TableIndexes**\(tableName As :doc:`String</api/data_types/string>`) As :doc:`RowSet</api/databases/rowset>`
+
+  Returns a :doc:`RowSet</api/databases/rowset>` containing the list of indexes for the passed *tableName*. Returns :doc:`Nil</api/language/nil>` if the table has no indexes or the `Database` source does not support indexes. 
+
+  A :doc:`DatabaseException</api/exceptions/databaseexception>` will be raised if an error occurs.
+
+  The :doc:`RowSet</api/databases/rowset>` returns one row for each index on the table and it has one field: IndexName As :doc:`String</api/data_types/string>`.
+
+  This code displays the indexes for the "Invoices" table (if it exists) in the specified SQLite `Database`:
+
+  .. code:: xojo
+      
+    Var dbFile As FolderItem = FolderItem.ShowOpenFileDialog("")
+      
+    If dbFile <> Nil Then
+      Var db As New SQLiteDatabase
+      
+      Try
+        db.Connect
+        
+        Var indexRS As RowSet = db.TableIndexes("Invoices") ' A table with indexes in the SQLite DB
+          
+        For Each row As DatabaseRow In indexRS
+          MessageBox("Index: " + row.ColumnAt(0).StringValue)
+        Next
+
+        indexRS.Close
+      Catch error As NilObjectException
+        MessageBox("This database has no indexes.")
+      Catch error As DatabaseException
+        MessageBox("Could not connect to database. Error: " + error.Message)
+      End Try
+    End If
+
+
+.. _database.tables:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Database.Tables
+
+**Tables** As :doc:`RowSet</api/databases/rowset>`
+
+  Returns a :doc:`RowSet</api/databases/rowset>` with a list of all tables in the `Database`. 
+
+  A :doc:`DatabaseException</api/exceptions/databaseexception>` will be raised if an error occurs.
+
+  Tables returns a :doc:`RowSet</api/databases/rowset>` with one field: TableName As :doc:`String</api/data_types/string>`.
+
+  The following code gets and displays the table names for the connected `Database`:
+
+  .. code:: xojo
+      
+    ' App.db is a connected database
+    Var tables As RowSet = App.db.Tables
+      
+    Try
+      For Each row As DatabaseRow In tables
+        MessageBox(row.ColumnAt(0).StringValue)
+      Next
+      
+      tables.Close
+    Catch error As NilObjectException
+      MessageBox("This database has no tables.")
+    End Try
+
+
+
+
+Notes
+-----
+.. _/api/databases/database/database_classes:
+
+`Database` classes
+****************
+
+
+The following subclasses of `Database` are included.  Everything other than :doc:`SQLiteDatabase</api/databases/sqlitedatabase>` requires that you copy the appropriate plugin to your Plugins folder.
+
+.. csv-table::
+  :header: "Class", "Description"
+   :widths: auto
+
+  ":doc:`MySQLCommunityServer</api/databases/mysqlcommunityserver>`", "Supports the MySQL Community edition server.  Use MySQLCommunityPlugin.xojo_plugin."
+  ":doc:`ODBCDatabase</api/databases/odbcdatabase>`", "Supports ODBC-based databases. Use ODBCPlugin.xojo_plugin."
+  ":doc:`PostgreSQLDatabase</api/databases/postgresqldatabase>`", "Supports PostgreSQL. Use PostgreSQLPlugin.xojo_plugin."
+  ":doc:`SQLiteDatabase</api/databases/sqlitedatabase>`", "Supports the built-in SQLite data source."
+
+
+----
+
+.. _/api/databases/database/3rd_party_database_plugins:
+
+3rd party `database` plugins
+**************************
+
+
+The following `Database` plugins are also available.  Contact the vendor for more information on how to use them.
+
+.. csv-table::
+  :header: "Class", "Description"
+  :widths: auto
+
+  "`cubeSQL <http://www.sqlabs.com>`_", "Adds support for cubeSQL Server, a `database` server built on SQLite."
+  "`FrontBase <http://www.frontbase.com>`_", "Adds support for the FrontBase `database`."
+  "`Valentina <http://www.valentina-db.com>`_", "Adds support for the Valentina stand-alone and server `databases`."
+  "`MBS SQL Plugin <http://www.monkeybreadsoftware.de/xojo/plugin-sql.shtml>`_", "Adds support for the various server `databases` including CubeSQL, Centura SQLBase, DB2, Firebird, Informix, InterBase, MariaDB, Microsoft Access, Microsoft SQL Server, MySQL, ODBC, Oracle `Database` Server, PostgreSQL, SQL Anywhere, SQLite, SQLCipher and Sybase."
+  "", ""
+
+
+
+
+Sample code
+-----------
+The following code creates a SQLite `Database` and uses ExecuteSQL to create a table.
+
+.. code:: xojo
+    
+  Var dbFile As New FolderItem("MyDB.sqlite", FolderItem.PathModes.Native)  
+  Var db As SQLiteDatabase = New SQLiteDatabase
+  
+  db.DatabaseFile = dbFile
+
+  Try
+    db.CreateDatabase
+    
+    Var sql As String = "CREATE TABLE Team (ID INTEGER NOT NULL, Name TEXT, Coach TEXT, City TEXT, PRIMARY KEY(ID));"
+    
+    db.ExecuteSQL(sql)
+  Catch error As DatabaseException
+    MessageBox("Database error: " + error.Message)
+  End Try
+
+
+----
+
+The following example inserts a row in this table:
+
+.. code:: xojo
+    
+  Var row As New DatabaseRow
+  
+  ' ID will be updated automatically
+  row.Column("Name") = "Penguins"
+  row.Column("Coach") = "Bob Roberts"
+  row.Column("City") = "Boston"
+    
+  Try
+    db.AddRow("Team", row)
+  Catch error As DatabaseException
+    MessageBox("DB Error: " + error.Message)
+  End Try
+
+
+----
+
+This code gets the data from the Team table and displays it:
+
+.. code:: xojo
+    
+    Var sql As String = "SELECT * FROM Team ORDER BY Name"
+    Var rows As RowSet = db.SelectSQL(sql)
+      
+    If rows <> Nil Then
+      For each row As DatabaseRow In rows
+        MessageBox(row.Column("Name").StringValue + " " + row.Column("City").StringValue)
+      Next
+      rows.Close
+    End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+  :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`DatabaseColumn</api/databases/databasecolumn>`, :doc:`DatabaseException</api/exceptions/databaseexception>`, :doc:`DatabaseRow</api/databases/databaserow>`. :doc:`MySQLCommunityServer</api/databases/mysqlcommunityserver>`, :doc:`ODBCDatabase</api/databases/odbcdatabase>`, :doc:`PostgreSQLDatabase</api/databases/postgresqldatabase>`, :doc:`PreparedSQLStatement</api/databases/preparedsqlstatement>`, :doc:`RowSet</api/databases/rowset>`, :doc:`SQLiteDatabase</api/databases/sqlitedatabase>` classes.

@@ -1,0 +1,1013 @@
+<html class="writer-html5" lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RegEx</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=e38b776c">
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7">
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b">
+      <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=a5c4661c">
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=ee278ae5">
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/typesense-docsearch-css@0.3.0">
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.png">
+    <link rel="canonical" href="https://documentation.xojo.com/api/text/regular_expressions/regex.html">
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script data-url_root="../../../" id="documentation_options" src="../../../_static/documentation_options.js?v=b3ba4146"></script>
+      <script src="../../../_static/doctools.js?v=888ff710"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=4825356b"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../_static/js/custom.js?v=66c7f411"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/typesense-docsearch.js@3.0.1"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html">
+    <link rel="search" title="Search" href="../../../search.html">
+    <link rel="next" title="Str" href="../str.html">
+    <link rel="prev" title="RegExMatch" href="regexmatch.html">
+<meta name="docsearch:docusaurus_tag" content="default">
+<meta name="docsearch:language" content="en">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0K88XP34FP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0K88XP34FP');
+</script>
+
+<style>footer {
+    display: none !important;
+}</style></head>
+
+<body class="wy-body-for-nav"> 
+  <!--   <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Xojo
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">GETTING STARTED</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/introduction/index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/quickstarts/index.html">QuickStarts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/using_the_ide/index.html">Using the IDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/using_the_xojo_language/index.html">Using the Xojo Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/object-oriented_programming/index.html">Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/example_projects/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/debugging/index.html">Debugging</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">TOPICS</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/advanced_features/index.html">Advanced features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/api_design/index.html">API design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/application_deployment/index.html">Application deployment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/application_structure/index.html">Application structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/build_automation/index.html">Build automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/code_management/index.html">Code management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/communication/index.html">Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/custom_controls/index.html">Custom controls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/data_processing/index.html">Data processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/debugging/index.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/declares/index.html">Declares</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/file_management/index.html">File management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/graphics/index.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/linux/index.html">Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/localizing_your_apps/index.html">Localizing your apps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/migrating_from_other_tools/index.html">Migrating from other development tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/office_automation/index.html">Office Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/os_information/index.html">OS information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/raspberry_pi/index.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/text_handling/index.html">Text handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/threading/index.html">Threading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/xojo_cloud/index.html">Xojo Cloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/xojoscript/index.html">XojoScript</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../compiler_directives/index.html">Compiler directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../console/index.html">Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cryptography/index.html">Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../data_types/index.html">Data types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deprecated/index.html">Deprecated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../exceptions/index.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../files/index.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../graphics/index.html"><cite>Graphics</cite></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hardware/index.html">Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../language/index.html">Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../math/index.html">Math</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mobile/index.html">Mobile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../os/index.html">OS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pdf/index.html">PDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../printing/index.html">Printing</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Text</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../language/operators/mathematical/%2B.html">+</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bin.html">Bin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chr.html">Chr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../clong.html">CLong</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cstr.html">CStr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../encoding_text/index.html">Encoding Text</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../endofline.html">EndOfLine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../format.html">Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../hex.html">Hex</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../json/index.html">JSON</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../paragraph.html">Paragraph</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../range.html">Range</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Regular Expressions</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="regexoptions.html">RegExOptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="regexmatch.html">RegExMatch</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">RegEx</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#description">Description</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#properties">Properties</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#methods">Methods</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#property-descriptions">Property descriptions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#method-descriptions">Method descriptions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#notes">Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sample-code">Sample code</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#compatibility">Compatibility</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../str.html">Str</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../styledtext.html">StyledText</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../stylerun.html">StyleRun</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../textalignments.html">TextAlignments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../val.html">Val</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../xml/index.html">XML</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../xojocloud/index.html">Xojo Cloud</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">RESOURCES</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/deprecations.html">Deprecations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/learn_object-oriented_programming.html">Learn object-oriented programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/previous_releases/index.html">Previous releases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/programming_the_raspberry_pi_with_xojo.html">Programming the Raspberry Pi with Xojo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/release_notes/2025r3.html">Xojo 2025r3 Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/reporting_bugs_and_making_feature_requests.html">Reporting bugs and making feature requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/system_requirements_for_current_release.html">System requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/extras/index.html">Extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/updating_older_projects.html">Updating older projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/videos/index.html">Videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/xojotalk_podcast.html">XojoTalk podcast</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ESPAÑOL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../espanol/guia_rapida/index.html">Guía Rápida</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../espanol/iniciacion.html">Iniciación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../espanol/tutorial/index.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">FINE PRINT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../fine_print/copyrights_and_trademarks.html">Copyrights and trademarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../fine_print/end_user_license_agreement.html">End User License Agreement</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Xojo</a>
+      </nav>
+ -->
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+<!-- 
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Text</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Regular Expressions</a></li>
+      <li class="breadcrumb-item active">RegEx</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+ -->
+<p>             
+  </p><p>Class</p>
+<section id="regex">
+<a name="//apple_ref/Section/RegEx" class="dashAnchor"></a><h1 id="RegEx">RegEx</h1>
+<hr class="docutils">
+<section id="description">
+<h2>Description</h2>
+<p>Used to do search and replace operations using regular expressions (i.e., perl). The <cite>RegEx</cite> class uses the current version of the PCRE library, 8.33.</p>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<div class="wy-table-responsive"><table class="table-centered-columns-3-and-4 docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Read-Only</p></th>
+<th class="head"><p>Shared</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="#regex-options"><span class="std std-ref">Options</span></a></p></td>
+<td><p><a class="reference internal" href="regexoptions.html"><span class="doc">RegExOptions</span></a></p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#regex-replacementpattern"><span class="std std-ref">ReplacementPattern</span></a></p></td>
+<td><p><a class="reference internal" href="../../data_types/string.html"><span class="doc">String</span></a></p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#regex-searchpattern"><span class="std std-ref">SearchPattern</span></a></p></td>
+<td><p><a class="reference internal" href="../../data_types/string.html"><span class="doc">String</span></a></p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#regex-searchstartposition"><span class="std std-ref">SearchStartPosition</span></a></p></td>
+<td><p><a class="reference internal" href="../../data_types/integer.html"><span class="doc">Integer</span></a></p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="methods">
+<h2>Methods</h2>
+<div class="wy-table-responsive"><table class="table-centered-column-4 docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Parameters</p></th>
+<th class="head"><p>Returns</p></th>
+<th class="head"><p>Shared</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="#regex-replace"><span class="std std-ref">Replace</span></a></p></td>
+<td></td>
+<td><p><a class="reference internal" href="../../data_types/string.html"><span class="doc">String</span></a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>targetString As <a class="reference internal" href="../../data_types/string.html"><span class="doc">String</span></a>, [searchStartPosition As <a class="reference internal" href="../../data_types/integer.html"><span class="doc">Integer</span></a>]</p></td>
+<td><p><a class="reference internal" href="regexmatch.html"><span class="doc">RegExMatch</span></a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#regex-search"><span class="std std-ref">Search</span></a></p></td>
+<td></td>
+<td><p><a class="reference internal" href="regexmatch.html"><span class="doc">RegExMatch</span></a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>targetString As <a class="reference internal" href="../../data_types/string.html"><span class="doc">String</span></a>, [searchStartPosition As <a class="reference internal" href="../../data_types/integer.html"><span class="doc">Integer</span></a>]</p></td>
+<td><p><a class="reference internal" href="regexmatch.html"><span class="doc">RegExMatch</span></a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="property-descriptions">
+<h2>Property descriptions</h2>
+<hr class="docutils" id="regex-options">
+<p class="forsearch">RegEx.Options</p>
+<p><strong>Options</strong> As <a class="reference internal" href="regexoptions.html"><span class="doc">RegExOptions</span></a></p>
+<blockquote>
+<div><p>These options are various states which you can set for the Regular Expressions engine. See the <a class="reference internal" href="regexoptions.html"><span class="doc">RegExOptions</span></a> class.</p>
+</div></blockquote>
+<hr class="docutils" id="regex-replacementpattern">
+<p class="forsearch">RegEx.ReplacementPattern</p>
+<p><strong>ReplacementPattern</strong> As <a class="reference internal" href="../../data_types/string.html"><span class="doc">String</span></a></p>
+<blockquote>
+<div><p>This is the replacement string, which can include references to substrings matched previously, via the standard '1' or '$1' notation common in regular expressions.</p>
+<p>This pattern is used either with the Replace property or passed to the <a class="reference internal" href="regexmatch.html"><span class="doc">RegExMatch</span></a> class when Search returns, and subsequently used with Replace if no parameters are specified.</p>
+</div></blockquote>
+<hr class="docutils" id="regex-searchpattern">
+<p class="forsearch">RegEx.SearchPattern</p>
+<p><strong>SearchPattern</strong> As <a class="reference internal" href="../../data_types/string.html"><span class="doc">String</span></a></p>
+<blockquote>
+<div><p>This is the pattern you are currently searching for.</p>
+</div></blockquote>
+<hr class="docutils" id="regex-searchstartposition">
+<p class="forsearch">RegEx.SearchStartPosition</p>
+<p><strong>SearchStartPosition</strong> As <a class="reference internal" href="../../data_types/integer.html"><span class="doc">Integer</span></a></p>
+<blockquote>
+<div><p>The byte offset at which you want to start the search if the optional TargetString parameter to <em>Replace</em> is not specified.</p>
+<p>Keep in mind: If you set it, it will only be used if you don't specify a TargetString, since setting a new TargetString resets the value.</p>
+<p><strong>The offset is zero-based!</strong>. I.e. to start at the beginning of the string, use 0.</p>
+<p>If you want to set a start value past the first character, and if the string uses an encoding where not every character is exactly one byte long, such as UTF-8, you need to convert the string's character position into its byte offset.</p>
+<p>Here's a way to convert a (1-based) character position into the (0-based) byte position:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell0"><span></span><span class="nv">aRegEx</span><span class="p">.</span><span class="nv">SearchStartPosition</span> <span class="o">=</span> <span class="nv">theString</span><span class="p">.</span><span class="nv">Left</span><span class="p">(</span><span class="nv">characterPosition</span><span class="o">-</span><span class="mi">1</span><span class="p">).</span><span class="nv">Bytes</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div></blockquote>
+</section>
+<section id="method-descriptions">
+<h2>Method descriptions</h2>
+<hr class="docutils" id="regex-replace">
+<p class="forsearch">RegEx.Replace</p>
+<p><strong>Replace</strong> As <a class="reference internal" href="../../data_types/string.html"><span class="doc">String</span></a></p>
+<blockquote>
+<div><p>Finds <em>SearchPattern</em> in the last used <em>targetString</em> and replaces the contents of <em>SearchPattern</em> with <em>ReplacementPattern</em> starting at the last <em>SearchStartPosition</em>. Returns the resulting <a class="reference internal" href="../../data_types/string.html"><span class="doc">String</span></a>.</p>
+</div></blockquote>
+<p><strong>Replace</strong>(targetString As <a class="reference internal" href="../../data_types/string.html"><span class="doc">String</span></a>, [searchStartPosition As <a class="reference internal" href="../../data_types/integer.html"><span class="doc">Integer</span></a>]) As <a class="reference internal" href="regexmatch.html"><span class="doc">RegExMatch</span></a></p>
+<blockquote>
+<div><p>Finds <em>SearchPattern</em> in the last used <em>targetString</em> starting at <em>searchStartPosition</em> and replaces the contents of <em>SearchPattern</em> with <em>ReplacementPattern</em> starting at the last <em>SearchStartPosition</em>. Returns the result as a <a class="reference internal" href="regexmatch.html"><span class="doc">RegExMatch</span></a>.</p>
+<p>This code does a simple remove of HTML tags from source HTML:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell1"><span></span><span class="kd">Var</span> <span class="nv">re</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">RegEx</span>
+<span class="nv">re</span><span class="p">.</span><span class="nv">SearchPattern</span> <span class="o">=</span> <span class="s">"&lt;[^&lt;&gt;]+&gt;"</span>
+<span class="nv">re</span><span class="p">.</span><span class="nv">ReplacementPattern</span> <span class="o">=</span> <span class="s">""</span>
+<span class="nv">re</span><span class="p">.</span><span class="nv">Options</span><span class="p">.</span><span class="nv">ReplaceAllMatches</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="kd">Var</span> <span class="nv">html</span> <span class="kr">As</span> <span class="n n-XojoType">String</span> <span class="o">=</span> <span class="s">"&lt;p&gt;Hello.&lt;/p&gt;"</span>
+<span class="kd">Var</span> <span class="nv">plain</span> <span class="kr">As</span> <span class="n n-XojoType">String</span> <span class="o">=</span> <span class="nv">re</span><span class="p">.</span><span class="nv">Replace</span><span class="p">(</span><span class="nv">html</span><span class="p">)</span>
+
+<span class="nv">MessageBox</span><span class="p">(</span><span class="nv">plain</span><span class="p">)</span> <span class="c">' "Hello."</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>This code finds all occurrences of the word "a" and replace them all with "the":</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell2"><span></span><span class="kd">Var</span> <span class="nv">re</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">RegEx</span>
+<span class="nv">re</span><span class="p">.</span><span class="nv">SearchPattern</span> <span class="o">=</span> <span class="s">"\ba\b"</span>
+<span class="nv">re</span><span class="p">.</span><span class="nv">ReplacementPattern</span> <span class="o">=</span> <span class="s">"the"</span>
+<span class="nv">re</span><span class="p">.</span><span class="nv">Options</span><span class="p">.</span><span class="nv">ReplaceAllMatches</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="kd">Var</span> <span class="nv">origText</span> <span class="kr">As</span> <span class="n n-XojoType">String</span> <span class="o">=</span> <span class="s">"a bus drove on a street in a town"</span>
+<span class="kd">Var</span> <span class="nv">newText</span> <span class="kr">As</span> <span class="n n-XojoType">String</span> <span class="o">=</span> <span class="nv">re</span><span class="p">.</span><span class="nv">Replace</span><span class="p">(</span><span class="nv">origText</span><span class="p">)</span>
+
+<span class="nv">MessageBox</span><span class="p">(</span><span class="nv">newText</span><span class="p">)</span> <span class="c">' "the bus drove on the street in the town"</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>This code replaces the second occurrence only:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell3"><span></span><span class="kd">Var</span> <span class="nv">re</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">RegEx</span>
+<span class="nv">re</span><span class="p">.</span><span class="nv">SearchPattern</span> <span class="o">=</span> <span class="s">"\ba\b"</span>
+<span class="nv">re</span><span class="p">.</span><span class="nv">ReplacementPattern</span> <span class="o">=</span> <span class="s">"the"</span>
+
+<span class="kd">Var</span> <span class="nv">sampleText</span> <span class="kr">As</span> <span class="n n-XojoType">String</span> <span class="o">=</span> <span class="s">"a bus drove on a street in a town"</span>
+<span class="kd">Var</span> <span class="nv">match</span> <span class="kr">As</span> <span class="n n-XojoType">RegExMatch</span> <span class="o">=</span> <span class="nv">re</span><span class="p">.</span><span class="nv">Search</span><span class="p">(</span><span class="nv">sampleText</span><span class="p">)</span> <span class="c">' Find the first SearchPattern in the text</span>
+
+<span class="kr">If</span> <span class="nv">match</span> <span class="o">&lt;&gt;</span> <span class="kc">Nil</span> <span class="kr">Then</span>
+  <span class="nv">sampleText</span> <span class="o">=</span> <span class="nv">re</span><span class="p">.</span><span class="nv">Replace</span> <span class="c">' Find the second SearchPattern in the text and replace it</span>
+<span class="kr">End</span> <span class="kr">If</span>
+
+<span class="nv">MessageBox</span><span class="p">(</span><span class="nv">sampleText</span><span class="p">)</span> <span class="c">' "a bus drove on the street in a town"</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>This code uses the same <cite>RegEx</cite> on several strings:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell4"><span></span><span class="kd">Var</span> <span class="nv">sources</span><span class="p">()</span> <span class="kr">As</span> <span class="n n-XojoType">String</span> <span class="o">=</span> <span class="ow">Array</span><span class="p">(</span><span class="s">"&lt;b&gt;this&lt;/b&gt;"</span><span class="p">,</span> <span class="s">"&lt;i&gt;that&lt;/i&gt;"</span><span class="p">,</span> <span class="s">"&lt;strong&gt;the other&lt;/strong&gt;"</span><span class="p">)</span>
+
+<span class="kd">Var</span> <span class="nv">re</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">RegEx</span>
+<span class="nv">re</span><span class="p">.</span><span class="nv">SearchPattern</span> <span class="o">=</span> <span class="s">"&lt;[^&lt;&gt;]+&gt;"</span>
+<span class="nv">re</span><span class="p">.</span><span class="nv">ReplacementPattern</span> <span class="o">=</span> <span class="s">""</span>
+<span class="nv">re</span><span class="p">.</span><span class="nv">Options</span><span class="p">.</span><span class="nv">ReplaceAllMatches</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="kr">For</span> <span class="nv">sourceIndex</span> <span class="kr">As</span> <span class="n n-XojoType">Integer</span> <span class="o">=</span> <span class="mi">0</span> <span class="kr">To</span> <span class="nv">sources</span><span class="p">.</span><span class="nv">LastIndex</span>
+  <span class="nv">sources</span><span class="p">(</span><span class="nv">sourceIndex</span><span class="p">)</span> <span class="o">=</span> <span class="nv">re</span><span class="p">.</span><span class="nv">Replace</span><span class="p">(</span><span class="nv">sources</span><span class="p">(</span><span class="nv">sourceIndex</span><span class="p">))</span>
+<span class="kr">Next</span> <span class="nv">sourceIndex</span>
+
+<span class="c">' sources now contains</span>
+<span class="c">' {"this", "that", "the other"}</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div></blockquote>
+<hr class="docutils" id="regex-search">
+<p class="forsearch">RegEx.Search</p>
+<p><strong>Search</strong> As <a class="reference internal" href="regexmatch.html"><span class="doc">RegExMatch</span></a></p>
+<blockquote>
+<div><p>Resumes searching in the previously provided TargetString (see the <a class="reference internal" href="#regex-notes"><span class="std std-ref">Notes</span></a>).</p>
+</div></blockquote>
+<p><strong>Search</strong>(targetString As <a class="reference internal" href="../../data_types/string.html"><span class="doc">String</span></a>, [searchStartPosition As <a class="reference internal" href="../../data_types/integer.html"><span class="doc">Integer</span></a>]) As <a class="reference internal" href="regexmatch.html"><span class="doc">RegExMatch</span></a></p>
+<blockquote>
+<div><p>Finds <em>SearchPattern</em> in <em>targetString</em>, beginning at <em>searchStartPosition</em> if provided.</p>
+<p>If it succeeds, it returns a <a class="reference internal" href="regexmatch.html"><span class="doc">RegExMatch</span></a>. Both parameters are optional; if <em>targetString</em> is omitted, it assumes the previous <em>targetString</em>, so you will want to pass a <em>targetString</em> the first time you call Search. If you call Search with a <em>targetString</em> and omit Search <em>startPosition</em>, zero is assumed. If you call Search with no parameters after initially passing a <em>targetString</em>, it assumes the previous <em>targetString</em> and will begin the search where it left off in the previous call. This is the easiest way to find the next occurrence of <em>SearchPattern</em> in <em>targetString</em>.</p>
+<p>The <a class="reference internal" href="regexmatch.html"><span class="doc">RegExMatch</span></a> will remember the ReplacementPattern specified at the time of the search.</p>
+<p>This example finds occurrences of "software" in the supplied string. Note that <cite>RegEx</cite> searches are case-insensitive by default so "software" is found twice:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell5"><span></span><span class="kd">Var</span> <span class="nv">re</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">RegEx</span>
+<span class="kd">Var</span> <span class="nv">match</span> <span class="kr">As</span> <span class="n n-XojoType">RegExMatch</span>
+
+<span class="nv">re</span><span class="p">.</span><span class="nv">SearchPattern</span> <span class="o">=</span> <span class="s">"software"</span>
+<span class="nv">match</span> <span class="o">=</span> <span class="nv">re</span><span class="p">.</span><span class="nv">Search</span><span class="p">(</span><span class="s">"How much software can a Software Developer make?"</span><span class="p">)</span>
+
+<span class="kd">Var</span> <span class="nv">result</span> <span class="kr">As</span> <span class="n n-XojoType">String</span>
+
+<span class="kr">Do</span>
+  <span class="kr">If</span> <span class="nv">match</span> <span class="o">&lt;&gt;</span> <span class="kc">Nil</span> <span class="kr">Then</span>
+    <span class="nv">result</span> <span class="o">=</span> <span class="nv">match</span><span class="p">.</span><span class="nv">SubExpressionString</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="nv">MessageBox</span><span class="p">(</span><span class="nv">result</span><span class="p">)</span>
+  <span class="kr">End</span> <span class="kr">If</span>
+
+  <span class="nv">match</span> <span class="o">=</span> <span class="nv">re</span><span class="p">.</span><span class="nv">Search</span>
+<span class="kr">Loop</span> <span class="kr">Until</span> <span class="nv">match</span> <span class="ow">Is</span> <span class="kc">Nil</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell5">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div></blockquote>
+</section>
+<section id="notes">
+<span id="regex-notes"></span><h2>Notes</h2>
+<p>This section describes the syntax of regular expressions.</p>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Pattern</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>.</p></td>
+<td><p>Matches any character except newline.</p></td>
+</tr>
+<tr class="row-odd"><td><p>[a-z0-9]</p></td>
+<td><p>Matches any single character of set.</p></td>
+</tr>
+<tr class="row-even"><td><p>[^a-z0-9]</p></td>
+<td><p>Matches any single character not in set.</p></td>
+</tr>
+<tr class="row-odd"><td><p>d</p></td>
+<td><p>Matches a digit. Same as [0-9].</p></td>
+</tr>
+<tr class="row-even"><td><p>D</p></td>
+<td><p>Matches a non-digit. Same as [^0-9].</p></td>
+</tr>
+<tr class="row-odd"><td><p>w</p></td>
+<td><p>Matches an alphanumeric (word) character - [<a href="#id1"><span class="problematic" id="id2">a-zA-Z0-9_</span></a>].</p></td>
+</tr>
+<tr class="row-even"><td><p>W</p></td>
+<td><p>Matches a non-word character [^a-<a href="#id3"><span class="problematic" id="id4">zA-Z0-9_</span></a>].</p></td>
+</tr>
+<tr class="row-odd"><td><p>s</p></td>
+<td><p>Matches a whitespace character (space, tab, newline, etc.).</p></td>
+</tr>
+<tr class="row-even"><td><p>S</p></td>
+<td><p>Matches a non-whitespace character.</p></td>
+</tr>
+<tr class="row-odd"><td><p>n</p></td>
+<td><p>Matches a newline (line feed).</p></td>
+</tr>
+<tr class="row-even"><td><p>r</p></td>
+<td><p>Matches a return.</p></td>
+</tr>
+<tr class="row-odd"><td><p>t</p></td>
+<td><p>Matches a tab.</p></td>
+</tr>
+<tr class="row-even"><td><p>f</p></td>
+<td><p>Matches a formfeed.</p></td>
+</tr>
+<tr class="row-odd"><td><p>b</p></td>
+<td><p>Matches a word boundary. Use [b] to match a backspace.</p></td>
+</tr>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>Matches a null character.</p></td>
+</tr>
+<tr class="row-odd"><td><p>000</p></td>
+<td><p>Also matches a null character because of the following:</p></td>
+</tr>
+<tr class="row-even"><td><p>*nnn*</p></td>
+<td><p>Matches an ASCII character of that octal value.</p></td>
+</tr>
+<tr class="row-odd"><td><p>x*nn*</p></td>
+<td><p>Matches an ASCII character of that hexadecimal value.</p></td>
+</tr>
+<tr class="row-even"><td><p>c*X*</p></td>
+<td><p>Matches an ASCII control character.</p></td>
+</tr>
+<tr class="row-odd"><td><p>*metachar*</p></td>
+<td><p>Matches the meta-character (e.g., , .).</p></td>
+</tr>
+<tr class="row-even"><td><p>(abc)</p></td>
+<td><p>Used to create subexpressions. Remembers the match for later backreferences. Referenced by replacement patterns that use 1, 2, etc.</p></td>
+</tr>
+<tr class="row-odd"><td><p>1, 2,…</p></td>
+<td><p>Matches whatever first (second, and so on) of parens matched.</p></td>
+</tr>
+<tr class="row-even"><td><p>x?</p></td>
+<td><p>Matches 0 or 1 x's, where x is any of above.</p></td>
+</tr>
+<tr class="row-odd"><td><p>x*</p></td>
+<td><p>Matches 0 or more x's.</p></td>
+</tr>
+<tr class="row-even"><td><p>x+</p></td>
+<td><p>Matches 1 or more x's.</p></td>
+</tr>
+<tr class="row-odd"><td><p>x{m,n}</p></td>
+<td><p>Matches at least m x's, but no more than n. {x} (matches x occurrences) and {x,} (matches at least x occurrences).</p></td>
+</tr>
+<tr class="row-even"><td><p>abc</p></td>
+<td><p>Matches all of a, b, and c in order.</p></td>
+</tr>
+<tr class="row-odd"><td><p>a|b|c</p></td>
+<td><p>Matches one of a, b, or c.</p></td>
+</tr>
+<tr class="row-even"><td><p>b</p></td>
+<td><p>Matches a word boundary (outside [] only).</p></td>
+</tr>
+<tr class="row-odd"><td><p>B</p></td>
+<td><p>Matches a non-word boundary.</p></td>
+</tr>
+<tr class="row-even"><td><p>^</p></td>
+<td><p>Anchors match to the beginning of a line or string.</p></td>
+</tr>
+<tr class="row-odd"><td><p>$</p></td>
+<td><p>Anchors match to the end of a line or string.</p></td>
+</tr>
+</tbody>
+</table></div>
+<hr class="docutils">
+<section id="replacement-patterns">
+<span id="regex-replacement-patterns"></span><h3>Replacement patterns</h3>
+<p>The following expressions can only apply to the replacement pattern:</p>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Pattern</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>$`</p></td>
+<td><p>Replaced with the entire target string before match.</p></td>
+</tr>
+<tr class="row-odd"><td><p>$&amp;</p></td>
+<td><p>The entire matched area; this is identical to 0 and $0.</p></td>
+</tr>
+<tr class="row-even"><td><p>$'</p></td>
+<td><p>Replaced with the entire target string following the matched text.</p></td>
+</tr>
+<tr class="row-odd"><td><p>$0-$50</p></td>
+<td><p>$0-$50 evaluate to nothing if the subexpression corresponding to the number doesn't exist.</p></td>
+</tr>
+<tr class="row-even"><td><p>0-50</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>x*nn*</p></td>
+<td><p>Replaced with the character represented by <em>nn</em> in Hex, e.g., &amp;#8482;is &amp;#8482;.</p></td>
+</tr>
+<tr class="row-even"><td><p>n*nn*</p></td>
+<td><p>Replaced with the character represented by <em>nn</em> in Octal.</p></td>
+</tr>
+<tr class="row-odd"><td><p>c*X*</p></td>
+<td><p>Replaced with the character that is the control version of <em>X</em>, e.g., cP is DLE, data line escape.</p></td>
+</tr>
+</tbody>
+</table></div>
+<hr class="docutils">
+</section>
+<section id="double-byte-systems">
+<span id="api-text-regular-expressions-regex-double-byte-systems"></span><h3>Double-byte systems</h3>
+<p>If you are working with a double-byte system such as Japanese, <cite>RegEx</cite> cannot operate on the characters directly. You should first convert all double-byte text to UTF8 using the built-in Text Converter functions. See, for example, the <a class="reference internal" href="../encoding_text/textconverter.html"><span class="doc">TextConverter</span></a> class for an example of how to use the Text Converter functions.</p>
+<p>All text that will be processed by <cite>RegEx</cite> should be converted. This includes SearchPattern, ReplacementPattern, and TargetString. The result of the Search or Search and Replace will be a UTF8 string, so you will need to convert it back to its original form using the Text Converter functions. Both Search and Search and Replace operations work on all platforms, provided that this conversion takes place.</p>
+<hr class="docutils">
+</section>
+<section id="beginnosearch-regular-expression-examples-endnosearch">
+<span id="api-text-regular-expressions-regex-regular-expression-examples"></span><h3><div class="noindex"> Regular expression examples </div></h3>
+<p>The basic idea of regular expressions is that it enables you to find and replace text that matches the set of conditions you specify. It extends normal Search and Replace with pattern searching.</p>
+<hr class="docutils">
+</section>
+<section id="wildcards">
+<span id="api-text-regular-expressions-regex-wildcards"></span><h3>Wildcards</h3>
+<p>Some special characters are used to match a class of characters:</p>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Wildcard</p></th>
+<th class="head"><p>Matches</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>.</p></td>
+<td><p>Any single character except a line break, including a space.</p></td>
+</tr>
+</tbody>
+</table></div>
+<p>If you use the "." as the search pattern, you will select the first character in the target string and, if you repeat the search, you will find each successive character, except for Return characters</p>
+<p>The following wildcards match by position in a line:</p>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Wildcard</p></th>
+<th class="head"><p>Matches</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>^</p></td>
+<td><p>Beginning of a line (unless used in a character class; see below)</p></td>
+<td><p>^Phone: Finds lines that begin with "Phone":</p></td>
+</tr>
+<tr class="row-odd"><td><p>$</p></td>
+<td><p>End of a line (unless used in a character class)</p></td>
+<td><p>$: Finds the last character in the current line.</p></td>
+</tr>
+</tbody>
+</table></div>
+<hr class="docutils">
+</section>
+<section id="character-classes">
+<span id="api-text-regular-expressions-regex-character-classes"></span><h3>Character classes</h3>
+<p>A character class allows you to specify a set or range of characters. You can choose to either match or ignore the character class. The set of characters is enclosed in brackets. If you want to ignore the character class instead of match it, precede it by a caret (^). Here are some examples:</p>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Character Class</p></th>
+<th class="head"><p>Matches</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>[aeiou]</p></td>
+<td><p>Any one of the characters a, e, i, o, u.</p></td>
+</tr>
+<tr class="row-odd"><td><p>[^aeiou]</p></td>
+<td><p>Any character except a, e, i, o, u.</p></td>
+</tr>
+<tr class="row-even"><td><p>[a-e]</p></td>
+<td><p>Any character in the range a-e, inclusive</p></td>
+</tr>
+<tr class="row-odd"><td><p>[a-zA-Z0-9]</p></td>
+<td><p>Any alphanumeric character. Note: Case-sensitivity is controlled by the CaseSensitive property of the <a class="reference internal" href="regexoptions.html"><span class="doc">RegExOptions</span></a> class.</p></td>
+</tr>
+<tr class="row-even"><td><p>[[]</p></td>
+<td><p>Finds a [.</p></td>
+</tr>
+<tr class="row-odd"><td><p>[]]</p></td>
+<td><p>Finds a ]. To find a a closing bracket, place it immediately after the opening bracket.</p></td>
+</tr>
+<tr class="row-even"><td><p>[a-e^]</p></td>
+<td><p>Finds a character in the range a-e or the caret character. To find the caret character, place it anywhere except as the first character after the opening bracket.</p></td>
+</tr>
+<tr class="row-odd"><td><p>[a-c-]</p></td>
+<td><p>Finds a character in the range a-c or the - sign. To match a -, place it at the beginning or end of the set.</p></td>
+</tr>
+</tbody>
+</table></div>
+<hr class="docutils">
+</section>
+<section id="non-printing-characters">
+<span id="api-text-regular-expressions-regex-non-printing-characters"></span><h3>Non-printing characters</h3>
+<p>You can use the following notation to find non-printing characters:</p>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Special Character</p></th>
+<th class="head"><p>Matches</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>r</p></td>
+<td><p>Line break (return)</p></td>
+</tr>
+<tr class="row-odd"><td><p>n</p></td>
+<td><p>Newline (line feed)</p></td>
+</tr>
+<tr class="row-even"><td><p>t</p></td>
+<td><p>Tab</p></td>
+</tr>
+<tr class="row-odd"><td><p>f</p></td>
+<td><p>Formfeed (page break)</p></td>
+</tr>
+<tr class="row-even"><td><p>x*NN*</p></td>
+<td><p>Hex code NN.</p></td>
+</tr>
+</tbody>
+</table></div>
+<hr class="docutils">
+</section>
+<section id="other-special-characters">
+<span id="api-text-regular-expressions-regex-other-special-characters"></span><h3>Other special characters</h3>
+<p>The following patterns are wildcards for the following special characters:</p>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Special Character</p></th>
+<th class="head"><p>Matches</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>s</p></td>
+<td><p>Any whitespace character (space, tab, return, linefeed, form feed)</p></td>
+</tr>
+<tr class="row-odd"><td><p>S</p></td>
+<td><p>Any non-whitespace character.</p></td>
+</tr>
+<tr class="row-even"><td><p>w</p></td>
+<td><p>Any "word" character (a-z, A-Z, 0-9, and _)</p></td>
+</tr>
+<tr class="row-odd"><td><p>W</p></td>
+<td><p>Any "non-word" character (All characters not included by w).</p></td>
+</tr>
+<tr class="row-even"><td><p>d</p></td>
+<td><p>Any digit [0-9].</p></td>
+</tr>
+<tr class="row-odd"><td><p>D</p></td>
+<td><p>Any non-digit character.</p></td>
+</tr>
+</tbody>
+</table></div>
+<hr class="docutils">
+</section>
+<section id="repetition-characters">
+<span id="api-text-regular-expressions-regex-repetition-characters"></span><h3>Repetition characters</h3>
+<p>Repetition characters are modifiers that allow you to repeat a specified pattern.</p>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Repetition Character</p></th>
+<th class="head"><p>Matches</p></th>
+<th class="head"><p>Examples</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>*</p></td>
+<td><p>Zero or more characters.</p></td>
+<td><p>d* finds no characters, or one or more consecutive "d"s.</p></td>
+</tr>
+<tr class="row-odd"><td><p>+</p></td>
+<td><p>One or more characters.</p></td>
+<td><p>d+ finds one or more consecutive "d"s.</p></td>
+</tr>
+<tr class="row-even"><td><p>?</p></td>
+<td><p>Zero or one characters.</p></td>
+<td><p>d? finds no characters or one "d".</p></td>
+</tr>
+</tbody>
+</table></div>
+<p>Please note that, since * and ? match zero instances of the pattern, they always succeed but may not select any text. You can use them to specify an optional character, as in the examples in the following section.</p>
+<hr class="docutils">
+</section>
+<section id="greediness">
+<span id="api-text-regular-expressions-regex-greediness"></span><h3>"greediness"</h3>
+<p>The "?" is used as a "greediness" modifier for a subpattern in a regular expression. By default, greediness is controlled by the Greedy property of the <a class="reference internal" href="regexoptions.html"><span class="doc">RegExOptions</span></a> class, but can be overridden using the "?". You can place a "?" directly after a * or + to reverse the "greediness" setting. That is, if Greedy is <a class="reference internal" href="../../language/true.html"><span class="doc">True</span></a>, using the ? after a * or + causes it to match the minimum number of times possible: For example, consider the following.</p>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Target String</p></th>
+<th class="head"><p>Greedy</p></th>
+<th class="head"><p>Regular Expression</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>aaaa</p></td>
+<td><p>True</p></td>
+<td><p>(a+?) (a+)</p></td>
+<td><p>$1=a, $2=aaa</p></td>
+</tr>
+<tr class="row-odd"><td><p>aaaa</p></td>
+<td><p>False</p></td>
+<td><p>(a+?) (a+)</p></td>
+<td><p>$1=aaa, $2=a</p></td>
+</tr>
+</tbody>
+</table></div>
+<hr class="docutils">
+</section>
+<section id="extension-mechanism">
+<span id="api-text-regular-expressions-regex-extension-mechanism"></span><h3>Extension mechanism</h3>
+<p>We also support the regular expression extension mechanism used in Perl. For instance:</p>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>(?#text)</p></th>
+<th class="head"><p>Comment</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>(?:pattern)</p></td>
+<td><p>For grouping without creating backreferences</p></td>
+</tr>
+<tr class="row-odd"><td><p>(?=pattern)</p></td>
+<td><p>A zero-width positive look-ahead assertion. For example, w+(?=t) matches a word followed by a tab, without including the tab in $&amp;.</p></td>
+</tr>
+<tr class="row-even"><td><p>(?!pattern)</p></td>
+<td><p>A zero-width negative look-ahead assertion. For example foo(?!bar)/matches any occurrence of "foo" that isn't followed by "bar".</p></td>
+</tr>
+<tr class="row-odd"><td><p>(?&lt;=pattern)</p></td>
+<td><p>A zero-width positive look-behind assertion. For example, (?&lt;=t)w+ matches a word that follows a tab, without including the tab in $&amp;. Works only for fixed-width look-behind.</p></td>
+</tr>
+<tr class="row-even"><td><p>(?&lt;!pattern)</p></td>
+<td><p>A zero-width negative look-behind assertion. For example (?&lt;!bar)foo matches any occurrence of "foo" that does not follow "bar". Works only for fixed-width look-behind.</p></td>
+</tr>
+</tbody>
+</table></div>
+<hr class="docutils">
+</section>
+<section id="subexpressions">
+<span id="api-text-regular-expressions-regex-subexpressions"></span><h3>Subexpressions</h3>
+<p>You can use parentheses within your search patterns to isolate portions of the matched string. You do this when you need to refer to subsections of the matched in your replacement string. For example you would do this if you need to replace only a portion of the matched string or insert other text into the matched string.</p>
+<p>Here is an example. If you want to match any date followed by the letters "B.C." you can use the pattern "d+sB.C." (Any number of digits followed by a space character, followed by the letters "B.C.") This will match dates such as 33 B.C., 1742 B.C., etc. However, if you wanted your replacement pattern to leave the year alone but replace the letters with something else, you would use parens. The search pattern "(d+)s(B.C.)" does this.</p>
+<p>When you write your replacement pattern, you can refer to the year only with the variable 1 and the letters with 2.</p>
+<p>If you write "(d+)s(B.C.|A.D.|BC|AD)", then 2 would contain the matched letters.</p>
+<hr class="docutils">
+</section>
+<section id="combining-patterns">
+<span id="api-text-regular-expressions-regex-combining-patterns"></span><h3>Combining patterns</h3>
+<p>Much of the power of regular expressions comes from combining these elementary patterns to make up complex searches. Here are some examples:</p>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Pattern</p></th>
+<th class="head"><p>Matches</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>$?[0-9,]+.?d*</p></td>
+<td><p>Matches dollar amounts with an optional dollar sign.</p></td>
+</tr>
+<tr class="row-odd"><td><p>d+sB.C.</p></td>
+<td><p>One or more digits followed by a space, followed by "B.C."</p></td>
+</tr>
+</tbody>
+</table></div>
+<hr class="docutils">
+</section>
+<section id="the-alternation-operator">
+<span id="api-text-regular-expressions-regex-the-alternation-operator"></span><h3>The alternation operator</h3>
+<p>The alternation operator (|) allows you to match any of a number of patterns using the logical "or" operator. Place it between two existing patterns to match either pattern. You can use more than one alternation operator in a pattern:</p>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Pattern</p></th>
+<th class="head"><p>Matches</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>shes | sshes</p></td>
+<td><p>" he " or " she "</p></td>
+</tr>
+<tr class="row-odd"><td><p>cat|dog|possum</p></td>
+<td><p>"cat", "dog", or "possum"</p></td>
+</tr>
+<tr class="row-even"><td><p>([0-9,]+sB.C.)|([0-9,]+sA.D.) or [0-9,]+s((B.C.)|(A.D.))</p></td>
+<td><p>Years of the form "yearNum B.C. or A.D." e.g., "2,175 B.C." or "215 A.D."</p></td>
+</tr>
+</tbody>
+</table></div>
+<hr class="docutils">
+</section>
+<section id="search-and-replace">
+<span id="regex-search-and-replace"></span><h3>Search and replace</h3>
+<p>You use special patterns to represent the matched pattern. Using replacement patterns, you can append or prepend the matched pattern with other text.</p>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Pattern</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>$&amp;</p></td>
+<td><p>Contains the entire matched pattern.</p></td>
+</tr>
+<tr class="row-odd"><td><p>1, 2, etc.</p></td>
+<td><p>Contains the matched subpatterns, defined by use of parentheses in the search string.</p></td>
+</tr>
+</tbody>
+</table></div>
+<hr class="docutils">
+</section>
+<section id="credits">
+<span id="api-text-regular-expressions-regex-credits"></span><h3>Credits</h3>
+<p>Xojo uses a modified version of the PCRE library package, which is open source software, written by Philip Hazel, and copyright by the University of Cambridge, England.</p>
+<p>The source to this library is available <a class="reference external" href="https://sourceforge.net/projects/pcre/files/">here</a>.</p>
+</section>
+</section>
+<section id="sample-code">
+<h2>Sample code</h2>
+<p>The following <a class="reference internal" href="../../user_interface/desktop/desktopbutton.html"><span class="doc">Button's</span></a> Pressed event handler allows you to search the text in <a class="reference internal" href="../../user_interface/desktop/desktoptextarea.html"><span class="doc">TextArea1</span></a> using the search pattern entered into <a class="reference internal" href="../../user_interface/desktop/desktoptextfield.html"><span class="doc">TextField1</span></a> and display the results of the search in a <a class="reference internal" href="../../user_interface/desktop/desktoplabel.html"><span class="doc">Label</span></a>:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell6"><span></span><span class="kd">Var</span> <span class="nv">rg</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">RegEx</span>
+<span class="kd">Var</span> <span class="nv">myMatch</span> <span class="kr">As</span> <span class="n n-XojoType">RegExMatch</span>
+
+<span class="nv">rg</span><span class="p">.</span><span class="nv">SearchPattern</span> <span class="o">=</span> <span class="nv">TextField1</span><span class="p">.</span><span class="nv">Text</span>
+<span class="nv">myMatch</span> <span class="o">=</span> <span class="nv">rg</span><span class="p">.</span><span class="nv">Search</span><span class="p">(</span><span class="nv">TextArea1</span><span class="p">.</span><span class="nv">Text</span><span class="p">)</span>
+
+<span class="kr">If</span> <span class="nv">myMatch</span> <span class="o">&lt;&gt;</span> <span class="kc">Nil</span> <span class="kr">Then</span>
+  <span class="nv">Label1</span><span class="p">.</span><span class="nv">Text</span> <span class="o">=</span> <span class="nv">myMatch</span><span class="p">.</span><span class="nv">SubExpressionString</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="kr">Else</span>
+  <span class="nv">Label1</span><span class="p">.</span><span class="nv">Text</span> <span class="o">=</span> <span class="s">"Text not found!"</span>
+<span class="kr">End</span> <span class="kr">If</span>
+
+<span class="kr">Exception</span> <span class="nv">err</span> <span class="kr">As</span> <span class="n n-XojoType">RegExException</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="nv">err</span><span class="p">.</span><span class="nv">Message</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell6">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="compatibility">
+<h2>Compatibility</h2>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><strong>Project Types</strong></p></td>
+<td><p>All</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Operating Systems</strong></p></td>
+<td><p>All</p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="../../data_types/additional_types/object.html"><span class="doc">Object</span></a> parent class; <a class="reference internal" href="regexmatch.html"><span class="doc">RegExMatch</span></a>, <a class="reference internal" href="regexoptions.html"><span class="doc">RegExOptions</span></a> classes; <a class="reference internal" href="../../exceptions/regexexception.html"><span class="doc">RegExException</span></a> Error.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="regexmatch.html" class="btn btn-neutral float-left" title="RegExMatch" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../str.html" class="btn btn-neutral float-right" title="Str" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p>© Copyright 2025, Xojo, Inc.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   <p>Have a suggestion about the docs? <a href="https://www.xojo.com/newissue">Let us know.</a></p><p>Docs for the Xojo programming language and IDE</p>
+<button onclick="topFunction()" class="btn btn-neutral" id="topbutton" title="Top" accesskey="t" rel="top" style="display: none;">Top <span class="fa fa-arrow-circle-up"></span></button>
+
+
+</footer>
+        
+      
+    
+  
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+
+</body></html>

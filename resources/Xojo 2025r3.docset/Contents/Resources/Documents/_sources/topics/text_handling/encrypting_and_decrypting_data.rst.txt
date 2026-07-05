@@ -1,0 +1,198 @@
+==============================
+Encrypting and decrypting data
+==============================
+
+Using the cryptography functions, you can hash and/or encrypt your text for security purposes.
+
+.. _/topics/text_handling/encrypting_and_decrypting_data/hashing_methods:
+
+Hashing methods
+---------------
+
+* :ref:`Hash<crypto.hash>`
+* :ref:`HMAC<crypto.hmac>`
+* :ref:`MD5<crypto.md5>`
+* :ref:`PBKDF2<crypto.pbkdf2>`
+
+These methods support the following algorithms are supported via the the :ref:`Crypto.HashAlgorithms<crypto.hashalgorithms>` enumeration:
+
+.. csv-table::
+   :header: "Algorithm", "Hash", "HMAC", "PBKDF2"
+   :widths: auto
+
+   "CRC32", ✓, "", ""
+   "MD5", ✓, ✓, ✓
+   "SHA1", ✓, ✓, ""
+   "SHA256", ✓, ✓, ✓
+   "SHA512", ✓, "", ✓
+   "SHA2_256", ✓, ✓, ✓
+   "SHA2_512", ✓, ✓, ✓
+   "SHA3_256", ✓, "", ""
+   "SH3_512", ✓, "", ""
+
+.. note:: There are also :ref:`MD5<crypto.md5>`, :ref:`SHA1<crypto.sha1>`, :ref:`SHA2_256<crypto.sha2_256>`, :ref:`SHA2_512<crypto.sha2_512>`, :ref:`SHA3_256<crypto.sha3_256>`, :ref:`SHA3_512<crypto.sha3_512>` functions methods but these methods produce different results than using the :ref:`Hash<crypto.hash>`, :ref:`HMAC<crypto.hmac>` or :ref:`PBKDF2<crypto.pbkdf2>` with the algorithms of the same names.
+
+.. _/topics/text_handling/encrypting_and_decrypting_data/encryption_and_decryption_methods:
+
+Encryption and decryption methods
+---------------------------------
+
+There are also methods for public/private key encryption:
+
+RSA
+***
+
+* :ref:`RSADecrypt<crypto.rsadecrypt>`
+* :ref:`RSAEncrypt<crypto.rsaencrypt>`
+* :ref:`RSAGenerateKeyPair<crypto.rsageneratekeypair>`
+* :ref:`RSASign<crypto.rsasign>`
+* :ref:`RSAVerifyKey<crypto.rsaverifykey>`
+* :ref:`RSAVerifySignature<crypto.rsaverifysignature>`
+
+AES
+***
+
+* :ref:`AESDecrypt<crypto.aesdecrypt>`
+* :ref:`AESEncrypt<crypto.aesencrypt>`
+
+BlowFish
+********
+
+* :ref:`BlowFishDecrypt<crypto.blowfishdecrypt>`
+* :ref:`BlowFishEncrypt<crypto.blowfishencrypt>`
+
+TwoFish
+*******
+
+* :ref:`TwoFishDecrypt<crypto.twofishdecrypt>`
+* :ref:`TwoFishEncrypt<crypto.twofishencrypt>`
+
+DER
+***
+
+Used for interoperability with other libraries:
+
+* :ref:`DEREncodePrivateKey<crypto.derencodeprivatekey>`
+* :ref:`DEREncodePublicKey<crypto.derencodepublickey>`
+
+.. tip:: There is also a :ref:`GenerateRandomBytes<crypto.generaterandombytes>` method that generates a random number of bytes in a way that is even more random than traditional means.
+
+.. _/topics/text_handling/encrypting_and_decrypting_data/usage:
+
+
+
+Usage
+-----
+
+This code calculates the hash of the supplied text using SHA256:
+
+
+.. code:: xojo
+    
+    Var value As String
+
+    value = Crypto.SHA256("DataToEncrypt")
+
+
+
+.. _/topics/text_handling/encrypting_and_decrypting_data/rsa_public_key_encryption:
+
+
+
+RSA Public key encryption
+-------------------------
+
+With Public Key Cryptography there are two keys: a public key and a private key. The person who wants to receive an encrypted message generate both of these keys. This can be done in Xojo using the Crypto.RSAGenerateKeyPair function:
+
+
+.. code:: xojo
+    
+    Var privateKey As String
+    Var publicKey As String
+
+    If Crypto.RSAGenerateKeyPair(1024, privateKey, publicKey) Then
+      ' 1024-bit private and public keys
+      ' were generated
+    End If
+
+
+The private key is not shared with anyone. The public key can be shared with anyone. To make the public key more presentable, converting it to Base64 is a good idea:
+
+
+.. code:: xojo
+    
+    viewablePublicKey = EncodeBase64(publicKey)
+
+
+So if you created both a private and public key and shared the public key, others can now create encrypted messages that only you will be able to decrypt. These people create the encrypted message for you by encrypting it using the public key:
+
+
+.. code:: xojo
+    
+    Var publicKey As String = DecodeBase64(PublicKeyArea.Text)
+    Var textMessage As String = "Top-secret message."
+    Var msg As MemoryBlock
+
+    msg = textMessage
+
+    ' Encrypt msg using the publicKey
+    Var encryptedData As MemoryBlock = Crypto.RSAEncrypt(msg, publicKey)
+
+    If encryptedData <> Nil Then
+      MessageBox("Successfully encrypted.")
+    End If
+
+
+This encrypted message can be sent to you, although again converting it to Base64 can make it simpler to send:
+
+
+.. code:: xojo
+    
+    Var msgToSend As String = EncodeBase64(encryptedData)
+
+
+When you receive the message, you can decrypt it using your private key:
+
+
+.. code:: xojo
+    
+    encryptedData = DecodeBase64(encryptedMsg)
+
+    Var decryptedData As MemoryBlock = Crypto.RSADecrypt(encryptedData, privateKey)
+    Var msg As String = decryptedData
+    
+    MessageBox(msg)
+
+
+Keep in mind that these “messages” that are being encrypted have to be pretty short (usually just a couple hundred characters, but it depends on the number of bits you use to create the keys).
+
+So typically you use the messages to communicate a “secret key” of some kind that can be used to decrypt an actual message that was encrypted using some other technique (such as AES).
+
+As an example, here is how two people might send a large amount of encrypted data using an encrypted database:
+1.  Julie creates a SQLite database, adds data to it and encrypts it using a secret password.
+
+#.  Paul creates an RSA Public/Private key pair and gets the Public key to Julie.
+
+#.  Julie encrypts the secret password using the Public Key from Paul to get an encrypted message that she sends to Paul.
+
+#.  Paul can decrypt the message from Julie using his Private Key to get the secret password.
+
+#.  Julie sends the encrypted database to Paul.
+
+#.  Paul accesses the database using the secret password he previously decrypted.
+
+This is secure because the database cannot be accessed by anyone that does not have the secret password and only the person with the RSA Private Key pair for the Public Key used to encrypt the secret password will be able to decrypt it to access the database.
+
+There is more to RSA encryption, including padding techniques that further improve security. You can learn more about RSA from its Wikipedia topics.
+
+
+.. _/topics/text_handling/encrypting_and_decrypting_data/see_also:
+
+
+
+.. seealso::
+  
+  :doc:`Crypto</api/cryptography/crypto>` module
+
+
+

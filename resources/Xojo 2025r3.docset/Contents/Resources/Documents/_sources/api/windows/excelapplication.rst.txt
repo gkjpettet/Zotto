@@ -1,0 +1,337 @@
+Class
+
+================
+ExcelApplication
+================
+
+
+----
+
+
+
+Description
+-----------
+Used to automate Microsoft Excel. Supported on the Windows platform only.
+You will need to copy the MSOfficeAutomation plugin (located in the Extras folder of the installation) to the Plugins folder before you can use this class.
+
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Handle<excelapplication.handle>`, :doc:`Ptr</api/data_types/additional_types/ptr>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Constructor<excelapplication.constructor0>`, "copy As :doc:`OLEObject</api/windows/oleobject>`", "",
+   :ref:`Constructor<excelapplication.constructor1>`, "ProgramID As :doc:`String</api/data_types/string>`", "",
+   :ref:`Constructor<excelapplication.constructor2>`, "ProgramID As :doc:`String</api/data_types/string>`, NewInstance As :doc:`Boolean</api/data_types/boolean>`", "",
+   :ref:`Invoke<excelapplication.invoke>`, "NameOfFunction As :doc:`String</api/data_types/string>`", ":doc:`Variant</api/data_types/variant>`",
+   :ref:`TypeName<excelapplication.typename>`, "", ":doc:`String</api/data_types/string>`",
+   :ref:`Value<excelapplication.value>`, "PropertyName As :doc:`String</api/data_types/string>`", ":doc:`Variant</api/data_types/variant>`",
+   :ref:`ValueArray<excelapplication.valuearray>`, "Name As :doc:`String</api/data_types/string>`, Parameters() As :doc:`Variant</api/data_types/variant>`", ":doc:`Variant()</api/data_types/variant>`",
+   :ref:`ValueArray2D<excelapplication.valuearray2d>`, "Name As :doc:`String</api/data_types/string>`, Parameters() As :doc:`Variant</api/data_types/variant>`", ":doc:`Variant()</api/data_types/variant>`",
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`EventTriggered<excelapplication.eventtriggered>`, "NameOfEvent As :doc:`String</api/data_types/string>`, Parameters() As :doc:`Variant</api/data_types/variant>`", ":doc:`Variant</api/data_types/variant>`"
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _excelapplication.handle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ExcelApplication.Handle
+
+**Handle** As :doc:`Ptr</api/data_types/additional_types/ptr>`
+
+  Returns a pointer to the IDispatch interface that is being used. 
+
+
+
+Method descriptions
+-------------------
+
+
+.. _excelapplication.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ExcelApplication.Constructor
+
+**Constructor**\(copy As :doc:`OLEObject</api/windows/oleobject>`)
+
+  .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+  Creates a copy of the OLEObject. 
+
+.. _excelapplication.constructor1:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ExcelApplication.Constructor
+
+**Constructor**\(ProgramID As :doc:`String</api/data_types/string>`)
+
+  Creates a new OLEObject using the passed ProgramID is the COM server's program ID as stored in the registry. It can also be the Class ID (in curly braces). This constructor will try to find a previous instance of the COM server if it is running. Otherwise, it will create a new instance. 
+
+.. _excelapplication.constructor2:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ExcelApplication.Constructor
+
+**Constructor**\(ProgramID As :doc:`String</api/data_types/string>`, NewInstance As :doc:`Boolean</api/data_types/boolean>`)
+
+  Creates a new OLEObject using the passed ProgramID is the COM server's program ID as stored in the registry. The NewInstance parameter specifies whether to create a new instance of the COM server (:doc:`True</api/language/true>`) or try to use an existing one if it is running (:doc:`False</api/language/false>`). 
+
+  The following example automates Internet Explorer.
+
+  .. code:: xojo
+      
+    Try
+      Var obj As OLEObject
+      Var v As Variant
+      Var params(1) As Variant
+      
+      obj = New OLEObject("InternetExplorer.Application", True)
+      obj.Value("Visible") = True
+      params(1) = "https://www.xojo.com"
+      v = obj.Invoke("Navigate", params)
+    Catch err As OLEException
+        MessageBox(err.Message)
+    End try
+
+.. _excelapplication.invoke:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ExcelApplication.Invoke
+
+**Invoke**\(NameOfFunction As :doc:`String</api/data_types/string>`) As :doc:`Variant</api/data_types/variant>`
+
+  Invokes a method of the COM server, and passes the array of parameters to the method. 
+
+  Make sure to correctly dimension the array, as this will determine the number of parameters that get passed to the method. The first parameter begins at 1.
+
+.. _excelapplication.typename:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ExcelApplication.TypeName
+
+**TypeName** As :doc:`String</api/data_types/string>`
+
+  Returns a :doc:`String</api/data_types/string>` that provides :doc:`Variant</api/data_types/variant>` subtype information about the object. 
+
+.. _excelapplication.value:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ExcelApplication.Value
+
+**Value**\(PropertyName As :doc:`String</api/data_types/string>`) As :doc:`Variant</api/data_types/variant>`
+
+  Used to get or set a value of the object. 
+
+  The parameter *PropertyName* is the name of the property to assign a new value to or to get the value. The value property can optionally take a list of properties when assigning a value, i.e.,
+
+  .. code:: xojo
+      
+      OLEObject.Value(NameOfProperty As String, params() As Variant) = value
+
+
+  If the optional parameter ByValue is :doc:`True</api/language/true>`, property assignment is by value.
+
+.. _excelapplication.valuearray:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ExcelApplication.ValueArray
+
+**ValueArray**\(Name As :doc:`String</api/data_types/string>`, Parameters() As :doc:`Variant</api/data_types/variant>`) As :doc:`Variant()</api/data_types/variant>`
+
+  Used to get or set a value of the object. 
+
+  The Name parameter is the name of the property to assign a new value to or to get the value. ValueArray can accept a list of parameters to pass to the automation object. The parameters array is assumed to be 1-based.
+
+.. _excelapplication.valuearray2d:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ExcelApplication.ValueArray2D
+
+**ValueArray2D**\(Name As :doc:`String</api/data_types/string>`, Parameters() As :doc:`Variant</api/data_types/variant>`) As :doc:`Variant()</api/data_types/variant>`
+
+  Used to get or set a value of the object for two-dimensional arrays. 
+
+  The Name parameter is the name of the property to assign a new value to or to get the value. ValueArray2D can accept a list of parameters to pass to the automation object. The *Parameters* array is assumed to be 1-based.
+
+
+
+Event descriptions
+------------------
+
+
+.. _excelapplication.eventtriggered:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ExcelApplication.EventTriggered
+
+**EventTriggered**\(NameOfEvent As :doc:`String</api/data_types/string>`, Parameters() As :doc:`Variant</api/data_types/variant>`) As :doc:`Variant</api/data_types/variant>`
+
+  Occurs when the OLEObject receives an event from the automation server. 
+  The event name is passed as the first parameter and the parameters for the event are passed as an array of :doc:`variants</api/data_types/variant>`. 
+
+
+
+Notes
+-----
+The language that you use to automate Microsoft Office applications is documented by Microsoft and numerous third-party books on Visual Basic for Applications (VBA). Microsoft Office applications provide online help for VBA. In Office 2007, click the Microsoft Office button and then click Options. Then select Popular and select the Show Developer Tab in the Ribbon checkbox. 
+
+You will then see a Visual Basic button in the Code group in the ribbon and menubar now includes a Help menu which leads to the VB online help.
+
+To access the online help in Office 2003, choose Macros from the Tools Menu of your MS Office application, and then choose Visual Basic Editor from the Macros submenu. When the Visual Basic editor appears, choose Microsoft Visual Basic Help from the Help menu. The help is contextual in the sense that it provides information on automating the Office application from which you launched the Visual Basic editor. 
+
+If VBA Help does not appear, you will need to install the VBA help files. On Windows Office 2003, Office prompts you to install the VBA help files when you first request VBA help. You don't need the master CD. 
+
+Microsoft has additional information on VBA at http://msdn.microsoft.com/vbasic/ and have published their own language references on VBA. One of several third-party books on VBA is "VB & VBA in a Nutshell: The Language" by Paul Lomax (ISBN: 1-56592-358-8).
+
+
+
+Sample code
+-----------
+The following code transfers the information in a :doc:`DesktopListBox</api/user_interface/desktop/desktoplistbox>` to Excel and tells Excel to compute and format a column total. The code is in a :doc:`DesktopButton's</api/user_interface/desktop/desktopbutton>` Pressed event handler and it assumes that a two-column :doc:`DesktopListBox</api/user_interface/desktop/desktoplistbox>`, ListBox1, is in the window. It contains the following data.
+
+.. csv-table::
+   :header: "Item", "Price"
+   :widths: auto
+
+   "Apples", 1.77
+   "Oranges", 1.13
+   "Bananas", 0.40
+   "Grapes", 0.80
+
+
+
+
+.. code:: xojo
+    
+  Try
+    Var excel As New ExcelApplication
+    Var book As ExcelWorkbook
+    Var sheet As ExcelWorksheet
+    
+    excel.Visible = True
+    book = excel.Workbooks.Add
+    excel.ActiveSheet.Name = "Expenses Report"
+    For i As Integer = 0 To ProduceList.RowCount - 1
+      excel.Range("A" + Str(i + 1), "A" + Str(i + 1)).Value = ProduceList.CellTextAt(i, 0)
+      excel.Range("B" + Str(i + 1), "B" + Str(i + 1)).Value = ProduceList.CellTextAt(i, 1)
+    Next
+    excel.Range("A" + Str(ProduceList.RowCount + 1), "A"+ _
+      Str(ProduceList.RowCount + 1)).Value = "Total"
+    excel.Range("B1", "B" + Str(ProduceList.RowCount)).Style = "Currency"
+    excel.Range("B" + Str(ProduceList.RowCount + 1), "B"+ _
+      Str(ProduceList.RowCount + 1)).Value = "=SUM(B1:B" + _
+      Str(ProduceList.RowCount) + ")"  
+  Catch err As OLEException
+      MessageBox(err.Message)
+  End Try
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "Windows"
+
+
+
+.. seealso::
+
+    :doc:`OLEObject</api/windows/oleobject>` parent class; :doc:`Controlling Microsoft Office from your app</topics/office_automation/controlling_microsoft_office_from_your_app>`, :doc:`Office</api/windows/office>`, :doc:`OLEException</api/exceptions/oleexception>`, :doc:`OLEObject</api/windows/oleobject>`, :doc:`PowerPointApplication</api/windows/powerpointapplication>`, :doc:`WordApplication</api/windows/wordapplication>` classes.
+
+    * `VBA Programming Language Documentation <http://www.microsoft.com/en-us/download/details.aspx?id=9034>`_
+    * `Excel Object Model Overview <http://msdn.microsoft.com/en-us/library/wss56bz7(v=vs.80).aspx>`_
+    * `Office Developer Documentation <https://msdn.microsoft.com/en-us/library/office/dn467914.aspx>`_

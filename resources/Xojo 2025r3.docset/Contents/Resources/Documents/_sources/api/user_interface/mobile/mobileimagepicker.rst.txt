@@ -1,0 +1,271 @@
+Class
+
+=================
+MobileImagePicker
+=================
+
+----
+
+Description
+-----------
+This non-visible control allows selection of an image stored on the device (or taken with the camera) for use in the app.
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`AllowEditing<mobileimagepicker.allowediting>`, :doc:`Boolean</api/data_types/boolean>`
+   :ref:`Name<mobileimagepicker.name>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`Source<mobileimagepicker.source>`, :ref:`Sources<mobileimagepicker.sources>`,,
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Handle<mobileimagepicker.handle>`, "", ":doc:`Ptr</api/data_types/additional_types/ptr>`",
+   :ref:`Show<mobileimagepicker.show>`, "parentScreen As :doc:`MobileScreen</api/user_interface/mobile/mobilescreen>` = :doc:`Nil</api/language/nil>`", "",
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`Cancelled<mobileimagepicker.cancelled>`, "", ""
+   :ref:`Closing<mobileimagepicker.closing>`, "", ""
+   :ref:`Opening<mobileimagepicker.opening>`, "", ""
+   :ref:`Selected<mobileimagepicker.selected>`, "pic As :doc:`Picture</api/graphics/picture>`", ""
+
+Enumerations
+------------
+
+.. _mobileimagepicker.sources:
+
+.. rst-class:: forsearch
+
+MobileImagePicker.Sources
+
+Sources
+*******
+
+    These are the source locations from which the user can select a picture.
+
+    .. csv-table::
+        :header: "Enum", "Description"
+        :widths: auto
+
+        "Photos", "Lets the user choose a picture from anywhere on the device (albums, camera roll, etc)."
+        "Camera", "The user is prompted to take a picture with the camera."
+        "FrontCamera", "The user is prompted to take a picture with the front camera."
+
+Property descriptions
+---------------------
+
+.. _mobileimagepicker.allowediting:
+
+----
+
+.. rst-class:: forsearch
+
+MobileImagePicker.AllowEditing
+
+**AllowEditing** As :doc:`Boolean</api/data_types/boolean>`
+
+    Indicates if the user can edit the picture in the picker.
+
+    Display a picture picker that lets the user edit the picture they select:
+
+    .. code:: xojo
+        
+        MyImagePicker.AllowEditing = True
+        MyImagePicker.Source = MobilePicturePicker.Sources.Photos
+        MyImagePicker.Show
+
+.. _mobileimagepicker.name:
+
+----
+
+.. rst-class:: forsearch
+
+MobileImagePicker.Name
+
+**Name** As :doc:`String</api/data_types/string>`
+
+    The name of the control. 
+
+.. _mobileimagepicker.source:
+
+----
+
+.. rst-class:: forsearch
+
+MobileImagePicker.Source
+
+**Source** As :ref:`Sources<mobileimagepicker.sources>`
+
+    Specifies the source of the image (the camera or the user's photo library).
+
+    Prompt the user to take a picture:
+
+    .. code:: xojo
+        
+        MyImagePicker.Source = MobileImagePicker.Sources.Camera
+        MyImagePicker.Show
+
+
+
+Method descriptions
+-------------------
+
+.. _mobileimagepicker.handle:
+
+----
+
+.. rst-class:: forsearch
+
+MobileImagePicker.Handle
+
+**Handle** As :doc:`Ptr</api/data_types/additional_types/ptr>`
+
+    The handle to the underlying native OS control.
+
+    On iOS, Handle returns a :doc:`Ptr</api/data_types/additional_types/ptr>` to an UIImagePickerController.
+
+.. _mobileimagepicker.show:
+
+----
+
+.. rst-class:: forsearch
+
+MobileImagePicker.Show
+
+**Show**\(parentScreen As :doc:`MobileScreen</api/user_interface/mobile/mobilescreen>` = :doc:`Nil</api/language/nil>`)
+
+    Displays the image picker.
+
+    Passing an optional *parentScreen* allows you to specify the parent screen. This can be helpful when the parent screen is modal.
+
+    This is not modal so your code continues running after calling Show. The Cancelled and Selected events are called based on the user's action.
+
+    Display the image picker:
+
+    .. code:: xojo
+        
+        MyImagePicker.Show
+
+    .. note:: The *parentScreen* parameter is not supported on Android.
+
+
+
+Event descriptions
+------------------
+
+
+.. _mobileimagepicker.cancelled:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileImagePicker.Cancelled
+
+**Cancelled**
+
+    The user cancelled choosing a picture.
+
+.. _mobileimagepicker.closing:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileImagePicker.Closing
+
+**Closing**
+
+    Called when the control's layout is closing.
+
+.. _mobileimagepicker.opening:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileImagePicker.Opening
+
+**Opening**
+
+    Called when the control's layout is opening.
+
+    This is where you typically put initialization code.
+
+    This example in the Opening event of a label sets its text to "Hello":
+
+    .. code:: xojo
+        
+        Me.Text = "Hello"
+
+
+.. _mobileimagepicker.selected:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileImagePicker.Selected
+
+**Selected**\(pic As :doc:`Picture</api/graphics/picture>`)
+
+    Called when a picture is selected.
+
+    .. note:: On iOS, `MobileImagePicker` allows multiple image selection when the source is set to "Photos". Because it works async under the hood, the Selected event handler will be fired as many times as the images selected by the user.
+
+    Display the selected picture:
+
+    .. code:: xojo
+        
+        MyImageViewer.Image = pic
+
+
+
+
+Notes
+-----
+
+To use this class to choose a picture or take one with the camera on iOS, you must :ref:`enable the Photo Access entitlement</topics/application_structure/ios/ios_apps/entitlements_and_additional_information>`. To take a picture with the camera and/or save photos to the photo library, enabled Write access via the Options dialog box. To use share a photo from the photo library or camera, choose Read access.
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Mobile"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`MobileControl</api/user_interface/mobile/mobilecontrol>` parent class; :doc:`Picture</api/graphics/picture>` class

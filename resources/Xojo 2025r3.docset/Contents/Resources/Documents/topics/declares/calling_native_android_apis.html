@@ -1,0 +1,600 @@
+<html class="writer-html5" lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calling native Android APIs</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e38b776c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7">
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b">
+      <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=ee278ae5">
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/typesense-docsearch-css@0.3.0">
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.png">
+    <link rel="canonical" href="https://documentation.xojo.com/topics/declares/calling_native_android_apis.html">
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=b3ba4146"></script>
+      <script src="../../_static/doctools.js?v=888ff710"></script>
+      <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/js/custom.js?v=66c7f411"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/typesense-docsearch.js@3.0.1"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html">
+    <link rel="search" title="Search" href="../../search.html">
+    <link rel="next" title="Calling native iOS APIs" href="calling_native_ios_apis.html">
+    <link rel="prev" title="Declares" href="index.html">
+<meta name="docsearch:docusaurus_tag" content="default">
+<meta name="docsearch:language" content="en">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0K88XP34FP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0K88XP34FP');
+</script>
+
+<style>footer {
+    display: none !important;
+}</style></head>
+
+<body class="wy-body-for-nav"> 
+  <!--   <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Xojo
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">GETTING STARTED</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/introduction/index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quickstarts/index.html">QuickStarts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/using_the_ide/index.html">Using the IDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/using_the_xojo_language/index.html">Using the Xojo Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/object-oriented_programming/index.html">Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/example_projects/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/debugging/index.html">Debugging</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">TOPICS</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../advanced_features/index.html">Advanced features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api_design/index.html">API design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../application_deployment/index.html">Application deployment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../application_structure/index.html">Application structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build_automation/index.html">Build automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code_management/index.html">Code management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../communication/index.html">Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../custom_controls/index.html">Custom controls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_processing/index.html">Data processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Declares</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Calling native Android APIs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#direct-api-call">Direct API call</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#using-xojo-framework-classes">Using Xojo framework classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#declare-integer-types">Declare integer types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#nullable-types">Nullable types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#application-context">Application context</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#using-ptr">Using Ptr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#library-permissions">Library permissions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#library-dependencies">Library dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#creating-objects">Creating objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#method-callbacks">Method callbacks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#object-declares">Object declares</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#kotlin-declares">Kotlin declares</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#import">Import</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#handles">Handles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example-project">Example project</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="calling_native_ios_apis.html">Calling native iOS APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calling_native_linux_apis.html">Calling native Linux APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calling_native_macos_apis.html">Calling native macOS APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calling_native_windows_apis.html">Calling native Windows APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples_for_ios.html">Examples for iOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples_for_macos.html">Examples for macOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples_for_windows.html">Examples for Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../file_management/index.html">File management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../graphics/index.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../linux/index.html">Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../localizing_your_apps/index.html">Localizing your apps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migrating_from_other_tools/index.html">Migrating from other development tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../office_automation/index.html">Office Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../os_information/index.html">OS information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../raspberry_pi/index.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../text_handling/index.html">Text handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../threading/index.html">Threading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../xojo_cloud/index.html">Xojo Cloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../xojoscript/index.html">XojoScript</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/compiler_directives/index.html">Compiler directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/console/index.html">Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/cryptography/index.html">Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/data_types/index.html">Data types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/deprecated/index.html">Deprecated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/exceptions/index.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/files/index.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/graphics/index.html"><cite>Graphics</cite></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/hardware/index.html">Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/language/index.html">Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/math/index.html">Math</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/mobile/index.html">Mobile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/os/index.html">OS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/pdf/index.html">PDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/text/index.html">Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/xojocloud/index.html">Xojo Cloud</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">RESOURCES</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/deprecations.html">Deprecations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/learn_object-oriented_programming.html">Learn object-oriented programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/previous_releases/index.html">Previous releases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/programming_the_raspberry_pi_with_xojo.html">Programming the Raspberry Pi with Xojo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/release_notes/2025r3.html">Xojo 2025r3 Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/reporting_bugs_and_making_feature_requests.html">Reporting bugs and making feature requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/system_requirements_for_current_release.html">System requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/extras/index.html">Extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/updating_older_projects.html">Updating older projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/videos/index.html">Videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/xojotalk_podcast.html">XojoTalk podcast</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ESPAÑOL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/guia_rapida/index.html">Guía Rápida</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/iniciacion.html">Iniciación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/tutorial/index.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">FINE PRINT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/copyrights_and_trademarks.html">Copyrights and trademarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/end_user_license_agreement.html">End User License Agreement</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Xojo</a>
+      </nav>
+ -->
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+<!-- 
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Declares</a></li>
+      <li class="breadcrumb-item active">Calling native Android APIs</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+ -->
+<p>             
+  </p><section id="calling-native-android-apis">
+<a name="//apple_ref/Section/Calling%20native%20Android%20APIs" class="dashAnchor"></a><h1 id="CallingnativeAndroidAPIs">Calling native Android APIs</h1>
+<p>Calling into the Android OS to utilize an API can be done in one of two ways. If you simply need to call an API that does not directly involve any parts of the Xojo framework, you can make a direct API call. If instead your API call will be interacting with a Xojo framework object, then it's best to create the <a class="reference internal" href="../../api/language/declare.html"><span class="doc">declare</span></a> as part of an extension method for the Xojo framework class with which you intend to use it.</p>
+<section id="direct-api-call">
+<h2>Direct API call</h2>
+<p>Calling an Android OS API directly via a <a class="reference internal" href="../../api/language/declare.html"><span class="doc">declare</span></a> is no different than it would be for other operating systems.</p>
+<p>For example, if to get the version number of Android upon which the app is running, the Android Developer documentation for the <a class="reference external" href="https://developer.android.com/reference/kotlin/android/os/Build.VERSION">Build object</a> indicates that it is located in the <code class="docutils literal notranslate"><span class="pre">android.os</span></code> library. The <code class="docutils literal notranslate"><span class="pre">Release</span></code> property holds the user-visible string and is accessed via the Alias section. Because <code class="docutils literal notranslate"><span class="pre">Release</span></code> is a string, the return value must be defined in the <a class="reference internal" href="../../api/language/declare.html"><span class="doc">declare</span></a> as a <a class="reference internal" href="../../api/data_types/additional_types/cstring.html"><span class="doc">CString</span></a>.</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell0"><span></span><span class="kd">Declare</span> <span class="kr">Function</span> <span class="nf">AndroidVersion</span> <span class="kr">Lib</span> <span class="s">"android.os.Build.VERSION"</span> <span class="nv">Alias</span> <span class="s">"RELEASE"</span> <span class="kr">As</span> <span class="n n-XojoType">CString</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>An example project that uses this <a class="reference internal" href="../../api/language/declare.html"><span class="doc">declare</span></a> is available at Platform &gt; Android &gt; Declare &gt; Declare project.</p>
+</section>
+<section id="using-xojo-framework-classes">
+<h2>Using Xojo framework classes</h2>
+<p>For Android, Xojo supports a special new <a class="reference internal" href="../../api/language/declare.html"><span class="doc">declare</span></a> format that allows making calls directly against certain objects and controls. This is useful when creating a <a class="reference internal" href="../../api/language/declare.html"><span class="doc">Declare</span></a> to change the property of a control. As an example, let's set the background color of a <a class="reference internal" href="../../api/user_interface/mobile/mobilebutton.html"><span class="doc">MobileButton</span></a>.</p>
+<p>The typical way to use this new type of Object <a class="reference internal" href="../../api/language/declare.html"><span class="doc">Declare</span></a> is by adding an <a class="reference internal" href="../../api/language/extends.html"><span class="doc">Extends</span></a> method to a Xojo Module in your project. To extend the <a class="reference internal" href="../../api/user_interface/mobile/mobilebutton.html"><span class="doc">MobileButton</span></a> class with the ability to change its color, add a method called <code class="docutils literal notranslate"><span class="pre">SetBackgroundColor</span></code> with the following parameters: <code class="docutils literal notranslate"><span class="pre">Extends</span> <span class="pre">ctrl</span> <span class="pre">As</span> <span class="pre">MobileButton,</span> <span class="pre">c</span> <span class="pre">As</span> <span class="pre">Color</span></code> to a Xojo Module in your project.</p>
+<p>In the <a class="reference external" href="https://developer.android.com/reference">Android developer documentation</a> you will see that a Button is considered a View and thus has a <a class="reference external" href="https://developer.android.com/reference/kotlin/android/view/View#setBackgroundColor(kotlin.Int)">setBackgroundColor</a> method.</p>
+<p>An Alias is not needed in this case since the extension method is what will be called in Xojo code. What you will do instead is make the Declare like this:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell1"><span></span><span class="kd">Declare</span> <span class="kr">Sub</span> <span class="nf">setBackgroundColor</span> <span class="kr">Lib</span> <span class="s">"Object:ctrl:MobileButton"</span> <span class="p">(</span><span class="nv">myColor</span> <span class="kr">As</span> <span class="n n-XojoType">Integer</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Breaking this down, it is calling the setBackgroundColor function. The Lib denotes this new type of Object <a class="reference internal" href="../../api/language/declare.html"><span class="doc">declare</span></a>: an Object, separated by a colon, the Xojo name of the object (in this case, the <code class="docutils literal notranslate"><span class="pre">ctrl</span></code> parameter from the extension method signature), followed by another colon, followed by the parameter's Xojo framework class name.</p>
+<p>The next and final line of the extension method will call the declared function:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell2"><span></span><span class="nv">setBackgroundColor</span><span class="p">(</span><span class="nv">c</span><span class="p">.</span><span class="nv">ToInteger</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>You can see this <a class="reference internal" href="../../api/language/declare.html"><span class="doc">declare</span></a> and its helper method in action from the Examples section of Xojo in the Platforms &gt; Android &gt; Declare &gt; ButtonBackgroundColor project.</p>
+</section>
+<section id="declare-integer-types">
+<h2>Declare integer types</h2>
+<p>The size-specific Integer types are now precise when used with Declares. The mappings are as follows:</p>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Xojo Type</p></th>
+<th class="head"><p>Kotlin Type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Int8, Byte</p></td>
+<td><p>Byte</p></td>
+</tr>
+<tr class="row-odd"><td><p>UInt8</p></td>
+<td><p>UByte</p></td>
+</tr>
+<tr class="row-even"><td><p>Int16</p></td>
+<td><p>Short</p></td>
+</tr>
+<tr class="row-odd"><td><p>UInt16</p></td>
+<td><p>UShort</p></td>
+</tr>
+<tr class="row-even"><td><p>Int32</p></td>
+<td><p>Int</p></td>
+</tr>
+<tr class="row-odd"><td><p>UInt32</p></td>
+<td><p>UInt</p></td>
+</tr>
+<tr class="row-even"><td><p>Integer, Int64</p></td>
+<td><p>Long</p></td>
+</tr>
+<tr class="row-odd"><td><p>UInteger, UInt64</p></td>
+<td><p>ULong</p></td>
+</tr>
+</tbody>
+</table></div>
+<p>When mapping to Android API functions or Library functions, be sure to use the correct Xojo type that matches what is expected on Android. By far you will use Int32 and Integer.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you previously created Declares, you will likely need to change usage of Integer to Int32 as the mapping for that have changed compared to prior versions.</p>
+</div>
+</section>
+<section id="nullable-types">
+<h2>Nullable types</h2>
+<p>Xojo object variables (also properties, parameters and return values) can be <a class="reference internal" href="../../api/language/nil.html"><span class="doc">Nil</span></a>. With Kotlin, the default is that these things cannot be null (the equivalent of <a class="reference internal" href="../../api/language/nil.html"><span class="doc">Nil</span></a>). To ensure that you do not get compile errors with your parameters, declare them as nullable in Kotlin by appending the <code class="docutils literal notranslate"><span class="pre">?</span></code> to the end of the type name.</p>
+</section>
+<section id="application-context">
+<h2>Application context</h2>
+<p>Many Android APIs require the application context. This is not available in a Library so it has to be supplied by the app itself. There is a property for this:</p>
+<div class="highlight-Xojo notranslate"><div class="highlight"><pre id="codecell3"><span></span><span class="nv">MobileApplication</span><span class="p">.</span><span class="nv">AndroidContextHandle</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>You can pass this value to a function on the Library that then either saves it or uses it directly.</p>
+</section>
+<section id="using-ptr">
+<h2>Using Ptr</h2>
+<p>Xojo uses the <a class="reference internal" href="../../api/data_types/additional_types/ptr.html"><span class="doc">Ptr</span></a> type to interface with Declares, however Kotlin does not have a <a class="reference internal" href="../../api/data_types/additional_types/ptr.html"><span class="doc">Ptr</span></a> type. Instead the Any type is used with Kotlin. This means that if you are passing something that is a <a class="reference internal" href="../../api/data_types/additional_types/ptr.html"><span class="doc">Ptr</span></a> to Kotlin (such as the app context above), your library function declaration should use <code class="docutils literal notranslate"><span class="pre">Any?</span></code> as the type of the parameter.</p>
+<p>In your function, cast the parameter to the actual type you want. The same rule applies to return values. If the return value in the Declare is a <a class="reference internal" href="../../api/data_types/additional_types/ptr.html"><span class="doc">Ptr</span></a>, then in Kotlin the function declaration should be <code class="docutils literal notranslate"><span class="pre">Any?</span></code>.</p>
+<p>You can also use <a class="reference internal" href="../../api/data_types/additional_types/ptr.html"><span class="doc">Ptr</span></a> with API calls to save object references as described below.</p>
+</section>
+<section id="library-permissions">
+<h2>Library permissions</h2>
+<p>Depending on the API you are using, you may need to add permissions to the app manifest.xml for the Library. These permissions also need to be applied to the main app. This can be done using the Advanced tab of the Android Build Settings. There you will find the Permissions property in the Inspector where you can add one Permission per line.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Previous versions let you separate permissions by spaces or commas. Going forward, each permission must be on its own line. Empty lines are ignored.</p>
+</div>
+<p>There you can add the permission constants that are required by your Library. In addition, you can follow the constant with additional attributes and they will also be applied to the app's manifest file.</p>
+<p>For example, to include the android:maxSdkVersion attribute with the BLUETOOTH permission:</p>
+<div class="highlight-plain notranslate"><div class="highlight"><pre id="codecell4"><span></span>android.permission.BLUETOOTH android:maxSdkVersion="30"
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="library-dependencies">
+<h2>Library dependencies</h2>
+<p>Similarly to permissions, your Library may make use of additional dependencies, which could even be other Libraries. These are added to the build.gradle file for the Library, but also need to be included in the main app.</p>
+<p>You can add these dependencies using the Dependencies property on the Advanced Android Build Settings.</p>
+<p>APIs from Maven and Jitpack.io can be used.</p>
+</section>
+<section id="creating-objects">
+<h2>Creating objects</h2>
+<p>Previous versions of Xojo only let you call Companion (essentially shared) methods on Library classes. Now you can also work with class instances and call instance methods. This gives you even better control and ability to interface with Android APIs.</p>
+<p>To create an object, your Library class should have a factory method on the Companion that returns a new instance. It is clearest to use create() as this method name.</p>
+<p>In Xojo you create a Declare to this create() method and call it, saving the result in a <a class="reference internal" href="../../api/data_types/additional_types/ptr.html"><span class="doc">Ptr</span></a>.</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell5"><span></span><span class="kd">Declare</span> <span class="kr">Function</span> <span class="nf">create</span> <span class="kr">Lib</span> <span class="s">"com.example.utility.counter"</span> <span class="p">()</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span>
+<span class="kd">Var</span> <span class="nv">counter</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span> <span class="o">=</span> <span class="nv">create</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell5">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Instead of using a shared factory method, you can also call the Class constructor using this syntax:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell6"><span></span><span class="kd">Declare</span> <span class="kr">Function</span> <span class="nf">counter</span> <span class="kr">Lib</span> <span class="s">"com.example.utility.counter"</span> <span class="p">()</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell6">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Because the function name has the same name as the class itself, this will call the constructor of the class.</p>
+<p>When you want to call a method on the instance, you pass the instance as a <a class="reference internal" href="../../api/data_types/additional_types/ptr.html"><span class="doc">Ptr</span></a>. First, Declare to the method adding “.instance” to the library location to indicate you are calling a class instance.</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell7"><span></span><span class="kd">Declare</span> <span class="kr">Function</span> <span class="nf">increment</span> <span class="kr">Lib</span> <span class="s">"com.example.utility.counter.instance"</span> <span class="p">(</span><span class="nv">ref</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span><span class="p">)</span> <span class="kr">As</span> <span class="n n-XojoType">Integer</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell7">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Then you can call the method and save its value.</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell8"><span></span><span class="kd">Var</span> <span class="nv">count</span> <span class="kr">As</span> <span class="n n-XojoType">Integer</span> <span class="o">=</span> <span class="nv">increment</span><span class="p">(</span><span class="nv">counter</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell8">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The reference as the <a class="reference internal" href="../../api/data_types/additional_types/ptr.html"><span class="doc">Ptr</span></a> must be the first parameter passed in the Declare. Follow it with other parameters as usual.</p>
+<p>You can also call instance methods directly in the Android API in this manner.</p>
+</section>
+<section id="method-callbacks">
+<h2>Method callbacks</h2>
+<p>There are Android APIs that use callbacks to methods that you provide. In Xojo these methods are Delegates and are methods that you supply using <a class="reference internal" href="../../api/language/addressof.html"><span class="doc">AddressOf</span></a>. It is very important that the signature of this method exactly matches what the callback expects which means you will be limited to just the <a class="reference internal" href="../../api/data_types/boolean.html"><span class="doc">Boolean</span></a> and <a class="reference internal" href="../../api/data_types/additional_types/ptr.html"><span class="doc">Ptr</span></a> types.</p>
+<p>If you want to use an API that uses its own callbacks, you will be better served by creating a Library and having the API do the callback to your own Library methods, which you can then call back to your Xojo methods.</p>
+<p>You can pass the reference to the Xojo method using <a class="reference internal" href="../../api/language/addressof.html"><span class="doc">AddressOf</span></a> like this:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell9"><span></span><span class="kd">Var</span> <span class="nv">cb</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span> <span class="o">=</span> <span class="ow">AddressOf</span> <span class="nv">TestCallback</span>
+<span class="kd">Declare</span> <span class="kr">Sub</span> <span class="nf">xojocallback</span> <span class="kr">Lib</span> <span class="s">"com.example.utility.callback"</span> <span class="p">(</span><span class="nv">cb</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span><span class="p">)</span>
+<span class="nv">xojocallback</span><span class="p">(</span><span class="nv">cb</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell9">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The Xojo method can only use parameter types of <a class="reference internal" href="../../api/data_types/boolean.html"><span class="doc">Boolean</span></a> and <a class="reference internal" href="../../api/data_types/additional_types/ptr.html"><span class="doc">Ptr</span></a>. It looks like this:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell10"><span></span><span class="kr">Public</span> <span class="kr">Sub</span> <span class="nf">TestCallback</span><span class="p">(</span><span class="nv">b</span> <span class="kr">As</span> <span class="n n-XojoType">Boolean</span><span class="p">,</span> <span class="nv">i</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span><span class="p">,</span> <span class="nv">s</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell10">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>In the Kotlin library you have to cast the incoming parameter to a function reference. This is a two-step process where you verify the function has the correct number of parameters and then you cast it to the specific parameter types. Sample code:</p>
+<div class="highlight-kotlin notranslate"><div class="highlight"><pre id="codecell11"><span></span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">cb</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">Function3</span><span class="o">&lt;*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="p">(</span><span class="n">cb</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Function3</span><span class="o">&lt;</span><span class="kt">Boolean</span><span class="p">,</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Unit</span><span class="o">&gt;</span><span class="p">).</span><span class="na">invoke</span><span class="p">(</span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="m">42</span><span class="p">,</span><span class="w"> </span><span class="s">"Hello"</span><span class="p">)</span>
+<span class="w">         </span><span class="n">println</span><span class="p">(</span><span class="s">"Sent callback to Xojo"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">ClassCastException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="n">println</span><span class="p">(</span><span class="s">"Casting failed: </span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">message</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell11">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The <em>Function3</em> indicates a function with 3 parameters (the last <code class="docutils literal notranslate"><span class="pre">*</span></code> indicates the return type), but you can change that as needed using Function1, Function2, etc. You can pass anything back through a <a class="reference internal" href="../../api/data_types/additional_types/ptr.html"><span class="doc">Ptr</span></a> type, but the Xojo code has to convert them using <a class="reference internal" href="../../api/data_types/additional_types/ptr.html"><span class="doc">Ptr</span></a> methods so you should not change the types of the values you send back to be different than what your Xojo code expects.</p>
+</section>
+<section id="object-declares">
+<h2>Object declares</h2>
+<p>Object Declares are not new, but for completeness are described here. Essentially an Object Declare uses special syntax to Declare to a UI control.</p>
+<p>The typical way to use an Object Declare is by adding an <a class="reference internal" href="../../api/language/extends.html"><span class="doc">Extends</span></a> method to a <a class="reference internal" href="../../api/language/module.html"><span class="doc">Module</span></a>. For example, an extension method to allow <a class="reference internal" href="../../api/user_interface/mobile/mobilebutton.html"><span class="doc">MobileButton</span></a> to change its colors could look like this:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell12"><span></span><span class="nv">SetBackColor</span><span class="p">(</span><span class="kr">Extends</span> <span class="nv">ctrl</span> <span class="kr">As</span> <span class="n n-XojoType">MobileButton</span><span class="p">,</span> <span class="nv">c</span> <span class="kr">As</span> <span class="n n-XojoType">Color</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell12">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The Object Declare looks like this:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell13"><span></span><span class="kd">Declare</span> <span class="kr">Sub</span> <span class="nf">setBackgroundColor</span> <span class="kr">Lib</span> <span class="s">"Object:ctrl:MobileButton"</span> <span class="p">(</span><span class="nv">myColor</span> <span class="kr">As</span> <span class="n n-XojoType">Int32</span><span class="p">)</span>
+<span class="nv">setBackgroundColor</span><span class="p">(</span><span class="nv">c</span><span class="p">.</span><span class="nv">ToInteger</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell13">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Breaking this down, we are calling the setBackgroundColor function. The Lib denotes this new type of Object declare: an Object, separated by a colon, the Xojo name of the object (in this case, our <code class="docutils literal notranslate"><span class="pre">ctrl</span></code> parameter), followed by another colon, and the Xojo type of the object.</p>
+</section>
+<section id="kotlin-declares">
+<h2>Kotlin declares</h2>
+<p>You can use the Android-specific Kotlin Declare designation to indicates that what is specified in the Alias section of the Declare should be used as is. This is particularly helpful when you want to cast <a class="reference internal" href="../../api/data_types/additional_types/ptr.html"><span class="doc">Ptr</span></a> values to a specific type for use with OS APIs.</p>
+<p>This code gets a ColorStateList object for a Xojo Color value:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell14"><span></span><span class="kd">Var</span> <span class="nv">c</span> <span class="kr">As</span> <span class="n n-XojoType">Color</span> <span class="o">=</span> <span class="kt">Color</span><span class="p">.</span><span class="nv">Blue</span>
+
+<span class="kd">Declare</span> <span class="kr">Function</span> <span class="nf">valueOf</span> <span class="kr">Lib</span> <span class="s">"android.content.res.ColorStateList:Kotlin"</span> <span class="nv">Alias</span> <span class="p">_</span>
+  <span class="s">"android.content.res.ColorStateList.valueOf(android.graphics.Color.argb(alpha.toInt(), r.toInt(), g.toInt(), b.toInt()))"</span> <span class="p">_</span>
+  <span class="p">(</span><span class="nv">alpha</span> <span class="kr">As</span> <span class="n n-XojoType">Int32</span><span class="p">,</span> <span class="nv">r</span> <span class="kr">As</span> <span class="n n-XojoType">Int32</span><span class="p">,</span> <span class="nv">g</span> <span class="kr">As</span> <span class="n n-XojoType">Int32</span><span class="p">,</span> <span class="nv">b</span> <span class="kr">As</span> <span class="n n-XojoType">Int32</span><span class="p">)</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span>
+
+<span class="kd">Var</span> <span class="nv">csl</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span> <span class="o">=</span> <span class="nv">valueOf</span><span class="p">(</span><span class="mi">255</span> <span class="o">-</span> <span class="nv">c</span><span class="p">.</span><span class="nv">Alpha</span><span class="p">,</span> <span class="nv">c</span><span class="p">.</span><span class="nv">Red</span><span class="p">,</span> <span class="nv">c</span><span class="p">.</span><span class="nv">Green</span><span class="p">,</span> <span class="nv">c</span><span class="p">.</span><span class="nv">Blue</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell14">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>This code can then be used to call setStrokeColor on a <a class="reference internal" href="../../api/user_interface/mobile/mobilebutton.html"><span class="doc">MobileButton</span></a>:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell15"><span></span><span class="kd">Declare</span> <span class="kr">Sub</span> <span class="nf">import</span> <span class="kr">Lib</span> <span class="s">"android.content.res.ColorStateList:Import"</span> <span class="c">' Imports the ColorStateList class</span>
+
+<span class="kd">Declare</span> <span class="kr">Sub</span> <span class="nf">setStrokeColor</span> <span class="kr">Lib</span> <span class="s">"Object:ctrl:MobileDateTimePicker:Kotlin"</span> <span class="nv">Alias</span> <span class="p">_</span>
+  <span class="s">"setStrokeColor(strokecolor as ColorStateList)"</span> <span class="p">(</span><span class="nv">strokeColor</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span><span class="p">)</span>
+<span class="nv">setStrokeColor</span><span class="p">(</span><span class="nv">csl</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell15">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>As you can see, in the Alias is the Kotlin method call that casts the incoming <a class="reference internal" href="../../api/data_types/additional_types/ptr.html"><span class="doc">Ptr</span></a> value to a ColorStateList.</p>
+</section>
+<section id="import">
+<h2>Import</h2>
+<p>Note the <em>import</em> declare in the code snippet above. This is also specific to Android. This Declare indicates that a specific class should be imported so that it can be used for casting purposes. If you left off that import, then the cast to ColorStateList would cause a compile error because ColorStateList would not be known.</p>
+<p>You only need to import a specific class once. After you have done so it can be referenced by any other Declare, even ones in different methods.</p>
+<p>The use of an import Declare is optional and is meant to simply the Kotlin method call code in the Alias. Instead of using import you can specify the full class path in the cast like this:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell16"><span></span><span class="kd">Declare</span> <span class="kr">Sub</span> <span class="nf">setStrokeColor</span> <span class="kr">Lib</span> <span class="s">"Object:ctrl:MobileDateTimePicker:Kotlin"</span> <span class="nv">Alias</span> <span class="p">_</span>
+  <span class="s">"setStrokeColor(strokecolor as android.content.res.ColorStateList)"</span> <span class="p">(</span><span class="nv">strokeColor</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span><span class="p">)</span>
+<span class="nv">setStrokeColor</span><span class="p">(</span><span class="nv">csl</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell16">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="handles">
+<h2>Handles</h2>
+<p>Many classes in the framework now have Handle properties (or methods) which you can use with various Declare techniques described above. These include: <a class="reference internal" href="../../api/files/folderitem.html"><span class="doc">FolderItem</span></a>, <a class="reference internal" href="../../api/graphics/font.html"><span class="doc">Font</span></a>, <a class="reference internal" href="../../api/graphics/graphicspath.html"><span class="doc">GraphicsPath</span></a>, <a class="reference internal" href="../../api/os/locale.html"><span class="doc">Locale</span></a>, <a class="reference internal" href="../../api/os/timezone.html"><span class="doc">TimeZone</span></a>, <a class="reference internal" href="../../api/graphics/graphics.html"><span class="doc">Graphics</span></a>, <a class="reference internal" href="../../api/graphics/picture.html"><span class="doc">Picture</span></a>. In addition, the mobile controls have Handle properties that can serve as an alternative for an Object Declare.</p>
+</section>
+<section id="example-project">
+<h2>Example project</h2>
+<p>You can <a class="reference download internal" download="" href="../../_downloads/7590d6c6cc83b8a9961542beaaaf1c22/utilitylibrary.tar.gz"><code class="xref download docutils literal notranslate"><span class="pre">download</span> <span class="pre">an</span> <span class="pre">example</span> <span class="pre">project</span></code></a> that demonstrates a library and some of the concepts described above. You can use this as a template or starting point for creating your own libraries or Declares.</p>
+<p>You might also want to take a look at the <a class="reference external" href="https://github.com/XojoGermany/AndroidDesignExtensions">Android Design Extensions</a> open source project, which has hundreds of Declares that can enhance your Android apps.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../../api/language/declare.html"><span class="doc">Declare</span></a> keyword</p></li>
+<li><p><a class="reference internal" href="../../api/language/extends.html"><span class="doc">Extends</span></a> keyword</p></li>
+<li><p><a class="reference external" href="https://developer.android.com/reference">Android developer documentation</a></p></li>
+<li><p><a class="reference external" href="https://www.youtube.com/watch?v=HRkjIE2XbBo">Android details video</a></p></li>
+<li><p><a class="reference external" href="https://blog.xojo.com/2023/10/10/android-design-extensions-1-5-for-xojo-2023r3/">Android design extensions blog post</a></p></li>
+<li><p><a class="reference external" href="https://blog.xojo.com/2023/08/15/creating-an-android-library-with-kotlin-for-use-with-xojo/">Android libraries blog post</a></p></li>
+<li><p><a class="reference external" href="https://blog.xojo.com/2023/08/09/android-declares/">Android declares blog post</a></p></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Declares" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="calling_native_ios_apis.html" class="btn btn-neutral float-right" title="Calling native iOS APIs" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p>© Copyright 2025, Xojo, Inc.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   <p>Have a suggestion about the docs? <a href="https://www.xojo.com/newissue">Let us know.</a></p><p>Docs for the Xojo programming language and IDE</p>
+<button onclick="topFunction()" class="btn btn-neutral" id="topbutton" title="Top" accesskey="t" rel="top" style="display: none;">Top <span class="fa fa-arrow-circle-up"></span></button>
+
+
+</footer>
+        
+      
+    
+  
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+
+</body></html>

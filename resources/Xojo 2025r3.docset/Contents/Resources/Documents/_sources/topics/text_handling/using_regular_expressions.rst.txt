@@ -1,0 +1,118 @@
+=========================
+Using Regular Expressions
+=========================
+
+Regular Expressions (RegEx) are patterns that describe text. You can use regular expressions to find substrings in text and to make replacements within text.
+
+These are common characters used to create RegEx patterns:
+
+.. csv-table::
+  :header: "Matching Character", "Description"
+  :widths: auto
+
+  ".","wildcard, matches any character except
+  /r and /n"
+  "\\r","return"
+  "\\n","newline"
+  "\\d","Matches a string of digits"
+  "\\w","Matches a string of word characters"
+  "\\s","Matches whitespace"
+  "\*","Repeat pattern zero or more times"
+  "\+","Repeat pattern one or more times"
+  
+.. _/topics/text_handling/using_regular_expressions/searching:
+
+
+
+Searching
+---------
+
+Your apps can search and replace text using regular expressions (often called RegEx), a pattern describes specific text to find in a string. You use the properties of the :doc:`RegEx</api/text/regular_expressions/regex>`, :doc:`RegExOptions</api/text/regular_expressions/regexoptions>` and :doc:`RegExMatch</api/text/regular_expressions/regexmatch>` classes to define a regular expression and search or replace text using regular expressions. Regular Expressions can be a bit tricky to get the hang of, but they are fast and efficient ways to process text.
+
+This code finds the first word in the text “Software development made easy”, returning “Software”:
+
+
+.. code:: xojo
+    
+  Var re As New RegEx
+  Var match As RegExMatch
+    
+  re.SearchPattern = "\\w*"
+  match = re.Search("Software development made easy")
+  
+  If match <> Nil Then
+    MessageBox(match.SubExpressionString(0))
+  End If
+
+
+Here are some examples of other search patterns on the same text "Software development made easy":
+
+.. csv-table::
+  :header: "Pattern", "Result"
+  :widths: auto
+
+  "made","made"
+  "simple","Text Not Found"
+  "^.","S"
+  "[wb]are","ware"
+  "..sy$","easy"
+
+Remember that a RegEx result (RegExMatch) may return more than one match. You should check RegExMatch.SubExpressionCount to see how many matches were returned.
+
+
+.. _/topics/text_handling/using_regular_expressions/replacement:
+
+
+
+Replacement
+-----------
+
+Regular Expressions can also be used to replace strings in text. This code replaces “Software development” with “Programming”:
+
+
+.. code:: xojo
+    
+  Var re As New RegEx
+    
+  re.SearchPattern = "Software development"
+  re.ReplacementPattern = "Programming"
+  
+  Var result As String
+  
+  result = re.Replace("Software development made easy")
+    
+  MessageBox(result)
+
+
+The result variable now contains “Programming made easy”. This removes HTML tags from source HTML:
+
+
+.. code:: xojo
+    
+  Var re As New RegEx
+  
+  re.SearchPattern = "<[^<>]+>"
+  re.ReplacementPattern = ""
+    
+  Var html As String = "<p>Hello,</p><b/><p>There</p>"
+  Var plain As String = re.Replace(html)
+    
+  While html.Compare(plain) <> 0
+    html = plain
+    plain = re.Replace
+  Wend
+    
+  MessageBox(plain)
+
+
+
+.. _/topics/text_handling/using_regular_expressions/see_also:
+
+
+
+.. seealso::
+  
+  :doc:`RegEx</api/text/regular_expressions/regex>`, :doc:`RegExOptions</api/text/regular_expressions/regexoptions>`, :doc:`RegExMatch</api/text/regular_expressions/regexmatch>` classes
+
+
+

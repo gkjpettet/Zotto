@@ -1,0 +1,226 @@
+.. meta::
+   :robots: noindex
+
+Class
+
+=================
+iOSTableRowAction
+=================
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2020r2. Please use :doc:`iOSMobileTableRowAction</api/ios/iosmobiletablerowaction>` as a replacement.
+
+
+
+Description
+-----------
+An `iOSTableRowAction` represents a single action that a user can take when swiping horizontally on an iOSTable row. Multiple actions may be added. As of iOS 8 an action is presented as a button near the trailing edge of the row. This class is used in conjunction with the iOSTable.ActionsForRow event.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Handle<iostablerowaction.handle>`, :doc:`Ptr</api/data_types/additional_types/ptr>`, ✓,
+   :ref:`Style<iostablerowaction.style>`, :ref:`Styles<iostablerowaction.styles>`, ✓,
+   :ref:`Tag<iostablerowaction.tag>`, :doc:`Auto</api/deprecated/auto>`,,
+   :ref:`Title<iostablerowaction.title>`, :doc:`Text</api/deprecated/text>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Constructor<iostablerowaction.constructor0>`, "style As iOSTableRowAction, title As :doc:`String</api/data_types/string>`, :doc:`Optional</api/language/optional>` tag As :doc:`Variant</api/data_types/variant>`", "",
+
+
+
+
+
+
+Enumerations
+------------
+
+
+
+
+.. _iostablerowaction.styles:
+
+.. rst-class:: forsearch
+
+iOSTableRowAction.Styles
+
+Styles
+******
+
+
+A style describes the conceptual role of the action. Destructive, in this context, means actions like deleting a user's data. Normal represents other non-destructive actions. (Normal, Destructive)
+
+.. csv-table::
+   :header: "Enum", "Description"
+   :widths: auto
+
+   "Destructive", "Apply a style that indicates that the action might change or delete data. This style changes the background to an appropriate value to reflect the destructive action."
+   "Normal", "Apply a style that reflects standard non-destructive actions."
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _iostablerowaction.handle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSTableRowAction.Handle
+
+**Handle** As :doc:`Ptr</api/data_types/additional_types/ptr>`
+
+Used for creating Declares to the underlying UITableViewRowAction object.
+
+This property is read-only.
+
+.. _iostablerowaction.style:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSTableRowAction.Style
+
+**Style** As :ref:`Styles<iostablerowaction.styles>`
+
+A value from the Styles enum to indicate how the row action displays.
+
+This property is read-only.
+
+.. _iostablerowaction.tag:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSTableRowAction.Tag
+
+**Tag** As :doc:`Auto</api/deprecated/auto>`
+
+A value to associate with the action. This value will be passed into the :ref:`iOSTable<iostable.rowaction>` event and allows you to determine which action was selected. As an Auto, there are no limitations on the value you supply.
+
+.. _iostablerowaction.title:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSTableRowAction.Title
+
+**Title** As :doc:`Text</api/deprecated/text>`
+
+The title of the button. This is displayed to the user and therefore should be localized.
+
+
+
+Method descriptions
+-------------------
+
+
+.. _iostablerowaction.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSTableRowAction.Constructor
+
+**Constructor**\(style As iOSTableRowAction, title As :doc:`String</api/data_types/string>`, :doc:`Optional</api/language/optional>` tag As :doc:`Variant</api/data_types/variant>`)
+
+.. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+Create a new row action that can be returned in :ref:`iOSTable<iostable.actionsforrow>`.
+
+Creates a single action to delete a row (code in in iOSTable.ActionsForRow event):
+
+
+.. code:: xojo
+    
+    Var actions(0) As iOSTableRowAction
+    ' Create the Delete button
+    actions(0) = New iOSTableRowAction(iOSTableRowAction.Styles.Destructive, "Delete", "Delete")
+    Return actions
+
+
+
+
+Notes
+-----
+Row actions only work for tables that use :doc:`iOSMobileTableDataSourceEditing</api/ios/iosmobiletabledatasourceediting>` and where its :ref:`AllowRowEditing<iosmobiletabledatasourceediting.allowrowediting>` method returns :doc:`True</api/language/true>`.
+
+
+
+Sample code
+-----------
+This class is used in the :ref:`iOSTable<iostable.actionsforrow>` event to set up the actions. The :ref:`iOSTable<iostable.rowaction>` event is called when an action is used. This is how you would set it up in the :doc:`iOSMobileTable</api/ios/iosmobiletable>` events:
+
+
+.. code:: xojo
+    
+    Event ActionsForRow(section As Integer, row As Integer) As iOSTableRowActions()
+      Var actions(1) As iOSTableRowAction
+      ' Create the More button
+      actions(0) = New iOSTableRowAction(iOSTableRowAction.Styles.Normal, "More...", "More")
+      ' Create the Delete button
+      actions(1) = New iOSTableRowAction(iOSTableRowAction.Styles.Destructive, "Delete", "Delete")
+      Return actions
+    End Event
+     
+    Event RowAction(section As Integer, row As Integer, actionTag As Auto)
+      Select actionTag
+      Case "More"
+        ' ... show more info
+      Case "Delete"
+        ' ... delete something
+      End Select
+    End Event
+
+
+
+
+Compatibility
+-------------
+iOS projects on the iOS operating system.
+
+
+
+See also
+--------
+:doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`iOSMobileTable</api/ios/iosmobiletable>`

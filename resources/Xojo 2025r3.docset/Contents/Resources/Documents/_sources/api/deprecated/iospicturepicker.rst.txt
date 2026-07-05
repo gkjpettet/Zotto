@@ -1,0 +1,271 @@
+.. meta::
+   :robots: noindex
+
+Class
+
+================
+iOSPicturePicker
+================
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2020r2. Please use :doc:`MobileImagePicker</api/user_interface/mobile/mobileimagepicker>` as a replacement.
+
+
+
+Description
+-----------
+The `iOSPicturePicker` allows selection of an image stored on the device (or taken with the camera) for use in the app.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Handle<iospicturepicker.handle>`, :doc:`Ptr</api/data_types/additional_types/ptr>`, ✓,
+   :ref:`IsEditable<iospicturepicker.iseditable>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`Source<iospicturepicker.source>`, :ref:`Sources<iospicturepicker.sources>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Show<iospicturepicker.show>`, "parentView As :doc:`MobileScreen</api/user_interface/mobile/mobilescreen>`", "",
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`Cancelled<iospicturepicker.cancelled>`, "", ""
+   :ref:`Selected<iospicturepicker.selected>`, "pic As :doc:`Picture</api/graphics/picture>`", ""
+
+
+
+
+
+
+Enumerations
+------------
+
+
+
+
+.. _iospicturepicker.sources:
+
+.. rst-class:: forsearch
+
+iOSPicturePicker.Sources
+
+Sources
+*******
+
+
+These are the source locations from which the user can select a picture.
+
+.. csv-table::
+   :header: "Enum", "Description"
+   :widths: auto
+
+   "Camera", "The user is prompted to take a picture with the camera. When running in the iOS Simulator an :doc:`UnsupportedOperationException</api/exceptions/unsupportedoperationexception>` is raised if you try to use Camera."
+   "CameraRoll", "Lets the user choose from the pictures saved in the camera roll."
+   "PhotoLibrary", "Lets the user choose a picture from anywhere on the device (albums, camera roll, etc)."
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _iospicturepicker.handle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSPicturePicker.Handle
+
+**Handle** As :doc:`Ptr</api/data_types/additional_types/ptr>`
+
+Used for creating Declares to the underlying UIImagePickerController.
+
+This property is read-only.
+
+.. _iospicturepicker.iseditable:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSPicturePicker.IsEditable
+
+**IsEditable** As :doc:`Boolean</api/data_types/boolean>`
+
+Indicates if the user can edit the picture in the picker.
+
+Display a picture picker that lets the user edit the picture they select:
+
+
+.. code:: xojo
+    
+    MyPicPicker.IsEditable = True
+    MyPicPicker.Source = iOSPicturePicker.Sources.CameraRoll
+    MyPicPicker.Show
+
+
+.. _iospicturepicker.source:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSPicturePicker.Source
+
+**Source** As :ref:`Sources<iospicturepicker.sources>`
+
+Uses the Sources enumeration to specify the source for the pictures to select from.
+
+Prompt the user to take a picture:
+
+
+.. code:: xojo
+    
+    MyPicPicker.Source = iOSPicturePicker.Sources.Camera
+    MyPicPicker.Show
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _iospicturepicker.show:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSPicturePicker.Show
+
+**Show**\(parentView As :doc:`MobileScreen</api/user_interface/mobile/mobilescreen>`)
+
+Displays the picture picker.
+
+This is not modal so your code continues running after calling Show. The Cancelled and Selected events are called based on the user's action.
+
+Display the picture picker:
+
+
+.. code:: xojo
+    
+    MyPicPicker.Show(Self)
+
+
+
+
+Event descriptions
+------------------
+
+
+.. _iospicturepicker.cancelled:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSPicturePicker.Cancelled
+
+**Cancelled**
+
+The user cancelled the picking operation.
+
+.. _iospicturepicker.selected:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSPicturePicker.Selected
+
+**Selected**\(pic As :doc:`Picture</api/graphics/picture>`)
+
+Called when a picture is selected. pic is an iOSBitmap that can then be used by the app.
+
+Display the selected picture:
+
+
+.. code:: xojo
+    
+    MyImageView.Image = pic
+
+
+
+
+Notes
+-----
+2018r3 and later automatically add the NSCameraUsageDescription key to the plist.
+
+If your source is set to Sources.Camera and you're using an earlier version of Xojo, then you will also need to add a plist entry to tell iOS to allow camera access.
+
+
+.. code:: xml
+    
+    <?xml version="1.0" encoding="UTF-8"?>
+    <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+    <plist version="1.0">
+    <dict>
+    	<key>NSCameraUsageDescription</key>
+    	<string>Allow user to access the camera.</string>
+    </dict>
+    </plist>
+
+
+
+
+Compatibility
+-------------
+iOS projects on the iOS operating system.
+
+
+
+See also
+--------
+:doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`Picture</api/graphics/picture>`, :doc:`Picture</api/graphics/picture>` classes

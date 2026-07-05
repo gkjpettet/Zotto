@@ -1,0 +1,105 @@
+.. meta::
+   :robots: noindex
+
+Method
+
+====
+CDbl
+====
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2019r2. Please use :ref:`String.ToDouble<string.todouble>` as a replacement.
+
+
+
+Description
+-----------
+Returns the numeric equivalent of the passed :doc:`string</api/data_types/string>`. This function is the same as the :doc:`Val</api/text/val>` function but is international-savvy. 
+
+.. _/api/deprecated/cdbl/usage:
+
+Usage
+-----
+\ *result*\  = \ **Cdbl**\ (\ *string*\ )
+\ **OR**\ 
+
+\ *result*\  = \ *stringVariable*\ .\ **CDbl**\ 
+
+.. csv-table::
+   :header: "Part", "Type", "Description"
+   :widths: auto
+
+   "result", ":doc:`Double</api/data_types/double>`", "The numeric equivalent of the string passed, if a numeric equivalent exists."
+   "string", ":doc:`String</api/data_types/string>`", "Any valid :doc:`string</api/data_types/string>` expression."
+   "stringVariable", ":doc:`String</api/data_types/string>`", "Any variable of type :doc:`String</api/data_types/string>`."
+
+
+
+
+
+
+Notes
+-----
+Use :doc:`Val</api/text/val>` if you control the :doc:`string</api/data_types/string>` that is passed, and use `CDbl` if the :doc:`string</api/data_types/string>` comes from the user. You should use `CDbl` instead of :doc:`Val</api/text/val>` if the string contains separators.
+
+See the :doc:`Val</api/text/val>` function for more information.
+
+CDbl returns zero if string contains no numbers, except in the special case where the string begins with the string “NAN”. In this case, it returns "NAN(021)".
+
+Numbers are converted only if they are found at the beginning of the string. Any numbers that follow a non-numeric value are ignored.
+
+So,
+
+  "1AA2" returns 1
+  "AA2" returns 0
+  "12AA54" returns 12
+
+
+
+Sample code
+-----------
+This code use the `CDbl` function to return the numbers contained in a :doc:`String</api/data_types/string>`.
+
+
+.. code:: xojo
+    
+    Dim n As Double
+    n = CDbl("12345")  ' returns 12345
+    n = CDbl("54.05car45") ' returns 54.05
+    n = CDbl("123.45") ' returns 123.45
+    n = CDbl("123 45") ' returns 123
+    n = CDbl("123,456") ' returns 123456
+    n = CDbl("auto") ' returns 0
+    n = CDbl("&hFFF")  ' returns 4095
+    n = CDbl("&b1111")  ' returns 15
+
+
+----
+
+This code shows both usages of `CDbl`.
+
+
+.. code:: xojo
+    
+    Dim d As Double
+    Dim s As String
+    
+    s = "65.4"
+    d = s.CDbl
+    d.Cdbl(s)
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+:ref:`String.ToInt64<string.toint64>`, :doc:`CStr</api/text/cstr>`, :ref:`Double.FromString<double.fromstring>`, :doc:`Format</api/text/format>`, :doc:`IsNumeric</api/language/isnumeric>`, :doc:`Str</api/text/str>`, :doc:`Val</api/text/val>` functions.

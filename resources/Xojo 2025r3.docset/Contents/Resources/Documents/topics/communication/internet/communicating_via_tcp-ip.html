@@ -1,0 +1,403 @@
+<html class="writer-html5" lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Communicating via TCP/IP</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=e38b776c">
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7">
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b">
+      <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=a5c4661c">
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=ee278ae5">
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/typesense-docsearch-css@0.3.0">
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.png">
+    <link rel="canonical" href="https://documentation.xojo.com/topics/communication/internet/communicating_via_tcp-ip.html">
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script data-url_root="../../../" id="documentation_options" src="../../../_static/documentation_options.js?v=b3ba4146"></script>
+      <script src="../../../_static/doctools.js?v=888ff710"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=4825356b"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../_static/js/custom.js?v=66c7f411"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/typesense-docsearch.js@3.0.1"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html">
+    <link rel="search" title="Search" href="../../../search.html">
+    <link rel="next" title="Communicating via UDP" href="communicating_via_udp.html">
+    <link rel="prev" title="Internet communications" href="internet_communications.html">
+<meta name="docsearch:docusaurus_tag" content="default">
+<meta name="docsearch:language" content="en">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0K88XP34FP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0K88XP34FP');
+</script>
+
+<style>footer {
+    display: none !important;
+}</style></head>
+
+<body class="wy-body-for-nav"> 
+  <!--   <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Xojo
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">GETTING STARTED</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/introduction/index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/quickstarts/index.html">QuickStarts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/using_the_ide/index.html">Using the IDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/using_the_xojo_language/index.html">Using the Xojo Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/object-oriented_programming/index.html">Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/example_projects/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/debugging/index.html">Debugging</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">TOPICS</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../advanced_features/index.html">Advanced features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api_design/index.html">API design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../application_deployment/index.html">Application deployment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../application_structure/index.html">Application structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../build_automation/index.html">Build automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../code_management/index.html">Code management</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Communication</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../hardware/index.html">Hardware</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Internet</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="building_a_server_into_your_app.html">Building a server into your app</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http_%28web%29_communication.html">HTTP (web) communication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="internet_communications.html">Internet communications</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Communicating via TCP/IP</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#security">Security</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#set-up">Set up</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#connecting-to-another-computer">Connecting to another computer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#listening-for-a-connection-from-another-computer">Listening for a connection from another computer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reading-data">Reading data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#writing-data">Writing data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#handling-errors">Handling errors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#closing-the-connection">Closing the connection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#other-socket-information">Other socket information</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="communicating_via_udp.html">Communicating via UDP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="accessing_web_services.html">Accessing web services</a></li>
+<li class="toctree-l3"><a class="reference internal" href="using_non-secure_urls_on_macos_and_ios.html">Using non-secure URLs on macOS and iOS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sending_email_from_your_app.html">Sending email From your app</a></li>
+<li class="toctree-l3"><a class="reference internal" href="testing_a_web_service.html">Testing a web service</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../custom_controls/index.html">Custom controls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../data_processing/index.html">Data processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../debugging/index.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../declares/index.html">Declares</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../file_management/index.html">File management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../graphics/index.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../linux/index.html">Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../localizing_your_apps/index.html">Localizing your apps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../migrating_from_other_tools/index.html">Migrating from other development tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../office_automation/index.html">Office Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../os_information/index.html">OS information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../raspberry_pi/index.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../text_handling/index.html">Text handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../threading/index.html">Threading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../xojo_cloud/index.html">Xojo Cloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../xojoscript/index.html">XojoScript</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/compiler_directives/index.html">Compiler directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/console/index.html">Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/cryptography/index.html">Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/data_types/index.html">Data types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/deprecated/index.html">Deprecated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/exceptions/index.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/files/index.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/graphics/index.html"><cite>Graphics</cite></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/hardware/index.html">Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/language/index.html">Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/math/index.html">Math</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/mobile/index.html">Mobile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/os/index.html">OS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/pdf/index.html">PDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/text/index.html">Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/xojocloud/index.html">Xojo Cloud</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">RESOURCES</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/deprecations.html">Deprecations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/learn_object-oriented_programming.html">Learn object-oriented programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/previous_releases/index.html">Previous releases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/programming_the_raspberry_pi_with_xojo.html">Programming the Raspberry Pi with Xojo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/release_notes/2025r3.html">Xojo 2025r3 Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/reporting_bugs_and_making_feature_requests.html">Reporting bugs and making feature requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/system_requirements_for_current_release.html">System requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/extras/index.html">Extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/updating_older_projects.html">Updating older projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/videos/index.html">Videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/xojotalk_podcast.html">XojoTalk podcast</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ESPAÑOL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../espanol/guia_rapida/index.html">Guía Rápida</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../espanol/iniciacion.html">Iniciación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../espanol/tutorial/index.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">FINE PRINT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../fine_print/copyrights_and_trademarks.html">Copyrights and trademarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../fine_print/end_user_license_agreement.html">End User License Agreement</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Xojo</a>
+      </nav>
+ -->
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+<!-- 
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Communication</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Internet</a></li>
+      <li class="breadcrumb-item active">Communicating via TCP/IP</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+ -->
+<p>             
+  </p><section id="communicating-via-tcp-ip">
+<a name="//apple_ref/Section/Communicating%20via%20TCP%2FIP" class="dashAnchor"></a><h1 id="CommunicatingviaTCPIP">Communicating via TCP/IP</h1>
+<p>Sometimes apps need to communicate with other apps on the same network. This can be accomplished using the <a class="reference internal" href="../../../api/networking/sslsocket.html"><span class="doc">SSLSocket</span></a> or <a class="reference internal" href="../../../api/networking/tcpsocket.html"><span class="doc">TCPSocket</span></a> classes. SSLSocket can send and receive data using the TCP/IP Internet protocol, using both secure and non-secure communication. TCPSocket can only do non-secure communication.</p>
+<p>Use these socket classes to communicate with other computers on the same network. When you connect to the Internet, you are part of the Internet network. This allows you to communicate with other computers on the Internet via TCP/IP.</p>
+<section id="security">
+<span id="topics-communication-internet-communicating-via-tcp-ip-security"></span><h2>Security</h2>
+<p>The SSLSocket class is used to do secure communications via TCP/IP. It works similarly to the TCPSocket class, but has additional properties for the connection type, managing certificate locations and for checking if a secure connection was made. You are strongly encouraged to use SSLSocket for secure communication.</p>
+</section>
+<section id="set-up">
+<span id="topics-communication-internet-communicating-via-tcp-ip-set-up"></span><h2>Set up</h2>
+<p>To get started with TCP/IP communication, you need to add an <a class="reference internal" href="../../../api/networking/sslsocket.html"><span class="doc">SSLSocket</span></a> class to your project. The easiest way to do this is to drag a TCPSocket control from the Library to the window or the Navigator and then change its Super to SSLSocket.</p>
+<p>Before you can connect to another computer using a socket, you must first set the port. The port is to TCP/IP what channels are to television or frequency assignments are to radio stations. Ports give an app the ability to focus on specific data rather than receiving all the data transmitted to your computer via TCP/IP. This allows you to browse the web and send email at the same time because the web uses one port and email uses another. The port is represented by a number and there are thousands of available ports. Some have already been designated for specific functions like web browsing (80), email (25, 110, 143), FTP (20, 21), etc. If you are designing an app that will need to communicate with another app, you will need to find out what port the other app is using.</p>
+<p>An SSLSocket has a Port property that can be assigned at design time or runtime but it must be assigned a value before you can connect to another computer. If you plan on initiating the connection, you must also set the Address property to the address (IP or resolvable name) of the computer to which you want to connect.</p>
+<p>Linux and MacOS have built-in restrictions regarding port numbers. Ports below 1024 cannot be assigned by a user who is not running with "root" privileges. MacOS is configured so that a user cannot gain root privileges via the graphic user interface. Most users run with Admin privileges — not root — so you should use ports above 1024 for normal TCP/IP communications with MacOS or Linux because the socket cannot access port numbers below 1024. This is not a bug but a security feature that is built into these operating systems.</p>
+<p>An SSLSocket control can only be connected to one connection (and thus app) at a time. If you need to maintain multiple connections simultaneously, you should use a <a class="reference internal" href="building_a_server_into_your_app.html"><span class="doc">ServerSocket</span></a>, which is designed for this purpose.</p>
+</section>
+<section id="connecting-to-another-computer">
+<span id="topics-communication-internet-communicating-via-tcp-ip-connecting-to-another-computer"></span><h2>Connecting to another computer</h2>
+<p>Once you have assigned a port and an IP address, you can connect to an app on the computer at that IP address, provided that the app is listening for TCP/IP connections on the port you have specified. To initiate a connection, you call the Connect method. Keep in mind that a connection is not necessarily established immediately after you call Connect. You have to wait for the app to which you are trying to connect to accept your connection. In addition, there could be general latency or other issues that take time to resolve.</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell0"><span></span><span class="nv">TCPConnection</span><span class="p">.</span><span class="nv">Connect</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>There are two ways to determine that you are connected. You can either wait until you receive a Connected event from your socket or test the return value of the IsConnected method. If you don't wait for this feedback, you either cause the connection process to halt, resulting in a lost connection error (102), or an out of state error (106).</p>
+<p>When the connection is established, the Connected event handler is called. If a connection is not established, an error occurs and the Error event handler is called.</p>
+<p>Once a connection is established, your app can begin sending and receiving data with the app at the other end of the connection.</p>
+</section>
+<section id="listening-for-a-connection-from-another-computer">
+<span id="topics-communication-internet-communicating-via-tcp-ip-listening-for-a-connection-from-another-computer"></span><h2>Listening for a connection from another computer</h2>
+<p>Your app can also listen for a connection request from another application. To do this, you use the Listen method:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell1"><span></span><span class="nv">TCPConnection</span><span class="p">.</span><span class="nv">Listen</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Once you put a socket into listen mode, it waits asynchronously for a connection request. Your app remains responsive while the socket is waiting and code continues to run.</p>
+<p>When a connection is requested, the Connected event handler is called, which lets you know you have a connection.</p>
+</section>
+<section id="reading-data">
+<span id="topics-communication-internet-communicating-via-tcp-ip-reading-data"></span><h2>Reading data</h2>
+<p>When the app at the other end of the connection sends data back to the TCPSocket that it's connected to, the DataAvailable event handler is called. The data that has been sent back goes into a place in the computet's memory called a buffer. The buffer is a place to store the data that has been sent by the other app.</p>
+<p>In the DataAvailable event handler, you can use the Read or ReadAll methods to get some or all of the data (returned as a String) in the buffer. Use the Read method when you want to get a specific number of bytes (characters) from the buffer. If you want to get all the data in the buffer, use the ReadAll method. In both cases, the data returned from the buffer is removed from the buffer to make room for more incoming data. If you need to examine the data in the buffer without removing it from the buffer, use the LookAhead method.</p>
+<p>This code in the DataAvailable event handler appends incoming data to a TextField:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell2"><span></span><span class="nv">TextField1</span><span class="p">.</span><span class="nv">AddText</span><span class="p">(</span><span class="bp">Me</span><span class="p">.</span><span class="nv">ReadAll</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>When you are reading text from an outside source, you may need to specify the text encoding. The text encoding is the scheme that maps each letter in the text to a numeric code. If the text comes from another app, operating system, or is in another language, you may need to specify which encoding was used. For more information on text encoding, refer to <a class="reference internal" href="../../text_handling/understanding_text_encodings.html"><span class="doc">Understanding Text Encodings</span></a>.</p>
+<p>Both the Read and ReadAll methods take an optional parameter that enables you to specify the encoding. Use the Encodings object to get the desired encoding and pass it as a parameter. For example, the code above has been modified to specify that the incoming text uses the UTF8 encoding, a common standard:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell3"><span></span><span class="nv">TextField1</span><span class="p">.</span><span class="nv">AddText</span><span class="p">(</span><span class="bp">Me</span><span class="p">.</span><span class="nv">ReadAll</span><span class="p">(</span><span class="nv">Encodings</span><span class="p">.</span><span class="nv">UTF8</span><span class="p">))</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="writing-data">
+<span id="topics-communication-internet-communicating-via-tcp-ip-writing-data"></span><h2>Writing data</h2>
+<p>You can send data to the application you are connected to at any time. You send data using the Write method. The data you wish to send must be a string. In this example, the text from a TextField is being sent via a TCPSocket control:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell4"><span></span><span class="nv">TCPConnection</span><span class="p">.</span><span class="nv">Write</span><span class="p">(</span><span class="nv">TextField1</span><span class="p">.</span><span class="nv">Text</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>If you need to send the text to an app that is expecting a specific text encoding, then you should convert the text to that encoding prior to sending it. Use the ConvertEncoding function to do this. Its parameters are the text to be converted and the text encoding to use. For example, the following line sends the text in the TextField using the MacRoman encoding:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell5"><span></span><span class="nv">TCPConnection</span><span class="p">.</span><span class="nv">Write</span><span class="p">(</span><span class="nv">TextField1</span><span class="p">.</span><span class="nv">Text</span><span class="p">.</span><span class="nv">ConvertEncoding</span><span class="p">(</span><span class="nv">Encodings</span><span class="p">.</span><span class="nv">MacRoman</span><span class="p">))</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell5">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>After all your data has been sent, the SendComplete event handler is called. As data is being sent, the SendProgress event handler is called so that you can tell how much data has been sent so far. Never assume how much data is sent between calls to the SendProgress event. It is normal to see this fluctuate.</p>
+<p>If you are going to be sending small chunks of data across a network (especially a small network), it might make more sense to use the UDPSocket class instead.</p>
+</section>
+<section id="handling-errors">
+<span id="topics-communication-internet-communicating-via-tcp-ip-handling-errors"></span><h2>Handling errors</h2>
+<p>Errors can occur while attempting to connect or while sending or receiving data. Errors are not always what they seem. For example, when the other computer closes the connection, an error is generated. When an error occurs, the Error event handler is executed. Errors are represented by numbers. The LastErrorCode property contains the number of the last error that occurred. See the <a class="reference internal" href="../../../api/networking/socketcore.html"><span class="doc">SocketCore</span></a> class for a complete list of error numbers.</p>
+<p>Errors are simply ways to alert your app to conditions it may not have anticipated or be able to anticipate.</p>
+</section>
+<section id="closing-the-connection">
+<span id="topics-communication-internet-communicating-via-tcp-ip-closing-the-connection"></span><h2>Closing the connection</h2>
+<p>When you are finished communicating and wish to disconnect from the other app, you do so by closing the connection. The connection is closed by calling the Close method. Suppose you have a Socket named “TCPConnection” that has established a connection. To close the connection, you can use the following code:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell6"><span></span><span class="nv">TCPConnection</span><span class="p">.</span><span class="nv">Close</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell6">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="other-socket-information">
+<span id="topics-communication-internet-communicating-via-tcp-ip-other-socket-information"></span><h2>Other socket information</h2>
+<section id="destroying-a-socket">
+<span id="topics-communication-internet-communicating-via-tcp-ip-destroying-a-socket"></span><h3>Destroying a socket</h3>
+<p>When you call the Connect or Listen methods your socket's reference count is incremented.</p>
+<p>This means that the socket does not have to be owned by the anything (such as Window) in order for it to continue functioning. This is helpful in certain circumstances. For example, suppose you write your own socket subclass that implements all of the events for the socket, called MySocket. In the Pressed event for a Button you use the following code:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell7"><span></span><span class="kd">Var</span> <span class="nv">s</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">TCPSocket</span>
+<span class="nv">s</span><span class="p">.</span><span class="nv">Port</span> <span class="o">=</span> <span class="mi">7000</span>
+<span class="nv">s</span><span class="p">.</span><span class="nv">Address</span> <span class="o">=</span> <span class="s">"127.0.0.1"</span>
+<span class="nv">s</span><span class="p">.</span><span class="nv">Listen</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell7">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Even after this event is completed, the socket stays active listening for connections. In fact, the socket stays active and alive until you specifically close it by either closing the connection locally or remotely.</p>
+<p>Of course, the socket will also close when your app quits.</p>
+<div class="admonition seealso" id="topics-communication-internet-communicating-via-tcp-ip-see-also">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="../../../api/networking/sslsocket.html"><span class="doc">SSLSocket</span></a>, <a class="reference internal" href="../../../api/networking/tcpsocket.html"><span class="doc">TCPSocket</span></a> class; <a class="reference internal" href="../../text_handling/understanding_text_encodings.html"><span class="doc">Understanding Text Encodings</span></a> topic</p>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="internet_communications.html" class="btn btn-neutral float-left" title="Internet communications" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="communicating_via_udp.html" class="btn btn-neutral float-right" title="Communicating via UDP" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p>© Copyright 2025, Xojo, Inc.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   <p>Have a suggestion about the docs? <a href="https://www.xojo.com/newissue">Let us know.</a></p><p>Docs for the Xojo programming language and IDE</p>
+<button onclick="topFunction()" class="btn btn-neutral" id="topbutton" title="Top" accesskey="t" rel="top" style="display: none;">Top <span class="fa fa-arrow-circle-up"></span></button>
+
+
+</footer>
+        
+      
+    
+  
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+
+</body></html>

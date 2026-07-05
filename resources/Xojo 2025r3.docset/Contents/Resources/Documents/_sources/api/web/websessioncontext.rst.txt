@@ -1,0 +1,168 @@
+Class
+
+=================
+WebSessionContext
+=================
+
+
+----
+
+
+
+Description
+-----------
+The `WebSessionContext` class allows you to specify which session the :doc:`Session</api/web/session>` object should point to for code that does not have access to a session, such server-driven classes (such as sockets or threads) or the :doc:`WebApplication</api/web/webapplication>` class. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Session<websessioncontext.session>`,:doc:`WebSession</api/web/websession>`, ✓,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Constructor<websessioncontext.constructor0>`, "identifier As :doc:`String</api/data_types/string>`", "",
+   :ref:`Constructor<websessioncontext.constructor1>`, "source As :doc:`WebSession</api/web/websession>`", "",
+   :ref:`Stop<websessioncontext.stop>`, "", "",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _websessioncontext.session:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebSessionContext.Session
+
+**Session** As :doc:`WebSession</api/web/websession>`
+
+   The session the `WebSessionContext` refers to. 
+
+   This property is read-only.
+
+
+
+Method descriptions
+-------------------
+
+
+.. _websessioncontext.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebSessionContext.Constructor
+
+**Constructor**\(identifier As :doc:`String</api/data_types/string>`)
+
+   .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+   Creates a `WebSessionContext` from the :ref:`WebSession.Identifier<websession.identifier>` passed.
+
+.. _websessioncontext.constructor1:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebSessionContext.Constructor
+
+**Constructor**\(source As :doc:`WebSession</api/web/websession>`)
+
+   Creates a new `WebSessionContext` from the :doc:`WebSession</api/web/websession>` passed.
+
+.. _websessioncontext.stop:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebSessionContext.Stop
+
+**Stop**
+
+   Immediately stops the session context, rather than waiting until the `WebSessionContext` has been disposed of. 
+
+
+
+Notes
+-----
+The constructor parameter is required.
+
+Inside user-driven events or threads created inside user-driven events, such as a Button push, the Session object is automatically available. However, in server-driven events, such as a Socket DataAvailable event, there is no way for the framework to know which session to communicate with. Should you need to communicate with a session from one of these events, this class can be used to inform the framework to which session the Session object should point.
+
+The session context automatically stops when the object goes out of scope.
+
+Creating a `WebSessionContext` within a session will raise an :doc:`UnsupportedOperationException</api/exceptions/unsupportedoperationexception>`.
+
+
+
+Sample code
+-----------
+When placed in the :ref:`WebApplication.UnhandledException<webapplication.unhandledexception>` event, this example will change the current page to another page from the application (called *ExceptionPage* in this case) to inform each user that the application is about to crash due to an unhandled exception.
+
+.. code:: xojo
+    
+    ' Iterate through all sessions and have them display a new
+    ' ExceptionPage.
+    
+    For Each activeSession As WebSession In App.Sessions
+    ' Without creating a WebSessionContext here, creating
+      ' the page would fail triggering a SessionNotAvailableException.
+      Var context As New WebSessionContext(activeSession)
+        
+      ' Because we have a context, we can create a new
+      ' ExceptionPage and assign it to the session.
+      context.Session.CurrentPage = New ExceptionPage
+    Next
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`Session</api/web/session>`, :doc:`WebSession</api/web/websession>`, :doc:`SessionNotAvailableException</api/exceptions/sessionnotavailableexception>` classes.

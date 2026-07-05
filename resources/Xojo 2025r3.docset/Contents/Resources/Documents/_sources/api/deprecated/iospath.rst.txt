@@ -1,0 +1,320 @@
+.. meta::
+   :robots: noindex
+
+Class
+
+=======
+iOSPath
+=======
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2020r2. Please use :doc:`GraphicsPath</api/graphics/graphicspath>` as a replacement.
+
+
+
+Description
+-----------
+A graphics path is a mathematical description of a series of shapes or lines.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`CurrentPoint<iospath.currentpoint>`, :doc:`Point</api/graphics/point>`, ✓,
+   :ref:`IsEmpty<iospath.isempty>`, :doc:`Boolean</api/data_types/boolean>`, ✓,
+   :ref:`IsRectangle<iospath.isrectangle>`, :doc:`Boolean</api/data_types/boolean>`, ✓,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`AddArc<iospath.addarc>`, "x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`, radius As :doc:`Double</api/data_types/double>`, startAngle As :doc:`Double</api/data_types/double>`, endAngle As :doc:`Double</api/data_types/double>`, clockwise As :doc:`Boolean</api/data_types/boolean>`", "",
+   :ref:`AddCurveToPoint<iospath.addcurvetopoint>`, "cp1x As :doc:`Double</api/data_types/double>`, cp1y As :doc:`Double</api/data_types/double>`, cp2X As :doc:`Double</api/data_types/double>`, cp2Y As :doc:`Double</api/data_types/double>`, x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`", "",
+   :ref:`AddQuadraticCurveToPoint<iospath.addquadraticcurvetopoint>`, "cpX As :doc:`Double</api/data_types/double>`, cpY As :doc:`Double</api/data_types/double>`, x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`", "",
+   :ref:`AddRect<iospath.addrect>`, "x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`, width As :doc:`Double</api/data_types/double>`, height As :doc:`Double</api/data_types/double>`", "",
+   :ref:`AddRoundRect<iospath.addroundrect>`, "x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`, width As :doc:`Double</api/data_types/double>`, height As :doc:`Double</api/data_types/double>`, cornerWidth As :doc:`Double</api/data_types/double>`, cornerHeight As :doc:`Double</api/data_types/double>`", "",
+   :ref:`LineToPoint<iospath.linetopoint>`, "x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`", "",
+   :ref:`MoveToPoint<iospath.movetopoint>`, "x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`", "",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _iospath.currentpoint:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSPath.CurrentPoint
+
+**CurrentPoint** As :doc:`Point</api/graphics/point>`
+
+The current point.
+
+This property is read-only.
+
+.. _iospath.isempty:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSPath.IsEmpty
+
+**IsEmpty** As :doc:`Boolean</api/data_types/boolean>`
+
+Checks if the path is empty. An empty path contains no elements.
+
+This property is read-only.
+
+.. _iospath.isrectangle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSPath.IsRectangle
+
+**IsRectangle** As :doc:`Boolean</api/data_types/boolean>`
+
+Checks if the path is a rectangle.
+
+This property is read-only.
+
+
+
+Method descriptions
+-------------------
+
+
+.. _iospath.addarc:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSPath.AddArc
+
+**AddArc**\(x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`, radius As :doc:`Double</api/data_types/double>`, startAngle As :doc:`Double</api/data_types/double>`, endAngle As :doc:`Double</api/data_types/double>`, clockwise As :doc:`Boolean</api/data_types/boolean>`)
+
+Adds an arc to the path.
+
+The ending point of the Arc becomes the start point for the next element added to the path. In particular, if you add two arcs in a row, there will be a line that connects the ending point of the first arc to the starting point of the second arc. If you do not want this behavior, set the new starting point manually using MoveToPoint.
+
+Draw an arc that is 1/4 of a circle:
+
+
+.. code:: xojo
+    
+    Const Pi = 3.14159
+    Var arc As New iOSPath
+    arc.AddArc(50, 50, 20, 0, Pi / 2, False)
+    g.DrawPath(arc)
+
+
+.. _iospath.addcurvetopoint:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSPath.AddCurveToPoint
+
+**AddCurveToPoint**\(cp1x As :doc:`Double</api/data_types/double>`, cp1y As :doc:`Double</api/data_types/double>`, cp2X As :doc:`Double</api/data_types/double>`, cp2Y As :doc:`Double</api/data_types/double>`, x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`)
+
+Adds a cubic Bézier curve to the point in the path.
+
+Draw a cloud:
+
+
+.. code:: xojo
+    
+    Var curve As New iOSPath
+    curve.MoveToPoint(20, 20)
+    curve.AddCurveToPoint(20, 100, 200, 100, 200, 20)
+    g.DrawPath(curve)
+    
+    ' Draw a fluffy white cloud
+    Var cloud As New iOSPath
+    cloud.MoveToPoint(170, 80)
+    cloud.AddCurveToPoint(130, 100, 130, 150, 230, 150)
+    cloud.AddCurveToPoint(250, 180, 320, 180, 340, 150)
+    cloud.AddCurveToPoint(420, 150, 420, 120, 390, 100)
+    cloud.AddCurveToPoint(430, 40, 370, 30, 340, 50)
+    cloud.AddCurveToPoint(320, 5, 250, 20, 250, 50)
+    cloud.AddCurveToPoint(200, 5, 150, 20, 170, 80)
+      
+    g.LineColor = Color.Blue
+    g.LineWidth = 5
+    g.DrawPath(cloud)
+
+
+.. _iospath.addquadraticcurvetopoint:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSPath.AddQuadraticCurveToPoint
+
+**AddQuadraticCurveToPoint**\(cpX As :doc:`Double</api/data_types/double>`, cpY As :doc:`Double</api/data_types/double>`, x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`)
+
+Adds a quadratic Bézier curve to the point in the path.
+
+Draw a curve:
+
+
+.. code:: xojo
+    
+    Var qCurve As New iOSPath
+    qCurve.MoveToPoint(38, 150)
+    qCurve.AddQuadraticCurveToPoint(138, 0, 238, 150)
+      
+    g.LineWidth = 10
+    g.DrawPath(qCurve)
+
+
+.. _iospath.addrect:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSPath.AddRect
+
+**AddRect**\(x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`, width As :doc:`Double</api/data_types/double>`, height As :doc:`Double</api/data_types/double>`)
+
+Adds a rectangle to the path.
+
+A simple rectangle:
+
+
+.. code:: xojo
+    
+    Var rect As New iOSPath
+    rect.AddRect(10, 10, 100, 150)
+    g.DrawPath(rect)
+
+
+.. _iospath.addroundrect:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSPath.AddRoundRect
+
+**AddRoundRect**\(x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`, width As :doc:`Double</api/data_types/double>`, height As :doc:`Double</api/data_types/double>`, cornerWidth As :doc:`Double</api/data_types/double>`, cornerHeight As :doc:`Double</api/data_types/double>`)
+
+Adds a rounded rectangle to the path.
+
+A simple rounded rectangle:
+
+
+.. code:: xojo
+    
+    Var rect As New iOSPath
+    rect.AddRoundRect(10, 10, 100, 150, 10, 10)
+    g.DrawPath(rect)
+
+
+.. _iospath.linetopoint:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSPath.LineToPoint
+
+**LineToPoint**\(x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`)
+
+Draws a line from the CurrentPoint to the specified point.
+
+Draw a triangle:
+
+
+.. code:: xojo
+    
+    Var p As New iOSPath
+    p.MoveToPoint(0, 0) ' Start location
+    p.LineToPoint(20, 44)
+    p.LineToPoint(40, 0)
+    p.LineToPoint(0, 0)
+      
+    g.LineColor = Color.Blue
+    g.DrawPath(p)
+
+
+.. _iospath.movetopoint:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSPath.MoveToPoint
+
+**MoveToPoint**\(x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`)
+
+Moves to the point without drawing anything.
+
+
+
+.. code:: xojo
+    
+    Var p As New iOSPath
+    p.MoveToPoint(50, 50)
+
+
+
+
+Compatibility
+-------------
+iOS projects on the iOS operating system.
+
+
+
+See also
+--------
+:doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`iOSGraphics</api/deprecated/iosgraphics>` class; `UIBezierPath <https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/UIBezierPath_class/index.html>`_

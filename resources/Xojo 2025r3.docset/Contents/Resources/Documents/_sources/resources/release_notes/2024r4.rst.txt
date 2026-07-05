@@ -1,0 +1,285 @@
+|beginnosearch|
+
+=========================
+Xojo 2024r4 Release Notes
+=========================
+
+Release Date: 2024-12-10
+
+.. _Xojo2024r4.release_notes:
+
+Highlights
+----------
+
+* XojoScript now works on Windows ARM64.
+* Integrated Mac app sandboxing, hardening and notarization.
+* Improved performance, especially with preemptive threads, due to a new internal object/string locking mechanism.
+* DesktopWindow.ShowPopover positioning.
+* Code Editor selection matching.
+* URLConnection.FollowRedirects settable property.
+* Explicit TLS v1.3 support for SSLSocket.
+* Android support for ByRef, Operator_Convert, Operator_Lookup, Structure, and Localized Strings
+
+.. important:: 32-bit builds for Linux and Windows are deprecated. Building for Windows 8.1 is also deprecated. These items have not yet been removed, but we do intend to remove them in a future release.
+
+Statistics
+----------
+
+* Bugs fixed: 182
+* Features added: 33
+
+
+IDE
+---
+
+New Features
+************
+
+* Now the Notarization Setup Dialog remember it's settings. (`77849 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77849>`_) 
+* Added Sandboxing, Hardened Runtime and Notarization options to the Signing step of macOS apps in the IDE (macOS and Windows). (`20395 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* Added code editor selection matching. When enabled in settings, selected text will highlight matched tokens in the code editor (the color can be changed in the Coding settings). A common use case is to select a variable name to quickly see all the places it is used in the method. (`74741 <https://tracker.xojo.com/xojoinc/xojo/-/issues/74741>`_) 
+* Fatal exceptions, like memory access violations, now break into the debugger instead of silently ending the debug session. (`77515 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77515>`_) 
+* Fixed the background color on Windows for the Download Examples button in the Choose Project window. (`77407 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* Place a new Copy Files build step above the Sign step by default, if a Sign step is present. (`77392 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* Compile errors in the ReformatCode script are reported to the system log. (`51276 <https://tracker.xojo.com/xojoinc/xojo/-/issues/51276>`_) 
+
+
+Resolved Issues
+***************
+
+* Having multiple open, but unsaved, projects no longer causes strange errors when running one after making changes to another ones. (`69357 <https://tracker.xojo.com/xojoinc/xojo/-/issues/69357>`_) 
+* Fixed an issue where a macOS or Windows lite license would not allow building a Linux desktop app at the same time as other platforms. (`77736 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77736>`_) 
+* When saving text projects, EndOfLine characters are replaced with spaces when saving these manifest properties: Shared Version, Copyright, Description and Windows CompanyName, InternalName, FileDescription. (`77744 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77744>`_) 
+* Enhanced the visibility of the search method icon, particularly in dark mode, where it tended to blend into the selection color. (`77730 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* Fixed a TimeOut that was crashing the IDE when there is some kind of connection issue while adding a license to the IDE. (`77709 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77709>`_) 
+* Bookmarks and breakpoints are retained when doing Standardize Format on more than one line of code. (`77718 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* The Code Editor Code Assistant for Insert #Pragma Unused for All Parameters no longer wraps the pragmas in a target constant block. The inserted pragmas now match casing according to code editor settings. The cursor, along with any selection, is restored to its original position in the code editor after the pragmas are added. (`76929 <https://tracker.xojo.com/xojoinc/xojo/-/issues/76929>`_) 
+* On macOS, darken the selection highlight color if it looks like it will be too light to see clearly when the row highlight is enabled. (`77619 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77619>`_) 
+* Fixed importing multiple resolution images in the IDE whose file names have a dot. (`77574 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77574>`_) 
+* Fixed a NilObjectException that would occur when closing the project window while debugging a project with the string detail viewer shown in the debugger. (`77605 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77605>`_) 
+* Fixed an IDE crash that happened when dropping a parent folder into any of its child folders. (`61816 <https://tracker.xojo.com/xojoinc/xojo/-/issues/61816>`_) 
+* Event definitions are now processed by autocomplete. (`77328 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77328>`_) 
+* Using Undo to remove a recently added control when the Inspector is shown no longer leaves the Inspector open with the properties for the now-deleted control (which would often cause an exception if you tried to change any of those disassociated properties). (`65419 <https://tracker.xojo.com/xojoinc/xojo/-/issues/65419>`_) 
+* Fixed an exception that could occur when Undoing the assignment of an interface to a DesktopToolbar. (`64827 <https://tracker.xojo.com/xojoinc/xojo/-/issues/64827>`_) 
+* Fixed a crash when saving a web project with a WebPage that had a class with attributes added to it, such as when adding TableConnection from DBKit onto a WebPage. (`76893 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* Fixed a bug where a WebPage with an instance based on a WebControl class having Attributes set to it would lead to an IDE crash when the project was saved. (`77377 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77377>`_) 
+* Resizing mobile containers while the layout is set to landscape now has correct live resizing. (`77421 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77421>`_) 
+* When used in a ReformatCode script, the DebugLog() method now outputs to the IDE Message Panel. (`77215 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77215>`_) 
+* Project Item members with multiline descriptions are now displayed in the Code Editor Syntax Help area. (`77183 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77183>`_) 
+* Desktop projects now keep the Developer ID value when they are saved as XML. (`77298 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Controls that have been locked with the lock icon on the layout editor can no longer be resized. (`77152 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Accessing the Size method on MobileScreen no longer can sometimes cause a compile error. (`76604 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Every OS**: The deprecated Ubound method no longer autocompletes.  Also updated autocomplete for the Array methods Count, IndexOf, and LastIndex to include an optional dimension As Integer parameter. (`77005 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **iOS**: Adjust the toolbar buttons when the iOS layout changes size. Previously they would often appear outside the layout when the size went from small to large, or portrait to landscape. (`77589 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77589>`_) 
+* **iOS**: Now a MobileLabel added to the LaunchScreen on iOS projects honors the alignment and color properties values. (`69470 <https://tracker.xojo.com/xojoinc/xojo/-/issues/69470>`_) 
+* **Web**: Fixed an IDE issue where WebCheckbox and WebRectangle were showing Width and Height properties above Left and Top, in the IDE inspector. (`60233 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Web**: Default and Cancel WebButton can have a different Indicator now, other than Default. (`66331 <https://tracker.xojo.com/xojoinc/xojo/-/issues/66331>`_) 
+* **Web**: Fixed a WebRadioGroup issue that was causing the SelectedIndex value to not be applied from the IDE Inspector or the Opening event. (`77755 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77755>`_) 
+* **Web**: Fixed some WebImageViewer IDE preview issues when using the URL property. It wasn't previewing the image on load, or it wasn't removing the image when clearing the URL field. (`73450 <https://tracker.xojo.com/xojoinc/xojo/-/issues/73450>`_) 
+* **Web**: Fixed a WebTextField preview issue when rendering the control with a long text inside, when used the Right alignment option. (`69137 <https://tracker.xojo.com/xojoinc/xojo/-/issues/69137>`_) 
+* **Web**: Fixed a WebRadioGroup IDE preview issue with buttons containing commas. (`77506 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77506>`_) 
+* **Web**: Fixed a WebSession issue causing InterruptionMessage and DisconnectMessage to be empty, until opening the Session item in the inspector. (`77470 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77470>`_) 
+* **Web**: WebChartCircularDataset, WebChartDataset, WebChartLinearDataset, WebChartScatterDataset and WebChartScatterDatapoint will show their specific replacement now when inspecting the project. (`77444 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77444>`_) 
+* **Windows**: Updated Universal C Runtime redistributables to latest version. (`77882 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77882>`_) 
+* **Windows**: Windows IDE: when opening the Documentation from the IDE without an internet connection, a dialog appears which is no longer obscured by the documentation window. (`72598 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Windows**: Windows/Linux IDE: code editor and hint areas are now correctly updated when switching from dark to light mode and vice versa. (`75781 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Windows**: Windows/Linux IDE: increased the contrast of the deselected navigator selection bar so it's easier to see in dark mode. (`70970 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Windows**: On Windows/Linux, closing the last project window no longer also closes open IDE Script windows. This fixes several exception that could occur if an IDE Script window had unsaved changes. (`62856 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Windows**: Fixed a NilObjectException that would occur when tabbing through the method Inspector when the code editor is no longer visible. (`72788 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Windows**: Fixed a crash in the Report layout editor when dragging a control while holding down the Control key on Windows/Linux. To duplicate a control, hold down Alt while dragging. (`71902 <https://tracker.xojo.com/xojoinc/xojo/-/issues/71902>`_) 
+* **Windows**: Fixed a crash that could occur when closing a project window when the autocomplete popup is displayed when more than one project is open. (`67941 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Windows**: Windows/Linux IDE: A build error related to a plugin now correctly triggers an error message dialog. (`61849 <https://tracker.xojo.com/xojoinc/xojo/-/issues/61849>`_) 
+
+Framework
+---------
+
+New Features
+************
+
+* Added A5 page format to PDFDocument.PageSizes enumeration. Also overloaded PDFGraphics.NextPage method so PDFDocument.PageSizes can be used to set the size of the new page added to the document. (`77845 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77845>`_) 
+* **Android**: Added support for Operator_Convert. (`77243 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Added GraphicsPath.Bounds() method. (`74242 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Added GraphicsPath.Contains() methods. (`69186 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Added MobileMessageBox.Handle property. (`77242 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Desktop**: The DrawPointAt and DrawMouseOverPointAt events have been added to DesktopChart to allow the custom drawing of datapoints in the charts. (`77359 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77359>`_) 
+* **Every OS**: SSLSocket: added TLSv13 as a new connection type, which is now the default for new SSLSocket instances created in code or through the IDE. (`63719 <https://tracker.xojo.com/xojoinc/xojo/-/issues/63719>`_) 
+* **Every OS**: Added URLConnection.FollowRedirects as Boolean property. By default, this property is set to True, meaning that HTTP requests will automatically follow redirects. Set it to False if you prefer the request not to follow redirects automatically. (`55337 <https://tracker.xojo.com/xojoinc/xojo/-/issues/55337>`_) 
+* **iOS**: The AllowInteraction, AllowPopover and IsLegendVisible properties have been added to ChartDataset class for Desktop and iOS. Also added the DrawPointAt amd DrawMouseOverPointAt events to DesktopChart and MobileCharts to allow the custom drawing of datapoints in the charts. (`77439 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77439>`_) 
+* **iOS**: Now HTMLViewer trims the received URL to avoid errors due to extra leading or trailing spaces (as web browsers do). (`77472 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77472>`_) 
+* **iOS**: Added MobileScreen.ScaleFactor As Double property. (`68206 <https://tracker.xojo.com/xojoinc/xojo/-/issues/68206>`_) 
+* **Linux**: Updated to ICU 73.2 (`77289 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Web**: The DesktopWindow.ShowPopover / DesktopContainer.ShowPopover / WebContainer.ShowPopover signature now takes two new optional arguments to provide the x and y coordinates where the popover is meant to be shown relative to the ParentControl bounds. The new signature on DesktopWindow, for example, is:`DesktopWindow.ShowPopover(parentControl As DesktopUIControl, displaySide As DesktopWindow.DisplaySides = DesktopWindow.DisplaySides.Bottom, detachable As Boolean = True, animated As Boolean = True, x As Integer = -1, y As Integer = -1)` (`75687 <https://tracker.xojo.com/xojoinc/xojo/-/issues/75687>`_) 
+* **Web**: Added WebTimer.CallLater, equivalent to Timer.CallLater, but that is session aware. (`73044 <https://tracker.xojo.com/xojoinc/xojo/-/issues/73044>`_) 
+* **Web**: Updated WebMapViewer library, MapLibre, from v3.2.0 to the latest version available, 4.7.1. (`77514 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Web**: Added WebPage.ScaleFactor As Double property. (`77053 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Web**: WebListBox will use unique id attributes for its rows HTML, to avoid conflicts. (`77217 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77217>`_) 
+* **Web**: WebLabel will reuse the HTML element now if exists, instead of creating it again from scratch each time a render was needed. (`77212 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77212>`_) 
+* **Windows**: XojoScript is now supported on Windows ARM64. (`70826 <https://tracker.xojo.com/xojoinc/xojo/-/issues/70826>`_) 
+* **Windows**: Windows builds now include updated runtime DLLs. You can also bundle these using the new vc_redist files for installers. Please refer to the Extras/Windows Runtime/Installers folder for details. (`77717 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Windows**: DesktopXAMLContainer: added support for the MediaElement control. (`77294 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77294>`_) 
+
+
+Resolved Issues
+***************
+
+* Now the changes made to PDFDocument.CurrentPage are added as new actions to PDFDocument.Template. (`77909 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* Now PDFGraphics.NextPage doesn't ignores the current page (that can be changed using PDFDocument.CurrentPage), so it is not always added to the end of the Document. (`77866 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* DesktopListBox: no longer needlessly refreshing the ListBox when adding rows that appear outside the visible area. (`74655 <https://tracker.xojo.com/xojoinc/xojo/-/issues/74655>`_) 
+* Thread.SleepCurrent when called on the main thread now correctly sleeps for the duration specified, even when preemptive threads are active. (`77691 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77691>`_) 
+* The Database.Connect As Boolean method is now correctly marked as deprecated for SQLiteDatabase, MySQLCommunityServer, and ODBCDatabase. (`76760 <https://tracker.xojo.com/xojoinc/xojo/-/issues/76760>`_) 
+* When a Console app quits, all threads are now stopped, this mirrors the behavior of Desktop apps. (`77696 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77696>`_) 
+* Converted to platform-specific atomic locks wherever possible to boost the performance of object and string reference counting.  This is especially noticeable when using preemptive threads. (`77649 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77649>`_) 
+* Fixed an issue involving PDFDocument.Template so it keeps the right coordinate values for DrawLine. (`77663 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77663>`_) 
+* PostgreSQLDatabase.IsConnected no longer logs errors in PostgreSQL due to executing an invalid SQL query. (`76598 <https://tracker.xojo.com/xojoinc/xojo/-/issues/76598>`_) 
+* Plugins SDK: A call to REALYieldToRB that triggers subsequent REALYieldToRB calls no longer causes a crash. (`71438 <https://tracker.xojo.com/xojoinc/xojo/-/issues/71438>`_) 
+* The RGBSurface.Pixel value of a fully transparent pixel now correctly returns the expected alpha value of 255 instead of 0. (`65900 <https://tracker.xojo.com/xojoinc/xojo/-/issues/65900>`_) 
+* Shell: the Completed event is no longer triggered when the Shell is destructed or simply goes out of scope.  Now, we only trigger the Completed event if the operation truly completes or if the Shell is explicitly terminated by calling Close, but not when the object is merely destructed or goes out of scope. (`55312 <https://tracker.xojo.com/xojoinc/xojo/-/issues/55312>`_) 
+* Graphics.PenSize now correctly updates the PenHeight, and not just the PenWidth. (`67770 <https://tracker.xojo.com/xojoinc/xojo/-/issues/67770>`_) 
+* XmlNode.GetAttributeNode now properly returns all available attributes, no longer skipping any. (`13881 <https://tracker.xojo.com/xojoinc/xojo/-/issues/13881>`_) 
+* DesktopSearchField: the MouseDown, MouseDrag, and MouseUp events have been removed, as they were not meant to be exposed. (`76756 <https://tracker.xojo.com/xojoinc/xojo/-/issues/76756>`_) 
+* PostgreSQLDatabase: RowSet.SaveRow now correctly commits the transaction instead of needing to manually execute COMMIT. (`64077 <https://tracker.xojo.com/xojoinc/xojo/-/issues/64077>`_) 
+* **Android**: Using introspection to get the TypeInfo.BaseType.FullName for AndroidMobileTable now reports back the proper type name. (`77931 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Fixed a compile error when setting Graphics.LineDash to Nil. (`77929 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Fixed a compile error that could occur when concatenating a MemoryBlock with a String using the + operator. (`77915 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Using DecodeBase64 without specifying an encoding now defaults to Nil encoding as it does on other platforms. (`77784 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Fixed an issue where Container Opening events would not always be called on a container that was shown after being previously closed (such as when a screen was closed). (`77868 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77868>`_) 
+* **Android**: Graphics.DrawPicture() was improved so that it better handles the cropping/scaling parameters. (`77542 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Introspection.TypeInfo.IsValueType now returns true for enumerations. (`77795 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: MethodInfo.Invoke() now works with shared methods. (`77438 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Using AddHandler with a delegate no longer causes an Android compile error. (`77465 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: The HasBackButton property is no longer design-time only. Changing it is reflected at runtime. (`77382 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: When a DatabaseException occurs, the SQLite error code is now assigned to the ErrorNumber property. (`77540 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77540>`_) 
+* **Android**: Calling MemoryBlock.StringValue with a length \< 0 now raises an OutOfBoundsException to match other platforms. (`77622 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Declare statements that return a native Byte no longer cause a compile error. (`76794 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Updated parameter names on some global methods to match what other platforms use. (`70404 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Do not call MobileHTMLViewer.DocumentComplete event when CancelLoad() method has been previously called. The internal Android WebView continues to load the page, however. (`76723 <https://tracker.xojo.com/xojoinc/xojo/-/issues/76723>`_) 
+* **Android**: When comparing TypeInfo objects, equality should be true if they both contain the same class. (`76665 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Desktop**: An Application MouseCursor now correctly applies when hovering over a ListBox, including those with headers. (`64113 <https://tracker.xojo.com/xojoinc/xojo/-/issues/64113>`_) 
+* **Desktop**: DesktopListBox: when resizing columns interactively, we now correctly recalculate the widths of the other columns that are affected. (`67826 <https://tracker.xojo.com/xojoinc/xojo/-/issues/67826>`_) 
+* **Every OS**: Encodings.ISOLatinArabic.InternetName now correctly reports the standard ISO-8859-6 instead of the non-standard ISO-8859-6-I internet name. (`8081 <https://tracker.xojo.com/xojoinc/xojo/-/issues/8081>`_) 
+* **Every OS**: Returning Nil from the ServerSocket.AddSocket event no longer causes the app to hang. Instead, it correctly throws a NilObjectException that can be caught, as originally intended. (`61518 <https://tracker.xojo.com/xojoinc/xojo/-/issues/61518>`_) 
+* **Every OS**: Plugins SDK: REALYieldToRB now correctly yields time to other threads in all situations, especially if the plugin process is running on the main thread. (`71344 <https://tracker.xojo.com/xojoinc/xojo/-/issues/71344>`_) 
+* **Every OS**: Debugged app no longer memory leaks object references while debugging code that uses a Variant array. (`64473 <https://tracker.xojo.com/xojoinc/xojo/-/issues/64473>`_) 
+* **iOS**: Programmatically changing the row selection value for a table via code now raises the SelectionChanged event on iOS. (`77587 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77587>`_) 
+* **iOS**: Changing the MobileSlider value via code on iOS also raises the ValueChanged event. (`77592 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77592>`_) 
+* **iOS**: Fixed raising the TextChanged event when setting a new text to TextArea/TextField on iOS. Also when adding new text to TextArea on iOS. (`77489 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77489>`_) 
+* **Linux**: Getting the URLConnection.ResponseHeader no longer crashes. (`78011 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Linux**: Printing reports on Raspberry Pi now works properly. (`77757 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77757>`_) 
+* **Linux**: URLConnection.Disconnect now correctly aborts an asynchronous session, preventing crashes that could occur if App.DoEvents is called during the connection's shutdown process. (`77679 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77679>`_) 
+* **Linux**: TabPanels within a transparent Container on a PagePanel now reliably respond to tab switching every time, not just the first time the TabPanel is visible. (`76406 <https://tracker.xojo.com/xojoinc/xojo/-/issues/76406>`_) 
+* **Linux**: The mouse cursor updates visually as soon as a new MouseCursor is assigned to the App. (`77743 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77743>`_) 
+* **Linux**: TextArea: assigning text that contains a null character now displays the text up the null character rather than displaying nothing. (`67789 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Linux**: When DesktopTextArea.UnicodeMode is set to Characters, the selection start and length are now calculated correctly. (`50994 <https://tracker.xojo.com/xojoinc/xojo/-/issues/50994>`_) 
+* **Linux**: If libsoup-2.4 is unavailable when using URLConnection, we now raise a PlatformNotSupportedException instead of triggering a failed assertion. (`77481 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77481>`_) 
+* **Linux**: The background color of the BevelButton now fully covers the entire button, eliminating any gaps. Additionally, appropriate styling has been added for when a BevelButton with a custom background color is hovered over or pressed. (`77411 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77411>`_) 
+* **Linux**: graphics: Drawing Ovals, Rectangles, and RoundRectangle frames on Linux now aligns with the offset seen on other platforms. (`48989 <https://tracker.xojo.com/xojoinc/xojo/-/issues/48989>`_) 
+* **Linux**: Linux/Console x86_64: DateTime no longer incorrectly reports Mexico City timezone as UTC/GMT -5 instead of the correct -6, since it stopped using daylight savings time. (`77299 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77299>`_) 
+* **macOS**: DesktopListBox with CheckBox column types no longer leaks memory. (`77947 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77947>`_) 
+* **macOS**: Returning True from DragEnter now correctly prevents the drop from occurring and stops the DropObject event from being triggered on macOS and Linux, now matching the current Windows behavior. (`77339 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77339>`_) 
+* **macOS**: MySQLCommunityServer: executing SQL from a web project no longer crashes the app. (`77712 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77712>`_) 
+* **macOS**: Creating a new FolderItem from a URL path now correctly respects the followAlias parameter instead of always resolving the alias. (`63416 <https://tracker.xojo.com/xojoinc/xojo/-/issues/63416>`_) 
+* **macOS**: Fixed an issue when showing a Sheet window on macOS, a parent Window is provided as paramenter, and there is a Floating window opened. Now the Sheet window is displayed in the provided parent instead of the Floating window. (`77642 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77642>`_) 
+* **macOS**: Calling Sound.Play now works even after the sound has finished playing. (`52428 <https://tracker.xojo.com/xojoinc/xojo/-/issues/52428>`_) 
+* **macOS**: DesktopScrollbar: the thumb bar is now correctly updated when the PageStep changes on macOS. (`67218 <https://tracker.xojo.com/xojoinc/xojo/-/issues/67218>`_) 
+* **Web**: Added a check on the Web Framework to ensure it won't attempt to close a connection socket more than once, when handling its requests. (`77888 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77888>`_) 
+* **Web**: The Web framework won't create an instance of WebTooltip by default on its controls, until it's used. (`77452 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77452>`_) 
+* **Web**: The Web framework won't create an instance of WebUIControl.CSSClasses anymore by default, it will be created transparently but only when being in use. (`77854 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77854>`_) 
+* **Web**: Fixed an issue causing subclasses of subclassed Web controls to not fire implemented events, when adding them dynamically at runtime. (`77837 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77837>`_) 
+* **Web**: Fixed a WebRadioGroup flickering issue, when updating the control programmatically. (`72639 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Web**: WebRadioGroup will clear its value when setting a value that is not within the bounds, to match the IDE preview and to become more predictable. (`73364 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Web**: WebRadioGroup will raise its SelectionChanged event now, when changing the selected index programmatically. (`77759 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77759>`_) 
+* **Web**: Fixed a WebListBox issue causing column widths to not be properly updated when resizing the browser and using custom column widths with percentages. (`77714 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77714>`_) 
+* **Web**: WebListBox will only change the selection, when displaying a contextual menu, if Row Selection Type is set to Single. (`77732 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77732>`_) 
+* **Web**: In order to be consistent with other controls, WebDataPicker will raise the DateChanged event as soon as possible, when changing the date programatically, instead of waiting for the browser to report the change. (`69717 <https://tracker.xojo.com/xojoinc/xojo/-/issues/69717>`_) 
+* **Web**: Fixed a WebMapViewer issue causing GoToLocation to fully refresh the control. (`77713 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77713>`_) 
+* **Web**: Fixed a WebMapViewer issue causing StyleURL to not be applied when used in the Opening event. (`77723 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77723>`_) 
+* **Web**: Fixed a web framework issue causing some exceptions to be logged in UnhandledException with malformed requests (`77440 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77440>`_) 
+* **Web**: Fixed a WebCanvas issue that was limiting the Refresh command to just once per second. (`77656 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77656>`_) 
+* **Web**: Fixed a WebMapViewer issue causing the Zoom to be round when changing another property. (`77556 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77556>`_) 
+* **Web**: Fixed a WebMapViewer issue causing the control to raise a JavaScript error, when trying to draw a route from the Opening event. (`77557 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77557>`_) 
+* **Web**: Fixed a WebMessageDialog race condition causing a null string to appear on screen under some situations. (`77404 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77404>`_) 
+* **Web**: Fixed an issue that was causing an empty request header to be included in WebRequest, containing the request line. WebRequest.Method and WebRequest.Path properties are meant to access that information instead. (`77441 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77441>`_) 
+* **Web**: WebPopupMenu can be used with the keyboard now, including selecting an item or performing a search. (`60409 <https://tracker.xojo.com/xojoinc/xojo/-/issues/60409>`_) 
+* **Web**: According to the Set-Cookie specifications, Xojo Web will now explicitely send SameSite=None together with Strict, when using WebCookieManager.SameSiteStrengths.Off (`69645 <https://tracker.xojo.com/xojoinc/xojo/-/issues/69645>`_) 
+* **Windows**: Detaching a monitor with an active window no longer returns inaccurate window bounds. (`77896 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77896>`_) 
+* **Windows**: DesktopMenuItem: Hiding and showing a submenu now correctly displays all the items within that submenu. (`77887 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77887>`_) 
+* **Windows**: BevelButton now receives focus when clicked, provided the AllowFocus property is enabled. (`77857 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77857>`_) 
+* **Windows**: Dark mode PopupMenus and ComboBoxes now adjust their size correctly when moved to a monitor with a different scale factor. (`77839 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77839>`_) 
+* **Windows**: When calling Window.ShowModalWithin (or DesktopWindow.ShowModal with a parent DesktopWindow specified), the window now correctly appears on the same screen as its parent window. (`77841 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77841>`_) 
+* **Windows**: A Picture created in a preemptive thread can now be accessed and drawn on a Graphics object from a different thread without triggering a failed assertion. (`77761 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77761>`_) 
+* **Windows**: Fixed an issue with PDFGraphics.TextHeight on Windows when the wrap width parameter is set. (`77688 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77688>`_) 
+* **Windows**: CurveShape is no longer incorrectly drawn with a lighter opacity on Windows/Linux. (`61054 <https://tracker.xojo.com/xojoinc/xojo/-/issues/61054>`_) 
+* **Windows**: Fixed DateTimePicker control displaying the Tooltip on Windows. (`77695 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77695>`_) 
+* **Windows**: DesktopListBox: selecting a row and then performing a contiguous selection of rows now behaves more consistently on Windows and Linux. (`62564 <https://tracker.xojo.com/xojoinc/xojo/-/issues/62564>`_) 
+* **Windows**: Fixed DesktopSearchField FocusLost event firing twice on Windows, and also firing the KeyDown event when, in fact, the focus is lost from the instance because the user clicked on another control. (`77528 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77528>`_) 
+* **Windows**: Fixed raising the ScanCancelled event on Barcode Windows / Linux when the user click the OK button in the UI. (`77653 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77653>`_) 
+* **Windows**: Printing multiple copies selected in the PrinterDialog now functions correctly, instead of always printing a single copy. (`62913 <https://tracker.xojo.com/xojoinc/xojo/-/issues/62913>`_) 
+* **Windows**: DesktopListBox: Left and right arrow key presses are no longer intercepted on Windows and Linux, but are now propagated to the parent window. (`62492 <https://tracker.xojo.com/xojoinc/xojo/-/issues/62492>`_) 
+* **Windows**: DesktopListBox.CellToolTipAt continues to display the Tooltip, even after a window (which happened to be frontmost while the window containing the DesktopListBox was still being constructed) is closed. (`63793 <https://tracker.xojo.com/xojoinc/xojo/-/issues/63793>`_) 
+* **Windows**: StdIn.ReadAll now functions correctly on Windows, and binary data output through StdOut is now supported across all platforms. (`54494 <https://tracker.xojo.com/xojoinc/xojo/-/issues/54494>`_) 
+* **Windows**: Retrieving the bounds of a minimized window now provides the position and size as they were prior to minimization. (`71304 <https://tracker.xojo.com/xojoinc/xojo/-/issues/71304>`_) 
+* **Windows**: Moving or resizing a background window will no longer bring it to the foreground. (`77615 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77615>`_) 
+* **Windows**: DesktopApplication.ShowTooltip now positions the tooltip correctly on a multi-monitor setup with different DPI/scaling settings. (`73752 <https://tracker.xojo.com/xojoinc/xojo/-/issues/73752>`_) 
+* **Windows**: URLConnection file download no longer raises an IOException with long file paths. (`76936 <https://tracker.xojo.com/xojoinc/xojo/-/issues/76936>`_) 
+* **Windows**: We now select a more appropriate representation for menu icons at 125% scale. (`66116 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Windows**: DesktopListBox/ListBox: The focus and navigation behavior now more closely aligns with native Windows and Linux behavior. For instance, the focus ring now properly disappears when the ListBox loses focus.  Also, keyboard navigation now correctly resumes from the last selected row when the ListBox regains focus. (`46521 <https://tracker.xojo.com/xojoinc/xojo/-/issues/46521>`_) 
+* **Windows**: DesktopRadioGroup and DesktopCheckBox now correctly honors the Transparent property in dark mode. (`76447 <https://tracker.xojo.com/xojoinc/xojo/-/issues/76447>`_) 
+* **Windows**: DesktopWindow.ShowPopover now raises an UnsupportOperationException on Windows if the DesktopWindow.Type is a ModalDialog, MovableModal, or SheetWindow. (`77103 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77103>`_) 
+* **Windows**: DesktopTabPanel: changing the display scale no longer causes a graphical glitch along the length of the tab bar. (`65926 <https://tracker.xojo.com/xojoinc/xojo/-/issues/65926>`_) 
+* **Windows**: Resolved a potential assertion failure when executing code that triggers an event in the Application's constructor. (`76704 <https://tracker.xojo.com/xojoinc/xojo/-/issues/76704>`_) 
+* **Windows**: Closing the first window containing a DesktopXAMLContainer control no longer causes rendering issues for other windows with DesktopXAMLContainers. (`73677 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Windows**: Now the SearchField.ToolTip value set in the Inspector Panel is properly assigned on macOS when the app is ran; instead of having to set it via code. (`63642 <https://tracker.xojo.com/xojoinc/xojo/-/issues/63642>`_) 
+
+Compiler
+--------
+
+New Features
+************
+
+* **Android**: Android now supports Localized Strings. (`77509 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Update Android compiler toolchain to use Kotlin 2.0 and the K2 compiler. (`77491 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Added Operator_Lookup support. (`77608 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Added ByRef support. (`77572 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Added Structure support for Android. (`77495 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+
+
+Resolved Issues
+***************
+
+* When a function call is missing a single parameter, we now correctly identify and report the missing parameter, eliminating confusing error messages on incorrect parameters. (`65754 <https://tracker.xojo.com/xojoinc/xojo/-/issues/65754>`_) 
+* A mismatched Operator_Lookup (returning a Boolean or Color) between a class and its subclass no longer triggers a failed assertion, but now correctly raises a compilation error. (`77740 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* Plugins SDK: The IDE no longer breaks into the debugger when an exception occurs during REALCallFunctionWithExceptionHandler. (`41058 <https://tracker.xojo.com/xojoinc/xojo/-/issues/41058>`_) 
+* **Android**: Show a standard compilation error when there is a project item called LaunchScreen. (`77918 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Fixed an Android compile error that would occur when calling extension methods with a hidden attribute. (`77970 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77970>`_) 
+* **Android**: Fixed an Android compile error that would occur when a Variant was used as an array index. (`77886 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Constant names that are reused on subclasses no longer cause an Android compile error. (`77876 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Added compile error to indicate that a property name cannot be the same as a constant name. (`77878 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Fixed an issue with using AddHandler with an event on class returned by a property on App. (`77840 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Fixed a compile error with an Event definition returning a Ptr. (`77861 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Enumerations now ignore comments that use the ' character. (`77834 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Fixed Android compiler errors that could occur when calling an overloaded methods that contained Variant parameters. (`77842 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Fixed some compile errors that would occur when using the Global keyword with classes. (`77802 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Overriding a method on MobileScreen no longer causes a compile error. (`77573 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Improved parsing of External Import Declares to avoid Android compile errors. (`77229 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Fixed a compile error when Ptr was used with ParamArray (`77684 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Extension methods on enums no longer cause an Android compile error. (`77378 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77378>`_) 
+* **Android**: Select Case statements of the form Select Case True with expressions in the Case sections no longer cause an Android compile error. (`77395 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77395>`_) 
+* **Android**: Class/Module members with a Hidden attribute no longer cause Android compile errors when used in code. (`77674 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Using AddHandler on a Screen or Container without specifying the Self prefix for the event name no longer causes a compile error. (`77464 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: You can now directly assign a Dictionary to a JSONItem. (`75292 <https://tracker.xojo.com/xojoinc/xojo/-/issues/75292>`_) 
+* **Android**: Converting from MemoryBlock to String and String to MemoryBlock no longer causes a compile error. (`70242 <https://tracker.xojo.com/xojoinc/xojo/-/issues/70242>`_) 
+* **Android**: Mod, ^ and \ operators now have a higher precedence than +, -, /, *. (`77612 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Excluding a class from an Android project no longer causes a compile error. (`77611 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77611>`_) 
+* **Android**: Calling shared methods on MobileScreens no longer hangs the app. Shared methods on MobileContainers no longer cause a compile error. (`77387 <https://tracker.xojo.com/xojoinc/xojo/-/issues/77387>`_) 
+* **Android**: Non-global extension methods are not allowed on Android and will now display a standard compile error. (`77077 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Added a clearer error message for when an invalid dependency is specified in Android Build settings. (`76401 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Fixed a compile error that could error with a subclass that has a Constructor that does not directly match the signature of a superclass Constructor. (`76679 <https://tracker.xojo.com/xojoinc/xojo/-/issues/76679>`_) 
+* **Android**: Fixed a compile error that would occur when subclassing MobileImagePicker. (`76686 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Fixed a compile error that could occur when an array of a superclass has a subclass added to it using the Add() method. (`76715 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Android**: Fixed a compile error that could occur when a project item has a property and method with the same name. (`77163 <https://documentation.xojo.com/resources/release_notes/confidential.html>`_) 
+* **Every OS**: XojoScript: added missing ToString/FromString methods for the various data types: Int8, Int16, Int32, UInteger, UInt8, UInt16, UInt32, UInt64, Double, Single. (`67936 <https://tracker.xojo.com/xojoinc/xojo/-/issues/67936>`_) 
+* **Every OS**: XojoScript: using #if .. #endif now works properly instead of causing strange compilation errors or outright crashing. (`62289 <https://tracker.xojo.com/xojoinc/xojo/-/issues/62289>`_) 
+
+
+
+|endnosearch|

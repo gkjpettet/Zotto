@@ -1,0 +1,1007 @@
+<html class="writer-html5" lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQLite basics</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=e38b776c">
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7">
+      <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b">
+      <link rel="stylesheet" type="text/css" href="../../../../_static/tabs.css?v=a5c4661c">
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=ee278ae5">
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/typesense-docsearch-css@0.3.0">
+
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon.png">
+    <link rel="canonical" href="https://documentation.xojo.com/topics/databases/supported_engines/sqlite/sqlite_basics.html">
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script data-url_root="../../../../" id="documentation_options" src="../../../../_static/documentation_options.js?v=b3ba4146"></script>
+      <script src="../../../../_static/doctools.js?v=888ff710"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=4825356b"></script>
+      <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../../_static/js/custom.js?v=66c7f411"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/typesense-docsearch.js@3.0.1"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html">
+    <link rel="search" title="Search" href="../../../../search.html">
+    <link rel="next" title="SQLiteDatabase for beginners" href="sqlitedatabase_for_beginners.html">
+    <link rel="prev" title="Write-Ahead logging" href="write-ahead_logging.html">
+<meta name="docsearch:docusaurus_tag" content="default">
+<meta name="docsearch:language" content="en">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0K88XP34FP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0K88XP34FP');
+</script>
+
+<style>footer {
+    display: none !important;
+}</style></head>
+
+<body class="wy-body-for-nav"> 
+  <!--   <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            Xojo
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">GETTING STARTED</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../getting_started/introduction/index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../getting_started/quickstarts/index.html">QuickStarts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../getting_started/tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../getting_started/using_the_ide/index.html">Using the IDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../getting_started/using_the_xojo_language/index.html">Using the Xojo Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../getting_started/object-oriented_programming/index.html">Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../getting_started/example_projects/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../getting_started/debugging/index.html">Debugging</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">TOPICS</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../advanced_features/index.html">Advanced features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_design/index.html">API design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../application_deployment/index.html">Application deployment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../application_structure/index.html">Application structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../build_automation/index.html">Build automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../code_management/index.html">Code management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../communication/index.html">Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../custom_controls/index.html">Custom controls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../data_processing/index.html">Data processing</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Databases</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started_accessing_databases.html">Getting started accessing databases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../connecting_to_a_database.html">Connecting to a database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../database_basics_for_beginners.html">Database basics for beginners</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../adding-_updating_and_deleting_rows.html">Adding, updating and deleting rows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../transactions.html">Transactions</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Supported engines</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../mysql.html">MySQL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../odbc.html">ODBC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../postgresql.html">PostgreSQL</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">SQLite</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="column_renaming_and_deleting.html">Column Renaming and Deleting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="overview.html">Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="full_text_searching.html">Full Text Searching</a></li>
+<li class="toctree-l4"><a class="reference internal" href="write-ahead_logging.html">Write-Ahead Logging</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">SQLite Basics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="sqlitedatabase_for_beginners.html">SQLiteDatabase for Beginners</a></li>
+<li class="toctree-l4"><a class="reference internal" href="sqlitedatabase_for_beginners_quiz_answers.html">SQLiteDatabase for Beginners Quiz Answers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="sqlite_basics_quiz_answers.html">SQLite Basics Quiz Answers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="using_sqlite.html">Using SQLite</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../other_databases.html">Other Databases</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../protecting_your_database_from_attack.html">Protecting your database from attack</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../considerations_when_using_a_database_with_a_web_application.html">Considerations when using a database with a web application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../dbkit.html">DBKit: An easy way to quickly connect a database to your user interface</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../debugging/index.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../declares/index.html">Declares</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../file_management/index.html">File management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../graphics/index.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../linux/index.html">Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../localizing_your_apps/index.html">Localizing your apps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migrating_from_other_tools/index.html">Migrating from other development tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../office_automation/index.html">Office Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../os_information/index.html">OS information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../raspberry_pi/index.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../text_handling/index.html">Text handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../threading/index.html">Threading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../xojo_cloud/index.html">Xojo Cloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../xojoscript/index.html">XojoScript</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/compiler_directives/index.html">Compiler directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/console/index.html">Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/cryptography/index.html">Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/data_types/index.html">Data types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/deprecated/index.html">Deprecated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/exceptions/index.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/files/index.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/graphics/index.html"><cite>Graphics</cite></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/hardware/index.html">Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/language/index.html">Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/math/index.html">Math</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/mobile/index.html">Mobile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/os/index.html">OS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/pdf/index.html">PDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/text/index.html">Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/xojocloud/index.html">Xojo Cloud</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">RESOURCES</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../resources/deprecations.html">Deprecations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../resources/learn_object-oriented_programming.html">Learn object-oriented programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../resources/previous_releases/index.html">Previous releases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../resources/programming_the_raspberry_pi_with_xojo.html">Programming the Raspberry Pi with Xojo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../resources/release_notes/2025r3.html">Xojo 2025r3 Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../resources/reporting_bugs_and_making_feature_requests.html">Reporting bugs and making feature requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../resources/roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../resources/system_requirements_for_current_release.html">System requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../resources/extras/index.html">Extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../resources/updating_older_projects.html">Updating older projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../resources/videos/index.html">Videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../resources/xojotalk_podcast.html">XojoTalk podcast</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ESPAÑOL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../espanol/guia_rapida/index.html">Guía Rápida</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../espanol/iniciacion.html">Iniciación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../espanol/tutorial/index.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">FINE PRINT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../fine_print/copyrights_and_trademarks.html">Copyrights and trademarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../fine_print/end_user_license_agreement.html">End User License Agreement</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">Xojo</a>
+      </nav>
+ -->
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+<!-- 
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Databases</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Supported Engines</a></li>
+          <li class="breadcrumb-item"><a href="index.html">SQLite</a></li>
+      <li class="breadcrumb-item active">SQLite basics</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+ -->
+<p>             
+  </p><section id="sqlite-basics">
+<a name="//apple_ref/Section/SQLite%20basics" class="dashAnchor"></a><h1 id="SQLitebasics">SQLite basics</h1>
+<p>Learn the foundations to using Xojo with SQLite - the universal, public domain and embedded database engine used for all kind of apps and solutions. No previous experience with database management needed. Once you have finished this tutorial, you 'll have the foundations to create your own multiplatform database apps and to better explore and understand the related Xojo classes.</p>
+<p>In this tutorial, we will create a basic but functional database app to manage customers and invoices. Read each section and <a class="reference external" href="https://drive.google.com/file/d/1Grvi5RPhbSd2bUtwpupgzATmlNy5w3RU/view?usp=sharing">download the companion Xojo Project</a>.</p>
+<section id="introduction">
+<span id="topics-databases-supported-engines-sqlite-sqlite-basics-introduction"></span><h2>Introduction</h2>
+<p>SQLite and Xojo are a great team for managing large amounts of information easily. Users of these Xojo apps don't have to install any additional components or libraries. In addition, Xojo solutions using SQLite can be easily deployed to any of the supported platforms without the need of making changes in the base code (or with minimal changes).</p>
+<p>A few reasons the SQLite a database engine so popular is:</p>
+<ul class="simple">
+<li><p><strong>It is an embedded library</strong>. This means that the users of the apps don't need to use additional hardware or install additional or external components in order to use them. What's more, thanks to Xojo you can forget about the need to include or add any SQLite libraries to the deployed executable package. Xojo takes care of everything, offering the same behavior in all the supported platforms!</p></li>
+<li><p><strong>It is Public Domain</strong>. This means that you will not have to pay a license or royalties for using SQLite in your developed solutions, even if they are commercial.</p></li>
+<li><p><strong>SQLite has a low footprint</strong>, so your deployed executables will not need a lot of storage; this is paramount if you need to deploy your Xojo solutions on embedded hardware with strict requirements.</p></li>
+<li><p><strong>It is truly Universal</strong>. SQLite is included by default in a wide range of devices, even in the main Operating Systems used for Desktop, Smartphones, tablets, Smart TV, etc.</p></li>
+<li><p>The databases generated with SQLite are common files, whose size is only limited by the Operating System used to store them.</p></li>
+</ul>
+<p>Xojo + SQLite offers great flexibility:</p>
+<ul class="simple">
+<li><p>We can connect with one or several already existing SQLite databases, working with the data contained in their respective tables.</p></li>
+<li><p>We can design an SQLite database from scratch, using the integrated Database Editor in the Xojo IDE.</p></li>
+<li><p>We can create an SQLite database from scratch via code from the app.</p></li>
+</ul>
+<p>In order to accomplish these operations, among others involved with database management, Xojo offers a Class that makes everything simpler:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../../../../api/databases/sqlitedatabase.html"><span class="doc">SQLiteDatabase</span></a>. This is the class we need to use for Console, Desktop, Web and Mobile (iOS &amp; Android) apps.</p></li>
+</ul>
+<p>Xojo adds the most stable, tested and trustable SQLite release to the framework, avoiding some of the problems, backwards compatibility issues or bugs that may arise when adopting the latest available releases.</p>
+<p>In addition, sharing the same database library (or engine) release also means that our apps will be 100% portable between all the supported platforms. Thus, the most important fact we have to remember is that, while we may not be using the latest available SQLite release, we will not be using a release far away either; and with the assurance that we will get the same behavior no matter that the solution will be running under macOS, Windows or Linux, for example.</p>
+<p>Of course, Xojo also updates the implemented SQLite library nearly every new release. For example, when this course was published, we already knew that the Xojo 2018.1 release will support 256 bits ciphering, being significantly more strong in comparison with the 128 bits used until Xojo 2017r3 release.</p>
+<p>Anyway, if you find yourself in a situation where you need additional features not included in the Xojo provided SQLite implementation, you can turn to any of the available third parties add-ons and components that expand the use of SQLite even more. For example, Monkeybread Software offers two Multiplatform plug-ins. The first of these is the MBS Xojo SQL Plugin; and the second one is MBS SQLite Extension, adding the following features over the ones you can find in the default SQLite implementation:</p>
+<ul class="simple">
+<li><p>Additional mathematical functions as Round or Pow</p></li>
+<li><p>Functions to save Blob values (large Binary Objects) in files, outside of the own database file; something that is always preferred and even a good practice.</p></li>
+<li><p>Functions to calculate Blob values checksums in the server</p></li>
+<li><p>String functions not using accented characters for text search</p></li>
+<li><p>Use of Regular Expressions for search</p></li>
+</ul>
+<p>Independent of the SQLite implementation you decide to use, notice that all the database operations made on SQLite use the SQL language, in fact the SQL/92 and SQL/99 subset.</p>
+<section id="multiuser-support">
+<span id="topics-databases-supported-engines-sqlite-sqlite-basics-multiuser-support"></span><h3>Multiuser support</h3>
+<p>Unlike other database engines that offer a Client/Server architecture, SQLite was not developed from its inception to support several simultaneous accesses over a database file residing under a network server. However, you may be surprised to know that through the WAL (Write Ahead Logging) feature activation —also supported by Xojo— it is possible to provide this functionality if there are not too many simultaneous accesses, and the use from the clients (apps) is done not directly accessing the database file residing in a network server, but through an app, residing in the same server network that the database file. In fact, that it is better to act as an intermediate, communicating between the clients and the database file itself.</p>
+<p>An example of this configuration can be a Web app created with Xojo that communicates with a SQLite database located in the same server, or any other Xojo app acting as a server to one (or more) SQLite databases.</p>
+<p>You also can find third parties products able to serve SQLite database files from a server, as for example CubeSQL from SQLabs and Valentina Server from Valentina, among others.</p>
+</section>
+<section id="in-memory-databases">
+<span id="topics-databases-supported-engines-sqlite-sqlite-basics-in-memory-databases"></span><h3>In-memory databases</h3>
+<p>A peculiarity to SQLite databases is that they don't necessarily need to be create or saved as files on physical storage; in fact, we can create them as in-memory databases. This gives us an idea about the kind of uses, the flexibility and performance you can get… if the hardware you use has enough memory to support them! (as probably is the case with the current available hardware).</p>
+<p>You can also create and use this kind of in-memory databases in Xojo apps, with the advantage that you will find the features that enables the apps to dump, save or backup these in-memory databases to physical files.</p>
+</section>
+</section>
+<section id="sqlite-database-anatomy">
+<span id="topics-databases-supported-engines-sqlite-sqlite-basics-sqlite-database-anatomy"></span><h2>SQLite database anatomy</h2>
+<p>What makes a SQLite database after all? As we have seen, it's no more than a regular file whose content represent one or more tables. At the same time, these tables are composed of a series of columns whose label or name (identification) and type are used to define their structure. Then, we will populate these columns, or some of them, through the creation of records (or rows) for the defined tables in our database file.</p>
+<p>If you think about it, this representation doesn't differ too much from the typical spreadsheet, while it is true that the database files have other aspects that separate them from this other kind of software. Anyway, it helps to visually understand the underlying basic structure of a SQLite database.
+In fact, it is through the table definition as we start to give structure to the database. For that, during the table definition it is mandatory to name or label for every column; once done that, we can start creating new records for the newly created table.</p>
+<p>However, the same way we have at our disposal several kind of Types in Xojo that we can use in order to define our variables or labels, and that will be used both to identify and limit the kind of data we can assign to them, or in combination with other variables, properties and method parameters or events, SQLite also offers their own Types set, but with a main and very important difference:</p>
+<p>Xojo is strict in the management of their Types. This means that, once you declare a variable, for example as Text, you will not be able to assign a different type to it, just other Text values or previously converted to Text values.</p>
+<p>Under SQLite the Type declared in association with a column is just intentional. This is, when we create the SQLite database tables we can assign any of the supported types to the columns, but this will not impede to insert or update the columns of the records using values with completely different types to the expected or declared ones. However, when possible, the SQLite engine will try to implicitly convert the received value to the one declared for the column, but this behavior is not guaranteed at all!</p>
+<p>Once we know this, we also have to notice that the available data Types are:</p>
+<ul class="simple">
+<li><p>Null</p></li>
+<li><p>Integer</p></li>
+<li><p>Real</p></li>
+<li><p>Text</p></li>
+<li><p>Blob</p></li>
+</ul>
+<p>As you can see, SQLite lacks for example the Boolean type, while internally manages it as 1 or 0 for the columns defined as Integer, or as True and False for the columns defined as Text. In addition, Xojo provides the mechanism (as we will see in next sections) that allows us to expand, in certain way, the amount of types we can work with when dealing with SQLite databases, easing this way the retrieval and saving of data into the records with the expected results.</p>
+<p>When it comes to the structure creation for a database, it is possible to add new tables to an already created database, delete any of the existing ones, and modifying any of the already defined tables in the database, but in this last case only by adding new columns and not deleting any of the previously defined columns.</p>
+</section>
+<section id="creating-our-first-database">
+<span id="topics-databases-supported-engines-sqlite-sqlite-basics-creating-our-first-database"></span><h2>Creating our first database</h2>
+<p>As we have seen, we can create the SQLite database structure using any tool we want to, ranging from any of the existing commercial or free SQLite database Editors, or even using the command line from the Terminal or system prompt. However, the Xojo IDE includes its own database Editor, and this will be the one we will use in order to create our first SQLite database! For that, choose the Insert &gt; Database &gt; New SQLite Database… from the menu.</p>
+<p>As result, we will get a Dialog to enter the name of the database file and select the path or folder to save it (for this tutorial we will save the file on the same folder that our Xojo Project). After confirmation, Xojo will present the Database Editor, adding the corresponding object reference as a Database Type —i.e.: an alias to the file on disk— to the Navigator (1), showed in the following screenshot. If we want, we can even change the name of the referenced object from the Inspector (A), but notice that we will be renaming the internal reference used by the Xojo code and not the name of the real file on disk:</p>
+<img alt="../../../../_images/sqlite_basics_sqlite-create-a.png" src="../../../../_images/sqlite_basics_sqlite-create-a.png">
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The database files created and added to the Xojo project in this way will expect to always find the database file in the same absolute path. This means that, when deploying the apps using database files added in this way, we will have to be sure that the deployed SQLite file will be reachable using the same path (or location), and the final user has the proper read and write privileges to access the database file.</p>
+</div>
+<p>The operations available in the Database Editor are not as complete as those found in the dedicated SQLite management apps, but they are good enough to put the main wires to our database in order to prototype our apps, or to define the structure of really simple SQLite database based apps. For these cases, we will be able to add new tables (2), new column definitions for the selected table (3), and apply the changes made on the Database (4); using the buttons found in the upper toolbar.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Don't forget to apply the changes made after adding or modifying new tables or columns. It may seem something trivial, but the flexibility to change between the objects listed under the Navigator will result in losing the changes made to the database if they are not previously saved.</p>
+</div>
+<p>As we add new columns (or fields) to the database, we 'll see that the Inspector Panel will bring a new range of options we can use to define the name of the column, the associated Type and other attributes. Let's see what they mean and which of these make sense when used in combination with a SQLite database:</p>
+<img alt="../../../../_images/sqlite_basics_sqlite-create-b.png" src="../../../../_images/sqlite_basics_sqlite-create-b.png">
+<ul class="simple">
+<li><p><strong>Type</strong>. You will notice that this popup menu offers more types that the ones supported by SQLite seen in the previous section. It is recommendable to always adhere to the only types officially supported by SQLite.</p></li>
+<li><p><strong>Primary Key</strong>. All the SQLite tables have one or several columns to uniquely identify every record in the table. In fact, all the tables include implicitly and by default a column named rowid that, if there is no other column doing the same function, will act as the Primary Key for the table. If during our table definition we create a column of Integer type, also activating this checkbox in the Inspector Panel, then rowid will become an alias for the column defined by us. Notice that, in our example, the id column is acting as the Primary Key, being visually indicated with the icon of a little key under the Key column in the Editor.</p></li>
+<li><p><strong>Mandatory</strong>. When we activate this Constraint, we are telling SQLite that we don't want to admit the creation of new records that omits a valid value for this column. It's a good way to make sure that the record will have all the needed information we expect to find in future operations on it. Thus, if SQLite finds that the operation omits a value for this column, the operation will not be completed and we will get an error that we can catch from the Xojo code.</p></li>
+<li><p><strong>Index</strong>. When this option is activated for a Column, the associated table will create an Index based on it. The purpose of this index is improving some operations, like the queries' performance, or those resulting from combining data, as we can get when using the SQL instruction Join. A table may create indexes from just one column or multiple columns. In the second case, the order we use to include the columns in the index is very important because SQLite will sort the data based on the first defined column for the index. The assignation, quantity or kind of indexes created for the tables in the database is kind of an art, and will depend mostly of the operations and queries we will expect to do on the stored data.</p></li>
+<li><p><strong>Default Value</strong>. We also can define the default value assigned to a column when it's not provided as result of the new record creation and insertion. This is a good way to make sure that we will not have empty fields; also to get a known and expected value if none is provided. We only need to be sure of assigning a default value compatible with the Type defined for the column.</p></li>
+<li><p><strong>Length</strong>. This has no relevance when working with SQLite database because SQLite doesn't accept field length restrictions, in comparison to what's doable when using other database engines. Having said this, SQLite imposes length limits for Text and Blob columns, but they are big enough to not be considered a real limitation for most of the SQLite based solutions.</p></li>
+</ul>
+</section>
+<section id="creating-the-schema-with-sql-from-the-editor">
+<span id="topics-databases-supported-engines-sqlite-sqlite-basics-creating-the-schema-with-sql-from-the-editor"></span><h2>Creating the schema with SQL … from the editor</h2>
+<p>We can create the database schema (tables structure) adding the tables and columns as we have shown in the previous section, but this has two main downsides: it is slow and doesn't allow access to all of the flexibility of SQL.</p>
+<p>The good news is that if we have enough SQL syntax knowledge, we can use the toolbar button to execute complex SQL sentences. This button will not be enabled until we have added and selected a Table.</p>
+<img alt="../../../../_images/sqlite_basics_sqlite-create-c.png" src="../../../../_images/sqlite_basics_sqlite-create-c.png">
+<p>However this is not a big issue, mainly because the newly added tables are not saved to the database until we expressly push the corresponding button. Thus, in order to create the same schema for our example database, we only need to add a new empty table (we don't have to change its name either), clicking the SQL Statements button (5) after that, and writing the following sentence in the resulting Dialog box:</p>
+<div class="highlight-SQL notranslate"><div class="highlight"><pre id="codecell0"><span></span><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">person</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="n">AUTOINCREMENT</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">,</span><span class="w"> </span><span class="n">surname</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">);</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Push the Execute button, close the dialog and you will see how the database will reflect the just created table, with the structure and column definitions as result of the operation. This requires less time in comparison to the same procedure using the Database Editor buttons combined with the Panel Inspector attributes.</p>
+<p>Let's take advantage of this feature again to create a second table. While the last table is still selected, use the SQL Statements button again and enter this sentence:</p>
+<div class="highlight-SQL notranslate"><div class="highlight"><pre id="codecell1"><span></span><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">invoices</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="n">AUTOINCREMENT</span><span class="p">,</span><span class="w"> </span><span class="n">customer</span><span class="w"> </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">amount</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">);</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Execute the sentence and be sure that the database has the two tables: person and invoices. Once this is done, we will have finished our example database.
+Remember: while the integrated database editor is useful to define simple database or for prototyping, you 'll probably want to use specific tools or apps devoted to the creation, edition and management of more complex SQLite databases projects.</p>
+<p>Nevertheless, the integrated Database Editor doesn't offer options to add new records to the database. This is something we will take care of in the next section!</p>
+</section>
+<section id="creating-a-reference-to-the-database-file">
+<span id="topics-databases-supported-engines-sqlite-sqlite-basics-creating-a-reference-to-the-database-file"></span><h2>Creating a reference to the database file</h2>
+<p>In this step we are going to create an internal reference to the SQLite database file created in the Database Editor. For that, select the App item in the Navigator and add a new property to it using the following values:</p>
+<ul class="simple">
+<li><p><strong>Name:</strong> db</p></li>
+<li><p><strong>Type:</strong> SQLiteDatabase</p></li>
+<li><p><strong>Scope:</strong> Public</p></li>
+</ul>
+<p>We will use this property to refer (and operate with) the database along all our application windows.</p>
+<p>In order to assign and <strong>Connect</strong> to the database file, add the <strong>Opening</strong> Event Handler to the App item from <strong>Insert &gt; Event Handler…</strong> Once added, put the following snippet of code in the resulting Code Editor:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell2"><span></span><span class="nv">db</span> <span class="o">=</span> <span class="kr">New</span> <span class="nv">SQLiteDatabase</span>
+<span class="nv">db</span><span class="p">.</span><span class="nv">DatabaseFile</span> <span class="o">=</span> <span class="kr">New</span> <span class="nv">FolderItem</span><span class="p">(</span><span class="s">"test.sqlite"</span><span class="p">,</span> <span class="nv">FolderItem</span><span class="p">.</span><span class="nv">PathModes</span><span class="p">.</span><span class="nv">Native</span><span class="p">)</span>
+
+<span class="kr">Try</span>
+
+  <span class="nv">db</span><span class="p">.</span><span class="nv">Connect</span>
+
+<span class="kr">Catch</span> <span class="nv">e</span> <span class="kr">As</span> <span class="n n-XojoType">DatabaseException</span>
+
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="nv">e</span><span class="p">.</span><span class="nv">Message</span><span class="p">)</span>
+
+<span class="kr">End</span> <span class="kr">Try</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The first line of code creates a new SQLiteDatabase instance and assigns it to our <strong>db</strong> property. Then, we need to inform our db property (keep in mind that is a SQLiteDatabase) what is the real database file we want to work with. For that we assign a new FolderItem instance, initialized with the name of the database we created and saved previously from the Database Editor. In this case, we are using just the name of the file for the FolderItem constructor, because it will default to search for it in the same folder where our Xojo project is saved.</p>
+<p>The most important thing here is the <strong>db.Connect</strong> line, in charge to "connect" and open the database. If everything goes ok in the call to this method, then we will be able to start to do things like insert, update or delete records, create new tables… or any of the SQLite supported operations.</p>
+</section>
+<section id="designing-the-ui-for-our-database-app">
+<span id="topics-databases-supported-engines-sqlite-sqlite-basics-designing-the-ui-for-our-database-app"></span><h2>Designing the UI for our database app</h2>
+<p>In order to see how we can work with our example database, we will go through an example app that will offer a set of basic features reflecting the database schema: we will be able to add new customers, new invoices and also access all the invoices for the currently selected customer, calculating the sum. The best part is that, along the way, we will learn how to use other methods from the SQLiteDatabase class, and other related database classes, with a minimum amount of code.</p>
+<p>Layout the user interface for our example app as shown in the following screenshot. This is the same desktop example that we previously added to the SQLite database. Don't forget to name the highlighted controls via the Inspector Panel. The remaining controls will have their default names:</p>
+<ul class="simple">
+<li><p>All buttons are DesktopButton instances.</p></li>
+<li><p>All the labels are, well, Label instances (including the one placed at the right of "ID", and whose default text has been deleted).</p></li>
+<li><p>We will use three DesktopTextField instances, both for showing and capturing the data associated with their respective labels: "Name", "Surname" and "Age" (all of the with their <strong>Enabled</strong> property set to <strong>False</strong>).</p></li>
+</ul>
+<img alt="../../../../_images/sqlite_basics_customers.png" src="../../../../_images/sqlite_basics_customers.png">
+<p>At this point, we have all the UI elements our app will use for the following operations:</p>
+<ul class="simple">
+<li><p>Add New Records</p></li>
+<li><p>Insert Record</p></li>
+<li><p>Update Record</p></li>
+<li><p>Delete Record</p></li>
+<li><p>Move to the First Record</p></li>
+<li><p>Move to the Previous Record</p></li>
+<li><p>Move to the Next Record</p></li>
+<li><p>Move to the Last Record</p></li>
+</ul>
+<p>Of course, at first our database is empty, without records. But it will no be always the case! After we have added some records into it, the next time we run the app probably expect that the window displays (for example) the last record in the database! So let's get rid of that adding the <strong>Opening ** Event Handler to the **Customers</strong> window, and adding the following code in the resulting Code Editor:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell3"><span></span><span class="kr">Try</span>
+  <span class="c">' Check if we have existing records in the database</span>
+  <span class="c">' If so, then fill the fields with the data from</span>
+  <span class="c">' the last one.</span>
+
+  <span class="kd">Var</span> <span class="nv">rs</span> <span class="kr">as</span> <span class="n n-XojoType">RowSet</span> <span class="o">=</span> <span class="nv">App</span><span class="p">.</span><span class="nv">db</span><span class="p">.</span><span class="nv">SelectSQL</span><span class="p">(</span><span class="s">"select * from person where id = (select max(id) from person)"</span><span class="p">)</span>
+
+  <span class="nv">UpdateUI</span><span class="p">(</span><span class="nv">rs</span><span class="p">)</span>
+
+  <span class="nv">nameField</span><span class="p">.</span><span class="nv">Enabled</span> <span class="o">=</span> <span class="kc">True</span>
+  <span class="nv">surnameField</span><span class="p">.</span><span class="nv">Enabled</span> <span class="o">=</span> <span class="kc">True</span>
+  <span class="nv">ageField</span><span class="p">.</span><span class="nv">Enabled</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="kr">Catch</span> <span class="nv">e</span> <span class="kr">As</span> <span class="n n-XojoType">DatabaseException</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="nv">e</span><span class="p">.</span><span class="nv">Message</span><span class="p">)</span>
+<span class="kr">end</span> <span class="kr">try</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Some interesting things about this fragment of code:</p>
+<ul class="simple">
+<li><p>We instruct our database instance (through the db property) to get a selection of Rows (records) by calling the <strong>SelectSQL</strong> method on it. As you can see, the parameter is a string with a proper SQL sentence.</p></li>
+<li><p>As result of calling the SelectSQL method, we get a <a class="reference internal" href="../../../../api/databases/rowset.html"><span class="doc">RowSet</span></a> instance whose contents will be the rows matching the SQL sentence (or no rows at all if there are not matches, for example). We assign this RowSet to our <strong>rs</strong> variable.</p></li>
+</ul>
+<p>Then will update the UI with the name, surname, age and ID of the matching record. This is something that we need to do in several places, so it's better to create a method for that in the <strong>Customers</strong> window (let's call it <strong>UpdateUI</strong>) passing along the <strong>rs</strong> variable, instead of writing repetitive code "here" and "there". So, after adding the new <strong>UpdateUI</strong> method we can add the following code in the resulting Code Editor:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell4"><span></span><span class="kr">Try</span>
+
+  <span class="kr">If</span> <span class="nv">rs</span><span class="p">.</span><span class="nv">AfterLastRow</span> <span class="o">=</span> <span class="kc">False</span> <span class="kr">Then</span>
+
+    <span class="nv">IDLabel</span><span class="p">.</span><span class="nv">Text</span> <span class="o">=</span> <span class="nv">rs</span><span class="p">.</span><span class="nv">Column</span><span class="p">(</span><span class="s">"id"</span><span class="p">).</span><span class="nv">StringValue</span>
+    <span class="nv">nameField</span><span class="p">.</span><span class="nv">Text</span> <span class="o">=</span> <span class="nv">rs</span><span class="p">.</span><span class="nv">Column</span><span class="p">(</span><span class="s">"name"</span><span class="p">).</span><span class="nv">StringValue</span>
+    <span class="nv">surnameField</span><span class="p">.</span><span class="nv">Text</span> <span class="o">=</span> <span class="nv">rs</span><span class="p">.</span><span class="nv">Column</span><span class="p">(</span><span class="s">"surname"</span><span class="p">).</span><span class="nv">StringValue</span>
+    <span class="nv">ageField</span><span class="p">.</span><span class="nv">Text</span> <span class="o">=</span> <span class="nv">rs</span><span class="p">.</span><span class="nv">Column</span><span class="p">(</span><span class="s">"age"</span><span class="p">).</span><span class="nv">StringValue</span>
+
+    <span class="nv">InsertButton</span><span class="p">.</span><span class="nv">Enabled</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="nv">updateButton</span><span class="p">.</span><span class="nv">Enabled</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="nv">deleteButton</span><span class="p">.</span><span class="nv">Enabled</span> <span class="o">=</span> <span class="kc">True</span>
+
+  <span class="kr">End</span> <span class="kr">If</span>
+
+<span class="kr">Catch</span> <span class="nv">e</span> <span class="kr">As</span> <span class="n n-XojoType">DatabaseException</span>
+
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="nv">e</span><span class="p">.</span><span class="nv">Message</span><span class="p">)</span>
+
+<span class="kr">End</span> <span class="kr">Try</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The interesting thing here is the <strong>if rs.AfterLastRow = False</strong> comparison. A RowSet instance can be a valid one even if it has no rows on it! So, if the <strong>AfterLastRow</strong> property is set to <strong>False</strong>, that does means that we have (at least) a valid row whose columns we can access to retrieve his associated data.</p>
+</section>
+<section id="adding-new-records-inserting-updating-and-deleting-rows">
+<span id="topics-databases-supported-engines-sqlite-sqlite-basics-adding-new-records-inserting-updating-and-deleting-rows"></span><h2>Adding new records, inserting, updating and deleting rows</h2>
+<p>Once we update the App UI on every run, is time to implement the functionality that will let us to Add new records, Update or Delete them.</p>
+<p>Let's start selecting the <strong>New Record</strong> button and adding the <strong>Pressed</strong> Event Handler to it. Instead of adding a new record to the database, the action from this button will reset the UI fields and other button status using the following code:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell5"><span></span><span class="c">' enable fields and restart their values</span>
+
+<span class="nv">nameField</span><span class="p">.</span><span class="nv">Enabled</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="nv">surnameField</span><span class="p">.</span><span class="nv">Enabled</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="nv">ageField</span><span class="p">.</span><span class="nv">Enabled</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="nv">IDLabel</span><span class="p">.</span><span class="nv">Text</span> <span class="o">=</span> <span class="s">""</span>
+<span class="nv">nameField</span><span class="p">.</span><span class="nv">Text</span> <span class="o">=</span> <span class="s">""</span>
+<span class="nv">surnameField</span><span class="p">.</span><span class="nv">Text</span> <span class="o">=</span> <span class="s">""</span>
+<span class="nv">ageField</span><span class="p">.</span><span class="nv">Text</span> <span class="o">=</span> <span class="s">""</span>
+
+<span class="c">' Enable the buttons so they are active</span>
+<span class="c">' When a new record has been created</span>
+
+<span class="nv">InsertButton</span><span class="p">.</span><span class="nv">Enabled</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="nv">UpdateButton</span><span class="p">.</span><span class="nv">Enabled</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="nv">DeleteButton</span><span class="p">.</span><span class="nv">Enabled</span> <span class="o">=</span> <span class="kc">False</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell5">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<section id="insert-record">
+<span id="topics-databases-supported-engines-sqlite-sqlite-basics-insert-record"></span><h3>Insert record</h3>
+<p>Select now the <strong>Insert</strong> button in the Layout Editor and add the <strong>Pressed</strong> Event Handler to it. This will be in charge of adding a new record to the database, using the fields data to fill-in the expected columns in the record. Write the following code in the associated Code Editor:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell6"><span></span><span class="kd">Var</span> <span class="nv">PersonRecord</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">DatabaseRow</span>
+
+<span class="nv">PersonRecord</span><span class="p">.</span><span class="nv">Column</span><span class="p">(</span><span class="s">"Name"</span><span class="p">).</span><span class="nv">StringValue</span> <span class="o">=</span> <span class="nv">nameField</span><span class="p">.</span><span class="nv">Text</span>
+<span class="nv">PersonRecord</span><span class="p">.</span><span class="nv">Column</span><span class="p">(</span><span class="s">"Surname"</span><span class="p">).</span><span class="nv">StringValue</span> <span class="o">=</span> <span class="nv">surnameField</span><span class="p">.</span><span class="nv">Text</span>
+<span class="nv">PersonRecord</span><span class="p">.</span><span class="nv">Column</span><span class="p">(</span><span class="s">"Age"</span><span class="p">).</span><span class="nv">IntegerValue</span> <span class="o">=</span> <span class="nv">ageField</span><span class="p">.</span><span class="nv">Text</span><span class="p">.</span><span class="nv">ToInteger</span>
+
+<span class="kr">Try</span>
+
+  <span class="nv">App</span><span class="p">.</span><span class="nv">db</span><span class="p">.</span><span class="nv">AddRow</span><span class="p">(</span><span class="s">"person"</span><span class="p">,</span> <span class="nv">PersonRecord</span><span class="p">)</span>
+
+  <span class="nv">IDLabel</span><span class="p">.</span><span class="nv">Text</span> <span class="o">=</span> <span class="nv">App</span><span class="p">.</span><span class="nv">db</span><span class="p">.</span><span class="nv">LastRowID</span><span class="p">.</span><span class="nv">ToString</span>
+
+  <span class="bp">Me</span><span class="p">.</span><span class="nv">Enabled</span> <span class="o">=</span> <span class="kc">False</span>
+
+  <span class="nv">deleteButton</span><span class="p">.</span><span class="nv">Enabled</span> <span class="o">=</span> <span class="kc">True</span>
+  <span class="nv">UpdateButton</span><span class="p">.</span><span class="nv">Enabled</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="kr">Catch</span> <span class="nv">e</span> <span class="kr">As</span> <span class="n n-XojoType">DatabaseException</span>
+
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="nv">e</span><span class="p">.</span><span class="nv">Message</span><span class="p">)</span>
+
+<span class="kr">End</span> <span class="kr">Try</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell6">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>In the first line of code we create a new instance of <strong>DatabaseRow</strong>, so we can use the associated variable to populate the columns we are interested in with the data entered by the user in the respective TextFields. Observe that, in order to add a new record in the database, we only need to call the <strong>AddRow</strong> method passing along the name of the database table ("person") and the database row instance.</p>
+</section>
+<section id="updating-record">
+<span id="topics-databases-supported-engines-sqlite-sqlite-basics-updating-record"></span><h3>Updating record</h3>
+<p>Let's see now how we can update a record. Select the UpdateButton button and add the Pressed event to it, writing the following code in the resulting Code Editor:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell7"><span></span><span class="kr">Try</span>
+
+  <span class="kd">Var</span> <span class="nv">rs</span> <span class="kr">As</span> <span class="n n-XojoType">RowSet</span> <span class="o">=</span> <span class="nv">App</span><span class="p">.</span><span class="nv">db</span><span class="p">.</span><span class="nv">SelectSQL</span><span class="p">(</span><span class="s">"select * from person where id="</span><span class="o">+</span><span class="nv">idLabel</span><span class="p">.</span><span class="nv">Text</span><span class="p">)</span>
+
+  <span class="nv">rs</span><span class="p">.</span><span class="nv">EditRow</span>
+  <span class="nv">rs</span><span class="p">.</span><span class="nv">Column</span><span class="p">(</span><span class="s">"name"</span><span class="p">).</span><span class="nv">StringValue</span> <span class="o">=</span> <span class="nv">nameField</span><span class="p">.</span><span class="nv">Text</span>
+  <span class="nv">rs</span><span class="p">.</span><span class="nv">Column</span><span class="p">(</span><span class="s">"surname"</span><span class="p">).</span><span class="nv">StringValue</span> <span class="o">=</span> <span class="nv">surnameField</span><span class="p">.</span><span class="nv">Text</span>
+  <span class="nv">rs</span><span class="p">.</span><span class="nv">Column</span><span class="p">(</span><span class="s">"age"</span><span class="p">).</span><span class="nv">StringValue</span> <span class="o">=</span> <span class="nv">ageField</span><span class="p">.</span><span class="nv">Text</span>
+  <span class="nv">rs</span><span class="p">.</span><span class="nv">SaveRow</span>
+
+<span class="kr">Catch</span>
+
+<span class="kr">End</span> <span class="kr">Try</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell7">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>For updating, we retrieve a <strong>RowSet</strong> matching the record whose ID column is the same as the record we are showing in the UI (and displayed by the idLabel control). So here, we only need to call the <strong>EditRow</strong> method before assigning new values to the columns we are interested in, and call then the <strong>SaveRow</strong> method to make that changes permanent on the database. That easy!</p>
+</section>
+<section id="deleting-records">
+<span id="topics-databases-supported-engines-sqlite-sqlite-basics-deleting-records"></span><h3>Deleting records</h3>
+<p>The last CRUD (Create, Read, Update, Delete) operation related to databases is the one in charge of deleting the current record. So, add a the <strong>Pressed</strong> Event Handler to the <strong>DeleteButton</strong> button and write the following code in the resulting Code Editor</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell8"><span></span><span class="kr">Try</span>
+
+  <span class="kd">Var</span> <span class="nv">rs</span> <span class="kr">As</span> <span class="n n-XojoType">RowSet</span> <span class="o">=</span> <span class="nv">App</span><span class="p">.</span><span class="nv">db</span><span class="p">.</span><span class="nv">SelectSQL</span><span class="p">(</span><span class="s">"select * from person where id="</span><span class="o">+</span><span class="nv">IDLabel</span><span class="p">.</span><span class="nv">Text</span><span class="p">)</span>
+
+  <span class="nv">rs</span><span class="p">.</span><span class="nv">RemoveRow</span>
+
+  <span class="c">' Display last available row</span>
+
+  <span class="nv">rs</span> <span class="o">=</span> <span class="nv">App</span><span class="p">.</span><span class="nv">db</span><span class="p">.</span><span class="nv">SelectSQL</span><span class="p">(</span><span class="s">"select * from person where id = (select max(id) from person)"</span><span class="p">)</span>
+
+  <span class="kd">Var</span> <span class="nv">name</span><span class="p">,</span> <span class="nv">surname</span><span class="p">,</span> <span class="nv">age</span><span class="p">,</span> <span class="nv">id</span> <span class="kr">As</span> <span class="n n-XojoType">String</span>
+
+  <span class="kr">If</span> <span class="nv">rs</span> <span class="o">&lt;&gt;</span> <span class="kc">Nil</span> <span class="ow">And</span> <span class="nv">rs</span><span class="p">.</span><span class="nv">AfterLastRow</span> <span class="o">&lt;&gt;</span> <span class="kc">True</span> <span class="kr">Then</span>
+
+    <span class="nv">UpdateUI</span><span class="p">(</span><span class="nv">rs</span><span class="p">)</span>
+
+  <span class="kr">Else</span>
+
+    <span class="c">' no more rows in the database</span>
+
+    <span class="nv">pbUpdate</span><span class="p">.</span><span class="nv">Enabled</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="nv">pbInsert</span><span class="p">.</span><span class="nv">Enabled</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="bp">me</span><span class="p">.</span><span class="nv">Enabled</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="nv">nameField</span><span class="p">.</span><span class="nv">Text</span> <span class="o">=</span> <span class="s">""</span>
+    <span class="nv">surnameField</span><span class="p">.</span><span class="nv">Text</span> <span class="o">=</span> <span class="s">""</span>
+    <span class="nv">ageField</span><span class="p">.</span><span class="nv">Text</span> <span class="o">=</span> <span class="s">""</span>
+    <span class="nv">idLabel</span><span class="p">.</span><span class="nv">Text</span> <span class="o">=</span> <span class="s">""</span>
+
+  <span class="kr">End</span> <span class="kr">If</span>
+
+
+<span class="kr">Catch</span> <span class="nv">e</span> <span class="kr">As</span> <span class="n n-XojoType">DatabaseException</span>
+
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="nv">e</span><span class="p">.</span><span class="nv">Message</span><span class="p">)</span>
+
+<span class="kr">End</span> <span class="kr">Try</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell8">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>As you can see in the two first lines of code, deleting the current record is as easy as retrieving it from the database (getting a RowSet matching the SQL query), and calling then the <strong>RemoveRow</strong> on the own RowSet.</p>
+<p>However, when we delete the current record, we expect the UI to update displaying a new existing record from the database. It could be the previous one or the next one. In this case, we are retrieving the last one. After that we call our <strong>UpdateUI</strong> method, passing along the RowSet with the last record (if any). If there are no more records in the database, the we delete</p>
+</section>
+</section>
+<section id="navigating-records-first-previous-next-and-last">
+<span id="topics-databases-supported-engines-sqlite-sqlite-basics-navigating-records-first-previous-next-and-last"></span><h2>Navigating records: first, previous, next and last</h2>
+<p>Navigating between existing records mainly involves using the right SQL query on every case, using for that the same Database classes we did see previously.</p>
+<p>Let's start adding the <strong>Pressed</strong> Event Handler to the <strong>FirstButton</strong> button, writing the following code in the resulting Code Editor:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell9"><span></span><span class="kd">Var</span> <span class="nv">rs</span> <span class="kr">As</span> <span class="n n-XojoType">RowSet</span> <span class="o">=</span> <span class="nv">App</span><span class="p">.</span><span class="nv">db</span><span class="p">.</span><span class="nv">SelectSQL</span><span class="p">(</span><span class="s">"select * from person where id = (select min(id) from person)"</span><span class="p">)</span>
+
+<span class="nv">UpdateUI</span><span class="p">(</span><span class="nv">rs</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell9">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Write the following code in the Pressed Event Handler of the <strong>PreviousButton</strong> button:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell10"><span></span><span class="kd">Var</span> <span class="nv">id</span> <span class="kr">As</span> <span class="n n-XojoType">String</span> <span class="o">=</span> <span class="kr">If</span><span class="p">(</span><span class="nv">IDLabel</span><span class="p">.</span><span class="nv">Text</span><span class="p">.</span><span class="nv">IsEmpty</span><span class="p">,</span> <span class="s">"0"</span><span class="p">,</span> <span class="nv">IDLabel</span><span class="p">.</span><span class="nv">Text</span><span class="p">)</span>
+
+<span class="kd">Var</span> <span class="nv">rs</span> <span class="kr">As</span> <span class="n n-XojoType">RowSet</span> <span class="o">=</span> <span class="nv">App</span><span class="p">.</span><span class="nv">db</span><span class="p">.</span><span class="nv">SelectSQL</span><span class="p">(</span><span class="s">"select * from person where id &lt; "</span> <span class="o">+</span> <span class="nv">id</span> <span class="o">+</span> <span class="s">" order by id desc limit 1"</span><span class="p">)</span>
+
+<span class="nv">UpdateUI</span><span class="p">(</span><span class="nv">rs</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell10">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>This code for the Pressed Event Handler of the <strong>NextButton</strong> button:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell11"><span></span><span class="kd">Var</span> <span class="nv">id</span> <span class="kr">As</span> <span class="n n-XojoType">String</span> <span class="o">=</span> <span class="kr">If</span><span class="p">(</span><span class="nv">IDLabel</span><span class="p">.</span><span class="nv">Text</span><span class="p">.</span><span class="nv">IsEmpty</span><span class="p">,</span> <span class="s">"0"</span><span class="p">,</span> <span class="nv">IDLabel</span><span class="p">.</span><span class="nv">Text</span><span class="p">)</span>
+
+<span class="kd">Var</span> <span class="nv">rs</span> <span class="kr">As</span> <span class="n n-XojoType">RowSet</span> <span class="o">=</span> <span class="nv">App</span><span class="p">.</span><span class="nv">db</span><span class="p">.</span><span class="nv">SelectSQL</span><span class="p">(</span><span class="s">"select * from person where id &gt; "</span> <span class="o">+</span> <span class="nv">id</span> <span class="o">+</span> <span class="s">" order by id asc limit 1"</span><span class="p">)</span>
+
+<span class="nv">UpdateUI</span><span class="p">(</span><span class="nv">rs</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell11">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>And this snippet of code for the <strong>LastButton</strong> Pressed Event Handler:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell12"><span></span><span class="kd">Var</span> <span class="nv">rs</span> <span class="kr">As</span> <span class="n n-XojoType">RowSet</span> <span class="o">=</span> <span class="nv">App</span><span class="p">.</span><span class="nv">db</span><span class="p">.</span><span class="nv">SelectSQL</span><span class="p">(</span><span class="s">"select * from person where id = (select max(id) from person)"</span><span class="p">)</span>
+
+<span class="nv">UpdateUI</span><span class="p">(</span><span class="nv">rs</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell12">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="working-with-two-tables">
+<span id="topics-databases-supported-engines-sqlite-sqlite-basics-working-with-two-tables"></span><h2>Working with two tables</h2>
+<p>In this section we will add a second window to the project. This window will be in charge of adding new records to the Invoices table. It will also serve to show us how to relate values from two tables, because the new invoice records have to be paired to the id of an existing customer from the "person" table.</p>
+<p>Add a new window to the project. Next, set the Type property to Modal Dialog, and the Title property to New Invoice, both of them under the Frame section of the Inspector Panel. Change also the Name property to Invoice, under the ID section.</p>
+<p>Next, layout the new window as showed in the following screenshot, leaving all the names for the control instances as their default values, except the ones highlighted in red.</p>
+<img alt="../../../../_images/sqlite_basics_invoice.png" src="../../../../_images/sqlite_basics_invoice.png">
+<p>The record insertion itself will be done via the code associated with the Pressed event added to the AddButton button:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell13"><span></span><span class="kr">Try</span>
+
+  <span class="kd">Var</span> <span class="nv">invoiceRecord</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">DatabaseRow</span>
+
+  <span class="nv">invoiceRecord</span><span class="p">.</span><span class="nv">Column</span><span class="p">(</span><span class="s">"customer"</span><span class="p">).</span><span class="nv">StringValue</span> <span class="o">=</span> <span class="nv">lbCustomerID</span><span class="p">.</span><span class="nv">Text</span>
+  <span class="nv">invoiceRecord</span><span class="p">.</span><span class="nv">Column</span><span class="p">(</span><span class="s">"amount"</span><span class="p">).</span><span class="nv">StringValue</span> <span class="o">=</span> <span class="nv">amountField</span><span class="p">.</span><span class="nv">Text</span>
+
+  <span class="nv">App</span><span class="p">.</span><span class="nv">db</span><span class="p">.</span><span class="nv">AddRow</span><span class="p">(</span><span class="s">"invoices"</span><span class="p">,</span> <span class="nv">invoiceRecord</span><span class="p">)</span>
+
+<span class="kr">Catch</span> <span class="nv">e</span> <span class="kr">As</span> <span class="n n-XojoType">DatabaseException</span>
+
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="nv">e</span><span class="p">.</span><span class="nv">Message</span><span class="p">)</span>
+
+<span class="kr">End</span> <span class="kr">Try</span>
+
+<span class="bp">Self</span><span class="p">.</span><span class="nv">Close</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell13">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>We said that our new invoice has to be associated with an id from the current customer in the main window; so we have to assign that information to the Label control named lbCustomerID from the Invoice window. How we can do this? Really easily!</p>
+<p>Again select the main window (<strong>Customers)</strong>, choose the button labeled New Invoice and add the Pressed Event to it with the following code in the resulting Code Editor:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell14"><span></span><span class="nv">Invoice</span><span class="p">.</span><span class="nv">Show</span>
+<span class="nv">Invoice</span><span class="p">.</span><span class="nv">lbCustomerID</span><span class="p">.</span><span class="nv">Text</span> <span class="o">=</span> <span class="nv">IDLabel</span><span class="p">.</span><span class="nv">Text</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell14">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>With the first line of code we will show the Invoice as a modal Window. Once active, we just need to assign the content from the Label control named lDLabel, from the main window, to the Label control named lbCustomerID.</p>
+</section>
+<section id="iterating-a-rowset">
+<span id="topics-databases-supported-engines-sqlite-sqlite-basics-iterating-a-rowset"></span><h2>Iterating a RowSet</h2>
+<p>Let's add a third (and last) window to the project. This is the one in charge of listing all the invoices for the current customer, displaying every item in its own ListBox row, and providing the total accumulated amount at the end of this list.</p>
+<p>Once the window has been added to the project, use the following settings in the Inspector:</p>
+<ul class="simple">
+<li><p>Name: Invoices.</p></li>
+<li><p>Type: Movable Modal.</p></li>
+<li><p>Title: Invoices Listing.</p></li>
+</ul>
+<p>Next, layout the user interface as shown in the following screenshot, leaving all the controls' identifications with their default names, except for those highlighted in red color for the Label and the ListBox:</p>
+<img alt="../../../../_images/sqlite_basics_customer_invoices.png" src="../../../../_images/sqlite_basics_customer_invoices.png">
+<p>Add a new method to the window using the following signature:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell15"><span></span><span class="nv">getInvoicesForCustomer</span><span class="p">(</span><span class="nv">id</span> <span class="kr">As</span> <span class="n n-XojoType">String</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell15">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Next, write the following fragment of code in the resulting Code Editor:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell16"><span></span><span class="nv">lInvoices</span><span class="p">.</span><span class="nv">RemoveAllRows</span>
+
+<span class="nv">lbID</span><span class="p">.</span><span class="nv">Text</span> <span class="o">=</span> <span class="nv">id</span>
+
+<span class="kd">Var</span> <span class="nv">rs</span> <span class="kr">As</span> <span class="n n-XojoType">RowSet</span> <span class="o">=</span> <span class="nv">App</span><span class="p">.</span><span class="nv">db</span><span class="p">.</span><span class="nv">SelectSQL</span><span class="p">(</span><span class="s">"SELECT id, amount FROM invoices WHERE customer="</span> <span class="o">+</span> <span class="nv">id</span><span class="p">)</span>
+
+<span class="kr">Try</span>
+
+  <span class="kd">Var</span> <span class="nv">total</span> <span class="kr">As</span> <span class="n n-XojoType">Double</span>
+  <span class="kd">Var</span> <span class="nv">t</span> <span class="kr">As</span> <span class="n n-XojoType">String</span>
+
+  <span class="kr">For</span> <span class="kr">Each</span> <span class="nv">row</span> <span class="kr">As</span> <span class="n n-XojoType">DatabaseRow</span> <span class="kr">In</span> <span class="nv">rs</span>
+
+    <span class="nv">lInvoices</span><span class="p">.</span><span class="nv">AddRow</span> <span class="nv">row</span><span class="p">.</span><span class="nv">Column</span><span class="p">(</span><span class="s">"id"</span><span class="p">).</span><span class="nv">StringValue</span>
+    <span class="nv">t</span> <span class="o">=</span> <span class="nv">row</span><span class="p">.</span><span class="nv">Column</span><span class="p">(</span><span class="s">"amount"</span><span class="p">).</span><span class="nv">StringValue</span>
+    <span class="nv">lInvoices</span><span class="p">.</span><span class="nv">CellTextAt</span><span class="p">(</span><span class="nv">lInvoices</span><span class="p">.</span><span class="nv">LastRowIndex</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">=</span> <span class="nv">t</span>
+
+    <span class="nv">total</span> <span class="o">=</span> <span class="nv">total</span> <span class="o">+</span> <span class="nv">t</span><span class="p">.</span><span class="nv">CDbl</span>
+  <span class="kr">Next</span>
+
+  <span class="nv">lTotal</span><span class="p">.</span><span class="nv">Text</span> <span class="o">=</span> <span class="nv">Format</span><span class="p">(</span><span class="nv">total</span><span class="p">,</span> <span class="s">"##########.00"</span><span class="p">)</span>
+
+<span class="kr">Catch</span> <span class="nv">e</span> <span class="kr">As</span> <span class="n n-XojoType">DatabaseException</span>
+
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="nv">e</span><span class="p">.</span><span class="nv">Message</span><span class="p">)</span>
+
+<span class="kr">End</span> <span class="kr">Try</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell16">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The first thing we can see is that we are assigning the value from the received parameter to the Label control named lbID. This is the one matching the ID of the current record from the Customers window.</p>
+<p>The most interesting thing, however, is what we find in the next lines of code:</p>
+<p>In first place we get a RowSet with all the records from the "invoices" table whose "customer" column matches the id we got from the displayed record in the Customers window.</p>
+<p>Then, we iterate all the records in the "<strong>For each row As DatabaseRow in rs</strong>" loop, adding their fields to both columns of the ListBox1 instance, accessing the record fields as we have seen in the previous section. Remember that <strong>AfterLastRow</strong> will be false if the RowSet is not pointing beyond the last row in the set.</p>
+<p>We will take advantage of iterating the records to total the amount from every invoice, using for that the CDbl command that returns a Double type from a text String. Then, we show the total addition using the Format function for that.</p>
+<p>We will want to update the displayed values in the case the user adds a new "Invoice" to the same customer while this window is still open. To solve that, we will add a new Pressed Event Handler to the button labeled "Update", and putting the following code in the resulting Code Editor:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell17"><span></span><span class="nv">getInvoicesForCustomer</span><span class="p">(</span><span class="nv">lbID</span><span class="p">.</span><span class="nv">Text</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell17">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Finally, add the Pressed Event to the Button1 control and insert the following instruction in the corresponding Code Editor: self.Close.</p>
+<p>We just need to select the main Customers Window, select the pbInvoicesListing, adding the Pressed Event to the button and putting the following code in the resulting Code Editor:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell18"><span></span><span class="nv">Invoices</span><span class="p">.</span><span class="nv">Show</span>
+<span class="nv">Invoices</span><span class="p">.</span><span class="nv">getInvoicesForCustomer</span><span class="p">(</span><span class="nv">idLabel</span><span class="p">.</span><span class="nv">Text</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell18">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The first line of code will show the Invoices window and the second line of code will call the method we have created, previously passing as argument the ID for the current record.</p>
+</section>
+<section id="the-last-word">
+<span id="topics-databases-supported-engines-sqlite-sqlite-basics-the-last-word"></span><h2>The last word</h2>
+<p>Throughout this course we have reviewed the main foundations of SQLite database, their structure and the available Types for tables definition. We have seen how we can use the integrated Database Editor to create from scratch new, basic, SQLite databases and the way we can create and define their tables and their fields. Lastly, we have seen one simple way to create a functional database front-end or user interface able to Create, Insert, Modify and Delete records from the database.</p>
+<p>We also have introduced the RowSet and DatabaseRow classes, and how we can access a Row columns using the available methods; and how we can execute complete queries using SQL sentences in order to retrieve a RowSet with the matching records in the database.</p>
+</section>
+<section id="quizzes">
+<span id="topics-databases-supported-engines-sqlite-sqlite-basics-quizzes"></span><h2>Quizzes</h2>
+<p>Take these quizzes to test your knowledge of SQLite basics with Xojo. Check your answers on the <a class="reference internal" href="sqlite_basics_quiz_answers.html"><span class="doc">SQLite Basics Quiz Answers</span></a> page.</p>
+<section id="quiz-1-introduction-to-sqlite">
+<span id="topics-databases-supported-engines-sqlite-sqlite-basics-quiz-1-introduction-to-sqlite"></span><h3>Quiz 1: Introduction to SQLite</h3>
+<p>Use this Quiz to check what you have learned about SQLite database foundations. Notice that the questions may have more than one right answer.</p>
+<p>Question 1.1: Check all the right affirmations.</p>
+<ul class="simple">
+<li><p>SQLite is a Client/Server database engine.</p></li>
+<li><p>SQLite can be used for free.</p></li>
+<li><p>SQLite doesn't requires additional installations.</p></li>
+<li><p>SQLite doesn't support multiple users.</p></li>
+</ul>
+<p>Question 1.2: Xojo always implements the latest available SQLite Library.</p>
+<ul class="simple">
+<li><p>No.</p></li>
+<li><p>Yes.</p></li>
+</ul>
+<p>Question 1.3: Xojo supports multiple SQLite databases use.</p>
+<ul class="simple">
+<li><p>No.</p></li>
+<li><p>Yes, they always have the same number of Tables in their structure.</p></li>
+<li><p>Yes.</p></li>
+</ul>
+<p>Question 1.4: SQLite supports in-memory databases.</p>
+<ul class="simple">
+<li><p>Yes, they are always saved to disk before exiting the app.</p></li>
+<li><p>No.</p></li>
+<li><p>Only if it is also backed by a database on disk.</p></li>
+<li><p>Yes.</p></li>
+</ul>
+<p>Question 1.5: Xojo supports saving an in-memory database to disk.</p>
+<ul class="simple">
+<li><p>No. We have to have previously created a new database in disk, backing the in-memory data to it.</p></li>
+<li><p>Yes.</p></li>
+</ul>
+<p>Question 1.6: What is the name of the Class (or Classes) in Xojo we can use to work with SQLite databases?</p>
+<ul class="simple">
+<li><p>XQLite.</p></li>
+<li><p>SQLiteDesktopBase.</p></li>
+<li><p>SQLiteDatabase.</p></li>
+<li><p>iOSDatabase.</p></li>
+</ul>
+<p>Question 1.7: Is it possible to place a SQLite database in a Server? Check all the right answers.</p>
+<ul class="simple">
+<li><p>Only using third-party products.</p></li>
+<li><p>Using third-party products.</p></li>
+<li><p>The access to the database file is always made from an app located on the same server.</p></li>
+<li><p>We need to activate the WAL feature.</p></li>
+<li><p>No.</p></li>
+</ul>
+<p>Question 1.8: What are the advantages of using the WAL feature on SQLite?</p>
+<ul class="simple">
+<li><p>Multiple simultaneous accesses from multiple users.</p></li>
+<li><p>A better integrity protection for the stored database data.</p></li>
+<li><p>Reduced memory consumption.</p></li>
+<li><p>It is mandatory in order to create and use in-memory databases.</p></li>
+</ul>
+<p>Question 1.9: Can we use RegEx (Regular Expressions) in the SQLite queries?</p>
+<ul class="simple">
+<li><p>Only if we add third-party components or add-ons.</p></li>
+<li><p>Yes, Xojo includes RegEx support for SQLite.</p></li>
+<li><p>No.</p></li>
+</ul>
+</section>
+<section id="quiz-2-sqlite-database-structure">
+<span id="topics-databases-supported-engines-sqlite-sqlite-basics-quiz-2-sqlite-database-structure"></span><h3>Quiz 2: SQLite Database Structure</h3>
+<p>This quiz lets you check the knowledge acquired about SQLite databases structure. Notice that the questions may have more than one right answer.</p>
+<p>Question 2.1: Does SQLite use strict Types checking for columns definition?</p>
+<ul class="simple">
+<li><p>Yes.</p></li>
+<li><p>No.</p></li>
+<li><p>In some cases.</p></li>
+</ul>
+<p>Question 2.2: A table definition consist fundamentally of…</p>
+<ul class="simple">
+<li><p>Cells.</p></li>
+<li><p>Rows.</p></li>
+<li><p>Columns and Rows.</p></li>
+<li><p>Columns.</p></li>
+</ul>
+<p>Question 2.3: The SQLite data Types supported by SQLite are:</p>
+<ul class="simple">
+<li><p>Nil.</p></li>
+<li><p>Integer.</p></li>
+<li><p>Double.</p></li>
+<li><p>Text.</p></li>
+<li><p>Null.</p></li>
+<li><p>Boolean.</p></li>
+<li><p>Real.</p></li>
+<li><p>Picture.</p></li>
+<li><p>Bolb.</p></li>
+<li><p>Blob.</p></li>
+</ul>
+<p>Question 2.4: Once a table has been created, we can…</p>
+<ul class="simple">
+<li><p>Delete columns.</p></li>
+<li><p>Modify some of the current columns.</p></li>
+<li><p>Add new columns to the table.</p></li>
+</ul>
+<p>Question 2.5: SQLite admits creating columns that will be empty during the database use.</p>
+<ul class="simple">
+<li><p>Yes.</p></li>
+<li><p>No.</p></li>
+</ul>
+</section>
+<section id="quiz-3-integrated-database-editor">
+<span id="topics-databases-supported-engines-sqlite-sqlite-basics-quiz-3-integrated-database-editor"></span><h3>Quiz 3: Integrated Database Editor</h3>
+<p>Verify with this quiz the acquired knowledge about SQLite database creation using the integrated Database Editor. Notice that the questions may have more than one right answer.</p>
+<p>Question 3.1: Xojo just supports adding already created SQLite databases to the project.</p>
+<ul class="simple">
+<li><p>That's true for databases using a different SQLite library version than the one used by Xojo.</p></li>
+<li><p>No.</p></li>
+<li><p>Yes.</p></li>
+</ul>
+<p>Question 3.2: Once we have created a new SQLite database using the integrated Database Editor, the path to the database file will be resolved at execution time; so we can rely on this for our products' deployment.</p>
+<ul class="simple">
+<li><p>No. It is an absolute path that we can't modify.</p></li>
+<li><p>Only for multiplatform deployments.</p></li>
+<li><p>Only if the database file has been moved from its original location.</p></li>
+</ul>
+<p>Question 3.3: Xojo automatically saves every change made using the integrated Database Editor, so we can rely on this.</p>
+<ul class="simple">
+<li><p>Yes.</p></li>
+<li><p>Only when changing from table in the same database.</p></li>
+<li><p>No, we have to make sure to manually save all the changes.</p></li>
+</ul>
+<p>Question 3.4: We can limit the field length for SQLite tables using the Length property.</p>
+<ul class="simple">
+<li><p>This has no effect in SQLite.</p></li>
+<li><p>Of course, we can find this ability under the Inspector Panel and it is applied to the database file schema.</p></li>
+<li><p>It only applies to Integer Type columns.</p></li>
+</ul>
+<p>Question 3.5: Index creation for a Table…</p>
+<ul class="simple">
+<li><p>Allows ordering alphabetically the records.</p></li>
+<li><p>Extends the kind of queries we can make on the database.</p></li>
+<li><p>Improves the queries performance over columns included in indexes.</p></li>
+</ul>
+</section>
+<section id="quiz-4-rowset">
+<span id="topics-databases-supported-engines-sqlite-sqlite-basics-quiz-4-rowset"></span><h3>Quiz 4: RowSet</h3>
+<p>This quiz lets you verify the acquired knowledge about the RowSet associated to a database query. Notice that the questions may have more than one right answer.</p>
+<p>Question 4.1: A RowSet is…</p>
+<ul class="simple">
+<li><p>The class we use to get the rows (records) from a database query.</p></li>
+<li><p>A way to insert new records in a database table.</p></li>
+<li><p>A way to update records.</p></li>
+<li><p>Something we can use to create new tables in the database.</p></li>
+</ul>
+<p>Question 4.2: How can we get a fresh RowSet?</p>
+<ul class="simple">
+<li><p>Getting a new instance as result from a database query.</p></li>
+<li><p>Through the Column method.</p></li>
+<li><p>Calling the EditRow method.</p></li>
+<li><p>Setting it to Nil.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="write-ahead_logging.html" class="btn btn-neutral float-left" title="Write-Ahead logging" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="sqlitedatabase_for_beginners.html" class="btn btn-neutral float-right" title="SQLiteDatabase for beginners" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p>© Copyright 2025, Xojo, Inc.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   <p>Have a suggestion about the docs? <a href="https://www.xojo.com/newissue">Let us know.</a></p><p>Docs for the Xojo programming language and IDE</p>
+<button onclick="topFunction()" class="btn btn-neutral" id="topbutton" title="Top" accesskey="t" rel="top" style="display: none;">Top <span class="fa fa-arrow-circle-up"></span></button>
+
+
+</footer>
+        
+      
+    
+  
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+
+</body></html>

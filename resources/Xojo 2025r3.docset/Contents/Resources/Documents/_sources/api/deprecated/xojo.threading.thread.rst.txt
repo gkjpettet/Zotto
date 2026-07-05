@@ -1,0 +1,308 @@
+.. meta::
+   :robots: noindex
+
+Class
+
+=====================
+Xojo.Threading.Thread
+=====================
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2020r2. Please use :doc:`Thread</api/language/threading/thread>` as a replacement.
+
+
+
+Description
+-----------
+Used to run code in the background. Xojo threads are co-operative (not pre-emptive).
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Priority<xojo.threading.thread.priority>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`StackSize<xojo.threading.thread.stacksize>`, :doc:`UInteger</api/data_types/additional_types/uinteger>`,,
+   :ref:`State<xojo.threading.thread.state>`, :ref:`ThreadStates<xojo.threading.thread.threadstates>`, ✓,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Resume<xojo.threading.thread.resume>`, "", "",
+   :ref:`Run<xojo.threading.thread.run_method>`, "", "",
+   :ref:`Sleep<xojo.threading.thread.sleep>`, "milliSeconds As :doc:`Integer</api/data_types/integer>`, wakeEarly As :doc:`Boolean</api/data_types/boolean>` = :doc:`False</api/language/false>`", "",
+   :ref:`Suspend<xojo.threading.thread.suspend>`, "", "",
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`Run<xojo.threading.thread.run>`, "", ""
+
+
+
+
+
+
+Enumerations
+------------
+
+
+
+
+.. _xojo.threading.thread.threadstates:
+
+.. rst-class:: forsearch
+
+Xojo.Threading.Thread.ThreadStates
+
+ThreadStates
+************
+
+
+These are the various states of a thread. (Running, Waiting, Suspended, Sleeping, NotRunning)
+
+.. csv-table::
+   :header: "Enum", "Description"
+   :widths: auto
+
+   "Running", "The thread is currently running."
+   "Waiting", "The thread is waiting to run."
+   "Suspended", "The thread is suspended."
+   "Sleeping", "The thread is sleeping."
+   "NotRunning", "The thread is not running."
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _xojo.threading.thread.priority:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.Threading.Thread.Priority
+
+**Priority** As :doc:`Integer</api/data_types/integer>`
+
+Indicates the priority of the thread.
+
+The main thread for the app has a priority of 5. You can alter the priority of your own threads to give them more or less time relative to the main thread. The default is also 5.
+
+The higher the priority value, the more time the thread is allocated, in relation to the main thread. For example, if you set the Priority = 10, then your thread will run twice as often as the main thread (since 10 is 5*2). A Priority value that is too high might prevent other threads from running at all.
+
+Set the thread to a low priority:
+
+
+.. code:: xojo
+    
+    Thread1.Priority = Thread.PriorityLow
+
+
+.. _xojo.threading.thread.stacksize:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.Threading.Thread.StackSize
+
+**StackSize** As :doc:`UInteger</api/data_types/additional_types/uinteger>`
+
+The size of the thread stack, in bytes.
+
+.. _xojo.threading.thread.state:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.Threading.Thread.State
+
+**State** As :ref:`ThreadStates<xojo.threading.thread.threadstates>`
+
+Indicates the state of the thread using the ThreadStates enumeration.
+
+This property is read-only.
+
+Check the state of a thread:
+
+
+.. code:: xojo
+    
+    Var status As Text
+    Select Case state
+    Case Thread.Running
+      status = "Running"
+    Case Thread.Waiting
+      status = "Waiting"
+    Case Thread.Sleeping
+      status = "Waiting"
+    Case Thread.Suspended
+      status = "Suspended"
+    Case Thread.NotRunning
+      status = "Not running"
+    End Select
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _xojo.threading.thread.resume:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.Threading.Thread.Resume
+
+**Resume**
+
+Wakes a thread that is sleeping or suspended so that it may continue running.
+
+
+
+.. code:: xojo
+    
+    LongRunningThread.Resume
+
+
+.. _xojo.threading.thread.run_method:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.Threading.Thread.Run
+
+**Run**
+
+Starts the thread and calls its Run event handler.
+
+.. _xojo.threading.thread.sleep:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.Threading.Thread.Sleep
+
+**Sleep**\(milliSeconds As :doc:`Integer</api/data_types/integer>`, wakeEarly As :doc:`Boolean</api/data_types/boolean>` = :doc:`False</api/language/false>`)
+
+Puts the thread to sleep for the specified amount of milliSeconds, optionally allowing it to be woken early.
+
+If wakeEarly is True, a thread may be woken before milliSeconds is reached if there are no other threads to run.
+
+
+
+.. code:: xojo
+    
+    LongRunningThread.Sleep(300)
+    
+    LongRunningThread.Sleep(1000, True)
+
+
+.. _xojo.threading.thread.suspend:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.Threading.Thread.Suspend
+
+**Suspend**
+
+Puts the thread in a suspended state where it will no longer run. You can allow the thread to continue by calling Resume.
+
+When a thread is suspended, it is not allocated any processing time, regardless of its priority.
+
+
+
+.. code:: xojo
+    
+    LongRunningThread.Suspend
+    
+    ' Other code goes here
+    
+    LongRunningThread.Resume
+
+
+
+
+Event descriptions
+------------------
+
+
+.. _xojo.threading.thread.run:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.Threading.Thread.Run
+
+**Run**
+
+Called when the thread is started by calling the Run method. The code you want to run in the thread should be in this event handler or should be called from it.
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+:doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`CriticalSection</api/language/threading/criticalsection>`, :doc:`Semaphore</api/language/threading/semaphore>` classes

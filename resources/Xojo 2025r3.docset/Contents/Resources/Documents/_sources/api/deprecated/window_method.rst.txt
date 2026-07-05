@@ -1,0 +1,94 @@
+.. meta::
+   :robots: noindex
+
+Method
+
+=============
+Window Method
+=============
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2019r2. Please use :ref:`Application.Window<application.window>` as a replacement.
+
+
+
+Description
+-----------
+Returns a reference to an open window. 
+
+.. _/api/deprecated/window_method/usage:
+
+Usage
+-----
+\ *result*\  = \ **Window**\ (\ *WindowNumber*\ )
+
+.. csv-table::
+   :header: "Part", "Type", "Description"
+   :widths: auto
+
+   "result", ":doc:`Window</api/deprecated/window>`", "A reference to the window whose number was passed."
+   "WindowNumber", ":doc:`Integer</api/data_types/integer>`", "The number of the window you want a reference to. Window 0 is the frontmost window."
+
+
+
+
+
+
+Notes
+-----
+The Window function returns a reference to the window number passed. The window list contains all the windows that have been created. Window zero is the frontmost window. Floating windows are always in front of document windows. For example, to get the frontmost document window when you also have Floating windows, you must also check each window's Frame property. In evaluating the order of windows in the list from front to back, keep in mind that a window may not have its Visible property set to :doc:`True</api/language/true>`. If this may be the case, check the Visible property of a window while identifying the frontmost visible window. If you don't, the code may identify the frontmost window as a window that is not Visible.
+
+This function can be used in conjunction with the :ref:`Application.WindowCount<application.windowcount>` function to loop through the open windows. Note that during a window's Open event, the window list includes that window, but during a window's Close event, the window list does not include that window.
+
+If you pass in a window number that does not exist ( a value < 0 or >= WindowCount) then this function returns Nil.
+
+
+
+Sample code
+-----------
+This code places the titles of all open windows into a :doc:`ListBox</api/deprecated/listbox>`:
+
+
+.. code:: xojo
+    
+    For i As Integer = WindowCount - 1 DownTo 0
+      Dim w As Window = Window(i)
+      If w <> Nil Then
+        ListBox1.AddRow(w.Title)
+      End If
+    Next
+
+
+----
+
+This code gets the frontmost Document window. It considers only Document windows (Frame=0) and takes into account the possibility that a window might not be visible:
+
+
+.. code:: xojo
+    
+    Dim frontmostDocumentWindow As Window
+    Dim lastOffset As Integer = WindowCount - 1
+    For i As Integer = 0 To lastOffset
+      Dim w As Window = Window(i)
+      If (w <> Nil) And (w.Frame = 0) And w.Visible Then
+        frontmostDocumentWindow = w
+        Exit
+      End If
+    Next
+    Return frontmostDocumentWindow
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+:ref:`Application.WindowCount<application.windowcount>` function; :doc:`Window</api/deprecated/window>` class.

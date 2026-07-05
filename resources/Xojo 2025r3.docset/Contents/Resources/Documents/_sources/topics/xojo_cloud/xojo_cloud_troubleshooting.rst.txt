@@ -1,0 +1,185 @@
+==========================
+Xojo Cloud troubleshooting
+==========================
+
+
+
+.. _/topics/xojo_cloud/xojo_cloud_troubleshooting/how_do_i_deploy_my_web_application_to_xojo_cloud?:
+
+
+
+How do I deploy my web application to Xojo Cloud?
+-------------------------------------------------
+
+In the Xojo IDE:
+
+1. Click on the Xojo Cloud option in Build Settings.
+
+#. Choose your server from the Server popup menu in the Inspector.
+
+#. If your server does not appear in the popup menu, see the question “How do I make my server appear in the Xojo IDE?” below.
+
+#. Enter a domain name or subdomain in the Domain Name field.
+
+#. Click the Deploy button in the Xojo IDE toolbar.
+
+
+.. _/topics/xojo_cloud/xojo_cloud_troubleshooting/how_do_i_make_my_xojo_cloud_server_appear_in_the_xojo_ide?:
+
+
+
+How do I make my Xojo Cloud server appear in the Xojo IDE?
+----------------------------------------------------------
+
+1. In the Xojo IDE, click on Xojo Cloud in Build Settings.
+
+#. If the name of your server doesn't appear in the Server popup menu, choose Refresh List from that popup menu.
+
+#. If it still does not appear and you just ordered your server, wait 5 minutes as it may not be ready yet.
+
+#. If after waiting it still does not appear, contact `Support <https://www.xojo.com/company/contact.php>`_.
+
+
+.. _/topics/xojo_cloud/xojo_cloud_troubleshooting/i_get_an_error_when_trying_to_deploy_to_my_xojo_cloud_server._what_should_i_do?:
+
+
+
+I get an error when trying to deploy to my Xojo Cloud server. What should I do?
+-------------------------------------------------------------------------------
+
+1. Go to the Xojo Cloud control panel.
+
+#. Choose Restart from the Action menu of the server you wish to restart.
+
+#. Wait 5 minutes for the server to restart and startup all of its services.
+
+#. Once it has restarted, upload a simple “Hello World” test application to verify that it's working.
+
+#. If that succeeds, upload your project.
+
+#. Choose Refresh Apps from the Action menu on the Xojo Cloud control panel to verify it uploaded successfully. If it appears but it's not accessible, the app is likely crashing on launch.
+
+#. If it won't launch or is crashing on launch consider:
+
+   * Have you recently added a new plugin that might not support Linux?
+
+   * Have you made any code changes - especially any that would run at application startup?
+
+   * Have you recently installed an SSL certificate? It could be that didn't install correctly.
+
+   * If you haven't already, implement the :ref:`WebApplication.UnhandledException<webapplication.unhandledexception>` event so you can see if the app is getting an unhandled exception on startup.
+
+
+.. _/topics/xojo_cloud/xojo_cloud_troubleshooting/what_is_the_ip_address_of_my_server?:
+
+
+
+What is the IP address of my server?
+------------------------------------
+
+It is shown in the `Xojo Cloud control panel <http://https//www.xojo.com/account/cloud/>`_.
+
+
+.. _/topics/xojo_cloud/xojo_cloud_troubleshooting/how_do_i_access_my_deployed_web_application?:
+
+
+
+How do I access my deployed web application?
+--------------------------------------------
+
+If you entered a full domain name in the Domain Name field in the Inspector, you should be able to enter that into a browser. If you entered just a name (not a full domain name) then that name became a subdomain of xojocloud.net. For example, if you entered "MyApp", then you would use myapp.xojo.cloud.net to access your application.
+
+Alternatively, you can use the server's IP address in combination with your app name. For example:
+http://111.222.333.444/MyWebApp/
+
+
+.. _/topics/xojo_cloud/xojo_cloud_troubleshooting/where_should_i_put_files_that_my_application_uses?:
+
+
+
+Where should I put files that my application uses?
+--------------------------------------------------
+
+The files should be placed in the Documents or SharedDocuments folders using the :doc:`SpecialFolder</api/files/specialfolder>` module.
+
+You can use SFTP to access these folders to upload or download files once you have enabled the tunnel and SFTP in the :doc:`Xojo Cloud Control Panel</topics/xojo_cloud/the_xojo_cloud_control_panel>`.
+
+
+.. _/topics/xojo_cloud/xojo_cloud_troubleshooting/why_am_i_getting_a_mutex_error_when_trying_to_view_my_application?:
+
+
+
+Why am I getting a mutex error when trying to view my application?
+------------------------------------------------------------------
+
+This means that your application is crashing or quitting unexpectedly. Xojo Cloud creates a mutex file as a flag of sorts to prevent Apache from launching a new instance of your app for every session. When your application quits, the mutex file is deleted. If your application crashes, the mutex file is not deleted because your application didn't quit, it crashed.
+
+The next step is to figure out why the application is crashing. It could be crashing because:
+
+* An unhandled exception. Implement the :ref:`WebApplication.UnhandledException<webapplication.unhandledexception>` event and see if that's occurring.
+* Because your application has run out of memory. This would suggest you have a memory leak meaning that the app is using memory and never releasing it.
+* There's a crashing bug in your code, in the Xojo framework or in a plugin you are using.
+
+
+.. _/topics/xojo_cloud/xojo_cloud_troubleshooting/how_can_i_redirect_my_domain_to_a_xojo_cloud_web_application?:
+
+
+
+How can I redirect my domain to a Xojo Cloud web application?
+-------------------------------------------------------------
+
+You can find information on how to do that on the :doc:`Xojo Cloud General Information</topics/xojo_cloud/xojo_cloud_details>` page.
+
+
+.. _/topics/xojo_cloud/xojo_cloud_troubleshooting/how_can_i_add,_connect_and_manage_my_database?:
+
+
+
+How can I add, connect and manage my database?
+----------------------------------------------
+
+You can find information on how to do that on the :doc:`Xojo Cloud Control Panel</topics/xojo_cloud/the_xojo_cloud_control_panel>` page.
+
+
+.. _/topics/xojo_cloud/xojo_cloud_troubleshooting/how_can_i_see_how_much_memory_my_applications_are_using_and_how_much_disk_space_i_have_used?:
+
+
+
+How can I see how much memory my applications are using and how much disk space I have used?
+--------------------------------------------------------------------------------------------
+
+The Xojo Cloud Top project uses the Unix Top command to display usage. The project is found with the Xojo Examples which you can compile and deploy to your Xojo Cloud server:
+
+Platforms/Web/Xojo Cloud Top
+
+
+.. _/topics/xojo_cloud/xojo_cloud_troubleshooting/how_can_i_get_access_to_log_files_on_the_server?:
+
+
+
+How can I get access to log files on the server?
+------------------------------------------------
+
+Log in to your Xojo Cloud account using SFTP and then navigate to the root and open the logs directory to see log files.
+
+
+.. _/topics/xojo_cloud/xojo_cloud_troubleshooting/text_i'm_drawing_to_graphics_does_not_appear:
+
+
+
+Text I'm drawing to graphics does not appear
+--------------------------------------------
+
+The most likely reason is that the font you are using doesn't exist on the server. Try using SFTP to upload the font to the Font folder. 
+
+
+.. _/topics/xojo_cloud/xojo_cloud_troubleshooting/see_also:
+
+
+
+.. seealso::
+  
+  :doc:`Introduction to Xojo Cloud</topics/xojo_cloud/introduction_to_xojo_cloud>`
+
+
+

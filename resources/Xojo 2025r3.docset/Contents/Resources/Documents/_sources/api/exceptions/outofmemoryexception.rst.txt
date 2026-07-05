@@ -1,0 +1,180 @@
+Class
+
+====================
+OutOfMemoryException
+====================
+
+
+----
+
+
+
+Description
+-----------
+This exception is raised in certain cases when there is not enough available memory for the requested action. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`ErrorNumber<outofmemoryexception.errornumber>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`Message<outofmemoryexception.message>`, :doc:`String</api/data_types/string>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Constructor<outofmemoryexception.constructor0>`, "message As :doc:`String</api/data_types/string>` = \""\"", errorNumber As :doc:`Integer</api/data_types/integer>` = 0", "",
+   :ref:`Stack<outofmemoryexception.stack>`, "", ":doc:`String()</api/data_types/string>`",
+   :ref:`StackFrames<outofmemoryexception.stackframes>`, "", ":doc:`StackFrame()</api/exceptions/stackframe>`",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _outofmemoryexception.errornumber:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OutOfMemoryException.ErrorNumber
+
+**ErrorNumber** As :doc:`Integer</api/data_types/integer>`
+
+  Used to contain an error number that describes the runtime error. 
+
+.. _outofmemoryexception.message:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OutOfMemoryException.Message
+
+**Message** As :doc:`String</api/data_types/string>`
+
+  Used to contain descriptive text to display when the runtime exception is encountered. 
+
+
+
+Method descriptions
+-------------------
+
+
+.. _outofmemoryexception.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OutOfMemoryException.Constructor
+
+**Constructor**\(message As :doc:`String</api/data_types/string>` = \"\", errorNumber As :doc:`Integer</api/data_types/integer>` = 0)
+
+  .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+  Used to raise your own :doc:`RuntimeException</api/exceptions/runtimeexception>` with a *message* and optional error number.
+
+.. _outofmemoryexception.stack:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OutOfMemoryException.Stack
+
+**Stack** As :doc:`String()</api/data_types/string>`
+
+  Returns a :doc:`String</api/data_types/string>` array that contains a list of all of the methods in the stack from the main entrypoint to the point at which the exception was invoked. 
+
+  The stack contains all the method names up and including the current method name.
+
+  This feature only works if the **IncludeFunctionNames** property on the App object is selected in the Shared Build Settings.
+
+  In addition to your own method calls, you will also see framework method calls, but these may not always be completely accurate due to insufficient symbols for the OS to resolve.
+
+.. _outofmemoryexception.stackframes:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OutOfMemoryException.StackFrames
+
+**StackFrames** As :doc:`StackFrame()</api/exceptions/stackframe>`
+
+  Returns an array containing the stack when the exception was first raised.
+
+
+
+Notes
+-----
+This exception is mostly useful with :doc:`MemoryBlock</api/language/memoryblock>` and :doc:`Picture</api/graphics/picture>` when attempting to allocate large blocks of memory that would exceed the remaining available memory.
+
+Low-level memory situations are inherently problematic, especially if you are frequently requesting small blocks of memory (using MemoryBlock or Picture).  Because of this, there is no guarantee that an `OutOfMemoryException` can even be raised.  If the system memory has gotten critically low, the process itself may crash as it attempts to reserve memory in order to display an exception message.
+
+In this situation, you might consider reserving a large block of memory up front and using that within your application rather than repeatedly requesting smaller blocks.
+
+
+
+Sample code
+-----------
+This example uses the :doc:`Catch</api/language/catch>` statement in a Window's Opening event handler to handle out of memory exceptions when trying to draw an imported gif image. The variable myPicture is a global property of type :doc:`Picture</api/graphics/picture>`. The picture "Logo" has been added to the Project Editor.
+
+.. code:: xojo
+    
+    Try
+      myPicture = New Picture(Logo.Width, Logo.Height)
+      myPicture.Graphics.DrawPicture(Logo, 0, 0)
+    Catch err As OutOfMemoryException
+      MessageBox("Insufficient memory to draw the picture!")
+      Quit
+    End Try
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`RuntimeException</api/exceptions/runtimeexception>` parent class; :doc:`Function</api/language/function>`, :doc:`Raise</api/language/raise>` statements; :doc:`Nil</api/language/nil>` datatype; :doc:`Exception</api/exceptions/exception>`, :doc:`Try</api/language/try>` statements.

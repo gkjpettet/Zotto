@@ -1,0 +1,218 @@
+Class
+
+============
+FirewallPort
+============
+
+
+----
+
+
+
+Description
+-----------
+Used to securely open and close ports on the Xojo Cloud firewall for when you need to connect to an outside service. As long as an instance to the object exists, the port remains open. If the object goes out of scope, is destroyed (set to Nil), or the app terminates, the firewall port is automatically closed.  
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`IsOpen<firewallport.isopen>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`NetworkInterface<firewallport.networkinterface>`, :doc:`NetworkInterface</api/networking/networkinterface>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Close<firewallport.close>`, "", "",
+   :ref:`Constructor<firewallport.constructor0>`, "Port As :doc:`Integer</api/data_types/integer>`, DataDirection As :ref:`FirewallPort.Direction<firewallport.direction>`", "",
+   :ref:`Open<firewallport.open>`, "", "",
+
+
+
+
+
+
+Enumerations
+------------
+
+
+
+
+.. _firewallport.direction:
+
+.. rst-class:: forsearch
+
+FirewallPort.Direction
+
+Direction
+*********
+
+   The direction that the port should allow data to pass through.
+
+   .. csv-table::
+      :header: "Enum"
+      :widths: auto
+
+      "Incoming"
+      "Outgoing"
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _firewallport.isopen:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+FirewallPort.IsOpen
+
+**IsOpen** As :doc:`Boolean</api/data_types/boolean>`
+
+   Returns :doc:`True</api/language/true>` if the firewall port was successfully opened.
+
+.. _firewallport.networkinterface:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+FirewallPort.NetworkInterface
+
+**NetworkInterface** As :doc:`NetworkInterface</api/networking/networkinterface>`
+
+   Allows you to specify the network interface that you want to use for the firewall port. Defaults to the public interface. 
+
+
+
+Method descriptions
+-------------------
+
+
+.. _firewallport.close:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+FirewallPort.Close
+
+**Close**
+
+   Closes the firewall port. 
+
+.. _firewallport.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+FirewallPort.Constructor
+
+**Constructor**\(Port As :doc:`Integer</api/data_types/integer>`, DataDirection As :ref:`FirewallPort.Direction<firewallport.direction>`)
+
+   .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+   Use to securely open and close ports in a Xojo Cloud firewall.
+
+   *Port*: The port you wish to connect to (outgoing) or listen on (incoming). If you are creating an incoming connection, remember that you can't listen on a port < 1024 (they are reserved for system services). Ports 54320 through 54329 are reserved for use by Xojo for both incoming and outgoing connections. Use of these ports will result in an :doc:`OutOfBoundsException</api/exceptions/outofboundsexception>`.
+
+   *DataDirection*: The direction the initial data will be flowing. If your app will be connecting to an outside service, direction = XojoCloud.FirewallPort.Direction.Outgoing. If your app (or a helper app) will be listening on the port, DataDirection = XojoCloud.FirewallPort.Direction.Incoming.
+
+   This code opens firewall port 587:
+
+   .. code:: xojo
+      
+      Var fwp As New XojoCloud.FirewallPort(587, XojoCloud.FirewallPort.Direction.Outgoing)
+      fwp.Open ' This call is synchronous. 
+      If fwp.isOpen Then
+         ' Do what you need to do
+         fwp.Close ' Optional, but if you will not using the port, we recommend it.
+      End If
+
+
+.. _firewallport.open:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+FirewallPort.Open
+
+**Open**
+
+   Attempts to open the firewall port. This call is synchronous and may take a few seconds. 
+
+
+
+Notes
+-----
+By default, the firewall on your Xojo Cloud server blocks all connections (other than port 80 and port 443) coming into and going out of the system unless a specific exception has been created. The problem with most firewall exceptions is that they are permanent, and because the are not created by the programmer that needs them, when they are no longer needed the exception is not removed and you end up with a security hole. Xojo Cloud solves this problem by using dynamic firewall port allocation. That is, you only open ports when you need them and they automatically close when you don't need them any more.
+
+These are the values for the `FirewallPort`.Direction enumeration:
+
+.. csv-table::
+   :header: "Value", "Description"
+   :widths: auto
+
+   "Incoming", "Allow incoming data from the specified port."
+   "Outgoing", "Allow outgoing data to the specified port."
+
+
+
+
+Sample code
+-----------
+This code opens firewall port 587:
+
+.. code:: xojo
+    
+    Var fwp As New XojoCloud.FirewallPort(587, XojoCloud.FirewallPort.Direction.Outgoing)
+    fwp.Open ' This call is synchronous
+    If fwp.isOpen Then
+      ' Do what you need to do
+      fwp.Close ' Optional, but if you will not using the port, we recommend it.
+    End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Web"
+  "**Operating Systems**", "All"

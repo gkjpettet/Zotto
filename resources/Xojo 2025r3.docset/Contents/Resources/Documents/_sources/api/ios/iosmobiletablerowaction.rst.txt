@@ -1,0 +1,244 @@
+Class
+
+=======================
+iOSMobileTableRowAction
+=======================
+
+
+----
+
+
+
+Description
+-----------
+An `iOSMobileTableRowAction` represents a single action that a user can take when swiping horizontally on an :doc:`iOSMobileTable</api/ios/iosmobiletable>` row. Multiple actions may be added. This class is used in conjunction with the :ref:`iOSMobileTable<iosmobiletable.applyactionsforrow>` event.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`BackgroundColor<iosmobiletablerowaction.backgroundcolor>`, :doc:`Color</api/data_types/color>`
+   :ref:`Handle<iosmobiletablerowaction.handle>`, :doc:`Ptr</api/data_types/additional_types/ptr>`, ✓,
+   :ref:`Image<iosmobiletablerowaction.image>`, :doc:`Picture</api/graphics/picture>`
+   :ref:`Style<iosmobiletablerowaction.style>`, :ref:`Styles<iosmobiletablerowaction.styles>`, ✓,
+   :ref:`Tag<iosmobiletablerowaction.tag>`, :doc:`Variant</api/data_types/variant>`,,
+   :ref:`Title<iosmobiletablerowaction.title>`, :doc:`String</api/data_types/string>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Constructor<iosmobiletablerowaction.constructor0>`, "style As :ref:`iOSMobileTableRowAction.Styles<iosmobiletablerowaction.styles>`, title As :doc:`String</api/data_types/string>`, :doc:`Optional</api/language/optional>` tag As :doc:`Variant</api/data_types/variant>`", "",
+
+
+
+
+
+
+Enumerations
+------------
+
+
+.. _iosmobiletablerowaction.styles:
+
+.. rst-class:: forsearch
+
+iOSMobileTableRowAction.Styles
+
+Styles
+******
+
+  A style describes the conceptual role of the action. Destructive, in this context, means actions like deleting a user's data. Normal represents other non-destructive actions. (Normal, Destructive)
+
+  .. csv-table::
+    :header: "Enum", "Description"
+    :widths: auto
+
+    "Destructive", "Apply a style that indicates that the action might change or delete data. This style changes the background to an appropriate value to reflect the destructive action."
+    "Normal", "Apply a style that reflects standard non-destructive actions."
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+.. _iosmobiletablerowaction.backgroundcolor:
+
+----
+
+.. rst-class:: forsearch
+
+iOSMobileTableRowAction.BackgroundColor
+
+**BackgroundColor** As :doc:`Color</api/data_types/color>`
+
+  The background :doc:`color</api/data_types/color>` for the action.
+
+.. _iosmobiletablerowaction.handle:
+
+----
+
+.. rst-class:: forsearch
+
+iOSMobileTableRowAction.Handle
+
+**Handle** As :doc:`Ptr</api/data_types/additional_types/ptr>`
+
+  Used for creating Declares to the underlying UITableViewRowAction object.
+
+  This property is read-only.
+
+.. _iosmobiletablerowaction.image:
+
+----
+
+.. rst-class:: forsearch
+
+iOSMobileTableRowAction.Image
+
+**Image** As :doc:`Picture</api/graphics/picture>`
+
+  The image associated with the action.
+
+.. _iosmobiletablerowaction.style:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSMobileTableRowAction.Style
+
+**Style** As :ref:`Styles<iosmobiletablerowaction.styles>`
+
+  A value from the Styles enum to indicate how the row action displays.
+
+  This property is read-only.
+
+.. _iosmobiletablerowaction.tag:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSMobileTableRowAction.Tag
+
+**Tag** As :doc:`Variant</api/data_types/variant>`
+
+  A value to associate with the action. This value will be passed into the :ref:`iOSMobileTable<iosmobiletable.rowactionselected>` event and allows you to determine which action was selected. As a :doc:`Variant</api/data_types/variant>`, there are no limitations on the value you supply.
+
+.. _iosmobiletablerowaction.title:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSMobileTableRowAction.Title
+
+**Title** As :doc:`String</api/data_types/string>`
+
+  The title of the button. This is displayed to the user and therefore should be localized.
+
+
+
+Method descriptions
+-------------------
+
+
+.. _iosmobiletablerowaction.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSMobileTableRowAction.Constructor
+
+**Constructor**\(style As :ref:`iOSMobileTableRowAction.Styles<iosmobiletablerowaction.styles>`, title As :doc:`String</api/data_types/string>`, :doc:`Optional</api/language/optional>` tag As :doc:`Variant</api/data_types/variant>`)
+
+  .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+  Create a new row action that can be returned in :ref:`iOSMobileTable<iosmobiletable.applyactionsforrow>`.
+
+  Creates a single action to delete a row (code in :ref:`iOSMobileTable<iosmobiletable.applyactionsforrow>` event):
+
+  .. code:: xojo
+      
+      Var actions(0) As iOSMobileTableRowAction
+      ' Create the Delete button
+      actions(0) = New iOSMobileTableRowAction(iOSMobileTableRowAction.Styles.Destructive, "Delete", "Delete")
+      Return actions
+
+
+
+
+Notes
+-----
+Row actions only work for tables that use :doc:`iOSMobileTableDataSourceEditing</api/ios/iosmobiletabledatasourceediting>` and where its :ref:`AllowRowEditing<iosmobiletabledatasourceediting.allowrowediting>` method returns :doc:`True</api/language/true>`.
+
+
+
+Sample code
+-----------
+This class is used in the :ref:`iOSMobileTable<iosmobiletable.applyactionsforrow>` event to set up the actions. The :ref:`iOSMobileTable<iosmobiletable.rowactionselected>` event is called when an action is used. This is how you would set it up in the :doc:`iOSMobileTable</api/ios/iosmobiletable>` events:
+
+.. code:: xojo
+    
+    Event ApplyActionsForRow(section As Integer, row As Integer) As iOSMobileTableRowAction()
+      Var actions(1) As iOSMobileTableRowAction
+      ' Create the More button
+      actions(0) = New iOSMobileTableRowAction(iOSMobileTableRowAction.Styles.Normal, "More...", "More")
+      ' Create the Delete button
+      actions(1) = New iOSMobileTableRowAction(iOSMobileTableRowAction.Styles.Destructive, "Delete", "Delete")
+      Return actions
+    End Event
+     
+    Event RowActionSelected(section As Integer, row As Integer, actionTag As Variant)
+      Select Case actionTag
+      Case "More"
+        ' ... show more info
+      Case "Delete"
+        ' ... delete something
+      End Select
+    End Event
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Mobile"
+  "**Operating Systems**", "iOS"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`iOSMobileTable</api/ios/iosmobiletable>` class.

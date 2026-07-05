@@ -1,0 +1,458 @@
+==============
+Creating menus
+==============
+
+
+
+Most apps have a Menu Bar. The location of the menu bar varies by platform. On Mac, there is only a single menu bar and it appears at the top of the screen. On Windows, each window can have its own menu bar. Linux can work either way, depending on the distribution.
+
+When you create a desktop project, a default menu bar is added automatically, called MainMenuBar. For most applications this is usually sufficient. You create additional menu bars by adding them to your project using the Insert > Menu Bar command on the toolbar or menu.
+
+
+.. _/topics/user_interface/desktop/creating_menus/menu_editor:
+
+
+
+Menu Editor
+-----------
+
+The :doc:`Menu Editor</getting_started/using_the_ide/menu_editor>` is used to create your menu bars. A menu bar consists of top-level menus (called menus) and their items (called menu items). Regardless, both are subclasses of :doc:`DesktopMenuItem</api/user_interface/desktop/desktopmenuitem>`.
+
+The default menu bar, MainMenuBar, has two menus: File and Edit, each with their own menu items.
+
+.. youtube:: 9sRyUQbdMBU
+Use the toolbar buttons to add menus and menu items.
+
+Menu items that are added to a menu have several properties that are useful. In particular, you can set the Text for the menu (this is what appears in the menu itself) and an icon for the menu. By default menu items have their AutoEnabled property set to ON. This means that the menu will automatically be enabled when the menu is clicked, if the menu handler (see below) contains code.
+Lastly, you can specify the keyboard shortcut for the menu.
+
+
+.. _/topics/user_interface/desktop/creating_menus/keyboard_shortcuts:
+
+
+
+Keyboard shortcuts
+******************
+
+You can assign keyboard shortcuts to menu items, but remember that the operating system looks for a shortcut starting from the leftmost menu. That means that if you assign the same keyboard shortcut to two different menu items, one of them won't work. There are also several specific keyboard shortcuts that are reserved for specific functions.
+
+You do not have to assign keyboard shortcuts to all menu items.
+
+In the Behavior section, specify the Key to use for the keyboard shortcut. You will also typically turn on the MenuModifier property which is :kbd:`⌘` on macOS and :kbd:`Ctrl` on Windows/Linux. AlternateMenuModifier is :kbd:`Shift` on all platforms.
+
+To to set a keyboard shortcut for :kbd:`⌘ S` (macOS) or :kbd:`Ctrl S` (Windows/Linux) you would set the Key to :kbd:`S` and turn the MenuModifier to ON.
+There are several other modifiers you can also use with the shortcut:
+
+* HasMacOptionKey: Use the :kbd:`⌥` key on macOS. Turning this on has no effect on Windows/Linux.
+* HasMacControlKey: Use the :kbd:`Ctrl` key on macOS. Turning this on has no effect on Windows/Linux, which use the Control key by default when MenuModifier is turned ON.
+* HasAltKey: Uses the Alternate (or :kbd:`Alt`) key on Windows/Linux. Turning this on has no effect on macOS.
+
+You can also use these special values in the Key property to set non-alphanumeric shortcut keys:
+
+F1-F15, Tab, Enter, Space, Del (Delete), Return, Bksp (Backspace), Esc, Clear, PageUp, PageDown, Left, Right, Up, Down, Help, and Ins (Insert)
+
+.. image:: images/creating_menus_menu_inspector.png
+You can also change the shortcut key in code by using the ShortcutKey property for the DesktopMenuItem. This example sets the HelpAbout DesktopMenuItem shortcut to be :kbd:`F5`:
+
+.. code:: xojo
+    
+    HelpAbout.ShortcutKey = "F5"
+
+
+If you wanted to set its shortcut to be :kbd:`Ctrl 1` you would do this:
+
+
+.. code:: xojo
+    
+    HelpAbout.ShortcutKey = "Ctrl-1"
+
+
+Refer to the :doc:`DesktopMenuItem</api/user_interface/desktop/desktopmenuitem>` page for more details on how you can set up shortcut keys in code.
+
+
+.. _/topics/user_interface/desktop/creating_menus/accelerator_keys:
+
+
+
+Accelerator keys
+****************
+
+Windows and Linux also have the concept of keyboard accelerators. In addition to the keyboard equivalent, which work on all platforms, you can also add a keyboard accelerator for each menu and menu item. When you designate a key as the keyboard accelerator, it is underlined in the menu name or menu item. The user can display the menu or invoke the menu item by holding down Alt and pressing the accelerator key. With a comprehensive system of accelerators, a user can use the menu system without using the mouse at all.
+
+To designate the accelerator key, precede the letter by an ampersand ("&") in the menu or DesktopMenuItem Text property. For example, if you are creating a menu named "Actions" and you want to make the keyboard accelerator the “A”, you would enter “&Actions” in the Text property. To make the "t" the accelerator key, enter "Ac&tions".
+
+To display an ampersand in the menu, you need to double it like this: "&&".
+
+Accelerators do not work on Mac and are not displayed, but you still need to use a double-ampersand “&&” to display a single ampersand in a menu.
+
+
+.. _/topics/user_interface/desktop/creating_menus/adding_a_submenu:
+
+
+
+Adding a submenu
+****************
+
+Submenus are menu items that display an additional menu to their right. The menu item itself is not selectable, clicking it displays the submenu whose items can be selected.
+
+If you wish, you can continue to add a submenu to an existing submenu, creating a three-level hierarchical menu system. However, submenus can be difficult to navigate for most users. Deeply nested submenus are not a good design because they are hard for most users to navigate and make it harder to find menu items.
+
+
+.. _/topics/user_interface/desktop/creating_menus/adding_a_menu_item_to_the_macos_apple_and_application_menus:
+
+
+
+Adding a menu item to the macOS apple and Application menus
+***********************************************************
+
+Mac apps add a new menu between the Apple menu and the standard File menu. When you create a Mac app, this menu gets the Mac App Name entered in the macOS Build Settings.
+
+Although both the Apple menu and the Application menu appear in the Menu Editor, you cannot directly add menu items to them. Instead you use these DesktopMenuItem subclasses so that the menu is moved at runtime:
+
+* :doc:`DesktopPreferencesMenuItem</api/user_interface/desktop/desktoppreferencesmenuitem>`: For your preferences menu item, put the menu item where you want it to appear under Windows and Linux and set its Super class to DesktopPreferencesMenuItem. A DesktopMenuItem based on the DesktopPreferencesMenuItem class will be moved automatically to the Application menu when the Mac app runs.
+* :doc:`DesktopApplicationMenuItem</api/user_interface/desktop/desktopapplicationmenuitem>`: Similarly, use the DesktopApplicationMenuItem subclass for any menu items that should appear in the application menu on Mac.
+* Refer to Special Menus below for additional information.
+
+
+.. _/topics/user_interface/desktop/creating_menus/the_exit_(or_quit)_menu_item:
+
+
+
+The Exit (or Quit) menu item
+****************************
+
+The :doc:`DesktopQuitMenuItem</api/user_interface/desktop/desktopquitmenuitem>` class is intended only for the Quit (or Exit) menu item. When a DesktopQuitMenuItem is selected, your application quits. It also moves the menu item to the application menu for Mac apps.
+
+
+.. _/topics/user_interface/desktop/creating_menus/moving_menus_and_menu_items:
+
+
+
+Moving menus and menu items
+***************************
+
+A menu item can be moved to a new position in the menu by dragging the menu item.
+
+You can also move menus within the menu bar. In a similar fashion, drag a menu in the menu bar and move it to the left or right. Drop the menu when it is between the desired menus.
+
+
+.. _/topics/user_interface/desktop/creating_menus/converting_a_menu_item_to_a_menu:
+
+
+
+Converting a menu item to a menu
+********************************
+
+To convert a Menu Item into a Menu, select the menu item and then click the Convert To Menu button in the Menu Editor toolbar. The menu item is then removed from its menu and appears in the menubar. From there you can drag it to another position in the menu bar if you wish.
+
+
+.. _/topics/user_interface/desktop/creating_menus/removing_menu_items:
+
+
+
+Removing menu items
+*******************
+
+To remove a menu item from a menu, select it in the menu (not the Navigator) and press the Delete key or choose Edit->Delete from the menu.
+
+
+.. _/topics/user_interface/desktop/creating_menus/adding_a_menu_item_separator:
+
+
+
+Adding a menu item separator
+****************************
+
+Menu item separators are lines that appear in between menu items to logically group items together. To add a menu item separator, simply select a menu item and click the Add Separator button in the Menu Editor toolbar. The separator will appear just below the selected menu item. If you wish, you can drag it vertically to a new location.
+
+
+.. _/topics/user_interface/desktop/creating_menus/default_menu_bar:
+
+
+
+Default menu bar
+----------------
+
+The default menu bar, MainMenuBar, is automatically set as the MenuBar for the App and for each new window that you create. The menu that appears for a window depends on the platform being used. Since each window on Windows has a menu bar, you must specify the MenuBar property on the window in order for a menu bar to appear. Linux is similar.
+
+On Mac, if the MenuBar property for a window is not specified, then the App.MenuBar property is used for the menu instead.
+
+
+.. _/topics/user_interface/desktop/creating_menus/implicit_instance:
+
+
+
+Implicit instance
+*****************
+
+You may have noticed that you can refer to a MenuBar globally by its name. This is because an "implicit instance" is automatically created for you. If you use this global name, then you get the same MenuBar instance everywhere you use it. If you modify the MenuBar in code, the modification will appear everywhere the MenuBar is used.
+
+If you would rather have separate instances of the MenuBar, you should assign it in code manually in the Window.Opening event:
+
+
+.. code:: xojo
+    
+    Self.MenuBar = New MainMenuBar
+
+
+With Mac apps, if a window does not have a MenuBar specified, then the window uses the MenuBar specified on Application.MenuBar.
+With Windows and Linux, if a window does not have a MenuBar specified, then the window displays without a MenuBar even if one is specified in Application.MenuBar.
+
+
+.. _/topics/user_interface/desktop/creating_menus/menu_handlers:
+
+
+
+Menu Handlers
+-------------
+
+When a user clicks a menu, a Menu Handler gets called. Menu Handlers are added to your window manually for the specific menu items that the window needs to handle.
+
+Click the Add button on the Window and select "Menu Handler". This adds an empty Menu Handler to the window. In the Inspector you can change the DesktopMenuItem Name (by using the ComboBox) to select the name of an existing Menu Item in the menu bar that is assigned to the window.
+
+In the menu handler itself, you write the code that should run when the menu is selected. If the menu item has its AutoEnabled property set to True (or ON), then the menu will automatically be enabled once you add code. This is how you will most often work with menus.
+
+You can also manually control when menu items are enabled. To do this, its AutoEnabled property must be False (or OFF). In this case, the menu item will always appear as disabled. In order to enable it, you have to add code to the MenuBarSelected event handler for the containing Window. For example, you might have code that enables a Save menu item only when the document has been changed:
+
+
+.. code:: xojo
+    
+    If Self.Changed Then
+      SaveMenu.Enable
+    End If
+
+
+To enable a menu item, you can call set its Enabled property to :doc:`True</api/language/true>`.
+
+
+.. _/topics/user_interface/desktop/creating_menus/dynamic_menus:
+
+
+
+Dynamic menus
+-------------
+
+Sometimes you may need to create a menu dynamically. Examples of this include a menu that shows recently opened files, a menu that shows the names of the currently open windows or a menu that shows the name of available fonts.
+
+To do this you create a DesktopMenuItem subclass and use the AddMenu and AddMenuAt methods of the DesktopMenuItem class to add instances of your subclass to the menu bar.
+Here is an example that adds a Font menu. Create a new DesktopMenuItem subclass (called FontMenuItem). In its MenuItemSelected event add this code:
+
+
+.. code:: xojo
+    
+     MessageBox("Selected Font: " + Self.Text)
+
+
+Reminder: To create a DesktopMenuItem subclass, create a new class and set its Super to DesktopMenuItem.
+
+Now you can use this subclass to create a font menu. In the Opening event of the default window, add this code:
+
+
+.. code:: xojo
+    
+    mFontMenu = New DesktopMenuItem("Font")
+    MenuBar1.AddMenu(mFontMenu)
+
+    Var fCount As Integer = System.FontCount
+    Var fMenu As FontMenuItem
+
+    For i As Integer = 0 To fCount - 1
+      fMenu = New FontMenuItem(System.FontAt(i))
+      mFontMenu.AddMenu(fMenu)
+    Next
+
+
+This code creates a new top-level menu called "Font" and adds to it a menu item for each font that is installed on your system. When you run the application and click the Font menu, you will see a list of all the fonts. Click on a font and a dialog appears telling you the name of the one you clicked.
+
+
+.. _/topics/user_interface/desktop/creating_menus/menu_control_set:
+
+
+
+Menu Control Set
+^^^^^^^^^^^^^^^^
+
+Another way to create menus dynamically is to use a Menu Control Set, although the method described above (using Append) is preferred. To create a Menu Control Set, add an item to a menu and in the Inspector set its Index value to a 0 (normally it will be blank).
+
+When you add the Menu Handler for this menu item you will now see that it has a parameter: index As Integer. You can use this to tell which menu item was selected when there are multiple ones.
+
+When you create a new instance of this menu item it will add a new entry to the menu in which it is contained. For example, if you have called the menu item WindowItem then you can use this code to add another entry to the menu:
+
+
+.. code:: xojo
+    
+    Var m As New WindowItem
+    m.Text = "Menu Text"
+
+
+
+.. _/topics/user_interface/desktop/creating_menus/creating_a_recent_items_menu:
+
+
+
+Creating a Recent Items menu
+****************************
+
+You can use the above dynamic menus technique to create your own "Recent Items" menu. For example, the steps below describe how to create Recent Items menu for tracking recently opened files.
+
+Create a class called "OpenRecentMenuItem" and set its Super to DesktopMenuItem.
+
+In its MenuItemSelected event add some code to display the name of the file that was selected (it's stored in the Tag for the DesktopMenuItem):
+
+
+.. code:: xojo
+    
+     MessageBox("Recent Item: " + FolderItem(Me.Tag).NativePath)
+    
+    Return True
+
+
+In your MainMenuBar, add a menu to the File menu and call it "FileOpenRecent" and set its Text to "Open Recent" and its Submenu property to ON.
+With that in place, you can now add menu items to FileOpenRecent when a new file is open. As a test, you can add a button to a Window with code that lets the user select a file and then adds the file they selected to the FileOpenRecent menu:
+
+
+.. code:: xojo
+    
+    ' Choose a file
+    Var file As FolderItem = FolderItem.ShowOpenFileDialog("")
+    If file Is Nil Then Return
+    
+    ' Make one of our Open Recents subclasses and
+    ' set it's text to being something (in this
+    ' case, it's a number that we'll increment
+    ' below)
+    Var recentItem As New OpenRecentMenuItem(file.NativePath, file)
+    
+    ' Put the latest item at the top of
+    ' of the open recents menu on 
+    ' the File menu.
+    FileOpenRecent.AddMenuAt(0, recentItem)
+
+
+To remove an item from the FileOpenRecent menu, just remove the last one in the list like this:
+
+
+.. code:: xojo
+    
+    ' If the recent menu has items, then remove the last one
+    If FileOpenRecent.Count > 0 Then
+      FileOpenRecent.RemoveMenuAt(FileOpenRecent.Count - 1)
+    End If
+
+
+You can find a working version of this in the Xojo examples here: Examples/Platforms/Desktop/Menus/Open Recent Menu
+
+
+.. _/topics/user_interface/desktop/creating_menus/contextual_menus:
+
+
+
+Contextual menus
+----------------
+
+Contextual menus are menus that appear when the user choose to see them. This is most often by right-clicking (or :kbd:`Ctrl`-clicking on Mac) somewhere, but contextual menus can also be displayed using a keyboard shortcut on Windows.
+
+All controls have two events that you use to create and handle contextual menus: ConstructContextualMenu and ContextualMenuItemSelected.
+
+In ConstructContextualMenu, you can dynamically create the contextual menu (by appending menu items to the base parameter). Return True from the event to display the contextual menu:
+
+
+.. code:: xojo
+    
+    base.AddMenu(New DesktopMenuItem("Test 1"))
+    base.AddMenu(New DesktopMenuItem("Test 2"))
+    base.AddMenu(New DesktopMenuItem("Test 3"))
+    
+    Return True
+
+
+In ContextualMenuItemSelected, you can test the selectedItem parameter to perform actions:
+
+
+.. code:: xojo
+    
+    If hitItem <> Nil Then
+      MessageBox(hitItem.Text)
+    End If
+    
+    Return True
+
+
+
+.. _/topics/user_interface/desktop/creating_menus/special_menus:
+
+
+
+Special menus
+-------------
+
+There a few menu items that should have specific names in order for you to get automatic OS-provided functionality.
+
+
+.. _/topics/user_interface/desktop/creating_menus/help:
+
+
+
+Help
+****
+
+If you add a Help menu, you should make sure its text property is set to just "Help" (or the localized equivalent) to allow Mac to automatically provide the Spotlight "Search" menu item that lets the user search all the menu items for specific text.
+
+
+.. _/topics/user_interface/desktop/creating_menus/edit:
+
+
+
+Edit
+****
+
+A top-level menu with the text "Edit" (or the localized equivalent), automatically get "Start Dictation" and "Insert Special Characters..." menus added on Mac.
+
+Additionally, items in the EditMenu should also retain the names they are given by default if you want them to automatically work in TextFields, TextAreas and other controls. These names are: EditCut, EditCopy, EditPaste, EditClear, EditSelectAll, EditUndo and EditRedo. You can change their Text property, but do not change the Name property.
+
+
+.. _/topics/user_interface/desktop/creating_menus/desktopapplicationmenuitem:
+
+
+
+DesktopApplicationMenuItem
+**************************
+
+Desktop applications usually have an About menu that displays an About window with the name of the application and its copyright information.
+On Windows and Linux, this About menu appears in a Help menu. You can add a help menu by clicking the “Add Menu” button in the Menu Editor to add a new top-level menu. Name this menu "HelpMenu" and drag it so that it is rightmost. Now you can add the About menu item to the help menu.
+
+On Mac, the About menu instead should appear in the Application menu rather than the help menu. To make it automatically move to the Application menu, you add your About menu to the Help menu so that it appears as expected for Windows and Linux. And then change its Super property in the Inspector from “DesktopMenuItem” to “DesktopApplicationMenuItem”. Any menu that uses this class will be automatically moved to the Application menu when it is run on macOS.
+
+
+.. _/topics/user_interface/desktop/creating_menus/preferencesmenuitem:
+
+
+
+PreferencesMenuItem
+*******************
+
+Similarly, the Preferences menu is also located in the Application menu on Mac. On Windows and Linux, the Preferences menu is often located in the Edit menu and is instead called “Options”.
+
+There is always a fixed Preferences menu in the Application menu on Mac, but is is disabled by default. To attach your Preferences menu to it, you set its Super property to “DesktopPreferencesMenuItem”. Only one menu in your project should be set to DesktopPreferencesMenuItem.
+
+To change the name of the Preferences menu for Mac and Windows/Linux, you use a constant. By default there are several constants on the App class that control the text for Edit > Clear/Delete and File > Quit/Exit. You can add another to handle preferences.
+
+To do so, add a new constant and call it kPreferences, setting its default value to "&Options...". In the Constant Editor, click the “+” to add a new entry and select “macOS” as the Platform. For the Value, enter "Preferences..."
+
+This creates a constant that uses the value "&Options..." on Windows and Linux, but the value "Preferences..." when run on Mac.
+
+Now that you have created the constant, you can use it as the text of the menu. Add a new DesktopMenuItem to the Edit menu and set its Text property to “#App.kPreferences”. This tells it to use the text of the constant. Also set its Super to “DesktopPreferencesMenuItem”.
+
+You can use the preview buttons in the Menu Editor toolbar to see the text change between Mac, Windows and Linux. In addition, when you run the application on Mac, the Preferences menu appears in the Application menu instead of the Edit menu.
+
+
+.. _/topics/user_interface/desktop/creating_menus/see_also:
+
+
+
+.. seealso::
+  
+  :doc:`DesktopMenuBar</api/user_interface/desktop/desktopmenubar>`, :doc:`DesktopMenuItem</api/user_interface/desktop/desktopmenuitem>` classes; :doc:`Menu Editor</getting_started/using_the_ide/menu_editor>` topic; `Using Menus with Desktop and Web Apps <https://youtu.be/9sRyUQbdMBU>`_. `Using Menus with Desktop Apps <https://youtu.be/JLazFOeyY30>`_ videos; :doc:`Everything About Desktop Menus</topics/user_interface/desktop/everything_about_desktop_menus>` lesson
+
+
+

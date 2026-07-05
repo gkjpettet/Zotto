@@ -1,0 +1,607 @@
+Class
+
+==================
+ServiceApplication
+==================
+
+.. rst-class:: forsearch
+
+Console
+
+----
+
+.. _serviceapplication.description_section:
+
+Description
+-----------
+Used to create a Windows service application, which runs in the background without a user interface. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`BugVersion<serviceapplication.bugversion>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`BuildDateTime<serviceapplication.builddatetime>`, :doc:`DateTime</api/data_types/datetime>`, ✓,
+   :ref:`Copyright<serviceapplication.copyright>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`Description<serviceapplication.description>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`ExecutableFile<serviceapplication.executablefile>`, :doc:`FolderItem</api/files/folderitem>`, ✓,
+   :ref:`MajorVersion<serviceapplication.majorversion>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`MinorVersion<serviceapplication.minorversion>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`NonReleaseVersion<serviceapplication.nonreleaseversion>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`ProcessID<serviceapplication.processid>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`RegionCode<serviceapplication.regioncode>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`StageCode<serviceapplication.stagecode>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`Version<serviceapplication.version>`, :doc:`String</api/data_types/string>`, ✓,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Daemonize<serviceapplication.daemonize>`, "", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`DoEvents<serviceapplication.doevents>`, "milliseconds As :doc:`Integer</api/data_types/integer>` = 10", "",
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`DontDaemonize<serviceapplication.dontdaemonize>`, "", ":doc:`Boolean</api/data_types/boolean>`"
+   :ref:`Pause<serviceapplication.pause>`, "", ""
+   :ref:`Resume<serviceapplication.resume>`, "", ""
+   :ref:`Run<serviceapplication.run>`, "args() As :doc:`String</api/data_types/string>`", ":doc:`Integer</api/data_types/integer>`"
+   :ref:`Stop<serviceapplication.stop>`, "ShuttingDown As :doc:`Boolean</api/data_types/boolean>`", ""
+   :ref:`UnhandledException<serviceapplication.unhandledexception>`, "error As :doc:`RuntimeException</api/exceptions/runtimeexception>`", "Boolean"
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _serviceapplication.bugversion:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServiceApplication.BugVersion
+
+**BugVersion** As :doc:`Integer</api/data_types/integer>`
+
+    The Bug version of the :doc:`ConsoleApplication</api/console/consoleapplication>`. This can only be set in the IDE, but you can read the value in your code.
+
+    This property is read-only.
+
+    Typically version numbers are written as 1.2.3.4 (MajorVersion.MinorVersion.BugVersion.NonReleaseVersion).
+
+    Put all the individual versions together to create the full version:
+
+    .. code:: xojo
+        
+        Var fullVersion As String
+        fullVersion = MajorVersion.ToString + "." + MinorVersion.ToString + "." + BugVersion.ToString + "." + NonReleaseVersion.ToString
+
+
+.. _serviceapplication.builddatetime:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServiceApplication.BuildDateTime
+
+**BuildDateTime** As :doc:`DateTime</api/data_types/datetime>`
+
+    Contains the date and time when the application was built. 
+
+    You can also access the :ref:`CreationDateTime<folderitem.creationdatetime>` property of the application's :doc:`FolderItem</api/files/folderitem>` by calling App.ExecutableFile.CreationDate.
+
+    This property is read-only.
+
+.. _serviceapplication.copyright:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServiceApplication.Copyright
+
+**Copyright** As :doc:`String</api/data_types/string>`
+
+    Copyright information of the `ServiceApplication`.
+
+    Copyright usually contains the application name, version number and copyright information.
+
+    This property is read-only.
+
+    Logs the app version:
+
+    .. code:: xojo
+        
+        System.DebugLog("Copyright: " + App.Copyright)
+
+
+.. _serviceapplication.description:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServiceApplication.Description
+
+**Description** As :doc:`String</api/data_types/string>`
+
+    The description of the application, corresponding to the version information.
+
+    This property is read-only.
+
+    This property can be set only in the IDE.
+
+.. _serviceapplication.executablefile:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServiceApplication.ExecutableFile
+
+**ExecutableFile** As :doc:`FolderItem</api/files/folderitem>`
+
+    Points to the actual executable file even if it is inside a bundle. 
+
+    This property is read-only.
+
+    To get the app executable name:
+
+    .. code:: xojo
+        
+        Var appName As String = App.ExecutableFile.Name
+
+
+.. _serviceapplication.majorversion:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServiceApplication.MajorVersion
+
+**MajorVersion** As :doc:`Integer</api/data_types/integer>`
+
+    The major version of the :doc:`ConsoleApplication</api/console/consoleapplication>`, corresponding to the version information. The range is from 0 to 255.  This can only be set in the IDE, but you can read the value in your code.
+
+    Typically version numbers are written as 1.2.3.4 (MajorVersion.MinorVersion.BugVersion.NonReleaseVersion).
+
+    This property is read-only.
+
+    Put all the individual versions together to create the full version:
+
+    .. code:: xojo
+        
+        Var fullVersion As String
+        fullVersion = MajorVersion.ToString + "." + MinorVersion.ToString + "." + BugVersion.ToString + "." + NonReleaseVersion.ToString
+
+
+.. _serviceapplication.minorversion:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServiceApplication.MinorVersion
+
+**MinorVersion** As :doc:`Integer</api/data_types/integer>`
+
+    Minor version of the :doc:`ConsoleApplication</api/console/consoleapplication>`, corresponding to the version information. The range is from 0 to 255.  This can only be set in the IDE, but you can read the value in your code.
+
+    Typically version numbers are written as 1.2.3.4 (MajorVersion.MinorVersion.BugVersion.NonReleaseVersion).
+
+    This property is read-only.
+
+    Put all the individual versions together to create the full version:
+
+    .. code:: xojo
+        
+        Var fullVersion As String
+        fullVersion = MajorVersion.ToString + "." + MinorVersion.ToString + "." + BugVersion.ToString + "." + NonReleaseVersion.ToString
+
+
+.. _serviceapplication.nonreleaseversion:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServiceApplication.NonReleaseVersion
+
+**NonReleaseVersion** As :doc:`Integer</api/data_types/integer>`
+
+    The NonRelease version of the :doc:`ConsoleApplication</api/console/consoleapplication>`, corresponding to the version information. Sometimes referred to as the build number.  This can only be set in the IDE, but you can read the value in your code.
+
+    Typically version numbers are written as 1.2.3.4 (MajorVersion.MinorVersion.BugVersion.NonReleaseVersion).
+
+    This property is read-only.
+
+    If AutoIncrementVersionInformation is checked, the IDE increases NonReleaseVersion by one each time you build your project, but not when you run it.
+
+    Put all the individual versions together to create the full version:
+
+    .. code:: xojo
+        
+        Var fullVersion As String
+        fullVersion = MajorVersion.ToString + "." + MinorVersion.ToString + "." + BugVersion.ToString + "." + NonReleaseVersion.ToString
+
+
+.. _serviceapplication.processid:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServiceApplication.ProcessID
+
+**ProcessID** As :doc:`Integer</api/data_types/integer>`
+
+  Returns the system process ID for the app that you would see in something like Activity Monitor (macOS) or Task Manager (Windows).
+
+  This property is read-only.
+
+.. _serviceapplication.regioncode:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServiceApplication.RegionCode
+
+**RegionCode** As :doc:`Integer</api/data_types/integer>`
+
+    The Region Code of the application, corresponding to the version information. Not supported on Windows. This property can be set only in the IDE.
+
+    This property is read-only.
+
+.. _serviceapplication.stagecode:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServiceApplication.StageCode
+
+**StageCode** As :doc:`Integer</api/data_types/integer>`
+
+    Stage Code of the application, corresponding to the version information.
+
+    This property is read-only.
+
+    Use the four Application class constants to set/get the Stage. Stage can be set only in the IDE.
+
+    .. csv-table::
+        :header: "Value", "Description"
+        :widths: auto
+
+        "0", "Development"
+        "1", "Alpha"
+        "2", "Beta"
+        "3", "Final"
+
+
+.. _serviceapplication.version:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServiceApplication.Version
+
+**Version** As :doc:`String</api/data_types/string>`
+
+    Version of the :doc:`ConsoleApplication</api/console/consoleapplication>`.
+
+    This property is read-only.
+
+    This property can be set only in the IDE.
+
+    Typically version numbers are written as 1.2.3.4.
+
+    Version is displayed by the file information windows on macOS (Finder, Get Info) and Windows (Windows Explorer, Properties).
+
+
+
+Method descriptions
+-------------------
+
+
+.. _serviceapplication.daemonize:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServiceApplication.Daemonize
+
+**Daemonize** As :doc:`Boolean</api/data_types/boolean>`
+
+    Converts the app from a regular console app to a daemon process that runs in the background on macOS or Linux. 
+
+    Since daemonized console apps cannot be run from the IDE, you should build and test as a non-daemonized console app and then daemonize it when you build.  Use :ref:`System.Log<system.log>` to handle debugging.
+
+    Although you can also use the Daemonize method on macOS, Apple would rather you use `launchd <https://developer.apple.com/library/mac/#documentation/darwin/reference/manpages/man5/launchd.plist.5.html>`_ to start daemon processes.
+
+    To create a background console application on Windows, you need to use `ServiceApplication`.
+
+    A typical use of the Daemonize method is as follows:
+
+    .. code:: xojo
+        
+        #If Not DebugBuild Then ' Do not try to daemonize a debug build
+          If (args(1) = "start" Or args(1) = "-d") Then ' Check for command-line parameter to daemonize
+            If Not App.Daemonize Then
+              System.Log(System.LogLevelCritical, "Could not daemonize the app.")
+              Return -1
+            End If
+          End If
+        #Endif
+
+
+.. _serviceapplication.doevents:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServiceApplication.DoEvents
+
+**DoEvents**\(milliseconds As :doc:`Integer</api/data_types/integer>` = 10)
+
+    Yields time back to your app so that it can handle other events. 
+
+    .. code:: xojo
+        
+        ' In the Run event of your console application
+        Var consoleTimer As New MyTimerSubclass
+
+        consoleTimer.RunMode = Timer.RunModes.Multiple ' Don't forget this one
+        consoleTimer.Period = 1000 ' Call every second
+        
+        Do
+          App.DoEvents
+        Loop
+
+
+
+
+Event descriptions
+------------------
+
+
+.. _serviceapplication.dontdaemonize:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServiceApplication.DontDaemonize
+
+**DontDaemonize** As :doc:`Boolean</api/data_types/boolean>`
+
+    Returning :doc:`True</api/language/true>` prevents the application from being daemonized. 
+
+.. _serviceapplication.pause:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServiceApplication.Pause
+
+**Pause**
+
+    Occurs when the user selects Pause from the Service Control Manager on Windows. 
+
+    When the user selects Pause, he expects the service to stop performing whatever action it was doing. It should continue to halt execution until the :ref:`Resume<serviceapplication.resume>` event is fired.
+
+.. _serviceapplication.resume:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServiceApplication.Resume
+
+**Resume**
+
+    Occurs when the user selects Continue from the Service Control Manager on Windows, assuming that a Pause event has already occurred. 
+
+    The Resume event is not called unless the `ServiceApplication` is paused.  Use this event to continue running your `ServiceApplication`.
+
+.. _serviceapplication.run:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServiceApplication.Run
+
+**Run**\(args() As :doc:`String</api/data_types/string>`) As :doc:`Integer</api/data_types/integer>`
+
+    Code in this event is run when the console app starts running. The console app ends when this event finishes.
+
+    *args()* is an array of command line parameters that get passed to the application. The first parameter will always be the application itself. The return value will be passed to the operating system as the return value for the entire application. The encoding of *args()* is operating system-specific. On NT-based systems, it is UTF-16. On Linux, it will be UTF-8, and so forth.
+
+    On macOS and Linux, the *args()* array contains the passed arguments as *unescaped* and *unquoted* values:
+
+    * **Unescaped**: some characters need to be escaped to be passed on a terminal command line, i.e. preceded by a backslash character. *args()* values contain the character without the leading backslash.
+    * **Unquoted**: instead of escaping some characters, single-quotes or double-quotes can be used. Quotes are removed in *args()* values.
+
+    For example, passing the following command line from a terminal:
+
+    .. code:: plain
+        
+        /path/to/my/application -a --name="A quoted string parameter" --file=~/An\\ escaped\\ path
+
+    results in the following *args()* array:
+
+    .. csv-table::
+        :header: "Value", "Description"
+        :widths: auto
+
+        "0", "/path/to/my/application"
+        "1", "-a"
+        "2", "--name=A quoted string parameter"
+        "3", "--file=~An escaped path"
+
+
+.. _serviceapplication.stop:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServiceApplication.Stop
+
+**Stop**\(ShuttingDown As :doc:`Boolean</api/data_types/boolean>`)
+
+    Occurs in two situations: When the user selects Stop from the Service Control Manager on Windows or when the computer is shutting down. 
+
+    If the user selected Stop, *ShuttingDown* is :doc:`False</api/language/false>`. 
+
+    If the computer is shutting down, *ShuttingDown* is :doc:`True</api/language/true>`. This event occurs when you call the :doc:`Quit</api/language/quit>` method on any platform or when the service terminates. The *ShuttingDown* parameter is supported only on Windows.
+
+.. _serviceapplication.unhandledexception:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServiceApplication.UnhandledException
+
+**UnhandledException**\(error As :doc:`RuntimeException</api/exceptions/runtimeexception>`) As Boolean
+
+    Occurs when a :doc:`RuntimeException</api/exceptions/runtimeexception>` occurs that is not otherwise handled. 
+
+    This event allows you to do any last-minute clean-up, but the application does not resume after this event. The application terminates after this event.
+
+    The UnhandledException event returns a :doc:`Boolean</api/data_types/boolean>`. By default, the application writes an error message to stderr. Return :doc:`True</api/language/true>` to suppress output to stderr.
+
+
+
+Notes
+-----
+A Service application is a special type of :doc:`ConsoleApplication</api/console/consoleapplication>` that is designed to run without any interface and even if are no users logged in. A Service application should not require any user interaction since it's possible that no user is logged in while your application is running. Typical examples of service applications are FTP servers, HTTP servers, and other types of servers that have no user interface.
+
+Console applications rely on the :doc:`Print</api/console/print>` and :doc:`Input</api/console/input>` commands for communicating with the user. Services behave much the same (depending on how the service is installed, and on what operating system). For example, if your service is run as a daemon on macOS or Linux using the inet.d scripts, then :doc:`Print</api/console/print>` and :doc:`Input</api/console/input>` will actually correspond to a socket that the system has already attached for you. This means that the Write method of the :doc:`StandardOutputStream</api/console/standardoutputstream>` class will actually behave just like a socket and the Read method of the :doc:`StandardInputStream</api/console/standardinputstream>` class will as well.
+
+It is worth noting that this behavior is not guaranteed for all operating systems. If you plan on deploying your service on multiple OS's, it is best to use a :doc:`TCPSocket</api/networking/tcpsocket>` directly instead of relying on standard input and output being hooked up to a socket for you.
+
+To create a service application, you must first create a regular console application. Choose File > New Project and choose the Console Application item. A console application has a single project item called App whose super class is :doc:`ConsoleApplication</api/console/consoleapplication>`. Change :doc:`App's</api/language/app>` super to `ServiceApplication`.
+
+The `ServiceApplication` class is a subclass of :doc:`ConsoleApplication</api/console/consoleapplication>` class, so all the :doc:`ConsoleApplication</api/console/consoleapplication>` events and methods are available. In addition to the :doc:`ConsoleApplication</api/console/consoleapplication>`'s events, there are three new events for a `ServiceApplication`. Some of these events will be fired only on operating systems that support them-and the only OS that supports them currently is Windows.
+
+----
+
+.. _/api/console/serviceapplication/installing_a_service_application_on_windows:
+
+Installing a service application on windows
+*******************************************
+
+If you use an installer, check if it can create the service for you automatically.  If you would rather do it by hand, the Windows command sc (service controller) is used to install services.
+
+.. code:: plain
+
+    sc create RSWebSvc type= own start= auto binpath= c:\Path\To\Exe\WebApp.exe
+
+
+Do not leave out the spaces after each = sign in the above command.
+
+After the service is installed, you will see it in the Services Manager where you can start, pause or stop it.
+The following can also be used to start the service:
+
+.. code:: plain
+
+    sc start RSWebSvc
+
+
+.. Note:: The ``sc`` command should be run with Administrator privileges in order to function correctly.
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Web"
+  "**Operating Systems**", "Windows"
+
+
+
+.. seealso::
+
+    :doc:`ConsoleApplication</api/console/consoleapplication>` parent class; :doc:`StandardInputStream</api/console/standardinputstream>`, :doc:`StandardOutputStream</api/console/standardoutputstream>` classes; :doc:`Input</api/console/input>`, :doc:`Print</api/console/print>`, :doc:`StdErr</api/console/stderr>`, :doc:`StdIn</api/console/stdin>`, :doc:`StdOut</api/console/stdout>` methods; :doc:`TargetConsole</api/compiler_directives/targetconsole>` constant

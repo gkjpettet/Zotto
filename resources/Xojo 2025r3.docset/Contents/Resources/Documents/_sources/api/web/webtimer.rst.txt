@@ -1,0 +1,591 @@
+Class
+
+========
+WebTimer
+========
+
+
+----
+
+
+
+Description
+-----------
+Creates a client-side (browser) timer that executes code based on the time set. This control has no visual user interface but it appears on the Shelf in the Web Page Layout Editor.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`ControlID<webtimer.controlid>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`Enabled<webtimer.enabled>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`Location<webtimer.location>`, :ref:`Locations<webtimer.locations>`,,
+   :ref:`Name<webtimer.name>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`PanelIndex<webtimer.panelindex>`, :doc:`Integer</api/data_types/integer>`
+   :ref:`Page<webtimer.page>`, :doc:`WebPage</api/user_interface/web/webpage>`, ✓,
+   :ref:`Parent<webtimer.parent>`, :doc:`WebControl</api/user_interface/web/webcontrol>`, ✓,
+   :ref:`Period<webtimer.period>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`RunMode<webtimer.runmode>`, :ref:`RunModes<webtimer.runmodes>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`CallLater<webtimer.calllater>`, "afterMilliseconds As :doc:`Integer</api/data_types/integer>`, method As :ref:`Timer.TimerCallLater<timer.timercalllater>`", "", ✓
+   "", "afterMilliseconds As :doc:`Integer</api/data_types/integer>`, method As :ref:`Timer.TimerCallLaterWithValue<timer.timercalllaterwithvalue>`, value As :doc:`Variant</api/data_types/variant>`", "", ✓
+   :ref:`Close<webtimer.close>`, "", "",
+   :ref:`ExecuteJavaScript<webtimer.executejavascript>`, "Script As :doc:`String</api/data_types/string>`", "",
+   :ref:`GotoURL<webtimer.gotourl>`, "Url As :doc:`String</api/data_types/string>`, inNewWindow As :doc:`Boolean</api/data_types/boolean>` = :doc:`False</api/language/false>`", "",
+   :ref:`Reset<webtimer.reset>`, "", "",
+   :ref:`UpdateBrowser<webtimer.updatebrowser>`, "", "",
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`Closed<webtimer.closed>`, "", ""
+   :ref:`Opening<webtimer.opening>`, "", ""
+   :ref:`Run<webtimer.run>`, "", ""
+
+
+
+
+
+
+Enumerations
+------------
+
+.. _webtimer.locations:
+
+.. rst-class:: forsearch
+
+WebTimer.Locations
+
+Locations
+*********
+
+    Locations where a timer can run.
+
+    .. csv-table::
+        :header: "Enum", "Description"
+        :widths: auto
+
+        "Browser", "The timer runs in the web browser."
+        "Server", "The timer runs on the server."
+
+
+
+
+.. _webtimer.runmodes:
+
+.. rst-class:: forsearch
+
+WebTimer.RunModes
+
+RunModes
+********
+
+    Designates the minimum interval at which a timer can run.
+
+    .. csv-table::
+        :header: "Enum", "Description"
+        :widths: auto
+
+        "Multiple", "The timer will repeatedly execute the Action event every :ref:`Period<webtimer.period>` milliseconds. This is the default mode."
+        "Off", "The timer will not execute the Action event at all."
+        "Single", "Time timer will execute the Action event just once."
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _webtimer.controlid:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebTimer.ControlID
+
+**ControlID** As :doc:`String</api/data_types/string>`
+
+    Identifies the control on a per session basis. 
+
+    This property is read-only.
+
+.. _webtimer.enabled:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebTimer.Enabled
+
+**Enabled** As :doc:`Boolean</api/data_types/boolean>`
+
+    When :doc:`True</api/language/true>` the **WebControl** is drawn enabled and responds to user action. When :doc:`False</api/language/false>`, the control appears as disabled and does not respond to user actions.
+
+    In the case of `WebTimer`, when set to :doc:`False</api/language/false>` this disables and stops the `WebTimer`. When set to :doc:`True</api/language/true>`, it starts the `WebTimer`.
+
+    Disable a button when a check box value changes:
+
+    .. code:: xojo
+        
+        If AllowSaveCheckBox.Value Then
+          SaveButton.Enabled = True
+        Else
+          AllowSaveButton.Enabled = False
+        End If
+
+
+.. _webtimer.location:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebTimer.Location
+
+**Location** As :ref:`Locations<webtimer.locations>`
+
+    Indicates where the timer will run. See :ref:`Locations<webtimer.locations>` for details.
+
+    You should only set this property in the Inspector for the `WebTimer`. Changing it in code has no effect.
+
+.. _webtimer.name:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebTimer.Name
+
+**Name** As :doc:`String</api/data_types/string>`
+
+    The name of the control. 
+
+    This property is read-only.
+
+.. _webtimer.panelindex:
+
+----
+
+.. rst-class:: forsearch
+
+WebTimer.PanelIndex
+
+**PanelIndex** As :doc:`Integer</api/data_types/integer>`
+
+    If the control has been placed on a `WebTabPanel` or :doc:`WebPagePanel</api/user_interface/web/webpagepanel>` control, this is the panel (page/tab) that the control is on. If the control is not on a panel, it returns -1. 
+
+    The first panel is numbered zero. If the control has been placed on a panel of a `WebTabPanel` or :doc:`WebPagePanel</api/user_interface/web/webpagepanel>` control, it returns the panel number. If the control is not on a :doc:`WebPagePanel</api/user_interface/web/webpagepanel>` or `WebTabPanel`, it returns -1. If you change the PanelIndex to a nonexistent panel, the control will disappear until you give it a PanelIndex value that corresponds to a panel that exists.
+
+    If you are looking to change the currently selected panel (page/tab), use :ref:`SelectedPanelIndex<webpagecontrol.selectedpanelindex>`.
+
+    This code displays the panel index of the control that is on the page.
+
+    .. code:: xojo
+        
+        MessageBox(Me.SelectedPanelIndex.ToString)
+
+.. _webtimer.page:
+
+----
+
+.. rst-class:: forsearch
+
+WebTimer.Page
+
+**Page** As :doc:`WebPage</api/user_interface/web/webpage>`
+
+    Identifies the web page that contains the control. 
+
+    This property is read-only.
+
+.. _webtimer.parent:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebTimer.Parent
+
+**Parent** As :doc:`WebControl</api/user_interface/web/webcontrol>`
+
+    Used to get the control's parent control or page. If the parent control is a :doc:`WebContainer</api/user_interface/web/webcontainer>`, then it returns the :doc:`WebContainer</api/user_interface/web/webcontainer>`. If it is on a :doc:`WebPage</api/user_interface/web/webpage>`, it returns the :doc:`WebPage</api/user_interface/web/webpage>`. 
+
+    This property is read-only.
+
+.. _webtimer.period:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebTimer.Period
+
+**Period** As :doc:`Integer</api/data_types/integer>`
+
+    The time (in milliseconds) between executions. The default is 1000 (1 second). 
+
+    Timers are not precise. For example a value of 1000 will cause the timer to be called about once a second, not precisely every second. Other factors such as OS, the browser and other tasks they may be doing can all affect how often a timer is called. It is possible to set Period to a value that is too low to be reached by the computer that is running the application. In this case the timer will run less often than you might expect.
+
+    Periods of less than or equal to zero default to a value of 1 millisecond.
+
+    Set the period to so that the timer runs every 5 seconds or so:
+
+    .. code:: xojo
+        
+        Me.Period = 5000
+
+
+.. _webtimer.runmode:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebTimer.RunMode
+
+**RunMode** As :ref:`RunModes<webtimer.runmodes>`
+
+    Designates the frequency at which the timer will run.
+
+    Sets a timer to run just once:
+
+    .. code:: xojo
+        
+        Timer1.RunMode = WebTimer.RunModes.Single
+
+
+
+
+Method descriptions
+-------------------
+
+.. _webtimer.calllater:
+
+----
+
+.. rst-class:: forsearch
+
+WebTimer.CallLater
+
+**CallLater**\(afterMilliseconds As :doc:`Integer</api/data_types/integer>`, method As :ref:`Timer.TimerCallLater<timer.timercalllater>`)
+
+    Used to call a *method* (without parameters), within the current :doc:`Session</api/web/session>` context, once after the specified delay in *milliseconds*.
+
+**CallLater**\(afterMilliseconds As :doc:`Integer</api/data_types/integer>`, method As :ref:`Timer.TimerCallLaterWithValue<timer.timercalllaterwithvalue>`, value As :doc:`Variant</api/data_types/variant>`)
+
+    Used to call a *method* (with a parameter), within the current :doc:`Session</api/web/session>` context, once after the specified delay in *milliseconds*.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+    To pass a parameter to your CallLater method, the method signature must exactly match the `WebTimer` Delegate signature. Specifically this means that the method must have a single parameter that is of type :doc:`Variant</api/data_types/variant>`. No other type will work (even if it can convert to Variant).
+
+    Refer to the sample below to see how this is done.
+
+    Suppose you want to display some help text for a few seconds and then hide it. You can do this by creating a method to clear a Label (ClearLabel):
+
+    .. code:: xojo
+        
+        Sub ClearLabel
+          MyLabel.Text = ""
+        End Sub
+
+
+    In the initial method, you set the Label help text and then use CallLater to set it to clear it after 2 seconds:
+
+    .. code:: xojo
+        
+        MyLabel.Text = "Help text goes here"
+        WebTimer.CallLater(2000, AddressOf ClearLabel)
+
+
+    Suppose you want to display some help text for a few seconds and then replace it with different text. You can do this by creating a method that takes the text to display as a parameter (SetLabel). Remember the Delegate method parameter must be of type :doc:`Variant</api/data_types/variant>` as shown here:
+
+    .. code:: xojo
+        
+        Sub SetLabel(helpText As Variant)
+          MyLabel.Text = helpText
+        End Sub
+
+
+    In the initial method, you set up the Label help text and use CallLater to change it after 2 seconds:
+
+    .. code:: xojo
+        
+        MyLabel.Text = "First help text goes here"
+        WebTimer.CallLater(2000, AddressOf SetLabel, "Second help text goes here")
+
+
+.. _webtimer.close:
+
+----
+
+.. rst-class:: forsearch
+
+WebTimer.Close
+
+**Close**
+
+    Removes the control from the page.
+
+.. _webtimer.executejavascript:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebTimer.ExecuteJavaScript
+
+**ExecuteJavaScript**\(Script As :doc:`String</api/data_types/string>`)
+
+    Executes the JavaScript passed. The JavaScript passed can call a JavaScript function in a WebPageSource control. 
+
+    The Xojo web framework uses EcmaScript 6 which is more strict than previous versions of JavaScript. For more details, see the `EcmaScript 6 documentation <https://www.ecma-international.org/ecma-262/6.0/>`_.
+
+    This code in the Pressed event of a Button displays an alert using JavaScript:
+
+    .. code:: xojo
+        
+        Me.ExecuteJavaScript("alert('Hello!');")
+
+
+    This code will select the text in a WebTextField (or WebTextArea):
+
+    .. code:: xojo
+        
+        WebTextField1.ExecuteJavascript("document.getElementById('" + _
+        WebTextField1.ControlID + "_inner').select();")
+
+
+.. _webtimer.gotourl:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebTimer.GotoURL
+
+**GotoURL**\(Url As :doc:`String</api/data_types/string>`, inNewWindow As :doc:`Boolean</api/data_types/boolean>` = :doc:`False</api/language/false>`)
+
+    Opens the passed URL in place of the current web page or downloads a file. If *inNewWindow* is True, the browser is asked to open the URL in a new window. 
+
+    If the browser has popup windows disabled and *inNewWindow* is True, the method silently fails and the page is not shown.
+
+    If *inNewWindow* is False, the running web app is replaced with the specified URL. If you want to display an external web site within your web app, use the :doc:`WebHTMLViewer</api/user_interface/web/webhtmlviewer>` control.
+
+    Display a web site in a new popup window:
+
+    .. code:: xojo
+        
+        Me.GotoURL("http://www.wikipedia.org", True)
+
+
+.. _webtimer.reset:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebTimer.Reset
+
+**Reset**
+
+    Resets the `WebTimer` and restarts it. 
+
+    This code restarts the timer:
+
+    .. code:: xojo
+        
+        Timer1.Reset
+
+
+.. _webtimer.updatebrowser:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebTimer.UpdateBrowser
+
+**UpdateBrowser**
+
+    Forces the current values of the control to be sent to the browser.
+
+    This method is useful when you are computing values in a loop and wish to update the browser immediately rather than wait until the current method ends.
+
+    This code iterates through a :doc:`RowSet</api/databases/rowset>` of :doc:`database rows</api/databases/databaserow>`, updates a :doc:`ProgressBar</api/user_interface/web/webprogressbar>` and then forces the updated :doc:`ProgressBar</api/user_interface/web/webprogressbar>` to be sent to the browser via UpdateBrowser.
+
+    .. code:: xojo
+        
+        ProgressBar1.MaximumValue = SalesData.RowCount
+        
+        For Each row As DatabaseRow in SalesData
+          AnalyzeSales(row)
+          ProgressBar1.Value = ProgressBar1.Value + 1
+          ProgressBar1.UpdateBrowser
+        Next
+
+
+
+
+Event descriptions
+------------------
+
+
+.. _webtimer.closed:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebTimer.Closed
+
+**Closed**
+
+    The control has been removed from the browser either because the page has closed or the control's Close method was called.
+
+.. _webtimer.opening:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebTimer.Opening
+
+**Opening**
+
+    The control has been created and the page is opening but has not been sent to the browser yet. 
+
+    The Opening event handler can be used to initialize non-visual properties and settings for controls.
+
+    In most cases, you should use the :ref:`Shown<webuicontrol.shown>` event to initialize controls.
+
+.. _webtimer.run:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebTimer.Run
+
+**Run**
+
+    Executes each time the :ref:`Period<webtimer.period>` property elapses. 
+
+    In the Run event handler, you put the code that you want to run when the Timer period is reached. This example shows the current date and time (including seconds) in a Label each time the timer period is reached:
+
+    .. code:: xojo
+        
+        Label1.Text = DateTime.Now.ToString
+
+
+
+
+Notes
+-----
+The `WebTimer` is very similar to the desktop :doc:`Timer</api/language/timer>` control. The important difference is that the `WebTimer` is part of the page. As a result, it is controlled from the page, which is on the client side.
+
+A `WebTimer` can be used to update controls on the page, for example. A regular :doc:`Timer</api/language/timer>` control will only execute server-side, so it cannot contact the client. If you need to update a control on a page from a regular :doc:`Timer</api/language/timer>`, consider using the :ref:`UpdateBrowser<webcontrol.updatebrowser>` method.
+
+
+
+Sample code
+-----------
+The `WebTimer` provides the same functionality as the Desktop :doc:`Timer</api/language/timer>` control. This example updates the text on a label (SecondsPassedLabel) on the web page using the `WebTimer`.  This code in the `WebTimer` updates the label:
+
+.. code:: xojo
+    
+    SecondsPassedLabel.Text = Str(SecondsPassedLabel.Text.ToInteger + 1)
+
+
+----
+
+You can also add a button to start and stop the timer.  This code is in the :ref:`WebButton.Pressed<webbutton.pressed>` event:
+
+.. code:: xojo
+    
+    If Me.Caption = "Start" Then
+      Timer1.RunMode = WebTimer.RunModes.Multiple
+      Me.Caption = "Stop" ' button caption 
+    Else
+      SecondsPassedLabel.Text = "0"
+      Timer1.RunMode = WebTimer.RunModes.Off  ' Turn off the timer
+      Me.Caption = "Start"
+    End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`WebControl</api/user_interface/web/webcontrol>` parent class; :doc:`Timer</api/language/timer>`, :doc:`WebView</api/user_interface/web/webview>`

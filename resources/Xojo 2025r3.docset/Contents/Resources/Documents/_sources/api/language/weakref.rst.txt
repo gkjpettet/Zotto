@@ -1,0 +1,155 @@
+Class
+
+=======
+WeakRef
+=======
+
+
+----
+
+
+
+Description
+-----------
+Allows you to retain a reference to an object without requiring it to stay alive. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Value<weakref.value>`, :doc:`Object</api/data_types/additional_types/object>`, ✓,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Constructor<weakref.constructor0>`, "obj As :doc:`Object</api/data_types/additional_types/object>`", "",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _weakref.value:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WeakRef.Value
+
+**Value** As :doc:`Object</api/data_types/additional_types/object>`
+
+  Returns the target object or :doc:`Nil</api/language/nil>` if the target no longer exists. 
+
+  This property is read-only.
+
+
+
+Method descriptions
+-------------------
+
+
+.. _weakref.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WeakRef.Constructor
+
+**Constructor**\(obj as :doc:`Object</api/data_types/additional_types/object>`)
+
+  .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+  Creates a `WeakRef` instance. 
+
+  The target object that you want to retain a reference to after it has been destroyed.
+
+  This example creates a weak reference to a :doc:`SQLiteDatabase</api/databases/sqlitedatabase>` object. The property "db As SQLiteDatabase" is a property on the :doc:`App</api/language/app>` object.
+
+  .. code:: xojo
+      
+      Var dbRef As WeakRef
+      
+      ' Create Database Object
+      DB = New SQLiteDatabase
+      dbRef = New WeakRef(DB)
+
+      ' Set Database File
+      DB.DatabaseFile = New FolderItem("MyDatabase.sqlite", FolderItem.PathModes.Native)
+
+
+
+
+Notes
+-----
+`WeakRef` is useful when you want to find out when an object (such as a database or TCP/IP connection) is still in use somewhere in the application. The reference returned by `WeakRef` goes to :doc:`Nil</api/language/nil>` as soon as there are no longer any references to the object. This is the signal that you can do any necessary cleanup work. 
+
+When the object is destroyed, the `WeakRef`'s value will change to :doc:`Nil</api/language/nil>` after all ordinary references have been released and the object has been destroyed. Otherwise, the Value property returns the target object.
+
+
+
+Sample code
+-----------
+This code declares an instance of a FolderItem that will go out of scope and have its reference counter decreased.  A weak reference is assigned to the FolderItem instance.  While the instance is available, its name is displayed.  When the instance is removed from memory, the weak reference value become :doc:`Nil</api/language/nil>`, so you now know there are no more references to it:
+
+.. code:: xojo
+    
+    Var ref As WeakRef
+    If True Then
+      Var f As New FolderItem
+      f.Name = "TestFile.txt"
+      ref = New WeakRef(f)
+      If ref.Value <> Nil Then
+        MessageBox(FolderItem(ref.Value).Name) ' This is shown
+      Else
+        MessageBox("f is Nil.")
+      End If
+    End If
+    
+    If ref.Value <> Nil Then
+      MessageBox(FolderItem(ref.Value).Name)
+    Else
+      MessageBox("f is Nil.") ' This is shown
+    End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`Creating Weak References to objects</topics/advanced_features/creating_weak_references_to_objects>`, :doc:`How Xojo Manages Memory</topics/debugging/how_xojo_manages_memory>` topics

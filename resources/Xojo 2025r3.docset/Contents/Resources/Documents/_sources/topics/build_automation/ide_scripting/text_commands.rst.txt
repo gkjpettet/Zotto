@@ -1,0 +1,126 @@
+=============
+Text commands
+=============
+
+
+
+----
+
+
+
+Description
+-----------
+
+These are general String-related commands that are useful when used with the other IDE Scripting commands.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Clipboard<ide_scripting_text_commands.clipboard>`, :doc:`String</api/data_types/string>`,,
+   :ref:`EndOfLine<ide_scripting_text_commands.endofline>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`SelectionLength<ide_scripting_text_commands.selectionlength>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`SelectionStart<ide_scripting_text_commands.selectionstart>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`SelectedText<ide_scripting_text_commands.selectedtext>`, :doc:`String</api/data_types/string>`,,
+
+
+
+Property descriptions
+---------------------
+
+
+.. _ide_scripting_text_commands.clipboard:
+
+
+
+----
+
+**Clipboard** As :doc:`String</api/data_types/string>`
+
+    Used to get or set the text contents of the OS clipboard.
+
+    Create a new Note for the selected project item and pastes in the contents of the Clipboard into the Note:
+
+    .. code:: xojo
+        
+        DoCommand("NewNote")
+        Text = Clipboard
+
+
+.. _ide_scripting_text_commands.endofline:
+
+
+
+----
+
+**EndOfLine** As :doc:`String</api/data_types/string>`
+
+    Returns the default line ending for the OS running the IDE. This is also the line separator used for code editor text that is returned by Text and SelectedText.
+
+    This property is read-only.
+
+    Add text to a new note:
+
+    .. code:: xojo
+        
+        DoCommand("NewNote")
+        Text = "Line1" + EndOfLine + "Line2"
+
+
+.. _ide_scripting_text_commands.selectionlength:
+
+
+
+----
+
+**SelectionLength** As :doc:`Integer</api/data_types/integer>`
+
+    Gets or sets the length of characters in the current selection of the code editor.
+
+
+.. _ide_scripting_text_commands.selectionstart:
+
+
+
+----
+
+**SelectionStart** As :doc:`Integer</api/data_types/integer>`
+
+    Gets or sets the offset of the selection (or insertion) point in the code editor.
+
+
+.. _ide_scripting_text_commands.selectedtext:
+
+
+
+----
+
+**SelectedText** As :doc:`String</api/data_types/string>`
+
+    Gets or sets the selected text in the code editor. After assign a string to SelectedText, the selection will be empty and positioned immediately after the inserted text.
+
+    Take the selected text and add an inline constant containing the text to the top of the method and replaces the selected text with the name of the constant:
+
+    .. code:: xojo
+        
+        Var constantText As String
+        constantText = SelectedText
+        
+        Var newConstant As String
+        newConstant = "Const kValue = """ + constantText + """"
+        
+        SelectionStart = SelectionStart - 1
+        SelectionLength = SelectionLength + 2
+        SelectedText = "kValue"
+        
+        Text = newConstant + EndOfLine + EndOfLine + Text
+
+
+
+

@@ -1,0 +1,287 @@
+Class
+
+=================
+DesktopListBoxRow
+=================
+
+.. rst-class:: forsearch
+
+Listbox
+
+----
+
+
+
+Description
+-----------
+A class used to iterate (and read the values of) the rows of a :doc:`DesktopListBox</api/user_interface/desktop/desktoplistbox>`. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`ColumnCount<desktoplistboxrow.columncount>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`Selected<desktoplistboxrow.selected>`, :doc:`Boolean</api/data_types/boolean>`, ✓,
+   :ref:`Tag<desktoplistboxrow.tag>`, :doc:`Variant</api/data_types/variant>`, ✓,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`CellCheckBoxStateAt<desktoplistboxrow.cellcheckboxstateat>`, "column As :doc:`Integer</api/data_types/integer>`", ":ref:`DesktopCheckBox.VisualStates<desktopcheckbox.visualstates>`",
+   :ref:`CellCheckBoxValueAt<desktoplistboxrow.cellcheckboxvalueat>`, "column As :doc:`Integer</api/data_types/integer>`", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`CellTagAt<desktoplistboxrow.celltagat>`, "columns As :doc:`Integer</api/data_types/integer>`", ":doc:`Variant</api/data_types/variant>`",
+   :ref:`CellTextAt<desktoplistboxrow.celltextat>`, "column As :doc:`Integer</api/data_types/integer>`", ":doc:`String</api/data_types/string>`",
+   :ref:`CellTypeAt<desktoplistboxrow.celltypeat>`, "column As :doc:`Integer</api/data_types/integer>`", ":ref:`DesktopListBox.CellTypes<desktoplistbox.celltypes>`",
+   :ref:`Constructor<desktoplistboxrow.constructor0>`, "lb As :doc:`DesktopListBox</api/user_interface/desktop/desktoplistbox>`, row As :doc:`Integer</api/data_types/integer>`", "",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _desktoplistboxrow.columncount:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopListBoxRow.ColumnCount
+
+**ColumnCount** As :doc:`Integer</api/data_types/integer>`
+
+  Returns the number of columns in the row.
+
+  This property is read-only.
+
+.. _desktoplistboxrow.selected:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopListBoxRow.Selected
+
+**Selected** As :doc:`Boolean</api/data_types/boolean>`
+
+  Gets the selection status of the current row.
+
+  This property is read-only.
+
+  Selected is :doc:`True</api/language/true>` if the row passed is selected. This property can be used to determine if the row is selected. For example, 
+
+  .. code:: xojo
+      
+      Var rowsSelected As Integer
+      For Each row As ListBoxRow In ListBox.Rows
+        If row.Selected Then rowsSelected = rowsSelected + 1
+      Next
+
+
+  If you allow the :doc:`DesktopListBox</api/user_interface/desktop/desktoplistbox>` to have multiple items selected (see :ref:`RowSelectionType<desktoplistbox.rowselectiontype>`), you may want to establish a list of all the rows selected. The following example shows how to achieve that. The :doc:`DesktopListBox</api/user_interface/desktop/desktoplistbox>` is named *ListBox1*.
+
+  .. code:: xojo
+      
+      Var selectedRows() As DesktopListBoxRow ' Will hold the selected rows
+      
+      For Each row As ListBoxRow In ListBox1.Rows
+        If row.Selected Then
+          selectedRows.AddRow(row)
+        End If
+      Next
+
+
+.. _desktoplistboxrow.tag:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopListBoxRow.Tag
+
+**Tag** As :doc:`Variant</api/data_types/variant>`
+
+  Gets the tag of the current row.
+
+  This property is read-only.
+
+  This example places all the rows in the DesktopListBox named "LineItems" with a Tag value of "taxable" into an array:
+
+  .. code:: xojo
+      
+      Var taxableLineItems() As DesktopListBoxRow
+      For Each row As DesktopListBoxRow in LineItems.Rows
+        If row.Tag = "Taxable" Then
+          taxableLineItems.AddRow(row)
+        End If
+      Next
+
+
+
+
+Method descriptions
+-------------------
+
+.. _desktoplistboxrow.cellcheckboxstateat:
+
+----
+
+.. rst-class:: forsearch
+
+DesktopListBoxRow.CellCheckBoxStateAt
+
+**CellCheckBoxStateAt**\(column As :doc:`Integer</api/data_types/integer>`) As :ref:`DesktopCheckBox.VisualStates<desktopcheckbox.visualstates>`
+
+  Used to get or set the state of the cell at the *column* passed. This assumes that the passed cell is a CheckBox cell. Use the CellType property to set a cell to a CheckBox cell. :ref:`DesktopCheckBox.VisualStates<desktopcheckbox.visualstates>` is an Enum of the :doc:`DesktopCheckBox</api/user_interface/desktop/desktopcheckbox>` class.
+
+  The CellCheckBoxStateAt method enables you to get or set the value of a tri-state Checkbox cell. Any cell of type TypeCheckbox box can store one of three values: Checked, Unchecked, and Indeterminate.
+
+  To set up a cell as TypeCheckbox, use code such as this in the Opening event:
+
+  .. code:: xojo
+
+    Me.CellTypeAt(1, 0) = DesktopListBox.CellTypes.CheckBox
+
+  To change the state of the cell, use the VisualStates enum of the DesktopCheckBox control:
+
+  .. code:: xojo
+
+    ListBox1.CellCheckBoxStateAt(1, 0) = DesktopCheckbox.VisualStates.Indeterminate
+
+  The Indeterminate state places a minus sign in the checkbox (macOS) or filled in checkbox (Windows and Linux).
+
+.. _desktoplistboxrow.cellcheckboxvalueat:
+
+----
+
+.. rst-class:: forsearch
+
+DesktopListBoxRow.CellCheckBoxValueAt
+
+**CellCheckBoxValueAt**\(column As :doc:`Integer</api/data_types/integer>`) As :doc:`Boolean</api/data_types/boolean>`
+
+  Checks or unchecks the checkbox in the passed cell.
+
+.. _desktoplistboxrow.celltagat:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopListBoxRow.CellTagAt
+
+**CellTagAt**\(columns As :doc:`Integer</api/data_types/integer>`) As :doc:`Variant</api/data_types/variant>`
+
+  Gets the CellTag for a cell (whose *column* index was passed) from a `DesktopListBoxRow`. 
+
+  In this example, *row* is a `DesktopListBoxRow`:
+
+  .. code:: xojo
+      
+      Var taxable As Boolean
+      If row.CellTagAt(4) = "Taxable" Then taxable = True
+
+
+.. _desktoplistboxrow.celltextat:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopListBoxRow.CellTextAt
+
+**CellTextAt**\(column As :doc:`Integer</api/data_types/integer>`) As :doc:`String</api/data_types/string>`
+
+  Gets the text of the cell (whose *column* index is passed) from a `DesktopListBoxRow`. 
+
+  In this example, *row* is a `DesktopListBoxRow`:
+
+  .. code:: xojo
+      
+      If row.CellTextAt(4) = "Taxable" Then
+        MessageBox("This transaction is taxable.")
+      End If
+
+
+.. _desktoplistboxrow.celltypeat:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopListBoxRow.CellTypeAt
+
+**CellTypeAt**\(column As :doc:`Integer</api/data_types/integer>`) As :ref:`DesktopListBox.CellTypes<desktoplistbox.celltypes>`
+
+  Gets the Type of the cell (whose *column* index is passed) from a `DesktopListBoxRow`. 
+
+  In this example, *row* is a `DesktopListBoxRow`:
+
+  .. code:: xojo
+      
+      Var theType As DesktopListBox.CellTypes
+      theType = row.CellTypeAt(4)
+
+
+.. _desktoplistboxrow.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopListBoxRow.Constructor
+
+**Constructor**\(lb As :doc:`DesktopListBox</api/user_interface/desktop/desktoplistbox>`, row As :doc:`Integer</api/data_types/integer>`)
+
+  .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+  Creates a new `DesktopListBoxRow` from the :doc:`DesktopListBox</api/user_interface/desktop/desktoplistbox>` and *row* number passed. 
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Desktop"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`DesktopListBox</api/user_interface/desktop/desktoplistbox>` classes

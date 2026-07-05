@@ -1,0 +1,397 @@
+Class
+
+============
+GraphicsPath
+============
+
+
+----
+
+
+
+Description
+-----------
+A graphics path is a mathematical description of a series of shapes or lines.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`CurrentPoint<graphicspath.currentpoint>`, :doc:`Point</api/graphics/point>`, ✓,
+   :ref:`Handle<graphicspath.handle>`, :doc:`Ptr</api/data_types/additional_types/ptr>`, ✓
+   :ref:`IsEmpty<graphicspath.isempty>`, :doc:`Boolean</api/data_types/boolean>`, ✓,
+   :ref:`IsRectangle<graphicspath.isrectangle>`, :doc:`Boolean</api/data_types/boolean>`, ✓,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`AddArc<graphicspath.addarc>`, "x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`, radius As :doc:`Double</api/data_types/double>`, startRadian As :doc:`Double</api/data_types/double>`, endRadian As :doc:`Double</api/data_types/double>`, counterClockwise As :doc:`Boolean</api/data_types/boolean>`", "",
+   :ref:`AddCurveToPoint<graphicspath.addcurvetopoint>`, "cp1x As :doc:`Double</api/data_types/double>`, cp1y As :doc:`Double</api/data_types/double>`, cp2X As :doc:`Double</api/data_types/double>`, cp2Y As :doc:`Double</api/data_types/double>`, x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`", "",
+   :ref:`AddLineToPoint<graphicspath.addlinetopoint>`, "x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`", "",
+   :ref:`AddQuadraticCurveToPoint<graphicspath.addquadraticcurvetopoint>`, "cpX As :doc:`Double</api/data_types/double>`, cpY As :doc:`Double</api/data_types/double>`, x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`", "",
+   :ref:`AddRectangle<graphicspath.addrectangle>`, "x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`, width As :doc:`Double</api/data_types/double>`, height As :doc:`Double</api/data_types/double>`", "",
+   "", "r As :doc:`Rect</api/graphics/rect>`", "",
+   :ref:`AddRoundRectangle<graphicspath.addroundrectangle>`, "x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`, width As :doc:`Double</api/data_types/double>`, height As :doc:`Double</api/data_types/double>`, cornerWidth As :doc:`Double</api/data_types/double>`, cornerHeight As :doc:`Double</api/data_types/double>`", "",
+   "", "r As :doc:`Rect</api/graphics/rect>`, cornerWidth As :doc:`Double</api/data_types/double>`, cornerHeight As :doc:`Double</api/data_types/double>`", "",
+   :ref:`Bounds<graphicspath.bounds>`,, :doc:`Rect</api/graphics/rect>`
+   :ref:`Contains<graphicspath.contains>`, "x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`", :doc:`Boolean</api/data_types/boolean>`
+   "", pt As :doc:`Point</api/graphics/point>`, :doc:`Boolean</api/data_types/boolean>`
+   :ref:`MoveToPoint<graphicspath.movetopoint>`, "x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`", "",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _graphicspath.currentpoint:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+GraphicsPath.CurrentPoint
+
+**CurrentPoint** As :doc:`Point</api/graphics/point>`
+
+    The point at which the next drawing will take place.
+
+    This property is read-only.
+
+    Drawing methods like :ref:`AddLineToPoint<graphicspath.addlinetopoint>` will change the CurrentPoint. :ref:`MoveToPoint<graphicspath.movetopoint>` also changes the CurrentPoint.
+
+.. _graphicspath.handle:
+
+----
+
+.. rst-class:: forsearch
+
+GraphicsPath.Handle
+
+**Handle** As :doc:`Ptr</api/data_types/additional_types/ptr>`
+
+    A pointer to the object for use with :doc:`declares</api/language/declare>`.
+
+    This property is read-only.
+
+    .. important:: This property is currently only supported for Android.
+
+.. _graphicspath.isempty:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+GraphicsPath.IsEmpty
+
+**IsEmpty** As :doc:`Boolean</api/data_types/boolean>`
+
+    Checks if the path is empty. An empty path contains no elements.
+
+    This property is read-only.
+
+.. _graphicspath.isrectangle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+GraphicsPath.IsRectangle
+
+**IsRectangle** As :doc:`Boolean</api/data_types/boolean>`
+
+    Checks if the path is a rectangle.
+
+    This property is read-only.
+
+
+
+Method descriptions
+-------------------
+
+
+.. _graphicspath.addarc:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+GraphicsPath.AddArc
+
+**AddArc**\(x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`, radius As :doc:`Double</api/data_types/double>`, startRadian As :doc:`Double</api/data_types/double>`, endRadian As :doc:`Double</api/data_types/double>`, counterClockwise As :doc:`Boolean</api/data_types/boolean>`)
+
+    Adds an arc to the path.
+
+    The ending point of the Arc becomes the start point for the next element added to the path. In particular, if you add two arcs in a row, there will be a line that connects the ending point of the first arc to the starting point of the second arc. If you do not want this behavior, set the new starting point manually using MoveToPoint.
+
+    Draw an arc that is 1/4 of a circle:
+
+    .. code:: xojo
+        
+        Const Pi = 3.14159
+        Var arc As New GraphicsPath
+        arc.AddArc(50, 50, 20, 0, Pi / 2, False)
+        g.DrawPath(arc)
+
+
+.. _graphicspath.addcurvetopoint:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+GraphicsPath.AddCurveToPoint
+
+**AddCurveToPoint**\(cp1x As :doc:`Double</api/data_types/double>`, cp1y As :doc:`Double</api/data_types/double>`, cp2X As :doc:`Double</api/data_types/double>`, cp2Y As :doc:`Double</api/data_types/double>`, x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`)
+
+    Adds a cubic Bézier curve to the point in the path.
+
+    Draw a cloud:
+
+    .. code:: xojo
+        
+        Var curve As New GraphicsPath
+        curve.MoveToPoint(20, 20)
+        curve.AddCurveToPoint(20, 100, 200, 100, 200, 20)
+        g.DrawPath(curve)
+        
+        ' Draw a fluffy white cloud
+        Var cloud As New GraphicsPath
+        cloud.MoveToPoint(170, 80)
+        cloud.AddCurveToPoint(130, 100, 130, 150, 230, 150)
+        cloud.AddCurveToPoint(250, 180, 320, 180, 340, 150)
+        cloud.AddCurveToPoint(420, 150, 420, 120, 390, 100)
+        cloud.AddCurveToPoint(430, 40, 370, 30, 340, 50)
+        cloud.AddCurveToPoint(320, 5, 250, 20, 250, 50)
+        cloud.AddCurveToPoint(200, 5, 150, 20, 170, 80)
+        
+        g.DrawingColor = &c0000FF
+        g.PenSize = 5
+        g.DrawPath(cloud)
+
+
+.. _graphicspath.addlinetopoint:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+GraphicsPath.AddLineToPoint
+
+**AddLineToPoint**\(x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`)
+
+    Draws a line from the :ref:`CurrentPoint<graphicspath.currentpoint>` to the specified point.
+
+    Draw a triangle:
+
+    .. code:: xojo
+        
+        Var p As New GraphicsPath
+        p.MoveToPoint(10, 5) ' Start location
+        p.AddLineToPoint(40, 40)
+        p.AddLineToPoint(5, 60)
+        
+        g.DrawingColor = &c0000FF
+        g.DrawPath(p, True)
+        
+        ' Use FillPath to draw a filled triangle
+
+
+.. _graphicspath.addquadraticcurvetopoint:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+GraphicsPath.AddQuadraticCurveToPoint
+
+**AddQuadraticCurveToPoint**\(cpX As :doc:`Double</api/data_types/double>`, cpY As :doc:`Double</api/data_types/double>`, x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`)
+
+    Adds a quadratic Bézier curve to the point in the path.
+
+    Draw a curve:
+
+    .. code:: xojo
+        
+        Var qCurve As New GraphicsPath
+        qCurve.MoveToPoint(38, 150)
+        qCurve.AddQuadraticCurveToPoint(138, 0, 238, 150)
+        
+        g.PenSize = 10
+        g.DrawPath(qCurve)
+
+
+.. _graphicspath.addrectangle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+GraphicsPath.AddRectangle
+
+**AddRectangle**\(x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`, width As :doc:`Double</api/data_types/double>`, height As :doc:`Double</api/data_types/double>`)
+
+    Adds a rectangle to the path.
+
+    A simple rectangle:
+
+    .. code:: xojo
+        
+        Var rect As New GraphicsPath
+
+        rect.AddRectangle(10, 10, 100, 150)
+        g.DrawPath(rect)
+
+
+**AddRectangle**\(r As :doc:`Rect</api/graphics/rect>`)
+
+    Adds a rectangle to the path based on the passed :doc:`Rect</api/graphics/rect>` *r*.
+
+    A simple rectangle:
+
+    .. code:: xojo
+        
+        Var rect As New Rect(10, 10, 100, 150)
+        Var path As New GraphicsPath
+        
+        path.AddRectangle(rect)
+        g.DrawPath(path)
+
+
+.. _graphicspath.addroundrectangle:
+
+----
+
+.. rst-class:: forsearch
+
+GraphicsPath.AddRoundRectangle
+
+**AddRoundRectangle**\(x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`, width As :doc:`Double</api/data_types/double>`, height As :doc:`Double</api/data_types/double>`, cornerWidth As :doc:`Double</api/data_types/double>`, cornerHeight As :doc:`Double</api/data_types/double>`)
+
+    Adds a rounded rectangle to the path.
+
+    A simple rounded rectangle:
+
+    .. code:: xojo
+        
+        Var rect As New GraphicsPath
+
+        rect.AddRoundRectangle(10, 10, 100, 150, 10, 10)
+        g.DrawPath(rect)
+
+
+**AddRoundRectangle**\(r As :doc:`Rect</api/graphics/rect>`, cornerWidth As :doc:`Double</api/data_types/double>`, cornerHeight As :doc:`Double</api/data_types/double>`)
+
+    Adds a rounded rectangle to the path based on the passed :doc:`Rect</api/graphics/rect>` *r*.
+
+    A simple rounded rectangle:
+
+    .. code:: xojo
+        
+        Var rect As New Rect(10, 10, 100, 150)
+        Var path As New GraphicsPath
+
+        path.AddRoundRectangle(rect, 10, 10)
+        g.DrawPath(path)
+
+
+.. _graphicspath.bounds:
+
+----
+
+.. rst-class:: forsearch
+
+GraphicsPath.Bounds
+
+**Bounds** As :doc:`Rect</api/graphics/rect>`
+
+    Returns the boundary of the `GraphicsPath`.
+
+.. _graphicspath.contains:
+
+----
+
+.. rst-class:: forsearch
+
+GraphicsPath.Contains
+
+**Contains**\(x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`) As :doc:`Boolean</api/data_types/boolean>`
+
+    Returns :doc:`True</api/language/true>` if the coordinates passed are within bounds of the `GraphicsPath`.
+
+**Contains**\(pt As :doc:`Point</api/graphics/point>`) As :doc:`Boolean</api/data_types/boolean>`
+
+    Returns :doc:`True</api/language/true>` if the point passed is within bounds of the `GraphicsPath`.
+
+    .. note:: If you want to use Contains, make sure to set the *X* and *Y* properties and **do not** pass the these to the :ref:`Graphics.DrawObject<graphics.drawobject>` method. :ref:`Graphics.DrawObject<graphics.drawobject>` parameters are the offset where the object will be drawn.
+
+.. _graphicspath.movetopoint:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+GraphicsPath.MoveToPoint
+
+**MoveToPoint**\(x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`)
+
+    Moves to the point without drawing anything.
+
+    .. code:: xojo
+        
+        Var p As New GraphicsPath
+        p.MoveToPoint(50, 50)
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`Canvas</api/user_interface/desktop/desktopcanvas>` control; :doc:`Window</api/user_interface/desktop/desktopwindow>`, :doc:`DesktopContainer</api/user_interface/desktop/desktopcontainer>` classes, :ref:`Graphics.DrawPath<graphics.drawpath>`, :ref:`Graphics.FillPath<graphics.fillpath>` methods

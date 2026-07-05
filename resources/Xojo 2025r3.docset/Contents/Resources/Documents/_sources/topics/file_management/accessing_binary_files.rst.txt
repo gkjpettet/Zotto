@@ -1,0 +1,120 @@
+======================
+Accessing binary files
+======================
+
+
+
+Binary files are files that store values in their binary format rather than as text. For example, the number 30000 stored as text requires 5 characters of text to store in a text file, which can be 5 or more bytes depending on the encoding. In a binary file, this number can be written as a short integer (or just “short”), which requires only 2 bytes.
+
+Binary files also have the added benefit that you can read and write to a file without having to close the file in-between, as is required with text files. For example, you can open a binary file, read some data, then write some data, and close it. You can also read and write anywhere in the file without having to read through all the data preceding the data you want.
+
+Although text-based file formats are increasingly common, many apps also store data in a binary format. The format is the arrangement of data within the file. In order to read a binary file, you must know how the data is arranged. If your own app created the file, you will know this, but if the file was created by an app you didn't write, you may not know it. Some formats are made public. For example, the PNG format is public. Other formats are not. Many software vendors do not publish the binary formats that their apps use to create documents.
+
+
+.. _/topics/file_management/accessing_binary_files/binary_streams:
+
+
+
+Binary streams
+--------------
+
+Data read from or written to a binary file is accessed using the :doc:`BinaryStream</api/files/binarystream>` class. This class represents the flow of binary data between the :doc:`FolderItem</api/files/folderitem>` and the file it represents. Unlike the TextInputStream class (which can only be used to read from a text file) and the TextOutputStream class (which can only be used to write data to a text file), the BinaryStream class can be used for both reading data and writing data. You can even indicate to the BinaryStream that you will only be reading data from the file so that the file can continue to be available to other apps for reading or writing.
+
+You can use a BinaryStream to read and write specific types of data, such as strings, short integers, long integers, currency, and single bytes. They can also be used to read and write raw unformatted binary data as a block of bytes.
+
+
+.. _/topics/file_management/accessing_binary_files/reading_from_a_binary_file:
+
+
+
+Reading from a binary file
+--------------------------
+
+Once you have a FolderItem that represents the file you wish to open, you open the file using the Open method of the BinaryStream class. It returns a BinaryStream object which you then use to read data from the stream. The BinaryStream class includes separate methods for reading each of the built-in data types.
+
+The BinaryStream keeps track of the last byte position in the file you read from in its *BytePosition* property. However, you can change this property's value to move the byte position to any location in the file.
+
+This desktop code displays the Open File Selector, reads a file made up of strings, and displays those strings in a TextArea. Notice that since the code is only reading data and not writing, False is passed to the Open method to indicate the file should be opened in “read-only” mode. Also, reading continues in a loop until the stream's *EndOfFile* is :doc:`True</api/language/true>`. The EndOfFile is becomes True once the end of the file is reached.
+
+
+.. code:: xojo
+    
+    Var f As FolderItem
+    Var stream As BinaryStream
+    f = FolderItem.ShowOpenFileDialog(FileTypes1.Text)
+    If f <> Nil Then
+      stream = BinaryStream.Open(f, False)
+      Do
+        TextArea1.AddText(stream.Read(255))
+      Loop Until stream.EndOfFile
+      stream.Close
+    End If
+
+
+When you read a binary file that contains text, you need to take the encoding of the characters into account. To do so, you can pass an optional parameter to the Read method that specifies the encoding. Use the :doc:`Encodings</api/text/encoding_text/encodings>` module to get any encoding and pass it to Read. For example, the following code specifies the UTF8 encoding:
+
+
+.. code:: xojo
+    
+    TextArea1.AddText(stream.Read(255, Encodings.UTF8))
+
+
+
+.. _/topics/file_management/accessing_binary_files/writing_to_a_binary_file:
+
+
+
+Writing to a binary file
+------------------------
+
+Once you have a FolderItem that represents the file you wish to open and write to, you can open the file using the Open method of the BinaryStream class. If you are creating a new file, use the Create method of the BinaryStream class. This method returns a BinaryStream. You then use the appropriate method for writing data to the stream. The BinaryStream class includes separate methods for each of the built-in data types.
+
+The BinaryStream keeps track of the last position in the file you wrote to in its Position property. However, you can change this property's value to move the position to any location in the file.
+
+When you are finished writing data to the file, call the BinaryStream's Close method to close the stream to the file making the file available to be opened again.
+
+This desktop code displays the Save As dialog box and writes the contents of the TextArea1 to a text file:
+
+
+.. code:: xojo
+    
+    Var f As FolderItem
+    Var stream As BinaryStream
+    f = FolderItem.OpenSaveFileDialog(FileTypes1.Text, "Untitled.txt")
+    If f <> Nil Then
+      stream = BinaryStream.Create(f, True)
+      stream.Write(TextArea1.Text)
+      stream.Close
+    End If
+
+
+You can also append data to the end of a binary file if you open it in read/write mode. This code is a modified version of the code in the "Reading from a Binary File" section above. It opens the file in read/write mode (by specifying True for the 2nd parameter) and then after the EOF is reached, it writes some additional data (in this case text) to the end.
+
+
+.. code:: xojo
+    
+    Var f As FolderItem
+    Var stream As BinaryStream
+    f = FolderItem.ShowOpenFileDialog("")
+    If f <> Nil Then
+      stream = BinaryStream.Open(f, True)
+      Do
+        TextArea1.AddText(stream.Read(255))
+      Loop Until stream.EndOfFile
+      
+      stream.Write(EndOfLine + "This text is added to the end of the file.")
+      stream.Close
+    End If
+
+
+
+.. _/topics/file_management/accessing_binary_files/see_also:
+
+
+
+.. seealso::
+  
+  :doc:`BinaryStream</api/files/binarystream>`, :doc:`FolderItem</api/files/folderitem>` classes; :doc:`Accessing Text Files</topics/file_management/accessing_text_files>` topic
+
+
+

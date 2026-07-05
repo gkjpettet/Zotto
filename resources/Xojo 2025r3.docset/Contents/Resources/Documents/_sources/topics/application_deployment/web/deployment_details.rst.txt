@@ -1,0 +1,218 @@
+==================
+Deployment details
+==================
+
+
+
+Web apps can be deployed on your own server or on Xojo Cloud. In addition to differences in how they operate, they are also deployed differently.
+
+
+.. _/getting_started/application_structure/web/deployment_details/starting_and_accessing_your_web_application:
+
+
+
+Starting and accessing your web application
+-------------------------------------------
+
+When you create a web app, you get a single application that consists of both your app and a standalone web server. This web server listens on the port specified in the Shared Build settings.
+
+To start your web app, you launch the app from the command line, terminal or ssh connection. This command runs a web app on macOS or Linux:
+
+
+.. code:: plain
+    
+    ./mywebapp
+
+
+You can run multiple web app on the same server, but each web application has to be listening on a unique port and must have unique Application Identifiers. To make it easier to launch on a specific port, you can include the port as a command-line parameter:
+
+
+.. code:: plain
+    
+    ./mywebapp --port=8080
+
+
+If you have the port set at 8080 for example, then you can access the web server using the URL followed by the port like this:
+
+
+.. code:: plain
+    
+    http://www.myserver.com:8080
+
+
+For more specific information about Linux, refer to :doc:`Deploying Web Apps on Linux</topics/application_deployment/web/deploying_web_apps_on_linux>`.
+
+
+.. _/getting_started/application_structure/web/deployment_details/command_line_parameters:
+
+
+
+Command Line parameters
+***********************
+
+You can use command-line parameters to change settings when you launch the web app.
+
+.. note::  Assign values to the parameters using the = separator, not a blank space. For example, to specify a secure port: **./mywebapp --secureport=8100**
+
+For full details refer take a look at the Command-line parameters at :doc:`WebApplication</api/web/webapplication>` page.
+
+.. _/getting_started/application_structure/web/deployment_details/using_port_80:
+
+
+
+Using port 80
+*************
+
+In order to navigate to a web app without specifying the port, you need to use port 80, the standard port used by web browsers. However, macOS and Linux do not allow you to use port 80 (or any port lower than 1024) unless you have root access. This means that on macOS and Linux you need to use the sudo command to start your web application if you are using port 80:
+
+
+.. code:: plain
+    
+    sudo ./mywebapp
+
+
+Note: The sudo command prompts you for your user name and password.
+
+
+.. _/getting_started/application_structure/web/deployment_details/background_processing:
+
+
+
+Background processing
+*********************
+
+When you run your web app directly from the command line, it will continue running as long as you don't quit the command/terminal window or log out of the account. This technique does not work well on true servers or remote servers. In these cases you want to run the web app as a background process. On Windows this means, you would run the web app as a Windows Service. On Linux it means you would run it as a Daemon. On macOS, you can run it as a daemon or use the preferred launchd command to start it as a daemon.
+
+
+.. _/getting_started/application_structure/web/deployment_details/deploying_with_ssl:
+
+
+
+Deploying with SSL
+******************
+
+In order to deploy a secure web app with SSL, you first need an SSL certificate. You can use a self-signed certificate for local testing, but always purchase a real certificate for publicly available web sites. The certificate file used by Xojo is a text file containing the components of your SSL certificate. Generally, a self-signed certificate will have two components (the certificate and key file) while a purchased certificate will likely have three or more (certificate, key, CABundle or intermediates). Create the text file with the same name as your app (minus the app extension if any) and add the ".crt" extension. Then paste the contents of your certificate files in this order:
+1. Certificate
+
+#. CABundle
+
+#. Private Key
+
+Start each file on a new line.
+
+This Xojo certificate file must be placed next to the built web app when it runs. This can be done using a Copy Files Build Step with Build Automation.
+Now you can start your web app and tell it to listen for connections on a secure port. This uses the secureport and maxsecuresockets command-line parameters described in the preceding section. The secure port must be different than the (non-secure) port selected in the Shared Build Settings. It also must be different than a port specified with the port command-line parameter.
+
+For example, if you want to launch your web app on secure port 8081, use this command:
+
+
+.. code:: plain
+    
+    MyWebApp --secureport=8081
+
+
+Once you have launched the app, you can connect to it in the browser like this (for a web app running locally):
+
+
+.. code:: plain
+    
+    https://127.0.0.1:8081
+
+
+If you also want to prevent unsecured access to the web app, you can set the number of unsecured sockets to 0:
+
+
+.. code:: plain
+    
+    MyWebApp --secureport=8081 --maxsockets=0
+
+
+Refer to :doc:`SSL for Web Apps</topics/web/ssl_for_web_apps>` for more information.
+
+
+.. _/getting_started/application_structure/web/deployment_details/windows_service:
+
+
+
+Windows service
+***************
+
+To run a web app as a Windows Service, you use the sc command from the Command Line to install the app as a service:
+
+
+.. code:: plain
+    
+    sc create MyWebAppSvc type= own start= auto binpath= c:\\Path\\To\\Exe\\mywebapp.exe
+
+
+Now you can go to the Services Manger in the Control Panel and see the “MyWebAppSvc” service listed. Use Services Manager to Start, Stop or Pause the service.
+
+
+.. _/getting_started/application_structure/web/deployment_details/running_in_the_background:
+
+
+
+Running in the background
+*************************
+
+To make your web app run as a background process on macOS or Linux, you can launch it from the command line like this:
+./MyWebApp &
+
+When you now run the web app from the terminal, it will immediately return you to the terminal prompt because the app is now running in the background.
+
+On Linux, you can also use `systemd <https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files>`_. If you don't want to deal with this level of complication, consider using :doc:`Xojo Cloud</topics/xojo_cloud/introduction_to_xojo_cloud>`.
+
+This also works on macOS, but Apple prefers that you use the launchd command to start daemons. Using launchd means you have to create a Property List file with the specific settings.
+
+For more information, refer to Apple's documentation on this:
+
+* `Creating Launchd Jobs <http://developer.apple.com/library/mac/#documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html>`_
+
+Xojo does not provide support for configuring your web server for use with Xojo web apps. If you require easy, one-click deployment of your Xojo web apps consider using :doc:`Xojo Cloud</topics/xojo_cloud/introduction_to_xojo_cloud>`.
+
+
+.. _/getting_started/application_structure/web/deployment_details/troubleshooting:
+
+
+
+Troubleshooting
+***************
+
+Unfortunately, not all servers are going to be properly configured to run Xojo web apps. You may find that you have to change the configuration yourself. Below are some common areas to check. Step-by-step instructions are not possible because every installation of Apache is different, having configuration files in different places with different web server users and different permissions. Use these tips as guidelines, but you 'll still need an understanding of Apache and how it has been installed on the OS you are using.
+
+* **OS**: Verify that you built and uploaded your web app for the correct OS. Although you may be developing and testing on macOS, if you are using a Linux server you need to remember to make sure that you create a Linux build to upload.
+* **Web Server Logs**: Your web server logs may have additional useful information. The location of these logs varies depending on the Linux distribution and version. On macOS and Windows, consider using the logging option in Command Line Parameters above.
+* Check the permissions for the files and folders containing your web app.
+* Ensure that the web app and the libraries in the Libs folder are all set to be executable.
+
+Xojo does not provide support for configuring your web server for use with Xojo web apps. If you require easy, one-click deployment of your Xojo web apps consider using :doc:`Xojo Cloud</topics/xojo_cloud/introduction_to_xojo_cloud>`.
+
+
+.. _/getting_started/application_structure/web/deployment_details/iis_(microsoft_internet_information_services):
+
+
+
+IIS (Microsoft Internet Information Services)
+---------------------------------------------
+
+Included with Windows is a web server called IIS. This web server is ideally suited for running simple HTML web sites, .NET web applications and other specific Microsoft web products. Xojo recommends using IIS as a reverse proxy to a your web app. More information is here:
+
+* :doc:`Deploying Web Apps on IIS</topics/application_deployment/web/deploying_web_apps_on_iis>`
+
+Xojo does not provide support for configuring your web server for use with Xojo web apps. If you require easy, one-click deployment of your Xojo web apps consider using :doc:`Xojo Cloud</topics/xojo_cloud/introduction_to_xojo_cloud>`.
+
+
+.. _/getting_started/application_structure/web/deployment_details/xojo_cloud:
+
+
+
+Xojo Cloud
+----------
+
+If all this setup and configuration is too much to bother with, you should consider hosting your web app using Xojo Cloud. This service allows you to deploy a web app directly from Xojo by clicking the Deploy button on the toolbar. With Xojo Cloud, you just check the "Xojo Cloud" target in Build Settings for your web project and then select it to specify the name of the application and the Xojo Cloud server on which to deploy. Then you simply click the Deploy button in the toolbar and your app is built and uploaded to your Xojo Cloud server.
+
+Refer to the :doc:`Introduction to Xojo Cloud</topics/xojo_cloud/introduction_to_xojo_cloud>` topic for more information.
+
+
+
+

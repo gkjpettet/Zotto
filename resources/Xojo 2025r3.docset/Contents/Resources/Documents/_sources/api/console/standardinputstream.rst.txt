@@ -1,0 +1,238 @@
+Class
+
+===================
+StandardInputStream
+===================
+
+
+----
+
+
+
+Description
+-----------
+Used for reading text input in a :doc:`ConsoleApplication</api/console/consoleapplication>`. 
+
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`EndOfFile<standardinputstream.endoffile>`, "", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`Operator_Convert<standardinputstream.operator_convert>`, "", ":doc:`TCPSocket</api/networking/tcpsocket>`",
+   :ref:`Read<standardinputstream.read>`, "Count As :doc:`Integer</api/data_types/integer>`, encoding As :doc:`TextEncoding</api/text/encoding_text/textencoding>` = :doc:`Nil</api/language/nil>`", ":doc:`String</api/data_types/string>`",
+   :ref:`ReadAll<standardinputstream.readall>`, "encoding As :doc:`TextEncoding</api/text/encoding_text/textencoding>` = :doc:`Nil</api/language/nil>`", ":doc:`String</api/data_types/string>`",
+   :ref:`ReadLine<standardinputstream.readline>`, "", ":doc:`String</api/data_types/string>`",
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _standardinputstream.endoffile:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+StandardInputStream.EndOfFile
+
+**EndOfFile** As :doc:`Boolean</api/data_types/boolean>`
+
+  Returns :doc:`True</api/language/true>` when there's no more data left to read. 
+
+  This code reads the rows and columns of data from a tab-delimited text file into a :doc:`ListBox</api/user_interface/desktop/desktoplistbox>`:
+
+  .. code:: xojo
+      
+      Var f As FolderItem
+      Var textInput As TextInputStream
+      Var rowFromFile, oneCell As String
+      
+      f = FolderItem.ShowOpenFileDialog("text/plain") ' defined as a FileType
+      If f <> Nil Then
+        textInput = TextInputStream.Open(f)
+        textInput.Encoding = Encodings.UTF8
+      
+        Do
+          rowFromFile = textInput.ReadLine
+          Var values() As String = rowFromFile.ToArray(String.Chr(9))
+          ListBox1.ColumnCount = values.Count
+          ListBox1.AddRow("")
+          Var col As Integer
+          For Each value As String In values
+            ListBox1.CellTextAt(ListBox1.LastAddedRowIndex, col) = value
+            col = col + 1
+          End For
+        Loop Until textInput.EndOfFile
+      
+        textInput.Close
+      End If
+
+
+  This example reads each pair of bytes from a file and writes them in reverse order to a new file. The user chooses the source file using the Open-file dialog box and saves the new file using the Save as dialog box. The EOF property is used to terminate the :doc:`Do...Loop</api/language/loops/do...loop>`.
+
+  .. code:: xojo
+      
+      Var readFile As FolderItem = FolderItem.ShowOpenFileDialog("text")
+      If readFile <> Nil Then
+        Var ReadStream As BinaryStream = BinaryStream.Open(readFile, False)
+        ReadStream.LittleEndian = True
+        Var writeFile As FolderItem = FolderItem.ShowSaveFileDialog("", "")
+        If writeFile <> Nil Then
+          Var writeStream As BinaryStream = BinaryStream.Create(writeFile, True)
+          writeStream.LittleEndian = True
+          Do Until ReadStream.EndOfFile
+            writeStream.WriteInt8(ReadStream.ReadInt8)
+          Loop
+          writeStream = Nil
+        End If
+        readStream = Nil
+      End If
+
+
+.. _standardinputstream.operator_convert:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+StandardInputStream.Operator_Convert
+
+**Operator_Convert** As :doc:`TCPSocket</api/networking/tcpsocket>`
+
+  Used to convert to a :doc:`TCPSocket</api/networking/tcpsocket>`. See the :doc:`Operator Convert</api/language/operators/operator_overloads/operator_convert>` method. 
+
+  `StandardInputStream` incorporates a conversion operator so that you can use :doc:`StdIn</api/console/stdin>` as a :doc:`TCPSocket</api/networking/tcpsocket>`. This is useful only for services that are started for you by xinetd on macOS or Linux. Here is an example of how to use this:
+
+  .. code:: xojo
+      
+      Var Incoming As TCPSocket = Stdin
+
+
+.. _standardinputstream.read:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+StandardInputStream.Read
+
+**Read**\(Count As :doc:`Integer</api/data_types/integer>`, encoding As :doc:`TextEncoding</api/text/encoding_text/textencoding>` = :doc:`Nil</api/language/nil>`) As :doc:`String</api/data_types/string>`
+
+  Reads *Count* bytes from the input stream and returns a :doc:`String</api/data_types/string>`. 
+
+  If provided, the optional parameter *encoding* specifies the text encoding to be defined for the :doc:`String</api/data_types/string>` to be read.
+
+  If *Count* is higher than the amount of bytes currently available in the stream, all available bytes will be returned. Therefore, make sure to always consider the case that you get less than you requested. To see if you received all requested bytes, check the returned string's :ref:`String<string.bytes>` property (avoid using :ref:`Length<binarystream.length>` as it may give a different number if the encoding is not nil).
+
+  If not enough memory is available, you get back an empty string.
+
+  This example reads the first 1000 bytes from a :doc:`BinaryStream</api/files/binarystream>`.
+
+  .. code:: xojo
+      
+      Var readFile As FolderItem = FolderItem.ShowOpenFileDialog("text/plain")
+      If readFile <> Nil Then
+        Var ReadStream As BinaryStream = BinaryStream.Open(readFile, False)
+        ReadStream.LittleEndian = True
+        TextArea1.Text = ReadStream.Read(1000, Encodings.UTF8)
+      End If
+
+
+.. _standardinputstream.readall:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+StandardInputStream.ReadAll
+
+**ReadAll**\(encoding As :doc:`TextEncoding</api/text/encoding_text/textencoding>` = :doc:`Nil</api/language/nil>`) As :doc:`String</api/data_types/string>`
+
+  Reads all available data from the input stream without waiting for the user to press the Return or Enter key.
+
+  On macOS and Linux, ReadAll only reads the first 1024 bytes of data. You should continue reading until EOF to be sure you get all the data.
+  ReadAll is a non-blocking operation.
+
+  .. code:: xojo
+      
+      Var s As String
+      s = StdIn.ReadAll
+
+
+.. _standardinputstream.readline:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+StandardInputStream.ReadLine
+
+**ReadLine** As :doc:`String</api/data_types/string>`
+
+  Reads from the input stream until the user presses the Return or Enter key. ReadLine does not include the Newline character as part of the returned :doc:`String</api/data_types/string>`. 
+
+  .. code:: xojo
+      
+      Var s As String
+      s = StdIn.ReadLine
+
+
+.. _standardinputstream.interfaces:
+
+Interfaces
+----------
+
+This class implements the :doc:`Readable</api/files/readable>` class interface.
+
+
+.. _standardinputstream.notes:
+
+Notes
+-----
+Since there is only one `StandardInputStream` for the system, you do not need to create a `StandardInputStream` object to use; you just use :doc:`StdIn</api/console/stdin>`.
+
+`StandardInputStream` incorporates a conversion operator so that you can use :doc:`StdIn</api/console/stdin>` as a :doc:`TCPSocket</api/networking/tcpsocket>`. This is useful only for services that are started for you by xinetd on macOS or Linux. Here is an example of how to use this:
+
+.. code:: xojo
+    
+    Var Incoming As TCPSocket = Stdin
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+    
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`ConsoleApplication</api/console/consoleapplication>`, :doc:`StandardOutputStream</api/console/standardoutputstream>` classes; :doc:`Input</api/console/input>`, :doc:`Print</api/console/print>`, :doc:`StdErr</api/console/stderr>`, :doc:`StdIn</api/console/stdin>`, :doc:`StdOut</api/console/stdout>` methods; :doc:`TargetConsole</api/compiler_directives/targetconsole>` constant.

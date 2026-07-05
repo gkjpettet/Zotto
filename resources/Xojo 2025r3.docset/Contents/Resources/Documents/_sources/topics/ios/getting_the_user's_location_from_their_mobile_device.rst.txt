@@ -1,0 +1,85 @@
+====================================================
+Getting the user's location from their mobile device
+====================================================
+
+
+
+The Location control provides a way for you to get location information for the device. This is not a visual control, so dragging it appears on the Shelf when dragged to the layout.
+
+Use the Debug > Location menu in the iOS Simulator to provide locations for testing.
+
+Frequently getting the location can cause significant battery drain, so only be sure to set Enabled = False when it is not needed.
+
+.. image:: images/getting_the_user's_location_from_their_mobile_device_ios_location_library_icon.png
+Below is a list of commonly used events, properties and methods. Refer to :doc:`MobileLocation</api/mobile/mobilelocation>` for the complete list.
+
+
+.. _/topics/ios/getting_the_user's_location_from_their_mobile_device/events:
+
+
+
+Events
+------
+
+:ref:`LocationChanged<mobilelocation.locationchanged>`: Called when a location update is received from the OS.
+
+
+.. _/topics/ios/getting_the_user's_location_from_their_mobile_device/properties:
+
+
+
+Properties
+----------
+
+:ref:`Accuracy<mobilelocation.accuracy>`: Specifies the level of accuracy for the location using the Accuracies enum. The "Best" accuracy is used by default, but you can increase or decrease the accuracy as necessary to manage battery usage.
+
+:ref:`AuthorizationState<ioslocation.authorizationstate>`: Indicates the level of authorization that is allowed for location. Check this before enabling.
+
+:ref:`Enabled<ioslocation.enabled>`: When enabled is True, the LocationChanged event is called with location updates. You should set this to False when the location is not needed.
+
+
+.. _/topics/ios/getting_the_user's_location_from_their_mobile_device/methods:
+
+
+
+Methods
+-------
+
+:ref:`RequestUsageAuthorization<mobilelocation.requestusageauthorization>`: Requests approval to use location either always or when the app is in use.
+
+
+.. _/topics/ios/getting_the_user's_location_from_their_mobile_device/usage:
+
+
+
+Usage
+-----
+
+Before you can get the location you must request authorization. This is typically done like this:
+
+
+.. code:: xojo
+    
+    If MyLocation.AuthorizationState = MobileLocation.AuthorizationStates.AppInUse Then
+      ' we've got our requested authorization state, start getting LocationChanged events
+      MyLocation.Enabled = True
+    Else
+      ' we don't have authorization yet, so ask for it
+      MyLocation.RequestUsageAuthorization
+    End If
+
+
+Once the control is enabled you will start getting LocationChanged events when the location is updated.
+
+
+.. _/topics/ios/getting_the_user's_location_from_their_mobile_device/see_also:
+
+
+
+.. seealso::
+  
+  :doc:`MobileLocation</api/mobile/mobilelocation>` class
+
+
+
+

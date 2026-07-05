@@ -1,0 +1,421 @@
+<html class="writer-html5" lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calling native macOS APIs</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e38b776c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7">
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b">
+      <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=ee278ae5">
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/typesense-docsearch-css@0.3.0">
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.png">
+    <link rel="canonical" href="https://documentation.xojo.com/topics/declares/calling_native_macos_apis.html">
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=b3ba4146"></script>
+      <script src="../../_static/doctools.js?v=888ff710"></script>
+      <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/js/custom.js?v=66c7f411"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/typesense-docsearch.js@3.0.1"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html">
+    <link rel="search" title="Search" href="../../search.html">
+    <link rel="next" title="Calling native Windows APIs" href="calling_native_windows_apis.html">
+    <link rel="prev" title="Calling native Linux APIs" href="calling_native_linux_apis.html">
+<meta name="docsearch:docusaurus_tag" content="default">
+<meta name="docsearch:language" content="en">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0K88XP34FP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0K88XP34FP');
+</script>
+
+<style>footer {
+    display: none !important;
+}</style></head>
+
+<body class="wy-body-for-nav"> 
+  <!--   <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Xojo
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">GETTING STARTED</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/introduction/index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quickstarts/index.html">QuickStarts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/using_the_ide/index.html">Using the IDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/using_the_xojo_language/index.html">Using the Xojo Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/object-oriented_programming/index.html">Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/example_projects/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/debugging/index.html">Debugging</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">TOPICS</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../advanced_features/index.html">Advanced features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api_design/index.html">API design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../application_deployment/index.html">Application deployment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../application_structure/index.html">Application structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build_automation/index.html">Build automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code_management/index.html">Code management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../communication/index.html">Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../custom_controls/index.html">Custom controls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_processing/index.html">Data processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Declares</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="calling_native_android_apis.html">Calling native Android APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calling_native_ios_apis.html">Calling native iOS APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calling_native_linux_apis.html">Calling native Linux APIs</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Calling native macOS APIs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#center-a-window">Center a window</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#display-the-standard-about-window">Display the standard About window</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#bit-information">64-bit information</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="calling_native_windows_apis.html">Calling native Windows APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples_for_ios.html">Examples for iOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples_for_macos.html">Examples for macOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples_for_windows.html">Examples for Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../file_management/index.html">File management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../graphics/index.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../linux/index.html">Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../localizing_your_apps/index.html">Localizing your apps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migrating_from_other_tools/index.html">Migrating from other development tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../office_automation/index.html">Office Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../os_information/index.html">OS information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../raspberry_pi/index.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../text_handling/index.html">Text handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../threading/index.html">Threading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../xojo_cloud/index.html">Xojo Cloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../xojoscript/index.html">XojoScript</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/compiler_directives/index.html">Compiler directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/console/index.html">Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/cryptography/index.html">Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/data_types/index.html">Data types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/deprecated/index.html">Deprecated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/exceptions/index.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/files/index.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/graphics/index.html"><cite>Graphics</cite></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/hardware/index.html">Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/language/index.html">Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/math/index.html">Math</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/mobile/index.html">Mobile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/os/index.html">OS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/pdf/index.html">PDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/text/index.html">Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/xojocloud/index.html">Xojo Cloud</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">RESOURCES</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/deprecations.html">Deprecations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/learn_object-oriented_programming.html">Learn object-oriented programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/previous_releases/index.html">Previous releases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/programming_the_raspberry_pi_with_xojo.html">Programming the Raspberry Pi with Xojo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/release_notes/2025r3.html">Xojo 2025r3 Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/reporting_bugs_and_making_feature_requests.html">Reporting bugs and making feature requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/system_requirements_for_current_release.html">System requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/extras/index.html">Extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/updating_older_projects.html">Updating older projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/videos/index.html">Videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/xojotalk_podcast.html">XojoTalk podcast</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ESPAÑOL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/guia_rapida/index.html">Guía Rápida</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/iniciacion.html">Iniciación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/tutorial/index.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">FINE PRINT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/copyrights_and_trademarks.html">Copyrights and trademarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/end_user_license_agreement.html">End User License Agreement</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Xojo</a>
+      </nav>
+ -->
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+<!-- 
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Declares</a></li>
+      <li class="breadcrumb-item active">Calling native macOS APIs</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+ -->
+<p>             
+  </p><section id="calling-native-macos-apis">
+<a name="//apple_ref/Section/Calling%20native%20macOS%20APIs" class="dashAnchor"></a><h1 id="CallingnativemacOSAPIs">Calling native macOS APIs</h1>
+<p>You can call into Cocoa APIs to use methods and properties that are not built into the framework by using the <a class="reference internal" href="../../api/language/declare.html"><span class="doc">Declare</span></a> command. To create a Declare statement you first need to track down the API you want to use using Apple's documentation: <a class="reference external" href="https://developer.apple.com/documentation/">Apple Developer Documentation</a>. Most of the time you will reference the <a class="reference external" href="https://developer.apple.com/documentation/foundation">Foundation</a> and <a class="reference external" href="https://developer.apple.com/documentation/appkit">AppKit</a> libraries, but there are many other libraries as well. Xojo Declares use the Objective-C names so be sure to refer to those in the documentation rather than the Swift naming.</p>
+<p>When you call Cocoa methods you supply the method name using the Selector part of the Declare command. The selector name has to end in a ":" if there are any parameters that are passed, an oddity of how Objective-C works. Unlike with Xojo methods, the case of the name also has to match exactly. For the Xojo Declare, the <strong>first parameter is always required and must be a reference to the class containing the method you are calling</strong>.</p>
+<section id="center-a-window">
+<span id="topics-declares-calling-native-macos-apis-center-a-window"></span><h2>Center a window</h2>
+<p>To start with a simple example, consider that you may to center a window on the screen. You can obviously do this by manually adjusting the window's Top and Left properties by taking into account the window size and the screen size, but Cocoa has a simple center function that can be used on a window.</p>
+<p>On macOS, a Xojo window is actually a native NSWindow. When you view Apple's <a class="reference external" href="https://developer.apple.com/documentation/appkit/nswindow">docs for NSWindow</a> you'll see there is a <a class="reference external" href="https://developer.apple.com/documentation/appkit/nswindow/1419090-center">center</a> method. This method is very simple as it does not take any parameters. Looking at the doc page you should note that this function is in the AppKit library. Now you can create a Declare command to map to the center method:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell0"><span></span><span class="kd">Declare</span> <span class="kr">Sub</span> <span class="nf">centerWindow</span> <span class="kr">Lib</span> <span class="s">"AppKit"</span> <span class="kr">Selector</span> <span class="s">"center"</span> <span class="p">(</span><span class="nv">windowHandle</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Remember, even though the center method does not take any parameters, you still have to add a parameter to the Declare so you can pass in the reference to the calling class, which in this case is the window to center.</p>
+<p>You can call this method like this (such as from a button's Pressed event handler):</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell1"><span></span><span class="nv">centerWindow</span><span class="p">(</span><span class="bp">Self</span><span class="p">.</span><span class="nv">Handle</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Because this method is called for a window, you can put it in a Xojo Extension Method to make it easier to call. To do this, create a global method on a module like this:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell2"><span></span><span class="kr">Public</span> <span class="kr">Sub</span> <span class="nf">Center</span><span class="p">(</span><span class="kr">Extends</span> <span class="nv">w</span> <span class="kr">As</span> <span class="n n-XojoType">DesktopWindow</span><span class="p">)</span>
+  <span class="kr">#If</span> <span class="nv">TargetMacOS</span> <span class="kr">Then</span>
+    <span class="kd">Declare</span> <span class="kr">Sub</span> <span class="nf">centerWindow</span> <span class="kr">Lib</span> <span class="s">"AppKit"</span> <span class="kr">Selector</span> <span class="s">"center"</span> <span class="p">(</span><span class="nv">windowHandle</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span><span class="p">)</span>
+    <span class="nv">centerWindow</span><span class="p">(</span><span class="nv">w</span><span class="p">.</span><span class="nv">Handle</span><span class="p">)</span>
+  <span class="kr">#EndIf</span>
+<span class="kr">End</span> <span class="kr">Sub</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Note the use of the "#If TargetMacOS" line. This prevents this code from being compiled into Windows or Linux builds of your app where the code could possible crash your app.</p>
+<p>This now allows you to have code like this on a window's Opening event to center the window:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell3"><span></span><span class="bp">Self</span><span class="p">.</span><span class="nv">Center</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="display-the-standard-about-window">
+<span id="topics-declares-calling-native-macos-apis-display-the-standard-about-window"></span><h2>Display the standard About window</h2>
+<p>Instead of manually creating a modal window to display the About window for your app, you can instead display the standard macOS About Window. This window has a fixed size, gets the app name directly from the built app name, the icon from the app icon and the version from the version values in Shared Build Settings. On the <a class="reference external" href="https://developer.apple.com/documentation/appkit/nsapplication?language=objc">NSApplication</a> class there is a method called <a class="reference external" href="https://developer.apple.com/documentation/appkit/nsapplication/1428724-orderfrontstandardaboutpanel?language=objc">orderFrontStandardAboutPanel</a> that displays this standard about window.</p>
+<p>The first thing you need to do is to get a reference to the shared application. Xojo does not provide this for you so you'll have to use some Declares to get at it.</p>
+<p>To get started, in Xojo create a public method on the App object and call it ShowAbout.</p>
+<p>The first bit of code you need has to get a reference to the NSApplication class and then call the sharedApplication method to get an instance of the app. In order to do this, you'll need to use a common utility function, NSClassFromString, that gets a reference to a Cocoa class. So this is the first line of code:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell4"><span></span><span class="kd">Declare</span> <span class="kr">Function</span> <span class="nf">NSClassFromString</span> <span class="kr">Lib</span> <span class="s">"AppKit"</span> <span class="p">(</span><span class="nv">className</span> <span class="kr">As</span> <span class="n n-XojoType">CFStringRef</span><span class="p">)</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>You can now use this function to get a reference to the NSApplication class:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell5"><span></span><span class="kd">Var</span> <span class="nv">nsApp</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span> <span class="o">=</span> <span class="nv">NSClassFromString</span><span class="p">(</span><span class="s">"NSApplication"</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell5">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Next you can use this to call the sharedApplication method on NSApplication with this Declare:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell6"><span></span><span class="kd">Declare</span> <span class="kr">Function</span> <span class="nf">SharedApplication</span> <span class="kr">Lib</span> <span class="s">"AppKit"</span> <span class="kr">Selector</span> <span class="s">"sharedApplication"</span> <span class="p">(</span><span class="nv">receiver</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span><span class="p">)</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span>
+<span class="kd">Var</span> <span class="nv">sharedApp</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span> <span class="o">=</span> <span class="nv">SharedApplication</span><span class="p">(</span><span class="nv">nsApp</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell6">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>You now have the reference to the app in the sharedApp variable. The last thing to do is to call the orderFrontStandardAboutPanel method, which has this Objective-C declaration in the Apple docs:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell7"><span></span>(void)orderFrontStandardAboutPanel:(id)sender;
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell7">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>This tells you it is a Sub (the void at the beginning means it does not return a value) and that it takes one parameter. So the Declare looks like this:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell8"><span></span><span class="kd">Declare</span> <span class="kr">Sub</span> <span class="nf">OrderFrontStandardAboutPanel</span> <span class="kr">Lib</span> <span class="s">"AppKit"</span> <span class="kr">Selector</span> <span class="s">"orderFrontStandardAboutPanel:"</span> <span class="p">(</span><span class="nv">sharedApp</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span><span class="p">,</span> <span class="nv">ID</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell8">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>And lastly you can call this method like this (a value for the ID parameter is not actually needed):</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell9"><span></span><span class="nv">OrderFrontStandardAboutPanel</span><span class="p">(</span><span class="nv">sharedApp</span><span class="p">,</span> <span class="kc">Nil</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell9">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Combining all this code together results in this:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell10"><span></span><span class="kr">Public</span> <span class="kr">Sub</span> <span class="nf">ShowAbout</span><span class="p">()</span>
+  <span class="kr">#If</span> <span class="nv">TargetMacOS</span> <span class="kr">Then</span>
+    <span class="kd">Declare</span> <span class="kr">Function</span> <span class="nf">NSClassFromString</span> <span class="kr">Lib</span> <span class="s">"AppKit"</span> <span class="p">(</span><span class="nv">className</span> <span class="kr">As</span> <span class="n n-XojoType">CFStringRef</span><span class="p">)</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span>
+    <span class="kd">Var</span> <span class="nv">nsApp</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span> <span class="o">=</span> <span class="nv">NSClassFromString</span><span class="p">(</span><span class="s">"NSApplication"</span><span class="p">)</span>
+
+    <span class="kd">Declare</span> <span class="kr">Function</span> <span class="nf">SharedApplication</span> <span class="kr">Lib</span> <span class="s">"AppKit"</span> <span class="kr">Selector</span> <span class="s">"sharedApplication"</span> <span class="p">(</span><span class="nv">receiver</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span><span class="p">)</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span>
+    <span class="kd">Var</span> <span class="nv">sharedApp</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span> <span class="o">=</span> <span class="nv">SharedApplication</span><span class="p">(</span><span class="nv">nsApp</span><span class="p">)</span>
+
+    <span class="kd">Declare</span> <span class="kr">Sub</span> <span class="nf">OrderFrontStandardAboutPanel</span> <span class="kr">Lib</span> <span class="s">"AppKit"</span> <span class="kr">Selector</span> <span class="s">"orderFrontStandardAboutPanel:"</span> <span class="p">(</span><span class="nv">sharedApp</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span><span class="p">,</span> <span class="nv">ID</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span><span class="p">)</span>
+    <span class="nv">OrderFrontStandardAboutPanel</span><span class="p">(</span><span class="nv">sharedApp</span><span class="p">,</span> <span class="kc">Nil</span><span class="p">)</span>
+  <span class="kr">#EndIf</span>
+<span class="kr">End</span> <span class="kr">Sub</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell10">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>As above, note the use of the "#If TargetMacOS" line which prevents this code from being compiled into Windows or Linux builds of your app where the code could possibly crash your app.</p>
+<p>You can now display the about window with this code:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell11"><span></span><span class="nv">App</span><span class="p">.</span><span class="nv">ShowAbout</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell11">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="bit-information">
+<span id="topics-declares-calling-native-macos-apis-64-bit-information"></span><h2>64-bit information</h2>
+<p>Some API calls need to adapt when used in a 64-bit app. For example, some API calls expect an Int32 in an 32-bit app but want an Int64 in a 64-bit app. If you have hard-coded usage of Int32 in your Declare API calls then you'll have to fix them so that they work for 64-bit. For Int32/Int64 you should just use the <a class="reference internal" href="../../api/data_types/integer.html"><span class="doc">Integer</span></a> type which will automatically use the correct type for the type of the app.</p>
+<p>You may run into a similar issue with floating point where Single is used in 32-bit apps, but Double is used for 64-bit apps. In these cases use the <a class="reference internal" href="../../api/data_types/additional_types/cgfloat.html"><span class="doc">CGFloat</span></a> type to have it automatically choose the correct type.</p>
+<div class="admonition seealso" id="topics-declares-calling-native-macos-apis-see-also">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../../api/language/declare.html"><span class="doc">Declare</span></a> keyword</p></li>
+<li><p><a class="reference internal" href="examples_for_macos.html"><span class="doc">macOS Declare Samples</span></a></p></li>
+<li><p><a class="reference external" href="https://blog.xojo.com/2014/09/15/using-declares-in-your-multi-platform-desktop-apps/">Using Declares in Your Desktop Apps</a></p></li>
+<li><p><a class="reference external" href="https://github.com/macoslib/macoslib">macoslib</a> open-source project</p></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="calling_native_linux_apis.html" class="btn btn-neutral float-left" title="Calling native Linux APIs" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="calling_native_windows_apis.html" class="btn btn-neutral float-right" title="Calling native Windows APIs" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p>© Copyright 2025, Xojo, Inc.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   <p>Have a suggestion about the docs? <a href="https://www.xojo.com/newissue">Let us know.</a></p><p>Docs for the Xojo programming language and IDE</p>
+<button onclick="topFunction()" class="btn btn-neutral" id="topbutton" title="Top" accesskey="t" rel="top" style="display: none;">Top <span class="fa fa-arrow-circle-up"></span></button>
+
+
+</footer>
+        
+      
+    
+  
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+
+</body></html>

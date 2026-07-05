@@ -1,0 +1,300 @@
+.. meta::
+   :robots: noindex
+
+Class
+
+========================
+Xojo.IO.TextOutputStream
+========================
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2020r2. Please use :doc:`TextOutputStream</api/files/textoutputstream>` as a replacement.
+
+
+
+Description
+-----------
+Used for outputting text of a specific encoding to a file.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Delimiter<xojo.io.textoutputstream.delimiter>`, :doc:`Text</api/deprecated/text>`,,
+   :ref:`Encoding<xojo.io.textoutputstream.encoding>`, :doc:`TextEncoding</api/text/encoding_text/textencoding>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Append<xojo.io.textoutputstream.append>`, "f As :doc:`FolderItem</api/files/folderitem>`, encoding As :doc:`TextEncoding</api/text/encoding_text/textencoding>`", ":doc:`TextOutputStream</api/files/textoutputstream>`",
+   :ref:`Close<xojo.io.textoutputstream.close>`, "", "",
+   :ref:`Create<xojo.io.textoutputstream.create>`, "f As :doc:`FolderItem</api/files/folderitem>`, encoding As :doc:`TextEncoding</api/text/encoding_text/textencoding>`", ":doc:`TextOutputStream</api/files/textoutputstream>`",
+   :ref:`Flush<xojo.io.textoutputstream.flush>`, "", "",
+   :ref:`Handle<xojo.io.textoutputstream.handle>`, "type As Xojo.IO.HandleTypes", ":doc:`Ptr</api/data_types/additional_types/ptr>`",
+   :ref:`Write<xojo.io.textoutputstream.write>`, "data As :doc:`String</api/data_types/string>`", "",
+   :ref:`WriteLine<xojo.io.textoutputstream.writeline>`, "data As :doc:`String</api/data_types/string>`", "",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _xojo.io.textoutputstream.delimiter:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.TextOutputStream.Delimiter
+
+**Delimiter** As :doc:`Text</api/deprecated/text>`
+
+The character used to mark the end of a line of text written to the file. If this value is not set, the OS default for EndOfLine is used.
+
+Set the delimeter to Tab:
+
+
+.. code:: xojo
+    
+    outputStream.Delimiter = &u09
+
+
+.. _xojo.io.textoutputstream.encoding:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.TextOutputStream.Encoding
+
+**Encoding** As :doc:`TextEncoding</api/text/encoding_text/textencoding>`
+
+The encoding used for writing the text. Raises an exception if set to Nil.
+
+Change the encoding to ASCII:
+
+
+.. code:: xojo
+    
+    Using Xojo.Core
+    outputStream.Encoding = TextEncoding.ASCII
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _xojo.io.textoutputstream.append:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.TextOutputStream.Append
+
+**Append**\(f As :doc:`FolderItem</api/files/folderitem>`, encoding As :doc:`TextEncoding</api/text/encoding_text/textencoding>`) As :doc:`TextOutputStream</api/files/textoutputstream>`
+
+
+
+Opens the passed file so that text can be appended to existing text.
+
+
+
+.. code:: xojo
+    
+    Using Xojo.Core
+    Using Xojo.IO
+    
+    Var f As FolderItem
+    f = SpecialFolder.Documents.Child("SaveData.txt")
+    
+    Var output As TextOutputStream
+    Try
+      output = TextOutputStream.Append(f, TextEncoding.UTF8)
+      output.WriteLine("This text is appended to the end of the file.")
+      output.Close
+    Catch e As IOException
+      Label1.Text = "Unable to append to file."
+    End Try
+
+
+.. _xojo.io.textoutputstream.close:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.TextOutputStream.Close
+
+**Close**
+
+Closes the TextOutputStream. The stream is also closed automatically when it goes out of scope.
+
+
+
+.. code:: xojo
+    
+    outputStream.Close
+
+
+.. _xojo.io.textoutputstream.create:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.TextOutputStream.Create
+
+**Create**\(f As :doc:`FolderItem</api/files/folderitem>`, encoding As :doc:`TextEncoding</api/text/encoding_text/textencoding>`) As :doc:`TextOutputStream</api/files/textoutputstream>`
+
+
+
+Creates a text file for so that text can be written. If the file exists, it will be erased and recreated.
+
+Create a text file and write data to it:
+
+
+.. code:: xojo
+    
+    Using Xojo.Core
+    Using Xojo.IO
+    
+    Var f As FolderItem
+    f = SpecialFolder.Documents.Child("SaveData.txt")
+    
+    Var output As TextOutputStream
+    Try
+      output = TextOutputStream.Create(f, TextEncoding.UTF8)
+      output.WriteLine("Hello, World!")
+      output.Close
+    Catch e As IOException
+      Label1.Text = "Unable to create or write to file."
+    End Try
+
+
+.. _xojo.io.textoutputstream.flush:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.TextOutputStream.Flush
+
+**Flush**
+
+Immediately sends the contents of internal write buffers to disk or to the output stream.
+
+
+
+.. code:: xojo
+    
+    outputStream.Flush
+
+
+.. _xojo.io.textoutputstream.handle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.TextOutputStream.Handle
+
+**Handle**\(type As Xojo.IO.HandleTypes) As :doc:`Ptr</api/data_types/additional_types/ptr>`
+
+
+
+Handle returns a handle of the Type passed or -1 if the requested type cannot be retrieved.
+
+.. _xojo.io.textoutputstream.write:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.TextOutputStream.Write
+
+**Write**\(data As :doc:`String</api/data_types/string>`)
+
+Writes the passed data to the output stream.
+
+
+
+.. code:: xojo
+    
+    Var outputText As Text = "This is a test."
+    outputStream.Write(outputText)
+
+
+.. _xojo.io.textoutputstream.writeline:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.TextOutputStream.WriteLine
+
+**WriteLine**\(data As :doc:`String</api/data_types/string>`)
+
+Writes the passed data to the output stream followed by the character(s) defined in Delimiter.
+
+
+
+.. code:: xojo
+    
+    Var outputText As Text = "This is a test."
+    outputStream.WriteLine("1: " + outputText)
+    outputStream.WriteLine("2: " + outputText)
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+:doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`BinaryStream</api/files/binarystream>`, :doc:`FolderItem</api/files/folderitem>`, :doc:`TextInputStream</api/files/textinputstream>` classes

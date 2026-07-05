@@ -1,0 +1,756 @@
+Class
+
+===================
+MobileNotifications
+===================
+
+
+----
+
+
+
+Description
+-----------
+Manages all incoming and outgoing notifications.
+
+.. note:: You cannot instantiate this class. The :doc:`NotificationCenter</api/mobile/notificationcenter>` is a singleton instance of this class.
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`AddResponseCategory<mobilenotifications.addresponsecategory>`, "category As :doc:`NotificationResponseCategory</api/user_interface/notifications/notificationresponsecategory>`", "", ✓
+   :ref:`Handle<mobilenotifications.handle>`, "", ":doc:`Ptr</api/data_types/additional_types/ptr>`", ✓
+   :ref:`RegisteredForRemoteNotifications<mobilenotifications.registeredforremotenotifications>`, "", ":doc:`Boolean</api/data_types/boolean>`", ✓
+   :ref:`RegisterForRemoteNotifications<mobilenotifications.registerforremotenotifications>`, "", "", ✓
+   :ref:`RemoveAllDeliveredNotifications<mobilenotifications.removealldeliverednotifications>`, "", "", ✓
+   :ref:`RemoveAllPendingNotifications<mobilenotifications.removeallpendingnotifications>`, "", "", ✓
+   :ref:`RemoveAllResponseCategories<mobilenotifications.removeallresponsecategories>`, "", "", ✓
+   :ref:`RemoveDeliveredNotifications<mobilenotifications.removedeliverednotifications>`, "identifiers() As :doc:`String</api/data_types/string>`", "", ✓
+   :ref:`RemovePendingRequests<mobilenotifications.removependingrequests>`, "identifiers() As :doc:`String</api/data_types/string>`", "", ✓
+   :ref:`RequestAuthorization<mobilenotifications.requestauthorization>`, ":doc:`ParamArray</api/language/paramarray>` options() As MobileNotifications", "", ✓
+   :ref:`RequestDeliveredNotifications<mobilenotifications.requestdeliverednotifications>`, "", "", ✓
+   :ref:`RequestPendingNotifications<mobilenotifications.requestpendingnotifications>`, "", "", ✓
+   :ref:`Send<mobilenotifications.send>`, "Latitude As :doc:`Double</api/data_types/double>`, Longitude As :doc:`Double</api/data_types/double>`, Radius As :doc:`Double</api/data_types/double>`, identifier As :doc:`String</api/data_types/string>`, mode As :ref:`LocationNotification<locationnotification.modes>`, content As :doc:`NotificationContent</api/user_interface/notifications/notificationcontent>`, shouldRepeat As :doc:`Boolean</api/data_types/boolean>` = :doc:`False</api/language/false>`", "", ✓
+   :ref:`UnregisterForRemoteNotifications<mobilenotifications.unregisterforremotenotifications>`, "", "", ✓
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`AuthorizationSucceeded<mobilenotifications.authorizationsucceeded>`, "settings As :doc:`NotificationSettings</api/user_interface/notifications/notificationsettings>`", ""
+   :ref:`BackgroundNotificationReceived<mobilenotifications.backgroundnotificationreceived>`, "userInfo As :doc:`Dictionary</api/language/dictionary>`", ""
+   :ref:`DeliveredNotifications<mobilenotifications.deliverednotifications>`, "notifications() As :doc:`Notification</api/user_interface/notifications/notification>`", ""
+   :ref:`Error<mobilenotifications.error>`, "error As :doc:`NotificationException</api/exceptions/notificationexception>`, notification As :doc:`Notification</api/user_interface/notifications/notification>`", ""
+   :ref:`NotificationReceived<mobilenotifications.notificationreceived>`, "notification As :doc:`Notification</api/user_interface/notifications/notification>`", ":ref:`PresentationModes<mobilenotifications.presentationmodes>`"
+   :ref:`NotificationSent<mobilenotifications.notificationsent>`, "notification As :doc:`Notification</api/user_interface/notifications/notification>`", ""
+   :ref:`OpenNotificationsSettings<mobilenotifications.opennotificationssettings>`, "", ""
+   :ref:`PendingNotifications<mobilenotifications.pendingnotifications>`, "notifications() As :doc:`Notification</api/user_interface/notifications/notification>`", ""
+   :ref:`RemoteRegistrationSucceeded<mobilenotifications.remoteregistrationsucceeded>`, "token As :doc:`String</api/data_types/string>`", ""
+   :ref:`UserResponded<mobilenotifications.userresponded>`, "notification As :doc:`Notification</api/user_interface/notifications/notification>`, action As :doc:`String</api/data_types/string>`, textResponse As :doc:`String</api/data_types/string>`", ""
+
+
+
+
+
+
+Enumerations
+------------
+
+.. _mobilenotifications.authorizationoptions:
+
+.. rst-class:: forsearch
+
+MobileNotifications.AuthorizationOptions
+
+AuthorizationOptions
+********************
+
+    The available ways in which your app can request notifications to be displayed when received by the target app.
+
+    .. csv-table::
+        :header: "Enum", "Description"
+        :widths: auto
+
+        "Alert", "Shows an alert when a notification is received."
+        "Announcement", "Allows announcements to be read over AirPods."
+        "Badge", "Displays a badge on the application icon when a notification is received."
+        "CarPlay", "Allows received notifications to be displayed in CarPlay."
+        "CriticalAlert", "Ability to show notifications that override sound and banner restrictions. This option is designed for government agencies and requires a special entitlement from Apple."
+        "None", "Don't display the notification."
+        "ProvidesNotificationSettings", "Indicates to the iOS that your app provides its own notification settings :doc:`screen</api/user_interface/mobile/mobilescreen>`."
+        "Provisional", "Ability to show notifications on a provisional basis which the user can decide to accept later."
+        "Sound", "Ability to play a sound when a notification is delivered."
+
+
+
+
+.. _mobilenotifications.presentationmodes:
+
+.. rst-class:: forsearch
+
+MobileNotifications.PresentationModes
+
+PresentationModes
+*****************
+
+    The ways in which you can request the notification received to be displayed to the user.
+
+    .. csv-table::
+        :header: "Enum"
+        :widths: auto
+
+        "Alert"
+        "AlertAndBadge"
+        "AlertAndSound"
+        "All"
+        "Badge"
+        "None"
+        "Sound"
+        "SoundAndBadge"
+
+
+
+
+.. _mobilenotifications.remotefetchresults:
+
+.. rst-class:: forsearch
+
+MobileNotifications.RemoteFetchResults
+
+RemoteFetchResults
+******************
+
+    The possible responses when receiving a remote notification in the background.
+
+    .. csv-table::
+        :header: "Enum", "Description"
+        :widths: auto
+
+        "NewData", "The background update succeeded and there was new data for the app."
+        "NoData", "The background update succeeded, but there was no new data for the app."
+        "Failed", "The background update failed, as in, your app tried to retrieve updated data and the URL request failed."
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _mobilenotifications.addresponsecategory:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.AddResponseCategory
+
+**AddResponseCategory**\(category As :doc:`NotificationResponseCategory</api/user_interface/notifications/notificationresponsecategory>`)
+
+    Adds a set of buttons and/or text entry fields so incoming notifications can be interactive.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+    Add a response category that will display a dialog with a message and two buttons when the LargePizzaSale notification is received:
+
+    .. code:: xojo
+        
+        Var responseCategory As New NotificationResponseCategory("LargePizzaSale")
+        responseCategory.Caption = "Large pizzas are on sale tonight only!"
+        responseCategory.Actions.Add(New NotificationResponseButton("Order!", "yes")
+        responseCategory.Actions.Add(New NotificationResponseButton("No Thanks", "no")
+        NotificationCenter.AddResponseCategory(responseCategory)
+
+
+.. _mobilenotifications.handle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.Handle
+
+**Handle** As :doc:`Ptr</api/data_types/additional_types/ptr>`
+
+    A pointer to the underlying User Notifications Center :doc:`declares</api/language/declare>`.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+.. _mobilenotifications.registeredforremotenotifications:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.RegisteredForRemoteNotifications
+
+**RegisteredForRemoteNotifications** As :doc:`Boolean</api/data_types/boolean>`
+
+    Returns :doc:`True</api/language/true>` if the app is already registered for remote notifications.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+.. _mobilenotifications.registerforremotenotifications:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.RegisterForRemoteNotifications
+
+**RegisterForRemoteNotifications**
+
+    Asks the device to register the app for receiving Remote Notifications and requests a token from Apple.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+    If the registration succeeds, the :ref:`RemoteRegistrationSucceeded<mobilenotifications.remoteregistrationsucceeded>` event will be called.
+
+.. _mobilenotifications.removealldeliverednotifications:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.RemoveAllDeliveredNotifications
+
+**RemoveAllDeliveredNotifications**
+
+    Removes all notifications that have already been delivered.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+.. _mobilenotifications.removeallpendingnotifications:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.RemoveAllPendingNotifications
+
+**RemoveAllPendingNotifications**
+
+    Removes all pending notifications in the queue.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+.. _mobilenotifications.removeallresponsecategories:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.RemoveAllResponseCategories
+
+**RemoveAllResponseCategories**
+
+    Removes all response categories.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+.. _mobilenotifications.removedeliverednotifications:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.RemoveDeliveredNotifications
+
+**RemoveDeliveredNotifications**\(identifiers() As :doc:`String</api/data_types/string>`)
+
+    Removes the specified notifications that have already been delivered.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+    You may wish to remove delivered notifications if no longer wish the user to see the notification in the iOS Notification Center.
+
+.. _mobilenotifications.removependingrequests:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.RemovePendingRequests
+
+**RemovePendingRequests**\(identifiers() As :doc:`String</api/data_types/string>`)
+
+    Removes the specified pending local notifications from the queue.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+.. _mobilenotifications.requestauthorization:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.RequestAuthorization
+
+**RequestAuthorization**\(:doc:`ParamArray</api/language/paramarray>` options() As MobileNotifications)
+
+    Requests from the OS permission to send local notifications.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+    If the :ref:`options<mobilenotifications.authorizationoptions>` you request will be visible the other (an alert, badge, sound, etc.) and the app hasn't made this request before, the OS will display a dialog asking the user to give permission. Otherwise, your request will succeed assuming the user has not otherwise disallowed the :ref:`options<mobilenotifications.authorizationoptions>` you requested.
+
+    Because the user can change their notification settings for your app at any time, you should call RequestAuthorization in the :ref:`Opening<mobileapplication.opening>` event each time your app launches.
+
+    The :ref:`AuthorizationSucceeded<mobilenotifications.authorizationsucceeded>` event will be called if the request is successful.
+
+    Requesting authorization to display a notification via a badge and sound in the app's :ref:`Opening<mobileapplication.opening>` event:
+
+    .. code:: xojo
+        
+        NotificationCenter.RequestAuthorization(MobileNotifications.AuthorizationOptions.Badge, MobileNotifications.AuthorizationOptions.Sound)
+
+
+.. _mobilenotifications.requestdeliverednotifications:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.RequestDeliveredNotifications
+
+**RequestDeliveredNotifications**
+
+    Requests that the OS send the app an array of notifications that it has received for the app since the last time the app was launched. The array is delivered via the :ref:`DeliveredNotifications<mobilenotifications.deliverednotifications>` event.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+.. _mobilenotifications.requestpendingnotifications:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.RequestPendingNotifications
+
+**RequestPendingNotifications**
+
+    Requests that the OS send the app an array of notifications set for a future date/time that it has received for the app since the last time the app was launched.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+    The array is delivered via the :ref:`PendingNotifications<mobilenotifications.pendingnotifications>` event.
+
+.. _mobilenotifications.send:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.Send
+
+**Send**\(Latitude As :doc:`Double</api/data_types/double>`, Longitude As :doc:`Double</api/data_types/double>`, Radius As :doc:`Double</api/data_types/double>`, identifier As :doc:`String</api/data_types/string>`, mode As :ref:`LocationNotification<locationnotification.modes>`, content As :doc:`NotificationContent</api/user_interface/notifications/notificationcontent>`, shouldRepeat As :doc:`Boolean</api/data_types/boolean>` = :doc:`False</api/language/false>`)
+
+    Sends the notification to the OS for delivery when the device enters or exists a region as specified by *radius* meters around a specific *latitude* and *longitude*.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+    Send a notification right now:
+
+    .. code:: xojo
+        
+        NotificationCenter.Send(New NotificationContent("The connection has been lost."))
+
+
+    Send a notification every hour:
+
+    .. code:: xojo
+        
+        Var id As String
+        Var interval As New DateInterval(0, 0, 0, 1)
+        id = NotificationCenter.Send(interval, New NotificationContent("Are we there yet?"), True)
+
+
+    Send a notification in 30 seconds:
+
+    .. code:: xojo
+        
+        Var id As String
+        id = NotificationCenter.Send(30, New NotificationContent("Your access code has expired."))
+
+
+    Send a notification on a specific date every year:
+
+    .. code:: xojo
+        
+        Var id As String
+        Var birthday As DateTime(2890, 9, 22)
+        id = NotificationCenter.Send(birthday, New NotificationContent("Happy Birthday, Bilbo!"), True)
+
+
+    Send a notification to remind the user to visit the President of the United States when they are in town:
+
+    .. code:: xojo
+        
+        Var id As String
+        id = NotificationCenter.Send(38.897957, -77.036560, 1000, New NotificationContent("Visit the POTUS."), True)
+
+
+.. _mobilenotifications.unregisterforremotenotifications:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.UnregisterForRemoteNotifications
+
+**UnregisterForRemoteNotifications**
+
+    Disconnects the device from Apple's Push Notification service such that sending a remote notification to the previously retrieved token will fail.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+
+
+Event descriptions
+------------------
+
+
+.. _mobilenotifications.authorizationsucceeded:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.AuthorizationSucceeded
+
+**AuthorizationSucceeded**\(settings As :doc:`NotificationSettings</api/user_interface/notifications/notificationsettings>`)
+
+    Your app's request to send local notifications was granted.
+
+.. _mobilenotifications.backgroundnotificationreceived:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.BackgroundNotificationReceived
+
+**BackgroundNotificationReceived**\(userInfo As :doc:`Dictionary</api/language/dictionary>`)
+
+    A remote notification has been received indicating that the app should retrieve some data in the background.
+
+    According to Apple, your app is given approximately 30 seconds to download the new data. The :ref:`return value<mobilenotifications.remotefetchresults>` is a hint to iOS so it knows whether or not to repeat the request.
+
+.. _mobilenotifications.deliverednotifications:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.DeliveredNotifications
+
+**DeliveredNotifications**\(notifications() As :doc:`Notification</api/user_interface/notifications/notification>`)
+
+    Delivers an array of notifications for the app that have been received by the OS since the last the app was launched.
+
+    This event is called in response to a call to RequestDeliveredNotifications.
+
+.. _mobilenotifications.error:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.Error
+
+**Error**\(error As :doc:`NotificationException</api/exceptions/notificationexception>`, notification As :doc:`Notification</api/user_interface/notifications/notification>`)
+
+    Occurs when the :doc:`Notification</api/user_interface/notifications/notification>` could not be sent.
+
+    There are three reasons why an error occurs:
+
+    * There is an error sending a particular :doc:`Notification</api/user_interface/notifications/notification>`, in which case :doc:`Notification</api/user_interface/notifications/notification>` will contain the :doc:`Notification</api/user_interface/notifications/notification>` object.
+    * The user has declined to allow local notifications. in which case, the :doc:`Notification</api/user_interface/notifications/notification>` will be :doc:`Nil</api/language/nil>`.
+    * The user has declined to allow or the device is not capable of receiving remote notifications in which case, :doc:`Notification</api/user_interface/notifications/notification>` will be :doc:`Nil</api/language/nil>`.
+
+.. _mobilenotifications.notificationreceived:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.NotificationReceived
+
+**NotificationReceived**\(notification As :doc:`Notification</api/user_interface/notifications/notification>`) As :ref:`PresentationModes<mobilenotifications.presentationmodes>`
+
+    A local :doc:`Notification</api/user_interface/notifications/notification>` has been received while your app was in the foreground.
+
+    Return the way in which the notification should be presented via a :ref:`PresentationModes<mobilenotifications.presentationmodes>` value.
+
+.. _mobilenotifications.notificationsent:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.NotificationSent
+
+**NotificationSent**\(notification As :doc:`Notification</api/user_interface/notifications/notification>`)
+
+    The local :doc:`Notification</api/user_interface/notifications/notification>` was successful scheduled.
+
+    This event is called after the :ref:`Send<mobilenotifications.send>` method is used to schedule a notification.
+
+.. _mobilenotifications.opennotificationssettings:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.OpenNotificationsSettings
+
+**OpenNotificationsSettings**
+
+    The user has tapped on the link on the notifications settings panel in the Settings app.
+
+    If, when :ref:`requesting authorization<mobilenotifications.requestauthorization>` to send notifications, you included the :ref:`ProvidesNotificationSettings<mobilenotifications.authorizationoptions>` option, a link to your app will be included in the app's notification settings in the Notifications section of the Settings app. Should the user tap on that link, this event will fire. Your app should display it's own custom notification settings :doc:`dialog</api/user_interface/mobile/mobilescreen>`.
+
+.. _mobilenotifications.pendingnotifications:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.PendingNotifications
+
+**PendingNotifications**\(notifications() As :doc:`Notification</api/user_interface/notifications/notification>`)
+
+    Delivers an array of notifications for the app that are set for a future date/time and have been received by the OS since the last the app was launched.
+
+    This event is called in response to a call to RequestPendingNotifications.
+
+.. _mobilenotifications.remoteregistrationsucceeded:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.RemoteRegistrationSucceeded
+
+**RemoteRegistrationSucceeded**\(token As :doc:`String</api/data_types/string>`)
+
+    The request to send remote notifications succeeded.
+
+    This event is called in response to calling the :ref:`RegisterForRemoteNotifications<mobilenotifications.registerforremotenotifications>` method.
+
+    The device token passed was created by and registered with Apple's Push Notification service (APNs). The token is unique to this instance of your app. If the user reinstalls the app for any reason, calling :ref:`RegisterForRemoteNotifications<mobilenotifications.registerforremotenotifications>` will generate a new token.
+
+    This token is required in order to send remote notifications to the instance of the app the token represents. Therefore you will want to store the token in the database where you keep information about the user.
+
+    .. warning:: Do not store the token on the device as this presents a security risk.
+
+.. _mobilenotifications.userresponded:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileNotifications.UserResponded
+
+**UserResponded**\(notification As :doc:`Notification</api/user_interface/notifications/notification>`, action As :doc:`String</api/data_types/string>`, textResponse As :doc:`String</api/data_types/string>`)
+
+    A local notification was received while your app was in the background and the user responded to the notification by tapping on it.
+
+    By default this event will occur if the user touches the notification to bring your app to the foreground. You may add other actions by adding a :doc:`NotificationResponseCategory</api/user_interface/notifications/notificationresponsecategory>`.
+
+
+
+Notes
+-----
+This class can't be instantiated. Instead add the NotificationCenter to your project (via the Insert menu) and then use that singleton to send and receive notifications. You should also always use the NotificationCenter singleton when calling any and all methods from `MobileNotifications` including the shared methods. Using the `MobileNotifications` class directly will result in events failing to be called.
+
+There are two types of notifications: local and remote. Local notifications are those sent from your app to itself. For example, you might be scheduling a notification to remind the user to take some important action at a future date. Remote notifications are those received by your app from outside of itself.
+
+Before you can send a notification or receive a remote one, you must get authorization to do so. How this is done depends on whether you are using local or remote notifications.
+
+----
+
+.. _/api/mobile/mobilenotifications/getting_local_notification_authorization:
+
+Getting local notification authorization
+****************************************
+
+
+Authorization for local notifications is done by calling the :ref:`NotificationCenter.RequestAuthorization<mobilenotifications.requestauthorization>` method. If it's successful, the :ref:`AuthorizationSucceeded<mobilenotifications.authorizationsucceeded>` event will fire. This request needs to only be made once each time the app is launched therefore it should be done in the :ref:`App.Opening<mobileapplication.opening>` event. When you request authorization, you also indicate the ways in which you wish the notification to be displayed. Having said that, your notification may end up not being displayed as you wished because of the user's notification preferences for your app, the device is in lower power mode, turned off, etc.
+
+----
+
+.. _mobilenotifications.sending_local_notifications:
+
+Sending local notifications
+***************************
+
+There are three types of notifications that can be sent from an app:
+
+* Time Interval Notifications are delivered based on the number of seconds between the request and the delivery. Xojo allows you to use and :doc:`Integer</api/data_types/integer>` or a :doc:`DateInterval</api/os/dateinterval>` to specify the interval. These use the :doc:`TimeIntervalNotification</api/user_interface/notifications/timeintervalnotification>` class.
+* Calendar Notifications are delivered based on a calendar date, specified with a :doc:`DateTime</api/data_types/datetime>`. These use the :doc:`CalendarNotification</api/user_interface/notifications/calendarnotification>` class.
+* Location Notifications are delivered when the device moves into or out of a circular region defined by geographic coordinates and a radius. These use the :doc:`LocationNotification</api/user_interface/notifications/locationnotification>` class.
+
+After creating a type of notification, send it with the :ref:`NotificationCenter.Send<mobilenotifications.send>` method. If it was successfully sent, the :ref:`NotificationCenter.NotificationSent<mobilenotifications.notificationsent>` event will be called. 
+
+When you send a notification, what you are really doing is scheduling it to be delivered by the OS itself. See the notification type classes above for example code.
+
+----
+
+.. _mobilenotifications.sending_remote_notifications:
+
+Sending remote notifications
+****************************
+
+Apple's Push Notification Service uses different servers for testing versus shipping apps. Which one it uses is based upon whether or not you have turned on Build Settings > Build For App Store. See `Apple's documentation <https://developer.apple.com/documentation/usernotifications/setting_up_a_remote_notification_server/generating_a_remote_notification?language=objc>`_ for more details.
+
+----
+
+.. _/api/mobile/mobilenotifications/receiving_notifications:
+
+Receiving notifications
+***********************
+
+When a notification arrives, how your app handles it depends on whether the app is in the foreground or not. If your app is in the foreground, the :ref:`NotificationCenter.NotificationReceived<mobilenotifications.notificationreceived>` event will be called and you can return a value that describes how you wish the notification to be presented to the user. If your app is in the background or not running at all, the OS will display the notification. When the user taps on it, only then will your app's :ref:`NotificationCenter.UserResponded<mobilenotifications.userresponded>` event will be called. You can also create your own custom user interfaces to provide more options when displaying notifications (called Response Categories) by calling the :ref:`NotificationCenter.AddResponseCategory<mobilenotifications.addresponsecategory>` method.
+
+----
+
+.. _/api/mobile/mobilenotifications/registering_to_receive_remote_notifications:
+
+Registering to receive remote notifications
+*******************************************
+
+To be able to send remote notifications to your app, you will need to:
+
+- Sign-in to your `Apple Developer <https://developer.apple.com>`_ account and add remote notifications to your app's identifier.
+- Sign up with a service that will act as an agent for sending remote notifications.
+- Have your app register with Apple's Push Notification (APN) service to receive remote notifications. Each time your app launches, first check to see if the app is already registered to receive remote notifications by calling :ref:`NotificationCenter.RegisteredForRemoteNotifications<mobilenotifications.registeredforremotenotifications>` method from the :ref:`App.Opening<mobileapplication.opening>` event. If this method returns :doc:`False</api/language/false>`, call the :ref:`NotificationCenter.RegisterForRemoteNotifications<mobilenotifications.registerforremotenotifications>` method. The :ref:`NotificationCenter.RemoteRegistrationSucceeded<mobilenotifications.remoteregistrationsucceeded>` event will be called if the registration is successful, returning a unique token. This token is required to be able to send remote notifications to this particular instance of the app. Store this token in your database where you keep user account information.
+- Enable the :ref:`enable the Remote Notifications entitlement</topics/application_structure/ios/ios_apps/entitlements_and_additional_information>` for your project. 
+
+.. warning::  Do NOT store the token on the device as this is a security risk.
+
+----
+
+.. _/api/mobile/mobilenotifications/receiving_background_only_remote_notifications:
+
+Receiving background only remote notifications
+**********************************************
+
+Remote notifications provide the option to be sent as background only meaning that they will not present any user interface to the user. These are used when you need the app to take an action that does not require user interaction such as updating some local data. When a background only remote notification is received, the :ref:`NotificationCenter.BackgroundNotificationReceived<mobilenotifications.backgroundnotificationreceived>` event is called.
+
+----
+
+.. _/api/mobile/mobilenotifications/time_limit_for_responding_to_notifications:
+
+Time limit for responding to notifications
+******************************************
+
+When you receive a notification while your app is in the background or not running at all, or a background only remote notification, the OS will give your app about 30 seconds to complete the event. If your app takes longer, the OS may terminate the app so whatever you do, do it quickly.
+
+----
+
+.. _/api/mobile/mobilenotifications/testing_remote_notifications:
+
+Testing remote notifications
+****************************
+
+Testing of remote notifications can be done locally via the simulator or on device or through Apple's Push Notification service as described earlier.
+
+The iOS Simulator cannot receive remote notifications. However, you can simulate a remote notification for testing purposes by putting the text below into a file named with a .apns extension and dragging it into the simulator:
+
+.. code:: json
+    
+    {
+	    "Simulator Target Bundle": "your.bundle.identifier.here",
+	    "aps": {
+		    "alert": {
+			    "title" : "Chicken Avocado Taco Platter",
+			    "subtitle" : "All New Flavors!",
+			    "body" : "Special - Today Only $4.99"
+		    }
+	    }
+    }
+
+To test locally on a physical device, use this free `utility <https://github.com/onmyway133/PushNotifications/releases>`_.
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Mobile"
+  "**Operating Systems**", "iOS"
+
+
+
+.. seealso::
+     
+     :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`CalendarNotification</api/user_interface/notifications/calendarnotification>`, :doc:`LocationNotification</api/user_interface/notifications/locationnotification>`, :doc:`Notification</api/user_interface/notifications/notification>`, :doc:`NotificationContent</api/user_interface/notifications/notificationcontent>`, :doc:`NotificationSettings</api/user_interface/notifications/notificationsettings>`, :doc:`NotificationException</api/exceptions/notificationexception>`, :doc:`NotificationResponseCategory</api/user_interface/notifications/notificationresponsecategory>`, :doc:`NotificationSettings</api/user_interface/notifications/notificationsettings>`, :doc:`RemoteNotification</api/user_interface/notifications/remotenotification>`, and :doc:`TimeIntervalNotification</api/user_interface/notifications/timeintervalnotification>` classes.

@@ -1,0 +1,110 @@
+====
+GPIO
+====
+
+
+The GPIO (General Purpose Input/Output Port) is a special port on the Pi that you can use to connect your own hardware, devices and circuits.
+
+To use GPIO with Xojo you will need to install the `wiringPi library <http://wiringpi.com/download-and-install/>`_. After doing so you can use the `WiringPiXojo module <https://github.com/xojo/GPIO>`_ to communicate with the GPIO port on the Raspberry Pi. This code in the Run event handler of a Console app flashes an LED:
+
+
+.. code:: xojo
+    
+    GPIO.SetupGPIO
+      
+    Const kLEDPin = 4 ' "#4" on the pinout
+      
+    ' Set the pin to accept output
+    GPIO.PinMode(kLEDPin, GPIO.OUTPUT)
+      
+    ' Blink LED every 1/2 second
+    While True
+      ' Turn the pin on (give it power)
+      GPIO.DigitalWrite(kLEDPin, GPIO.ON)
+      App.DoEvents(500)
+        
+      ' Turn the pin off (no power)
+      GPIO.DigitalWrite(kLEDPin, GPIO.OFF)
+      App.DoEvents(500)
+    Wend
+
+
+GPIO apps usually have to be started with sudo, so if you built a console app called LEDBlink you would start it like this from terminal:
+
+
+.. code:: xojo
+    
+    sudo ./LEDBlink
+
+
+You can also create a desktop app using GPIO. To start a desktop app as sudo, you have to use the gksudo command from terminal:
+
+
+.. code:: xojo
+    
+    gksudo ./LEDBlinkUI
+
+ 
+Starting with Raspbian Jessie, you no longer have to use sudo to access GPIO. In order to not require sudo, you have to first set an environment variable before you run the app:
+
+
+.. code:: xojo
+    
+    export WIRINGPI_GPIOMEM=1
+
+
+
+.. _/topics/raspberry_pi/gpio/wiringpi_gpio_module:
+
+
+
+WiringPi GPIO Module
+--------------------
+
+The Xojo GPIO module maps the wiringPi library to a set of methods that you can call in your Raspberry Pi Xojo apps. In order to use the GPIO module, you'll need to install the wiringPi library on your Raspberry Pi.
+
+The GPIO module is included with the Xojo examples and is available on GitHub:
+https://github.com/xojo/GPIO
+
+The official wiringPi docs will not be replicated here, but links are provided for your reference:
+
+* `Setup methods <http://wiringpi.com/reference/setup/>`_
+* `Core Functions <http://wiringpi.com/reference/core-functions/>`_
+* `Raspberry Pi Specifics <http://wiringpi.com/reference/raspberry-pi-specifics/>`_
+* `Timing <http://wiringpi.com/reference/timing/>`_
+* `Priority-Interrupts and Threads <http://wiringpi.com/reference/timing/>`_
+* Serial (not yet implemented in Xojo GPIO module; use the Serial class instead)
+* `SPI Library <http://wiringpi.com/reference/spi-library/>`_
+* `I2C Library <http://wiringpi.com/reference/i2c-library/>`_
+* `Shift Library <http://wiringpi.com/reference/shift-library/>`_
+* `Software PWM Library <http://wiringpi.com/reference/software-pwm-library/>`_
+* `Software Tone Library <http://wiringpi.com/reference/software-tone-library/>`_
+
+
+.. _/topics/raspberry_pi/gpio/gpio_in_desktop_apps:
+
+
+
+GPIO in desktop apps
+--------------------
+
+You can also create desktop apps that can control GPIO using the same techniques as above. The primary difference is how you launch the app so that it has sudo access.
+
+Use gksudo to start a desktop app from the command line with sudo:
+
+
+.. code:: xojo
+    
+    gksudo ./WiringPi-UI
+
+
+Or set the environment variable before starting the app from the command line:
+
+
+.. code:: xojo
+    
+    export WIRINGPI_GPIOMEM=1
+    ./WiringPi-UI
+
+
+Refer to the desktop example project that uses the circuits created in the :doc:`Making a LED Light Blink Part I</topics/raspberry_pi/_making_a_led_light_blink_part_i>` and the :doc:`Making a LED Light Blink Part II</topics/raspberry_pi/_making_a_led_light_blink_part_ii>`.

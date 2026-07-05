@@ -1,0 +1,403 @@
+Class
+
+============
+RegistryItem
+============
+
+
+----
+
+
+
+Description
+-----------
+Creates and manages registry items on Windows. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`FolderCount<registryitem.foldercount>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`KeyCount<registryitem.keycount>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`Parent<registryitem.parent>`, RegistryItem, ✓,
+   :ref:`Path<registryitem.path>`, :doc:`String</api/data_types/string>`, ✓,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`AddFolder<registryitem.addfolder>`, "Name As :doc:`String</api/data_types/string>`", "RegistryItem",
+   :ref:`Child<registryitem.child>`, "Name As :doc:`String</api/data_types/string>`", "RegistryItem",
+   :ref:`Constructor<registryitem.constructor0>`, "Source As RegistryItem", "",
+   :ref:`Constructor<registryitem.constructor1>`, "Path As :doc:`String</api/data_types/string>`, Create As :doc:`Boolean</api/data_types/boolean>` = :doc:`True</api/language/true>`", "",
+   :ref:`DefaultValue<registryitem.defaultvalue>`, "", ":doc:`Variant</api/data_types/variant>`",
+   :ref:`Delete<registryitem.delete>`, "Name As :doc:`String</api/data_types/string>`", "",
+   :ref:`Item<registryitem.item>`, "Index As :doc:`Integer</api/data_types/integer>`", "RegistryItem",
+   :ref:`KeyType<registryitem.keytype>`, "Index As :doc:`Integer</api/data_types/integer>`", ":doc:`Integer</api/data_types/integer>`",
+   :ref:`Name<registryitem.name>`, "Index As :doc:`Integer</api/data_types/integer>`", ":doc:`String</api/data_types/string>`",
+   :ref:`Value<registryitem.value>`, "name As :doc:`String</api/data_types/string>`", ":doc:`Variant</api/data_types/variant>`",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _registryitem.foldercount:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RegistryItem.FolderCount
+
+**FolderCount** As :doc:`Integer</api/data_types/integer>`
+
+    The number of child folders contained with the `RegistryItem`. 
+
+    This property is read-only.
+
+.. _registryitem.keycount:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RegistryItem.KeyCount
+
+**KeyCount** As :doc:`Integer</api/data_types/integer>`
+
+    The number of keys contained within the `RegistryItem`. 
+
+    This property is read-only.
+
+.. _registryitem.parent:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RegistryItem.Parent
+
+**Parent** As  **RegistryItem**
+
+    The RegistryItem's parent.
+    
+    .. note:: You cannot get the parent of a hive. Each hive is considered a root. 
+
+    This property is read-only.
+
+.. _registryitem.path:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RegistryItem.Path
+
+**Path** As :doc:`String</api/data_types/string>`
+
+    The full path to the `RegistryItem`. 
+
+    This property is read-only.
+
+
+
+Method descriptions
+-------------------
+
+
+.. _registryitem.addfolder:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RegistryItem.AddFolder
+
+**AddFolder**\(Name As :doc:`String</api/data_types/string>`) As RegistryItem
+
+    Adds the passed item as a folder. Returns a `RegistryItem`. 
+
+    Similar to :ref:`Child<registryitem.child>`. If the folder with the name already exists, it'll be returned, otherwise it'll be created first
+
+.. _registryitem.child:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RegistryItem.Child
+
+**Child**\(Name As :doc:`String</api/data_types/string>`) As RegistryItem
+
+    Returns the child named as a `RegistryItem`. 
+
+    If the child does not exist, an exception (:doc:`RegistryAccessErrorException</api/exceptions/registryaccesserrorexception>`) is raised.
+
+.. _registryitem.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RegistryItem.Constructor
+
+**Constructor**\(Source As RegistryItem)
+
+    .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+    Clones the passed `RegistryItem`. 
+
+.. _registryitem.constructor1:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RegistryItem.Constructor
+
+**Constructor**\(Path As :doc:`String</api/data_types/string>`, Create As :doc:`Boolean</api/data_types/boolean>` = :doc:`True</api/language/true>`)
+
+    Creates or reads the registry item from the Path passed to it. 
+
+    The optional parameter *Create* defaults to :doc:`True</api/language/true>`; if you set it to :doc:`False</api/language/false>`, the path will not be created if the path is not found.
+    A :doc:`RegistryAccessErrorException</api/exceptions/registryaccesserrorexception>` occurs when the path is not found (when create is False) or if you do not have permission to create the path (when create is True).
+
+    In order to create Registry keys, your app needs to be running with Administrator privileges. However, this is only required for certain parts of the Windows Registry. For example, creating keys under ``HKEY_CURRENT_USER`` (HKCU) does not require elevated privileges, and can be accessed normally using Xojo's RegistryItem class. Accessing or modifying keys in other root levels such as ``HKEY_LOCAL_MACHINE`` (HKLM) may require Administrator rights.
+
+    On 64-bit Windows, registry keys for ``HKEY_LOCAL_MACHINE\SOFTWARE`` may instead be created in the ``HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node`` folder. Refer to the Microsoft document "`32-bit and 64-bit Application Data in the Registry <https://msdn.microsoft.com/en-us/library/windows/desktop/ms724072(v=vs.85).aspx>`_" for additional information about this.
+
+    Get the Windows product name from the Registry:
+
+    .. code:: xojo
+        
+        Var reg As New RegistryItem("HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion", False)
+        MessageBox(reg.Value("ProductName")) ' Shows Windows product name
+
+
+    Create a new Registry key (Administer privileges required):
+
+    .. code:: xojo
+        
+        Var reg As New RegistryItem("HKEY_LOCAL_MACHINE\SOFTWARE\ACME")
+        reg = reg.AddFolder("MyApp")
+        reg.Value("Version") = 1.0
+
+
+.. _registryitem.defaultvalue:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RegistryItem.DefaultValue
+
+**DefaultValue** As :doc:`Variant</api/data_types/variant>`
+
+    Sets the default value of the `RegistryItem`. 
+
+.. _registryitem.delete:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RegistryItem.Delete
+
+**Delete**\(Name As :doc:`String</api/data_types/string>`)
+
+    Deletes the passed `RegistryItem`. 
+
+.. _registryitem.item:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RegistryItem.Item
+
+**Item**\(Index As :doc:`Integer</api/data_types/integer>`) As RegistryItem
+
+    Returns as a `RegistryItem` the `RegistryItem` corresponding to *Index*. 
+
+    If *Index* is greater or equal than FolderCount, then an :doc:`OutofBoundsException</api/exceptions/outofboundsexception>` is raised. The index is zero based.
+
+.. _registryitem.keytype:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RegistryItem.KeyType
+
+**KeyType**\(Index As :doc:`Integer</api/data_types/integer>`) As :doc:`Integer</api/data_types/integer>`
+
+    Returns as an :doc:`Integer</api/data_types/integer>` the key type for the key located at the *index*. 
+
+    The possible values are: 
+
+    .. csv-table::
+        :header: "Key", "Value"
+        :widths: auto
+
+        "Unsupported key", "-1"
+        "REG_SZ", "0"
+        "REG_DWORD", "1"
+        "REG_BINARY", "2"
+        "REG_MULTI_SZ", "3"
+        "REG_EXPAND_SZ", "4"
+        "REG_QWORD", "5"
+
+
+.. _registryitem.name:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RegistryItem.Name
+
+**Name**\(Index As :doc:`Integer</api/data_types/integer>`) As :doc:`String</api/data_types/string>`
+
+    Returns as a :doc:`String</api/data_types/string>` the name of the `RegistryItem` corresponding to *Index*. 
+
+    If *Index* is greater or equal than KeyCount, then an :doc:`OutofBoundsException</api/exceptions/outofboundsexception>` is raised. Index is zero based.
+
+.. _registryitem.value:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RegistryItem.Value
+
+**Value**\(name As :doc:`String</api/data_types/string>`) As :doc:`Variant</api/data_types/variant>`
+
+    Sets the `RegistryItem` value by the passed *Index*. If *Index* is greater or equal than KeyCount, then an :doc:`OutofBoundsException</api/exceptions/outofboundsexception>` is raised. Index is zero based.
+
+    When assigning Integer literal values, keep in mind that the Integer type size varies between 32-bit and 64-bit builds. In 32-bit builds, an Integer literal is 32-bit which results in a DWORD value set. In 64-bit builds an Integer literal is 64-bit which results in a QWORD value set. If your Registry value needs to be a DWORD in a 64-bit app, be sure to specifically set the Integer value type to 32-bit. You can do this using a specifically typed variable or the CType command:
+
+    .. code:: xojo
+        
+        ' Use specific type
+        Var value As Int32 = 1100
+        reg.Value(App.ExecutableFile.Name) = value
+        
+        ' Set type using CType
+        reg.Value(App.ExecutableFile.Name) = CType(11000, Int32)
+
+
+    To create a binary key, use a MemoryBlock:
+
+    .. code:: xojo
+        
+        Var mb As New MemoryBlock(1)
+        mb.Byte(0) = 15
+        reg.Value("Key") = mb
+
+
+
+
+Notes
+-----
+The Value method returns valid information for expandable strings, binary and multi-strings. In the case of expandable strings, the string is automatically expands for you and returns it as a :doc:`string</api/data_types/string>`. It supports getting and setting 64-bit values. The default value may also be 64-bit.
+
+In the case of multi-strings, you are passed back a :doc:`string</api/data_types/string>` that is :doc:`Chr</api/text/chr>`\(0)-delimited. You can use the :ref:`String.Split<string.split>` function to get the individual parts, like this:
+
+.. code:: xojo
+    
+    part = regValue.ToArray(String.Chr(0))
+
+
+where part is a :doc:`String</api/data_types/string>` array.
+
+In the case of a binary value, a :doc:`MemoryBlock</api/language/memoryblock>` is returned. You cannot currently set an expandable string, or a multistring. To set a binary string, please pass in a :doc:`MemoryBlock</api/language/memoryblock>`.
+
+
+
+Sample code
+-----------
+This code displays the registry entries for the current Windows version:
+
+.. code:: xojo
+    
+    ' Get a registry key
+    Var reg As New RegistryItem("HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion", False)
+      
+    Var lines() As String
+      
+    ' now we look on all values on this key
+    For i As Integer = 0 To reg.KeyCount - 1
+      Var name As String = reg.Name(i)
+      Var value As Variant = reg.Value(i)
+      lines.Add(name + " -> " + value)
+    Next
+      
+    ' and display them
+    Var s As String
+    s = String.FromArray(lines, EndOfLine)
+    MessageBox(s)
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "Windows"
+
+
+
+.. seealso::
+
+     :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`RegistryAccessErrorException</api/exceptions/registryaccesserrorexception>` error.

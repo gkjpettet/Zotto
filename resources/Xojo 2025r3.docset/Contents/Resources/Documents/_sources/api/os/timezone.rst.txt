@@ -1,0 +1,227 @@
+Class
+
+========
+TimeZone
+========
+
+
+----
+
+
+
+Description
+-----------
+Used to identify a time zone in relationship to a Date.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Abbreviation<timezone.abbreviation>`, :doc:`String</api/data_types/string>`, ✓
+   :ref:`Handle<timezone.handle>`, :doc:`Ptr</api/data_types/additional_types/ptr>`, ✓
+   :ref:`SecondsFromGMT<timezone.secondsfromgmt>`, :doc:`Integer</api/data_types/integer>`, ✓,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Constructor<timezone.constructor0>`, "gmtOffsetInSeconds As :doc:`Integer</api/data_types/integer>`"
+   :ref:`Constructor<timezone.constructor1>`, "name As :doc:`String</api/data_types/string>`"
+   :ref:`Current<timezone.current>`, "", "TimeZone", ✓
+
+Property descriptions
+---------------------
+
+
+.. _timezone.abbreviation:
+
+----
+
+.. rst-class:: forsearch
+
+TimeZone.Abbreviation
+
+**Abbreviation** As :doc:`String</api/data_types/string>`
+
+    The abbreviation for the time zone.
+
+    This property is read-only.
+
+    Get the abbreviation for the current time zone:
+
+    .. code:: xojo
+        
+        Var tz As String
+        tz = TimeZone.Current.Abbreviation
+        ' tz = "America/New_York", if in US Eastern Time Zone
+
+.. _timezone.handle:
+
+----
+
+.. rst-class:: forsearch
+
+TimeZone.Handle
+
+**Handle** As :doc:`Ptr</api/data_types/additional_types/ptr>`
+
+    A pointer to the object for use with :doc:`declares</api/language/declare>`.
+
+    This property is read-only.
+
+    .. important:: This property is currently only supported for Android.
+    
+.. _timezone.secondsfromgmt:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+TimeZone.SecondsFromGMT
+
+**SecondsFromGMT** As :doc:`Integer</api/data_types/integer>`
+
+    The GMT offset in seconds.
+
+    This property is read-only.
+
+    Gets the GMT offset in seconds for the current time zone:
+
+    .. code:: xojo
+        
+        Var gmtOffset As Integer
+        gmtOffset = TimeZone.Current.SecondsFromGMT
+        ' gmtOffset = -14400 (4 hours), if US Eastern Time Zone using daylight savings time, -18000 otherwise
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _timezone.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+TimeZone.Constructor
+
+**Constructor**\(gmtOffsetInSeconds As :doc:`Integer</api/data_types/integer>`)
+
+    .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+    Creates a time zone using the specified GMT offset.
+
+.. _timezone.constructor1:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+TimeZone.Constructor
+
+**Constructor**\(name As :doc:`String</api/data_types/string>`)
+
+    Creates a time zone using the specified name. If the name is invalid, then an :doc:`InvalidArgumentException</api/exceptions/invalidargumentexception>` is raised.
+
+    Refer to the `List of tz database time zones on Wikipedia <https://en.wikipedia.org/wiki/List_of_tz_database_time_zones>`_.
+
+    Create time zone for GMT:
+
+    .. code:: xojo
+        
+        Var gmt As New TimeZone("GMT")
+        Var ny As New TimeZone("America/New_York")
+        Var berlin As New TimeZone("Europe/Berlin")
+        Var tokyo As New TimeZone("Asia/Tokyo")
+
+
+.. _timezone.current:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+TimeZone.Current
+
+**Current** As TimeZone
+
+    The current time zone.
+
+    Get the current time zone:
+
+    .. code:: xojo
+        
+        Var tz As String
+        tz = TimeZone.Current.Abbreviation
+        ' tz = "America/New_York", if in US Eastern Time Zone
+
+
+
+
+Notes
+-----
+Use any valid `TimeZone`. A list of common time zones is available `here <https://en.wikipedia.org/wiki/List_of_tz_database_time_zones>`_.
+
+
+
+Sample code
+-----------
+Creates a DateTime for Berlin `TimeZone` that matches the local `TimeZone`'s hours and minutes:
+
+.. code:: xojo
+    
+    Var d As DateTime = DateTime.Now(New TimeZone("Europe/Berlin"))
+
+
+----
+
+Convert a date in the local time zone to the GMT time zone:
+
+.. code:: xojo
+    
+    Var date1 As DateTime = New DateTime(2021, 2, 1, 13, 0, 0, 0, TimeZone.Current)
+    Var gmt As New TimeZone(0) ' Get GMT time zone
+    Var gmtDate As New DateTime(date1.SecondsFrom1970, gmt)
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`DateTime</api/data_types/datetime>` class

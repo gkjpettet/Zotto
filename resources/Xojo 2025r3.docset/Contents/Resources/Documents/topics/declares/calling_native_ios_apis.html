@@ -1,0 +1,483 @@
+<html class="writer-html5" lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calling native iOS APIs</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e38b776c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7">
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b">
+      <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=ee278ae5">
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/typesense-docsearch-css@0.3.0">
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.png">
+    <link rel="canonical" href="https://documentation.xojo.com/topics/declares/calling_native_ios_apis.html">
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=b3ba4146"></script>
+      <script src="../../_static/doctools.js?v=888ff710"></script>
+      <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/js/custom.js?v=66c7f411"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/typesense-docsearch.js@3.0.1"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html">
+    <link rel="search" title="Search" href="../../search.html">
+    <link rel="next" title="Calling native Linux APIs" href="calling_native_linux_apis.html">
+    <link rel="prev" title="Calling native Android APIs" href="calling_native_android_apis.html">
+<meta name="docsearch:docusaurus_tag" content="default">
+<meta name="docsearch:language" content="en">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0K88XP34FP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0K88XP34FP');
+</script>
+
+<style>footer {
+    display: none !important;
+}</style></head>
+
+<body class="wy-body-for-nav"> 
+  <!--   <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Xojo
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">GETTING STARTED</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/introduction/index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quickstarts/index.html">QuickStarts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/using_the_ide/index.html">Using the IDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/using_the_xojo_language/index.html">Using the Xojo Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/object-oriented_programming/index.html">Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/example_projects/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/debugging/index.html">Debugging</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">TOPICS</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../advanced_features/index.html">Advanced features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api_design/index.html">API design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../application_deployment/index.html">Application deployment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../application_structure/index.html">Application structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build_automation/index.html">Build automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code_management/index.html">Code management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../communication/index.html">Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../custom_controls/index.html">Custom controls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_processing/index.html">Data processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Declares</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="calling_native_android_apis.html">Calling native Android APIs</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Calling native iOS APIs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#give-focus-to-a-text-field">Give focus to a text field</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#use-the-clipboard">Use the Clipboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#other-tips">Other tips</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#utility-functions">Utility functions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#properties">Properties</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="calling_native_linux_apis.html">Calling native Linux APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calling_native_macos_apis.html">Calling native macOS APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calling_native_windows_apis.html">Calling native Windows APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples_for_ios.html">Examples for iOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples_for_macos.html">Examples for macOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples_for_windows.html">Examples for Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../file_management/index.html">File management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../graphics/index.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../linux/index.html">Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../localizing_your_apps/index.html">Localizing your apps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migrating_from_other_tools/index.html">Migrating from other development tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../office_automation/index.html">Office Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../os_information/index.html">OS information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../raspberry_pi/index.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../text_handling/index.html">Text handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../threading/index.html">Threading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../xojo_cloud/index.html">Xojo Cloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../xojoscript/index.html">XojoScript</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/compiler_directives/index.html">Compiler directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/console/index.html">Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/cryptography/index.html">Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/data_types/index.html">Data types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/deprecated/index.html">Deprecated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/exceptions/index.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/files/index.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/graphics/index.html"><cite>Graphics</cite></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/hardware/index.html">Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/language/index.html">Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/math/index.html">Math</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/mobile/index.html">Mobile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/os/index.html">OS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/pdf/index.html">PDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/text/index.html">Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/xojocloud/index.html">Xojo Cloud</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">RESOURCES</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/deprecations.html">Deprecations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/learn_object-oriented_programming.html">Learn object-oriented programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/previous_releases/index.html">Previous releases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/programming_the_raspberry_pi_with_xojo.html">Programming the Raspberry Pi with Xojo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/release_notes/2025r3.html">Xojo 2025r3 Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/reporting_bugs_and_making_feature_requests.html">Reporting bugs and making feature requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/system_requirements_for_current_release.html">System requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/extras/index.html">Extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/updating_older_projects.html">Updating older projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/videos/index.html">Videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/xojotalk_podcast.html">XojoTalk podcast</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ESPAÑOL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/guia_rapida/index.html">Guía Rápida</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/iniciacion.html">Iniciación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/tutorial/index.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">FINE PRINT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/copyrights_and_trademarks.html">Copyrights and trademarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/end_user_license_agreement.html">End User License Agreement</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Xojo</a>
+      </nav>
+ -->
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+<!-- 
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Declares</a></li>
+      <li class="breadcrumb-item active">Calling native iOS APIs</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+ -->
+<p>             
+  </p><section id="calling-native-ios-apis">
+<a name="//apple_ref/Section/Calling%20native%20iOS%20APIs" class="dashAnchor"></a><h1 id="CallingnativeiOSAPIs">Calling native iOS APIs</h1>
+<p>You can call into Cocoa Touch APIs to use methods and properties that are not built into the framework by using the <a class="reference internal" href="../../api/language/declare.html"><span class="doc">Declare</span></a> command. To create a Declare statement you first need to track down the API you want to use using Apple's documentation: <a class="reference external" href="https://developer.apple.com/documentation?language=objc">Apple Developer Documentation</a>. Most of the time you will reference the <a class="reference external" href="https://developer.apple.com/documentation/foundation">Foundation</a> and <a class="reference external" href="https://developer.apple.com/documentation/uikit">UIKit</a> libraries, but there are many other libraries as well. Xojo Declares use the Objective-C names so be sure to refer to those in the documentation rather than the Swift naming.</p>
+<p>When you call Cocoa methods you supply the method name using the Selector part of the Declare command. The selector name has to end in a ":" if there are any parameters that are passed, an oddity of how Objective-C works. Unlike with Xojo methods, the case of the name also has to match exactly. For the Xojo Declare, the first parameter is always required and must be a reference to the class containing the method you are calling.</p>
+<section id="give-focus-to-a-text-field">
+<span id="topics-declares-calling-native-ios-apis-give-focus-to-a-text-field"></span><h2>Give focus to a text field</h2>
+<p>To start with a simple example, consider that you may want to set focus to a text control such as an <a class="reference internal" href="../../api/user_interface/mobile/mobiletextfield.html"><span class="doc">MobileTextField</span></a>. Xojo does not provide a method for this. Looking at the Summary on the MobileTextField page you'll see that the actual UIKit control is called "UITextField". Click the link to open the Apple doc page. On the doc page you'll find information about calling becomeFirstResponder to show the keyboard, which is what happens when a text field gets focus. When you click on <a class="reference external" href="https://developer.apple.com/documentation/uikit/uiresponder/1621113-becomefirstresponder">becomeFirstResponder</a> you'll get to its doc page with this declaration:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell0"><span></span>(BOOL)becomeFirstResponder;
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The above is Objective-C code that indicates that this is a function that returns a Boolean value. You should also note on the page that this is part of the UIKit library. With this information you can now create a Xojo Declare command to call it:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell1"><span></span><span class="kd">Declare</span> <span class="kr">Function</span> <span class="nf">becomeFirstResponder</span> <span class="kr">Lib</span> <span class="s">"UIKit"</span> <span class="kr">Selector</span> <span class="s">"becomeFirstResponder"</span> <span class="p">(</span><span class="nv">controlHandle</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span><span class="p">)</span> <span class="kr">As</span> <span class="n n-XojoType">Boolean</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The important thing to note here is that you have to always have a parameter (the first parameter) that is a reference to an instance of the class (or control in this case).</p>
+<p>You can call this method just as you would any other Xojo method, but remember you have to pass it a reference to the control. Assuming you have a control called TextField1 on the view you can call the method like this:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell2"><span></span><span class="nb">Call</span> <span class="nv">becomeFirstResponder</span><span class="p">(</span><span class="nv">TextField1</span><span class="p">.</span><span class="nv">Handle</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The Call command is used to ignore the return value, which is not relevant in this situation.</p>
+<p>If you want to use this function often you can wrap it in an Extension method so that it is available everywhere. To do this, create a module and add a global method to it with this declaration:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell3"><span></span><span class="nv">SetFocus</span><span class="p">(</span><span class="kr">Extends</span> <span class="nv">c</span> <span class="kr">As</span> <span class="n n-XojoType">MobileTextField</span><span class="p">)</span> <span class="kr">As</span> <span class="n n-XojoType">Boolean</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>To the method, add the Declare code as follows:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell4"><span></span><span class="kd">Declare</span> <span class="kr">Function</span> <span class="nf">becomeFirstResponder</span> <span class="kr">Lib</span> <span class="s">"UIKit"</span> <span class="kr">Selector</span> <span class="s">"becomeFirstResponder"</span> <span class="p">(</span><span class="nv">controlHandle</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span><span class="p">)</span> <span class="kr">As</span> <span class="n n-XojoType">Boolean</span>
+<span class="kr">Return</span> <span class="nv">becomeFirstResponder</span><span class="p">(</span><span class="nv">c</span><span class="p">.</span><span class="nv">Handle</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Now you can call the method like this:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell5"><span></span><span class="nb">Call</span> <span class="nv">TextField1</span><span class="p">.</span><span class="nv">SetFocus</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell5">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="use-the-clipboard">
+<span id="topics-declares-calling-native-ios-apis-use-the-clipboard"></span><h2>Use the Clipboard</h2>
+<p>As a more advanced example, this is how you can add some text to the system clipboard. On iOS the clipboard is actually called the pasteboard and is managed by the UIPasteboard class. Looking a Apple's docs for <a class="reference external" href="https://developer.apple.com/documentation/uikit/uipasteboard?language=objc">UIPasteboard</a> you'll see two methods that are useful. First is the <a class="reference external" href="https://developer.apple.com/documentation/uikit/uipasteboard/1622106-generalpasteboard">generalPasteboard</a> shared method that gets the instance of the system pasteboard. The other method is <a class="reference external" href="https://developer.apple.com/documentation/uikit/uipasteboard/1622079-setvalue?language=objc">setValue</a> which is used to put content, such as text, onto the pasteboard.</p>
+<p>To get started, in Xojo create a public method on the App object and call it AddTextToPasteboard with this declaration:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell6"><span></span><span class="nv">AddTextToPasteboard</span><span class="p">(</span><span class="nv">value</span> <span class="kr">As</span> <span class="n n-XojoType">String</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell6">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The first bit of code you need has to get a reference to the UIPasteboard class and then call the generalPasteboard method to get an instance of the system UIPasteboard.</p>
+<p>In order to do this, you'll need to use a common utility function, NSClassFromString, that gets a reference to an iOS class. So this is the first line of code:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell7"><span></span><span class="kd">Declare</span> <span class="kr">Function</span> <span class="nf">NSClassFromString</span> <span class="kr">Lib</span> <span class="s">"Foundation"</span> <span class="p">(</span><span class="nv">className</span> <span class="kr">As</span> <span class="n n-XojoType">CFStringRef</span><span class="p">)</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell7">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>You can now use this function to get a reference to the UIPasteboard class:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell8"><span></span><span class="kd">Var</span> <span class="nv">uiPasteboardClass</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span> <span class="o">=</span> <span class="nv">NSClassFromString</span><span class="p">(</span><span class="s">"UIPasteboard"</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell8">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Now you can call the generalPasteboard method by passing in the reference to the UIPasteboard class (UIPasteboard is part of the UIKit library):</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell9"><span></span><span class="kd">Declare</span> <span class="kr">Function</span> <span class="nf">sharedApplication</span> <span class="kr">Lib</span> <span class="s">"UIKit"</span> <span class="kr">Selector</span> <span class="s">"sharedApplication"</span> <span class="p">(</span><span class="nv">classRef</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span><span class="p">)</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span>
+<span class="kd">Var</span> <span class="nv">sharedApp</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span> <span class="o">=</span> <span class="nv">sharedApplication</span><span class="p">(</span><span class="nv">uiAppClass</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell9">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>For reference, here is the declaration for the setValue method from the Apple docs:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell10"><span></span>- (void)setValue:(id)value
+forPasteboardType:(NSString *)pasteboardType;
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell10">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>This declaration tells you the method is a Sub (the void at the beginning indicates it does not return a value) and that it takes two parameters: a value and the pasteboardType (as Text). Since this example is for putting text in the pasteboard the setValue method can be mapped to a Xojo Declare command like this:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell11"><span></span><span class="kd">Declare</span> <span class="kr">Sub</span> <span class="nf">setValue</span> <span class="kr">Lib</span> <span class="s">"UIKit"</span> <span class="kr">Selector</span> <span class="s">"setValue:forPasteboardType:"</span> <span class="p">(</span><span class="nv">pasteboardReference</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span><span class="p">,</span> <span class="p">_</span>
+  <span class="nv">value</span> <span class="kr">As</span> <span class="n n-XojoType">CFStringRef</span><span class="p">,</span> <span class="p">_</span>
+  <span class="nv">pasteboardType</span> <span class="kr">As</span> <span class="n n-XojoType">CFStringRef</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell11">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Remember, the first parameter is always a reference to the class, which is the pasteboard in this case. Another thing to note is that the name for the selector is not just the method name of "setValue". Objective-C uses names that include the parameter so the selector is actually called "setValue:forPasteboardType" (the proper case is important). This is the full name you'll see on the Apple doc page for the method. Lastly, when you see NSString as an Objective-C type you can instead substitute the Xojo type of <a class="reference internal" href="../../api/data_types/additional_types/cfstringref.html"><span class="doc">CFStringRef</span></a> which will automatically convert a Text value to the correct type needed for the Declare.</p>
+<p>With this Declare in place you can now call the method to put the text onto the pasteboard:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell12"><span></span><span class="nv">setValue</span><span class="p">(</span><span class="nv">generalPasteboard</span><span class="p">(</span><span class="nv">NSClassFromString</span><span class="p">(</span><span class="s">"UIPasteboard"</span><span class="p">)),</span> <span class="nv">value</span><span class="p">,</span> <span class="s">"public.text"</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell12">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The pasteboardType takes a UTI which for text is "public.text".</p>
+<p>Combining all this code together results in this method:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell13"><span></span><span class="kr">Public</span> <span class="kr">Sub</span> <span class="nf">AddTextToPasteboard</span><span class="p">(</span><span class="nv">value</span> <span class="kr">As</span> <span class="n n-XojoType">String</span><span class="p">)</span>
+  <span class="c">' Get a reference to the system pasteboard</span>
+  <span class="kd">Declare</span> <span class="kr">Function</span> <span class="nf">NSClassFromString</span> <span class="kr">Lib</span> <span class="s">"Foundation"</span> <span class="p">(</span><span class="nv">className</span> <span class="kr">As</span> <span class="n n-XojoType">CFStringRef</span><span class="p">)</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span>
+  <span class="kd">Var</span> <span class="nv">uiPasteboardClass</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span> <span class="o">=</span> <span class="nv">NSClassFromString</span><span class="p">(</span><span class="s">"UIPasteboard"</span><span class="p">)</span>
+  <span class="kd">Declare</span> <span class="kr">Function</span> <span class="nf">generalPasteboard</span> <span class="kr">Lib</span> <span class="s">"UIKit"</span> <span class="kr">Selector</span> <span class="s">"generalPasteboard"</span> <span class="p">(</span><span class="nv">classRef</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span><span class="p">)</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span>
+  <span class="kd">Var</span> <span class="nv">pasteboard</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span> <span class="o">=</span> <span class="nv">generalPasteboard</span><span class="p">(</span><span class="nv">uiPasteboardClass</span><span class="p">)</span>
+
+  <span class="c">' Put the value onto the pasteboard</span>
+  <span class="kd">Declare</span> <span class="kr">Sub</span> <span class="nf">setValue</span> <span class="kr">Lib</span> <span class="s">"UIKit"</span> <span class="kr">Selector</span> <span class="s">"setValue:forPasteboardType:"</span> <span class="p">(</span><span class="nv">pasteboardReference</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span><span class="p">,</span> <span class="p">_</span>
+    <span class="nv">value</span> <span class="kr">As</span> <span class="n n-XojoType">CFStringRef</span><span class="p">,</span> <span class="p">_</span>
+  <span class="nv">pasteboardType</span> <span class="kr">As</span> <span class="n n-XojoType">CFStringRef</span><span class="p">)</span>
+  <span class="nv">setValue</span><span class="p">(</span><span class="nv">generalPasteboard</span><span class="p">(</span><span class="nv">NSClassFromString</span><span class="p">(</span><span class="s">"UIPasteboard"</span><span class="p">)),</span> <span class="nv">value</span><span class="p">,</span> <span class="s">"public.text"</span><span class="p">)</span>
+<span class="kr">End</span> <span class="kr">Sub</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell13">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>You can now use your new method to put text into the pasteboard with this code:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell14"><span></span><span class="nv">App</span><span class="p">.</span><span class="nv">AddTextToPasteboard</span><span class="p">(</span><span class="nv">TextField1</span><span class="p">.</span><span class="nv">Text</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell14">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="other-tips">
+<span id="topics-declares-calling-native-ios-apis-other-tips"></span><h2>Other tips</h2>
+<section id="utility-functions">
+<span id="topics-declares-calling-native-ios-apis-utility-functions"></span><h3>Utility functions</h3>
+<p>For reference, these two utility functions are commonly used with Declares. You've already seen how to use NSClassFromString. The alloc method can be used to create a new instance of a class when there is otherwise no factory method that returns an instance. It is equivalent to using "New" with a Xojo class.</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell15"><span></span><span class="c">' Gets a reference to an iOS class</span>
+<span class="kd">Declare</span> <span class="kr">Function</span> <span class="nf">NSClassFromString</span> <span class="kr">Lib</span> <span class="s">"Foundation"</span> <span class="p">(</span><span class="nv">classname</span> <span class="kr">As</span> <span class="n n-XojoType">CFStringRef</span><span class="p">)</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span>
+<span class="c">' Usage: Var NSClass As Ptr = NSClassFromString("NSClassName")</span>
+
+<span class="c">' Gets an instance of an iOS class</span>
+<span class="kd">Declare</span> <span class="kr">Function</span> <span class="nf">alloc</span> <span class="kr">Lib</span> <span class="s">"Foundation"</span> <span class="kr">Selector</span> <span class="s">"alloc"</span> <span class="p">(</span><span class="nv">classRef</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span><span class="p">)</span> <span class="kr">As</span> <span class="n n-XojoType">Ptr</span>
+<span class="c">' Usage: Var instance As Ptr = alloc(NSClass)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell15">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="properties">
+<span id="topics-declares-calling-native-ios-apis-properties"></span><h3>Properties</h3>
+<p>When dealing with properties in the Apple frameworks you have to alter the property name to include "set" at the beginning (for the setter). Apparently this is because the computed property is really a method behind the scenes. So for a property called "borderStyle", the actual name would be "setBorderStyle" (note the slight change to the case as well because it matters).</p>
+<p>All properties are accessed with just the property name as the selector unless they have a special getter (generally this is only for boolean properties and the name of the getter will be provided in the docs).</p>
+<div class="admonition seealso" id="topics-declares-calling-native-ios-apis-see-also">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://blog.xojo.com/2017/09/11/quick-tip-hiding-the-border-in-ios-text-fields/">Hiding the Border in iOS Text Fields</a></p></li>
+<li><p><a class="reference external" href="https://blog.xojo.com/2016/06/17/set-ios-app-icon-badge-number/">Set iOS App Badge Icon Number</a></p></li>
+<li><p><a class="reference external" href="https://github.com/kingj5/iOSKit">iOSKit</a> open-source library</p></li>
+<li><p><a class="reference external" href="https://github.com/jkleroy/iOSDesignExtensions">iOS Design Extensions</a> open-source library</p></li>
+<li><p><a class="reference external" href="https://github.com/UBogun/Xojo-AppleLib/">Xojo-AppleLib</a> open-source library</p></li>
+<li><p><a class="reference internal" href="examples_for_ios.html"><span class="doc">iOS Declare Examples</span></a></p></li>
+<li><p><a class="reference external" href="https://youtu.be/prfRW0mSvaA">Video: iOS Declares</a></p></li>
+</ul>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="calling_native_android_apis.html" class="btn btn-neutral float-left" title="Calling native Android APIs" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="calling_native_linux_apis.html" class="btn btn-neutral float-right" title="Calling native Linux APIs" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p>© Copyright 2025, Xojo, Inc.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   <p>Have a suggestion about the docs? <a href="https://www.xojo.com/newissue">Let us know.</a></p><p>Docs for the Xojo programming language and IDE</p>
+<button onclick="topFunction()" class="btn btn-neutral" id="topbutton" title="Top" accesskey="t" rel="top" style="display: none;">Top <span class="fa fa-arrow-circle-up"></span></button>
+
+
+</footer>
+        
+      
+    
+  
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+
+</body></html>

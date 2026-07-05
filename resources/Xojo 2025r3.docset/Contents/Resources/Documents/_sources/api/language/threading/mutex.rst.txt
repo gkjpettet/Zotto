@@ -1,0 +1,182 @@
+Class
+
+=====
+Mutex
+=====
+
+
+----
+
+
+
+Description
+-----------
+A type of :doc:`CriticalSection</api/language/threading/criticalsection>` that has operating system-wide scope and is visible to other applications. 
+
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+  :header: "Name", "Parameters", "Returns", "Shared"
+  :widths: auto
+
+  :ref:`Constructor<mutex.constructor0>`, "name As :doc:`String</api/data_types/string>`", "",
+  :ref:`Enter<mutex.enter>`, "", "",
+  :ref:`Leave<mutex.leave>`, "", "",
+  :ref:`TryEnter<mutex.tryenter>`, "", ":doc:`Boolean</api/data_types/boolean>`",
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _mutex.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Mutex.Constructor
+
+**Constructor**\(name as :doc:`String</api/data_types/string>`)
+
+  .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+  The name passed will be used to create a file and therefore must be a valid filename for the host operating system.
+
+  If you pass an empty string, the `Mutex` will be identical to a :doc:`CriticalSection</api/language/threading/criticalsection>`; it will not be visible to other applications. If you pass a name, you can use the name to access the `Mutex`.
+
+  This example creates a `Mutex`.
+
+  .. code:: xojo
+      
+    Var m As New Mutex("MyMutex")
+
+
+.. _mutex.enter:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Mutex.Enter
+
+**Enter**
+
+  Attempts to get a lock on the resource managed by the CriticalSection. 
+
+  When the call to Enter succeeds, the function returns and your code has exclusive access to the protected resource. If the lock cannot be obtained immediately, Enter will block the current thread from continuing to run. It will wait for the resource to become available.
+
+  Enter differs from the Signal method of the :doc:`Semaphore</api/language/threading/semaphore>` class in that it can be called multiple times from the currently executing thread. If the calling thread already owns the lock, the method returns immediately. This makes CriticalSections very useful for calling a method recursively.
+
+.. _mutex.leave:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Mutex.Leave
+
+**Leave**
+
+  Call Leave when you are finished using the protected resource and you want to give it back to the CriticalSection. 
+
+  Every time you call Enter or TryEnter and succeed, you must call Leave. This includes calling it recursively. Otherwise the resource will be protected indefinitely.
+
+.. _mutex.tryenter:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Mutex.TryEnter
+
+**TryEnter** As :doc:`Boolean</api/data_types/boolean>`
+
+  Attempts to get a lock on the resource managed by the CriticalSection. 
+
+  TryEnter is similar to Enter but returns a :doc:`Boolean</api/data_types/boolean>`. If it succeeds, it returns :doc:`True</api/language/true>` and the thread has exclusive use of the resource. If it fails, it returns :doc:`False</api/language/false>` but does not block execution of the thread.
+
+
+
+Notes
+-----
+`Mutex` is short for Mutual Exclusion object. It allows several applications to share the same system resource, but not simultaneously. The suggested usage of a `Mutex` is to create a `Mutex` with a unique name when the application launches. When the application needs to use the resource, it calls the Enter or TryEnter methods to get a "lock" on the resource and calls the Leave method when it is finished (to release the lock). When you have a lock on a resource, it means you are allowed to use it.
+
+The most common use of a `Mutex` is to determine whether another instance of your application is currently running in the same user account (not system-wide). You create a named `Mutex` in the application's Opening event and then check to see if you can get a lock on it. If the lock fails, then you know there's another instance of your application running. You can also use Mutexes to work with resources that are shared between applications in the same user account (not system-wide) such as a serial port, printer, or some other system device.
+
+You can call Enter or TryEnter multiple times in the same way as with a :doc:`CriticalSection</api/language/threading/criticalsection>`, including recursive calls.
+
+For web applications, the *name* value must not be the same as your :ref:`Application Identifier<webapplication.applicationidentifier>`.
+
+If a thread that has a lock crashes, the lock is not released.
+
+.. warning:: If you use an :doc:`IPCSocket</api/networking/ipcsocket>` that uses SpecialFolder.Temporary to create the IPCSocket file, then the name of the file cannot be the same name as a `Mutex` (as it also uses that folder).
+
+
+
+Sample code
+-----------
+Add a property to your app:
+
+.. code:: xojo
+    
+  mMutex As Mutex
+
+
+----
+
+In the App.Opening event handler, you can attempt to create a `Mutex`.
+
+.. code:: xojo
+    
+  mMutex = New Mutex("MutexExample")
+        
+  If Not mMutex.TryEnter Then
+    MessageBox("You cannot have more than one copy of this app running!")
+    mMutex = Nil
+    Quit
+  End If
+
+
+In App.Closing event handler, you can release the `Mutex`:
+
+.. code:: xojo
+    
+  If mMutex <> Nil Then
+    mMutex.Leave
+  End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`CriticalSection</api/language/threading/criticalsection>` parent class; :doc:`DesktopApplication</api/user_interface/desktop/desktopapplication>`, :doc:`CriticalSection</api/language/threading/criticalsection>`, :doc:`Semaphore</api/language/threading/semaphore>`, :doc:`Thread</api/language/threading/thread>` classes.

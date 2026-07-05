@@ -1,0 +1,302 @@
+Class
+
+=====
+Point
+=====
+
+
+----
+
+
+
+Description
+-----------
+An object used to represent and work with a given `Point` in the coordinate system. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`X<point.x>`, :doc:`Double</api/data_types/double>`,,
+   :ref:`Y<point.y>`, :doc:`Double</api/data_types/double>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Clone<point.clone>`, "", "Point",
+   :ref:`Constructor<point.constructor0>`, "", "",
+   :ref:`Constructor<point.constructor1>`, "X As :doc:`Double</api/data_types/double>`, Y As :doc:`Double</api/data_types/double>`", "",
+   :ref:`DistanceTo<point.distanceto>`, "other As Point", ":doc:`Double</api/data_types/double>`",
+   :ref:`Translate<point.translate>`, "deltaX As :doc:`Double</api/data_types/double>`, deltaY As :doc:`Double</api/data_types/double>`", "",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _point.x:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Point.X
+
+**X** As :doc:`Double</api/data_types/double>`
+
+  The horizontal coordinate of the `Point`. 
+
+  This code is in the MouseDown event handler. The new mouseposition is passed as the X,Y coordinates and mouseoffset is a property of the window.
+
+  .. code:: xojo
+      
+      ' Update our mouse position.
+      mouseposition = New Point(x, y)
+        
+      ' Now we determine which rect our cursor is in
+      ' and save the offset (how far the cursor is inside the rect)
+      ' so when the user moves the cursor, the rect
+      ' won't jump around.
+      If rectone.Contains(mouseposition) Then
+        mouseoffset.X = rectone.Origin.X - mouseposition.X
+        mouseoffset.Y = rectone.Origin.Y - mouseposition.X
+        draggingrect = rectone
+      ElseIf recttwo.Contains(mouseposition) Then
+        mouseoffset.X = recttwo.Origin.X - mouseposition.X
+        mouseoffset.Y = recttwo.Origin.Y - mouseposition.Y
+        draggingrect = recttwo
+      Else
+        mouseoffset.X = 0
+        mouseoffset.Y = 0
+        draggingrect = Nil
+      End If
+        
+      ' refresh, without erasing the background
+      Me.Refresh(False)
+      Return True
+
+
+.. _point.y:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Point.Y
+
+**Y** As :doc:`Double</api/data_types/double>`
+
+  The vertical coordinate of the `Point`. 
+
+  This code is in the MouseDown event handler. The new mouseposition is passed as the X,Y coordinates and mouseoffset is a property of the window.
+
+  .. code:: xojo
+      
+      ' Update our mouse position.
+      mouseposition = New Point(x, y)
+      
+      ' Now we determine which rect our cursor is in
+      ' and save the offset (how far the cursor is inside the rect)
+      ' so when the user moves the cursor, the rect
+      ' won't jump around.
+      If rectone.Contains(mouseposition) Then
+        mouseoffset.X = rectone.Origin.X - mouseposition.X
+        mouseoffset.Y = rectone.Origin.Y - mouseposition.X
+        draggingrect = rectone
+      ElseIf recttwo.Contains(mouseposition) Then
+        mouseoffset.X = recttwo.Origin.X - mouseposition.X
+        mouseoffset.Y = recttwo.Origin.Y - mouseposition.Y
+        draggingrect = recttwo
+      Else
+        mouseoffset.X = 0
+        mouseoffset.Y = 0
+        draggingrect = Nil
+      End If
+      
+      ' refresh, without erasing the background
+      Me.Refresh(False)
+      Return True
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _point.clone:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Point.Clone
+
+**Clone** As Point
+
+  Creates a duplicate of the `Point`. 
+
+  This example is in the MouseDrag event of a :doc:`Rect</api/graphics/rect>`. The object is being cloned as the way to update its position.
+
+  .. code:: xojo
+      
+      ' Update our mouse position.
+      mousePosition = New Point(x, y)
+        
+      ' If we're actually dragging something, move the rect.
+      ' We update the rect's origin with a CLONE of the mouse position,
+      ' because MousePosition is an instance of the Point class.
+      ' Without the clone, when we call the offset function, we'll also update
+      ' the MousePosition property, since both DraggingRect.Origin and MousePosition
+      ' would point to the same variable.
+        
+      ' The offset function shifts the rect. Positive for right/down,
+      ' negative for left/up.
+        
+      If draggingrect <> Nil Then
+        DraggingRect.Origin = Mouseposition.Clone
+        DraggingRect.Offset(MouseOffset.x, MouseOffset.y)
+      End If
+        
+      ' refresh, without erasing the background
+      Me.Refresh(False)
+
+
+.. _point.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Point.Constructor
+
+**Constructor**
+
+  .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+  Creates a `Point` at position (0, 0).
+
+.. _point.constructor1:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Point.Constructor
+
+**Constructor**\(X As :doc:`Double</api/data_types/double>`, Y As :doc:`Double</api/data_types/double>`)
+
+  Creates a basic `Point` with the passed coordinates. 
+
+  Create a `Point` at 100, 50:
+
+  .. code:: xojo
+      
+      Var p As New Point(100, 50)
+
+
+.. _point.distanceto:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Point.DistanceTo
+
+**DistanceTo**\(other As Point) As :doc:`Double</api/data_types/double>`
+
+  Calculates the distance between the `Point` and the passed `other` Point. 
+
+  .. code:: xojo
+      
+      Var thePoint As Point = DraggingRect.Origin
+      Var d As Double = thePoint.DistanceTo(RectTwo.Origin)
+
+
+.. _point.translate:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Point.Translate
+
+**Translate**\(deltaX As :doc:`Double</api/data_types/double>`, deltaY As :doc:`Double</api/data_types/double>`)
+
+  Moves the `Point` the given number of pixels. Positive numbers move the `Point` down or to the right, negative move it up or to the left. 
+
+  This example is in the MouseDrag event of a :doc:`Rect</api/graphics/rect>`. The object is being cloned as the way to update its position. MouseOffset is a `Point` property of the window.
+
+  .. code:: xojo
+      
+      ' Update our mouse position.
+      mouseposition = New Point(x, y)
+        
+      ' If we're actually dragging something, move the rect.
+      ' We update the rect's origin with a CLONE of the mouse position,
+      ' because MousePosition is an instance of the Point class.
+      ' Without the clone, when we call the offset function, we'll also update
+      ' the MousePosition property, since both DraggingRect.Origin and MousePosition
+      ' would point to the same variable.
+        
+      ' The offset function shifts the rect. Positive for right/down,
+      ' negative for left/up.
+        
+      If draggingrect <> Nil Then
+        draggingrect.Origin = mouseposition.Clone
+        draggingrect.Offset(mouseoffset.X, mouseoffset.Y)
+      End If
+        
+      ' refresh, without erasing the background
+      Me.Refresh(False)
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+    
+    Object parent class; :doc:`DesktopCanvas</api/user_interface/desktop/desktopcanvas>` control; :doc:`DesktopWindow</api/user_interface/desktop/desktopwindow>`, :doc:`DesktopContainer</api/user_interface/desktop/desktopcontainer>`, :doc:`Rect</api/graphics/rect>`, :doc:`Size</api/graphics/size>` classes.

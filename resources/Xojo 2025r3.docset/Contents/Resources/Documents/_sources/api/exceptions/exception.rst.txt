@@ -1,0 +1,152 @@
+Keyword
+
+=========
+Exception
+=========
+
+
+----
+
+
+
+Description
+-----------
+Used to handle :doc:`RuntimeException</api/exceptions/runtimeexception>` errors. 
+
+.. _/api/exceptions/exception/usage:
+
+Usage
+-----
+
+.. code:: xojo
+   
+   Exception [ [ ErrorParameter As ] ErrorType ]
+     ' User code
+   Finally 
+     ' Code that executes even if runtime exceptions were raised
+
+
+.. csv-table::
+   :header: "Part", "Description"
+   :widths: auto
+
+   "ErrorParameter", "Optional: Used to determine the type of runtime exception."
+   "ErrorType", "Optional: Used to 'catch' a particular type of runtime error. This can only be used in conjunction with an *ErrorParameter*."
+
+
+
+
+
+
+Notes
+-----
+The `Exception` statement catches runtime exceptions that occur anywhere within the method or event. In most cases using a :doc:`Try</api/language/try>` is better since it allows you to catch exceptions in specific parts of your code.
+
+One or more `Exception` statements can be inserted after the last "regular" line of code to catch and handle runtime exceptions that may occur anywhere within the method. Local variables that are declared inside an `Exception` block exist only within the block's scope rather than inside the entire method's scope. This means that multiple `Exception` statements at the same level can use the same `Exception` variable name.
+
+If a runtime `Exception` occurs in a built application and is not handled, a generic runtime error message box is displayed and the app is quits. `Exception` statements provide a means of handling the error more gracefully.
+
+Exception statements always appear at the end of a method (not where you think the error might occur) because every line after the `Exception` line is considered part of the `Exception` block. In the Code Editor, the `Exception` line has the same level of indentation as the :doc:`Sub</api/language/sub>` or :doc:`Function</api/language/function>` line.
+
+You can use `Exception` alone if you wish to handle any type of `Exception` in the `Exception` block, as shown below:
+
+.. code:: xojo
+    
+    Sub MyMethod()
+    
+    Exception
+      MessageBox("Something really bad happened, but I don't know what.")
+    End Sub
+
+
+The example shown above is sufficient to prevent the application from quitting, but the message is not very informative because you don't have a clue what type of `Exception` occurred.
+
+The way to determine which type of runtime error occurred is to use *ErrorParameter* and, in some way, test its type. *ErrorParameter* can be any of the :doc:`RuntimeException</api/exceptions/runtimeexception>` subclasses.
+
+One way to test *ErrorParameter* is with an :doc:`If</api/language/if>` statement in the `Exception` block:
+
+.. code:: xojo
+    
+    Sub MyMethod()
+    
+    Exception err
+      If err IsA TypeMismatchException Then
+        MessageBox("Tried to retype an object!")
+      ElseIf err IsA NilObjectException Then
+        MessageBox("Tried to access a Nil object!")
+      End If
+    End Sub
+
+
+----
+
+.. _/api/exceptions/exception/the_preferred_way:
+
+The preferred way
+*****************
+
+Instead of using multiple :doc:`If</api/language/if>` statements, you can use multiple `Exception` statements, each of which handles a different runtime `Exception` type. This is the preferred way to manage exceptions. Note that you can use the same variable name several times, like *err* in the following example. An `Exception` will be caught only once. As a consequence, a :doc:`NilObjectException</api/exceptions/nilobjectexception>` would be caught only by the *`Exception` err as NilObjectException* block and not by the last *`Exception` err as RuntimeException* (which is not recommended, anyway. See :doc:`EndException</api/exceptions/endexception>` and :doc:`ThreadEndException</api/exceptions/threadendexception>`).
+
+.. code:: xojo
+    
+    Sub MyMethod()
+    
+    Exception err As TypeMismatchException
+      MessageBox("Tried to retype an object!")
+    Exception err As NilObjectException
+      MessageBox("Tried to access a Nil object!")
+    Exception err As RuntimeException ' NOT RECOMMENDED
+      MessageBox("Another exception")
+    End Sub
+
+
+You should not use :doc:`Return</api/language/return>` in an `Exception` block as it would prevent the :doc:`Finally</api/language/finally>` block to execute, if any.
+
+----
+
+.. _/api/exceptions/exception/endexception_and_threadendexception:
+
+EndException and ThreadEndException
+***********************************
+
+
+Under some circumstances, an `Exception` block can catch an :doc:`EndException</api/exceptions/endexception>` or a :doc:`ThreadEndException</api/exceptions/threadendexception>`. This happens when you use a *catch-all* `Exception` statement, i.e. "`Exception` err as RuntimeException" instead of giving a more specific runtime `Exception` class. In such a case, you MUST re-raise the `Exception` to avoid messing up the runtime environment and create some unpredictable problems.
+
+.. code:: xojo
+    
+    Exception err As RuntimeException ' Will catch any exception without discrimination
+    
+      If err IsA EndException Or err IsA ThreadEndException Then
+        Raise err ' Re-raise the exception
+      End If
+    
+      ' Continue your code here
+
+
+----
+
+.. _/api/exceptions/exception/alternative:
+
+Alternative
+***********
+
+
+The :doc:`Try</api/language/try>` block is an alternative to the `Exception` block. Unlike `Exception`, you can have nested :doc:`Try</api/language/try>` statements. If the innermost :doc:`Try</api/language/try>` block does not handle the `Exception`, it will be passed to the next block, and so forth. If both :doc:`Try</api/language/try>` and `Exception` statements are used together, the :doc:`Try</api/language/try>` block will catch errors prior to the `Exception` block.
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Function</api/language/function>`, :doc:`Raise</api/language/raise>`, :doc:`Sub</api/language/sub>`, :doc:`Try</api/language/try>` statements.

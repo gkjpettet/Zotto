@@ -1,0 +1,391 @@
+========================
+Migrating from FileMaker
+========================
+
+.. rst-class:: forsearch
+
+FileMaker
+
+.. rst-class:: forsearch
+
+File Maker
+
+FileMaker is a database tool that runs on both Windows and macOS. It is often called the Mac version of Access. Much like with Access, FileMaker has its own database engine, form designer and scripting language.
+
+
+.. _/topics/migrating_from_other_development_tools/migrating_from_filemaker/migrating:
+
+
+
+Migrating
+---------
+
+Migrating a FileMaker application is typically a three-step process where you migrate the database itself, the forms that are used to manipulate the data and the scripting code.
+
+
+.. _/topics/migrating_from_other_development_tools/migrating_from_filemaker/database:
+
+
+
+`Database`
+**********
+
+When migrating a FileMaker application, you first need to consider the database. Although you can connect to a FileMaker database using ODBC, you will need to get the appropriate drivers. As an alternative, you can migrate your data to SQLite (a fast, cross-platform database) by first converting the FileMaker data to XML.
+You can also connect to a FileMaker database by using Custom Web Publishing and an API.
+
+
+.. _/topics/migrating_from_other_development_tools/migrating_from_filemaker/forms:
+
+
+
+Forms
+*****
+
+Your FileMaker forms are likely used to edit data in tables. You can recreate these forms as Windows (or Web Pages or iOS Views) in your Xojo application. In most cases you will use Label, TextField and TextArea to recreate form fields, but there are lots of other available controls as well.
+Either way, you would likely have your application connect to the database at startup and then populate the form with the first record. Next and Previous buttons can be added to fetch and display the appropriate information from the database.
+
+
+.. _/topics/migrating_from_other_development_tools/migrating_from_filemaker/scripting_code:
+
+
+
+Scripting code
+**************
+
+FileMaker is programmed using a scripting language that is somewhat similar to the Xojo programming language.
+You will have to rewrite your code, but at the same time will find the Xojo programming language to be familiar.
+Here are some FileMaker commands and their Xojo equivalents:
+
+
+.. csv-table::
+   :header: "FileMaker Command", "Xojo Command"
+   :widths: auto
+
+   "Exit Script",":doc:`Return</api/language/return>`"
+   "Set Error Capture",":doc:`Try...Catch</api/language/try>`"
+   "Set Variable",":doc:`Var</api/language/var>`"
+   "If..End If",":doc:`If...Then...Else</api/language/if...then...else>`"
+   "Loop..End Loop",":doc:`Do...Loop</api/language/loops/do...loop>`"
+   "Go to Field",":ref:`TextField.SetFocus<textfield.setfocus>`"
+   "Field assignment",":ref:`TextField.Text<textedit.text>` = *value*"
+
+
+
+.. _/topics/migrating_from_other_development_tools/migrating_from_filemaker/filemaker_library_(xojo.fm):
+
+
+
+FileMaker library (Xojo.FM)
+---------------------------
+
+To make it easier for developers to transition from FileMaker to Xojo, there is an open-source library on GitHub that implements many of the FileMaker functions so that you can use them by name in Xojo.
+
+To use the library, download the library from GitHib and open the project. In the Navigator, select the FM module and copy it. Then switch to your project and paste the module to it.
+
+`Xojo.FM on GitHub <https://github.com/xojo/FM>`_
+
+You can refer to any of the functions in the module by using the FM prefix.
+
+
+.. _/topics/migrating_from_other_development_tools/migrating_from_filemaker/filemaker_commands_to_xojo_commands:
+
+
+
+FileMaker commands to Xojo commands
+-----------------------------------
+
+This section highlights FileMaker functions that have an equivalent command or function built-in to Xojo. If there is no built-in equivalent, the corresponding function in Xojo.FM is noted.
+
+
+.. _/topics/migrating_from_other_development_tools/migrating_from_filemaker/aggregate_functions:
+
+
+
+Aggregate functions
+*******************
+
+
+.. csv-table::
+   :header: "FileMaker", "Xojo", "Xojo.FM"
+   :widths: auto
+
+   "Average","n/a","FM.Average"
+   "Min","n/a","FM.Min"
+   "Max","n/a","FM.Max"
+   "Sum","n/a","FM.Sum"
+
+
+
+.. _/topics/migrating_from_other_development_tools/migrating_from_filemaker/container_functions:
+
+
+
+Container functions
+*******************
+
+
+.. csv-table::
+   :header: "FileMaker", "Xojo", "Xojo.FM"
+   :widths: auto
+
+   "Base64Decode",":doc:`DecodeBase64</api/text/encoding_text/decodebase64>`","FM. Base64Decode"
+   "Base64Encode",":doc:`EncodeBase64</api/text/encoding_text/encodebase64>`","FM. Base64Encode"
+
+
+
+.. _/topics/migrating_from_other_development_tools/migrating_from_filemaker/date_functions:
+
+
+
+Date functions
+**************
+
+
+.. csv-table::
+   :header: "FileMaker", "Xojo", "Xojo.FM"
+   :widths: auto
+
+   "Date",":doc:`DateTime</api/data_types/datetime>`","FM.Date"
+   "Day",":ref:`DateTime.Day<datetime.day>`","FM.Day"
+   "DayName","n/a","FM.DayName"
+   "DayOfWeek",":ref:`DateTime.DayOfWeek<datetime.dayofweek>`","FM.DayOfWeek"
+   "DayOfYear",":ref:`DateTime.DayOfYear<datetime.dayofyear>`","FM.DayOfYear"
+   "Month",":ref:`DateTime.Month<datetime.month>`","FM.Month"
+   "MonthName","n/a","FM.MonthName"
+   "WeekOfYear",":ref:`DateTime.WeekOfYear<datetime.weekofyear>`","FM.WeekOfYear"
+   "Year",":ref:`DateTime.Year<datetime.year>`","FM.Year"
+
+
+
+.. _/topics/migrating_from_other_development_tools/migrating_from_filemaker/financial_functions:
+
+
+
+Financial functions
+*******************
+
+
+.. csv-table::
+   :header: "FileMaker", "Xojo", "Xojo.FM"
+   :widths: auto
+
+   "FV","n/a","FM.FV"
+
+
+
+.. _/topics/migrating_from_other_development_tools/migrating_from_filemaker/get_functions:
+
+
+
+Get functions
+*************
+
+
+.. csv-table::
+   :header: "FileMaker", "Xojo", "Xojo.FM"
+   :widths: auto
+
+   "Get(ApplicationVersion)",":doc:`XojoVersionString</api/language/xojoversionstring>`","FM.Get.ApplicationVersion"
+   "Get(CurrentDate)","Var d As :doc:`DateTime</api/data_types/datetime>` = DateTime.Now","FM.Get.CurrentDate"
+   "Get(CurrentTime)","Var d As :doc:`DateTime</api/data_types/datetime>` = DateTime.Now","FM.Get.CurrentTime"
+   "Get(CurrentTimestamp)","Var d As :doc:`DateTime</api/data_types/datetime>` = DateTime.Now","FM.Get.CurrentTimeStamp"
+   "Get(DesktopPath)",":doc:`SpecialFolder</api/files/specialfolder>`.Desktop","FM.Get.DesktopPath"
+   "Get(Device)","n/a","FM.Get.Device"
+   "Get(DocumentsPath)",":doc:`SpecialFolder</api/files/specialfolder>`.Documents","FM.Get.DocumentsPath"
+   "Get(DocumentsPathListing)","n/a","FM.Get.DocumentsPathListing"
+   "Get(PreferencesPath)",":doc:`SpecialFolder</api/files/specialfolder>`.Preferences","FM.Get.PreferencesPath"
+   "Get(ScreenHeight)",":ref:`DesktopDisplay.AvailableHeight<desktopdisplay.availableheight>`","FM.Get.ScreenHeight"
+   "Get(ScreenScaleFactor)","n/a","FM.Get.ScreenScaleFactor"
+   "Get(ScreenWidth)",":ref:`DesktopDisplay.AvailableWidth<desktopdisplay.availablewidth>`","FM.Get.ScreenWidth"
+   "Get(SystemDrive)",":ref:`FolderItem.DriveAt<folderitem.driveat>` (0)","FM.Get.SystemDrive"
+   "Get(SystemPlatform)","n/a","FM.Get.SystemPlatform"
+   "Get(SystemVersion)","System.:doc:`VersionData</api/os/system.versiondata>`","FM.Get.SystemVersion"
+   "Get(TemporaryPath)",":doc:`SpecialFolder</api/files/specialfolder>`.Temporary","FM.Get.TemporaryPath"
+   "Get(UUID)","n/a","n/a"
+   "Get(WindowContentHeight)",":ref:`Window.Bounds<window.bounds>`.Height","FM.Get.WindowContentHeight"
+   "Get(WindowContentWidth)",":ref:`Window.Bounds<window.bounds>`.Width","FM.Get.WindowContentWidth"
+   "Get(WindowHeight)",":ref:`Window.Height<window.height>`","FM.Get.WindowHeight"
+   "Get(WindowLeft)",":ref:`Window.Left<window.left>`","FM.Get.WindowLeft"
+   "Get(WindowTop)",":ref:`Window.Top<window.top>`","FM.Get.WindowTop"
+   "Get(WindowWidth)",":ref:`Window.Width<window.width>`","FM.Get.WindowWidth"
+
+
+
+.. _/topics/migrating_from_other_development_tools/migrating_from_filemaker/logical_functions:
+
+
+
+Logical functions
+*****************
+
+
+.. csv-table::
+   :header: "FileMaker", "Xojo", "Xojo.FM"
+   :widths: auto
+
+   "Case",":doc:`Select...Case</api/language/select_case>`","n/a"
+   "Choose",":doc:`Select...Case</api/language/select_case>`","n/a"
+   "Evaluate","n/a","FM.Evaluate"
+   "ExecuteSQL",":ref:`Database.SelectSQL<database.selectsql>`, :ref:`Database.ExecuteSQL<database.executesql>`","n/a"
+   "If",":doc:`If...Then...Else</api/language/if...then...else>`, :doc:`If</api/language/if>`","n/a"
+
+
+
+.. _/topics/migrating_from_other_development_tools/migrating_from_filemaker/number_functions:
+
+
+
+Number functions
+****************
+
+
+.. csv-table::
+   :header: "FileMaker", "Xojo", "Xojo.Fm"
+   :widths: auto
+
+   "Abs",":doc:`Abs</api/math/abs>`","n/a"
+   "Ceiling",":doc:`Ceiling</api/math/ceiling>`","FM.Ceiling"
+   "Exp",":doc:`Exp</api/math/exp>`","n/a"
+   "Floor",":doc:`Floor</api/math/floor>`","n/a"
+   "Int",":doc:`CType</api/language/ctype>` (value, Integer)","FM.Int"
+   "Ln",":doc:`Log</api/math/log>`","FM.Ln"
+   "Mod",":doc:`Mod</api/language/operators/mathematical/mod>`","n/a"
+   "Random",":doc:`Rnd</api/math/rnd>`, :doc:`Random</api/math/random>`","FM.Random"
+   "Round",":doc:`Round</api/math/round>`","n/a"
+   "Sign",":doc:`Sign</api/math/sign>`","n/a"
+   "Sqrt",":doc:`Sqrt</api/math/sqrt>`","n/a"
+   "Truncate","n/a","FM.Truncate"
+
+
+
+.. _/topics/migrating_from_other_development_tools/migrating_from_filemaker/text_functions:
+
+
+
+Text functions
+**************
+
+
+.. csv-table::
+   :header: "FileMaker", "Xojo", "Xojo.FM"
+   :widths: auto
+
+   "Char",":doc:`Chr</api/text/chr>`","FM.Char"
+   "Code",":ref:`String.Codepoints<string.codepoints>`","FM.Code"
+   "Exact",":ref:`String.Compare<string.compare>`","FM.Exact"
+   "Filter","n/a","FM.Filter"
+   "FilterValues","n/a","FM.FilterValues"
+   "GetAsDate",":ref:`DateTime.FromString<datetime.fromstring>`","FM.GetAsDate"
+   "GetAsText",":doc:`Format</api/text/format>`","FM.GetAsText"
+   "GetAsURLEncoded",":doc:`EncodeURLComponent</api/text/encoding_text/encodeurlcomponent>`","FM.GetAsURLEncoded"
+   "GetValue",":doc:`Arrays</api/language/arrays>`","n/a"
+   "Left",":ref:`String.Left<string.left>`","FM.Left"
+   "LeftValues","n/a","FM.LeftValues"
+   "LeftWords","n/a","FM.LeftWords"
+   "Length",":ref:`String.Length<string.length>`",""
+   "Lower",":ref:`String.Lowercase<string.lowercase>`","FM.Lower"
+   "Middle",":ref:`String.Middle<string.middle>`","FM.Middle"
+   "MiddleValues","n/a","FM.MiddleValues"
+   "MiddleWords","n/a","FM.MiddleWords"
+   "PatternCount",":doc:`RegEx</api/text/regular_expressions/regex>`",""
+   "Position",":ref:`String.IndexOf<string.indexof>`","FM.Position"
+   "Proper",":ref:`String.Titlecase<string.titlecase>`","FM.Proper"
+   "Quote","n/a","FM.Quote"
+   "Replace",":ref:`String.Replace<string.replace>`","FM.Replace"
+   "Right",":ref:`String.Right<string.right>`","n/a"
+   "RightValues","n/a","FM.RightValues"
+   "RightWords","n/a","FM.RightWords"
+   "Substitute",":ref:`String.ReplaceAll<string.replaceall>`","FM.Substitute"
+   "Trim",":ref:`String.Trim<string.trim>`",""
+   "TrimAll","n/a","FM.TrimAll"
+   "Upper",":ref:`String.Uppercase<string.uppercase>`","FM.Upper"
+   "ValueCount",":ref:`String.CountFields<string.countfields>`","FM.ValueCount"
+   "WordCount","n/a","FM.WordCount"
+
+
+
+.. _/topics/migrating_from_other_development_tools/migrating_from_filemaker/text_formatting_functions:
+
+
+
+Text formatting functions
+*************************
+
+
+.. csv-table::
+   :header: "FileMaker", "Xojo", "Xojo.FM"
+   :widths: auto
+
+   "RGB",":ref:`Color.RGB<color.rgb>`","n/a"
+   "TextColor","TextColor property","FM.TextColor"
+   "TextFont","FontName property",""
+   "TextSize","FontSize property",""
+
+
+
+.. _/topics/migrating_from_other_development_tools/migrating_from_filemaker/time_functions:
+
+
+
+Time functions
+**************
+
+
+.. csv-table::
+   :header: "FileMaker", "Xojo", "Xojo.FM"
+   :widths: auto
+
+   "Hour",":ref:`DateTime.Hour<datetime.hour>`","n/a"
+   "Minute",":ref:`DateTime.Minute<datetime.minute>`","n/a"
+   "Seconds",":ref:`DateTime.Second<datetime.second>`","n/a"
+   "Time",":doc:`DateTime</api/data_types/datetime>`","n/a"
+   "n/a",":ref:`System.Ticks<system.ticks>`","n/a"
+   "n/a",":ref:`System.Microseconds<system.microseconds>`","n/a"
+
+
+
+.. _/topics/migrating_from_other_development_tools/migrating_from_filemaker/trigonometric_functions:
+
+
+
+Trigonometric functions
+***********************
+
+
+.. csv-table::
+   :header: `FileMaker`, "Xojo", "Xojo.FM"
+   :widths: auto
+
+   "Acos",":doc:`Acos</api/math/acos>`","n/a"
+   "Asin",":doc:`Asin</api/math/asin>`","n/a"
+   "Atan",":doc:`Atan</api/math/atan>`","n/a"
+   "Cos",":doc:`Cos</api/math/cos>`","n/a"
+   "Degrees","n/a","FM.Degrees"
+   "Pi","n/a","FM.Pi"
+   "Radians","n/a","FM.Radians"
+   "Sin",":doc:`Sin</api/math/sin>`","n/a"
+   "Tan",":doc:`Tan</api/math/tan>`","n/a"
+
+
+
+.. _/topics/migrating_from_other_development_tools/migrating_from_filemaker/learn_more:
+
+
+
+Learn more
+----------
+
+To learn more about Xojo and how you can use it to replace or supplement FileMaker, check out these topics:
+
+* :doc:`Getting Started</getting_started/introduction/welcome>`
+* :doc:`Desktop App Tutorial</getting_started/tutorials/desktop_tutorial>`
+* `Web App Tutorial <http://www.xojo.com/docs/tutorial/web/>`_
+* :doc:`iOS App Tutorial</getting_started/tutorials/ios_tutorial>`
+* :doc:`Using SQLite</topics/databases/supported_engines/sqlite/using_sqlite>`
+* `Xojo.FM <http://github.com/xojo/FM>`_: Open-source FileMaker library for Xojo
+* `Develop iOS Apps that Integrate with FileMaker <https://youtu.be/e1Z4nafufIs>`_
+* `Xojo Q&A for FileMaker Developers <https://youtu.be/kHlhtKaEVYc>`_
+* `FileMaker with FMLuna <https://youtu.be/-SKgxmWpw3g>`_
+* `FileMaker and Aloe <https://youtu.be/qtSd_IZOPsw>`_
+* `Using Temper API with FileMaker <https://youtu.be/NEpg36-8gjs>`_
+* `Xojo Blog Posts about FileMaker <https://blog.xojo.com/tag/filemaker/>`_

@@ -1,0 +1,83 @@
+#tag Interface
+Protected Interface LLMStreamDelegate
+	#tag Method, Flags = &h0, Description = 43616C6C6564207768656E20726567756C617220617373697374616E7420636F6E74656E742069732072656365697665642E0A2D20636F6E74656E743A20546865207465787420636F6E74656E74206368756E6B2E0A2D206973436F6D706C6574653A2020576865746865722074686973206973207468652066696E616C20636F6E74656E74206368756E6B2E
+		Sub OnContentChunk(content As String, isComplete As Boolean)
+		  
+		End Sub
+	#tag EndMethod
+
+	#tag Method, Flags = &h0, Description = 43616C6C6564207768656E207468652073747265616D20697320636F6D706C65746520776974682066696E616C206D657461646174612E0A2D2075736167653A205573616765207374617469737469637320666F722074686520636F6D706C65746520726573706F6E73652E0A2D206D6F64656C3A20546865206D6F64656C206E616D6520757365642E
+		Sub OnStreamComplete(usage As LLMUsageStats, model As String)
+		  
+		End Sub
+	#tag EndMethod
+
+	#tag Method, Flags = &h0, Description = 43616C6C656420696620616E206572726F72206F636375727320647572696E672073747265616D696E672E0A2D206572726F724D6573736167653A204465736372697074696F6E206F6620746865206572726F722E
+		Sub OnStreamError(errorMessage As String)
+		  
+		End Sub
+	#tag EndMethod
+
+	#tag Method, Flags = &h0, Description = 43616C6C6564207768656E207468652073747265616D207761732063616E63656C6C65642062792074686520757365722E
+		Sub OnStreamStopped()
+		  
+		End Sub
+	#tag EndMethod
+
+	#tag Method, Flags = &h0, Description = 43616C6C6564207768656E20726561736F6E696E672F7468696E6B696E6720636F6E74656E742069732072656365697665642E0A2D207468696E6B696E67436F6E74656E743A20546865207468696E6B696E672F726561736F6E696E672074657874206368756E6B2E
+		Sub OnThinkingChunk(thinkingContent As String)
+		  
+		End Sub
+	#tag EndMethod
+
+	#tag Method, Flags = &h0, Description = 43616C6C6564207768656E20746865206D6F64656C20726571756573747320746F6F6C2063616C6C732E0A2D20746F6F6C43616C6C733A204172726179206F6620746F6F6C2063616C6C7320746F20657865637574652E
+		Sub OnToolCallsReceived(toolCalls() As LLMToolCall)
+		  
+		End Sub
+	#tag EndMethod
+
+
+	#tag ViewBehavior
+		#tag ViewProperty
+			Name="Name"
+			Visible=true
+			Group="ID"
+			InitialValue=""
+			Type="String"
+			EditorType=""
+		#tag EndViewProperty
+		#tag ViewProperty
+			Name="Index"
+			Visible=true
+			Group="ID"
+			InitialValue="-2147483648"
+			Type="Integer"
+			EditorType=""
+		#tag EndViewProperty
+		#tag ViewProperty
+			Name="Super"
+			Visible=true
+			Group="ID"
+			InitialValue=""
+			Type="String"
+			EditorType=""
+		#tag EndViewProperty
+		#tag ViewProperty
+			Name="Left"
+			Visible=true
+			Group="Position"
+			InitialValue="0"
+			Type="Integer"
+			EditorType=""
+		#tag EndViewProperty
+		#tag ViewProperty
+			Name="Top"
+			Visible=true
+			Group="Position"
+			InitialValue="0"
+			Type="Integer"
+			EditorType=""
+		#tag EndViewProperty
+	#tag EndViewBehavior
+End Interface
+#tag EndInterface

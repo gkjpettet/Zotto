@@ -1,0 +1,499 @@
+Class
+
+==============
+SpotlightQuery
+==============
+
+
+----
+
+
+
+Description
+-----------
+Used to perform Spotlight searches on macOS. It does nothing on other operating systems.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Query<spotlightquery.query>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Synchronous<spotlightquery.synchronous>`, :doc:`Boolean</api/data_types/boolean>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Completed<spotlightquery.completed>`, "", :doc:`Boolean</api/data_types/boolean>`,
+   :ref:`Constructor<spotlightquery.constructor0>`, "defaultQuery As :doc:`String</api/data_types/string>`", "",
+   :ref:`Count<spotlightquery.count>`, "", ":doc:`Integer</api/data_types/integer>`",
+   :ref:`Handle<spotlightquery.handle>`, "", :doc:`Integer</api/data_types/integer>`,
+   :ref:`Item<spotlightquery.item>`, "index As :doc:`Integer</api/data_types/integer>`", ":doc:`SpotlightItem</api/macos/spotlightitem>`",
+   :ref:`Pause<spotlightquery.pause>`, "", "",
+   :ref:`Resume<spotlightquery.resume>`, "", "",
+   :ref:`Run<spotlightquery.run>`, "", "",
+   :ref:`Stop<spotlightquery.stop>`, "", "",
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`Changed<spotlightquery.changed>`, "ItemsAdded() As :doc:`SpotlightItem</api/macos/spotlightitem>`, ItemsChanged() As :doc:`SpotlightItem</api/macos/spotlightitem>`, ItemsRemoved() As :doc:`SpotlightItem</api/macos/spotlightitem>`", ""
+   :ref:`Completed<spotlightquery.completed_event>`, "", ""
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _spotlightquery.query:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SpotlightQuery.Query
+
+**Query** As :doc:`String</api/data_types/string>`
+
+  The query string that will be passed to the Spotlight engine. 
+
+  You search on the metadata attribute keys provided by Apple using their format. See the notes for the format of the query.
+
+  The following asynchronous query uses the search string that the user enters into a :doc:`TextField</api/user_interface/desktop/desktoptextfield>` and displays the filename and its absolute path in a :doc:`Listbox</api/user_interface/desktop/desktoplistbox>`. It uses a `SpotlightQuery` control named "Query" that has been added to the window.
+
+  First, add the following method "UpdateList" to the window:
+
+  .. code:: xojo
+      
+      Sub UpdateList()
+        ListBox1.RemoveAllRows
+        Query.Pause
+
+        For i As Integer = 0 To Query.Count - 1
+          ListBox1.AddRow(Query.Item(i).File.DisplayName)
+          ListBox1.CellTextAt(ListBox1.LastAddedRowIndex, 1) = Query.Item(i).File.NativePath
+        Next
+
+        Query.Resume
+      End Sub
+
+
+  In the `SpotlightQuery`'s :ref:`Changed<spotlightquery.changed>` and :ref:`Completed<spotlightquery.completed_event>` event handlers, call the UpdateList method.
+
+  In a :doc:`DesktopButton</api/user_interface/desktop/desktopbutton>`, enter the following code in its :ref:`Pressed<desktopbutton.pressed>` event handler.
+
+  .. code:: xojo
+      
+      If Not TextField1.Text.IsEmpty Then
+        Query.Query = "kMDItemDisplayName == ""*" + TextField1.Text + "*"""
+        Query.Run
+      Else
+        MessageBox("Please enter a file name to search for.")
+      End If
+      
+      Exception e As SpotlightException
+        MessageBox("A Spotlight error occurred.")
+
+
+.. _spotlightquery.synchronous:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SpotlightQuery.Synchronous
+
+**Synchronous** As :doc:`Boolean</api/data_types/boolean>`
+
+  If :doc:`True</api/language/true>`, the Run method will be synchronous. If it is synchronous, then the events will not fire. 
+
+  This example enables the Synchronous property.
+
+  .. code:: xojo
+      
+      Var query As New SpotlightQuery("kMDItemContentTypeTree == 'public.audio'")
+      query.Synchronous = True
+      query.Run
+
+      For i As Integer = 0 To query.Count - 1
+        ListBox1.AddRow(query.Item(i).File.DisplayName)
+        ListBox1.CellTextAt(ListBox1.LastAddedRowIndex, 1) = query.Item(i).File.NativePath
+      Next
+      
+      Exception e As SpotlightException
+        MessageBox("A Spotlight error occurred.")
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _spotlightquery.completed:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SpotlightQuery.Completed
+
+**Completed** As :doc:`Boolean</api/data_types/boolean>`
+
+  This property is read-only.
+
+.. _spotlightquery.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SpotlightQuery.Constructor
+
+**Constructor**\(defaultQuery As :doc:`String</api/data_types/string>`)
+
+  .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+  Creates a `SpotlightQuery` object, optionally with the passed *defaultQuery*. If not passed, it defaults to no query. 
+
+  The following synchronous query populates a :doc:`DesktopListBox</api/user_interface/desktop/desktoplistbox>` with the list of audio files on the user's computer and the absolute path to each file. You can put the code in a :doc:`DesktopButton</api/user_interface/desktop/desktopbutton>`.
+
+  .. code:: xojo
+      
+      Var query As New SpotlightQuery("kMDItemContentTypeTree == 'public.audio'")
+      query.Synchronous = True
+      query.Run
+
+      For i As Integer = 0 To query.Count - 1
+        ListBox1.AddRow(query.Item(i).File.DisplayName)
+        ListBox1.CellTextAt(ListBox1.LastAddedRowIndex, 1) = query.Item(i).File.NativePath
+      Next
+      
+      Exception e As SpotlightException
+        MessageBox("A Spotlight error occurred.")
+
+
+.. _spotlightquery.count:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SpotlightQuery.Count
+
+**Count** As :doc:`Integer</api/data_types/integer>`
+
+  Gets the number of results of the query. 
+
+  The following synchronous query populates a :doc:`DesktopListBox</api/user_interface/desktop/desktoplistbox>` with the list of audio files on the user's computer and the absolute path to each file. You can put the code in a :doc:`DesktopButton</api/user_interface/desktop/desktopbutton>`.
+
+  .. code:: xojo
+      
+      Var query As New SpotlightQuery("kMDItemContentTypeTree == 'public.audio'")
+      query.Synchronous = True
+      query.Run
+
+      For i As Integer = 0 To query.Count - 1
+        ListBox1.AddRow(query.Item(i).File.DisplayName)
+        ListBox1.CellTextAt(ListBox1.LastAddedRowIndex, 1) = query.Item(i).File.NativePath
+      Next
+      
+      Exception e As SpotlightException
+        MessageBox("A Spotlight error occurred.")
+
+
+.. _spotlightquery.handle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SpotlightQuery.Handle
+
+**Handle** As :doc:`Integer</api/data_types/integer>`
+
+  Returns the handle to the MDQueryRef. 
+
+  This property is read-only.
+
+  This can be used in :doc:`Declares</api/language/declare>` to access Spotlight features that are not supported directly by this class. It may not be available until after calling the Run method.
+
+.. _spotlightquery.item:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SpotlightQuery.Item
+
+**Item**\(index As :doc:`Integer</api/data_types/integer>`) As :doc:`SpotlightItem</api/macos/spotlightitem>`
+
+  Returns the :doc:`SpotlightItem</api/macos/spotlightitem>` specified by *index*. *index* is zero-based. 
+
+  The following synchronous query populates a :doc:`DesktopListBox</api/user_interface/desktop/desktoplistbox>` with the list of audio files on the user's computer and the absolute path to each file. You can put the code in a :doc:`DesktopButton</api/user_interface/desktop/desktopbutton>`.
+
+  .. code:: xojo
+      
+      Var query As New SpotlightQuery("kMDItemContentTypeTree == 'public.audio'")
+      query.Synchronous = True
+      query.Run
+
+      For i As Integer = 0 To query.Count - 1
+        ListBox1.AddRow(query.Item(i).File.DisplayName)
+        ListBox1.CellTextAt(ListBox1.LastAddedRowIndex, 1) = query.Item(i).File.NativePath
+      Next
+      
+      Exception e As SpotlightException
+        MessageBox("A Spotlight error occurred.")
+
+
+.. _spotlightquery.pause:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SpotlightQuery.Pause
+
+**Pause**
+
+  Temporarily pauses the query from posting any updates. 
+
+  This means that the Count and Item functions will not change until you resume the query by calling Resume.
+
+.. _spotlightquery.resume:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SpotlightQuery.Resume
+
+**Resume**
+
+  Resumes reporting more results after the query has been paused. 
+
+.. _spotlightquery.run:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SpotlightQuery.Run
+
+**Run**
+
+  Runs the query specified by the Query property. 
+
+  The following synchronous query populates a :doc:`DesktopListBox</api/user_interface/desktop/desktoplistbox>` with the list of audio files on the user's computer and the absolute path to each file. You can put the code in a :doc:`DesktopButton</api/user_interface/desktop/desktopbutton>`.
+
+  .. code:: xojo
+      
+      Var query As New SpotlightQuery("kMDItemContentTypeTree == 'public.audio'")
+      query.Synchronous = True
+      query.Run
+
+      For i As Integer = 0 To query.Count - 1
+        ListBox1.AddRow(query.Item(i).File.DisplayName)
+        ListBox1.CellTextAt(ListBox1.LastAddedRowIndex, 1) = query.Item(i).File.NativePath
+      Next
+      
+      Exception e As SpotlightException
+        MessageBox("A Spotlight error occurred.")
+
+
+.. _spotlightquery.stop:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SpotlightQuery.Stop
+
+**Stop**
+
+  Stops the query. 
+
+
+
+Event descriptions
+------------------
+
+
+.. _spotlightquery.changed:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SpotlightQuery.Changed
+
+**Changed**\(ItemsAdded() As :doc:`SpotlightItem</api/macos/spotlightitem>`, ItemsChanged() As :doc:`SpotlightItem</api/macos/spotlightitem>`, ItemsRemoved() As :doc:`SpotlightItem</api/macos/spotlightitem>`)
+
+  This event is fired when the `SpotlightQuery` has either found more items, determined that some no longer match, or both. 
+
+  When doing the initial gathering, *ItemsAdded()* is not populated for speed reasons since it can be called frequently.
+
+.. _spotlightquery.completed_event:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SpotlightQuery.Completed
+
+**Completed**
+
+  Fired when the `SpotlightQuery` has finished gathering the initial items. 
+
+  Call the Stop method inside this event if you would not like to know when new documents match the query. If you don't call Stop, the Changed event will fire if items no longer match or new items match the query.
+
+
+
+Notes
+-----
+Apple provides an overview of `Spotlight <https://developer.apple.com/library/content/documentation/Carbon/Conceptual/MetadataIntro/Concepts/WhatIsSpotlight.html>`_.
+
+Spotlight works by extracting metadata attributes from files on the user's hard disk. By default, this extraction is done in the background by Spotlight *Importers*. When an end-user does a Spotlight search, he is actually doing a search on the attributes that have been extracted via the importers. When you use the `SpotlightQuery` class, you must specify the attribute or attributes you are searching on using Spotlight keywords and syntax.
+
+In other words, you will need to become familiar with Apple's MDQuery language. Each simple query is in the format of *attribute=Value*, where *attribute* is a Spotlight metadata attribute and *Value* is the target value. 
+
+Apple's provides a `list of searchable metadata attributes <https://developer.apple.com/library/content/documentation/CoreServices/Reference/MetadataAttributesRef/MetadataAttrRef.html#//apple_ref/doc/uid/TP40001689>`_.
+
+For example, kMDItemContentType == "*audio*" would find all files that had a content type containing "audio" (case insensitive). The "*" is the wildcard character. You can combine expressions with "&&" (logical "And") and "||" (logical "Or"). For example, to find a file that was Audio and had a artist of Lifehouse, it would look like this: kMDItemContentTree == 'public.audio' && kMDItemArtist == "Lifehouse". 
+
+Apple provides a complete description of the `MDQuery syntax <https://developer.apple.com/library/content/documentation/Carbon/Conceptual/SpotlightQuery/Concepts/Introduction.html>`_.
+
+See also :doc:`Uniform Type Identifiers</topics/file_management/understanding_uniform_type_identifiers>` to see how to search files by type.
+
+
+
+Sample code
+-----------
+The following synchronous query populates a :doc:`ListBox</api/user_interface/desktop/desktoplistbox>` with the list of audio files on the user's computer and the absolute path to each file. You can put the code in a :doc:`Button</api/user_interface/desktop/desktopbutton>`.
+
+.. code:: xojo
+    
+    Var query As New SpotlightQuery("kMDItemContentTypeTree == 'public.audio'")
+    query.Synchronous = True
+    query.Run
+
+    For i As Integer = 0 To query.Count - 1
+      ListBox1.AddRow(query.Item(i).File.DisplayName)
+      ListBox1.CellTextAt(ListBox1.LastAddedRowIndex, 1) = query.Item(i).File.NativePath
+    Next
+    
+    Exception e As SpotlightException
+      MessageBox("A Spotlight error occurred.")
+
+
+----
+
+The following asynchronous query uses the search string that the user enters into a :doc:`TextField</api/user_interface/desktop/desktoptextfield>` and displays the filename and its absolute path in a :doc:`Listbox</api/user_interface/desktop/desktoplistbox>`. It uses a `SpotlightQuery` control named "Query" that has been added to the window.
+
+First, add the following method "UpdateList" to the window:
+
+.. code:: xojo
+    
+    Sub UpdateList()
+      ListBox1.RemoveAllRows
+      Query.Pause
+
+      For i As Integer = 0 To Query.Count - 1
+        ListBox1.AddRow(Query.Item(i).File.DisplayName)
+        ListBox1.CellTextAt(ListBox1.LastAddedRowIndex, 1) = Query.Item(i).File.NativePath
+      Next
+      
+      Query.Resume
+    End Sub
+
+
+----
+
+In the `SpotlightQuery`'s :ref:`Changed<spotlightquery.changed>` and :ref:`Completed<spotlightquery.completed>` event handlers, call the UpdateList method.
+
+In a :doc:`DesktopButton</api/user_interface/desktop/desktopbutton>`, enter the following code in its :ref:`Pressed<desktopbutton.pressed>` event handler.
+
+.. code:: xojo
+    
+    If Not TextField1.Text.IsEmpty Then
+      Query.Query = "kMDItemDisplayName == ""*" + TextField1.Text + "*"""
+      Query.Run
+    Else
+      MessageBox("Please enter a file name to search for.")
+    End If
+    
+    Exception e As SpotlightException
+      MessageBox("A Spotlight error occurred.")
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "macOS"
+
+
+
+.. seealso::
+   
+   :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`SpotlightException</api/exceptions/spotlightexception>`, :doc:`SpotlightItem</api/macos/spotlightitem>` classes.

@@ -1,0 +1,125 @@
+====
+Tips
+====
+
+
+
+.. _/topics/raspberry_pi/tips/desktop_apps:
+
+
+
+Desktop apps
+------------
+
+
+
+.. _/topics/raspberry_pi/tips/playing_sound:
+
+
+
+Playing Sound
+*************
+
+The Raspberry Pi can at least play WAV and mp3 sound files. By default sound output is sent out the HDMI port. There is also a headphone port that can be used for sound output. To switch between the sound outputs, you can use this command:
+
+
+
+.. code:: xojo
+    
+    sudo amixer cset numid=3 <n>
+
+
+where n is 0=auto, 1=headphones, 2=HDMI. In your code you can run this command from a Shell. This code switches to the headphone port:
+
+
+.. code:: xojo
+    
+    #If TargetARM Then
+      ' Switch to headphone port
+      Var sh As New Shell
+      sh.Execute("amixer cset numid=3 1")
+    #Endif
+
+
+.. _/topics/raspberry_pi/tips/general_tips:
+
+
+
+General tips
+------------
+
+If you have the default installation of Raspbian (with the desktop), you'll be able to connect your Pi to any display (including a TV) using HDMI. Plug in a USB keyboard and mouse and you can use it as a real computer.
+
+
+.. _/topics/raspberry_pi/tips/updating_raspbian_os:
+
+
+
+Updating Raspbian OS
+********************
+
+To update Raspbian, you can run these two commands from Terminal:
+
+
+.. code:: xojo
+    
+    sudo apt-get update
+    sudo apt-get dist-upgrade
+
+
+
+.. _/topics/raspberry_pi/tips/transferring_files_to_raspberry_pi:
+
+
+
+Transferring files to Raspberry Pi
+**********************************
+
+By default, there is an SFTP server installed on the Pi but you'll have to enable it using the Pi Configuration screen to enable SSH. Once enabled, you can connect to it using any SFTP client. You'll need to know the IP address of the Raspberry Pi on your network and the username and password that you created when you initially installed Raspbian (by default, it's 'pi' and 'raspberry' respectively).
+
+
+.. _/topics/raspberry_pi/tips/connecting_to_raspberry_pi_via_shell:
+
+
+
+Connecting to Raspberry Pi via the Shell
+****************************************
+
+You can also use ssh without any Pi configuration. Start ssh with a command such as this:
+
+
+.. code:: xojo
+    
+    ssh pi@10.0.1.194
+
+
+and then enter your password ('raspberry' by default). You'll now be connected to the Pi in a terminal window. Here you can easily run Xojo console apps that you've transferred using SFTP.
+
+*Note: Windows doesn't have ssh already available. You'll want to `install PuTTY <https://www.putty.org/>`_
+or on newer versions of Windows 10 `enable its SSH Client <https://www.howtogeek.com/336775/how-to-enable-and-use-windows-10s-built-in-ssh-commands/>`_.*
+
+
+.. _/topics/raspberry_pi/tips/connecting_to_raspberry_pi_via_vnc:
+
+
+
+Connecting to Raspberry Pi via VNC
+**********************************
+
+
+.. image:: images/tips_raspberry_pi_configuration_window.png
+  
+VNC (aka Remote Desktop) allows you to view the desktop of the Pi and interact with it using your mouse. This is useful for testing Xojo desktop apps, but it can also be helpful to more easily access configuration screens or use the Pi in some other fashion.
+
+The Pi has a VNC server built-in but you may need to enable it. Go to the Pi Configuration (Pi menu->Preferences->Raspberry Pi Configuration) where you should see a radio button to enable VNC.
+
+You can connect to the Pi using any VNC client. Here are some suggestions:
+
+* RealVNC
+* Mac Screen Sharing
+
+  * Finder, Go > Connect to Server, vnc://10.0.1.194:5901 (substitute your own IP address and port)
+
+* Tight VNC
+
+

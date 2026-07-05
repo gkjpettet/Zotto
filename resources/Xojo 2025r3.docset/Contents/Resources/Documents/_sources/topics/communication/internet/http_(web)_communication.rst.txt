@@ -1,0 +1,113 @@
+========================
+HTTP (Web) communication
+========================
+
+
+HTTP (HyperText Transfer Protocol) is the protocol that web browsers use. To communicate using the HTTP protocol use the :doc:`URLConnection</api/networking/urlconnection>` class. This class contains methods and properties that enable you to do all types of HTTP communication such as retrieving a URL or posting a form.
+
+
+.. _/topics/communication/internet/http_(web)_communication/requesting_content:
+
+
+
+Requesting content
+------------------
+
+Some of the more common things you do with a URLSocket is to get the contents of a web service and post forms to web pages. To use a URLSocket, you can drag it from the Library onto your Layout. Or you can add a subclass to your project.
+
+There are two ways to send HTTP requests to URLs: Send and SendSync. The Send method is asynchronous so the URL request will not force you app to wait until it returns. The SendSync method is synchronous so your app will wait until the data from the request is received (or it times out). You can make a SendSync call in a Thread to prevent your app from waiting.
+
+When you send a request you have to tell it the sending method. GET and POST are the two most common, but there are others.
+
+This code sends a GET request to a web service and waits up to 30 seconds for a response:
+
+
+.. code:: xojo
+    
+    Var content As String
+    content = MyConnection.SendSync("GET", "http://127.0.0.1:8080/GetData", 30)
+
+
+The data will be in the content variable when the response is received.
+
+To do this same call asynchronously, you call it like this:
+
+
+.. code:: xojo
+    
+    MyConnection.Send("GET", "https://127.0.0.1:8080/GetData")
+
+
+With this method, the URLConnection.ContentReceived event is called when the data is received. You will need to implement the event handler so that you can get the data.
+
+
+.. _/topics/communication/internet/http_(web)_communication/downloading_a_file:
+
+
+
+Downloading a file
+******************
+
+Both Send and SendSync have optional parameters to request a file. To synchronously request a file you also provide a :doc:`FolderItem</api/files/folderitem>` for it to be saved to:
+
+
+.. code:: xojo
+    
+    Var outputFile As FolderItem = SpecialFolder.Documents.Child("data.json")
+    MyConnection.SendSync("GET", "https://127.0.0.1:8080/GetData", outputFile, 30)
+
+
+And the asynchronous call is similar:
+
+
+.. code:: xojo
+    
+    Var outputFile As FolderItem = SpecialFolder.Documents.Child("data.json")
+    MyConnection.Send("GET", "http://127.0.0.1:8080/GetData", outputFile)
+
+
+When the file is received, the FileReceived event is called, which you will need to implement so you know when the file download has finished.
+
+
+.. _/topics/communication/internet/http_(web)_communication/posting_to_a_form:
+
+
+
+Posting to a form
+*****************
+
+To post data to a form on a page, you first build the form text and then use the SetRequestContent method to specify it. Then you can call the Send method to send the request. Here is an example that sends a POST request with form data:
+
+
+.. code:: xojo
+    
+    ' Build form String
+    Var formText As String = "firstName=Bob&lastName=Roberts"
+    
+    ' POST it
+    mySocket.SetRequestContent(formText, "application/x-www-form-urlencoded")
+    mySocket.Send("POST", "https://www.webserviceurl.com")
+
+
+
+.. _/topics/communication/internet/http_(web)_communication/ios_and_mac_notes:
+
+
+
+iOS and macOS notes
+*******************
+
+On iOS and macOS you will not be able to send requests to non-secure URLs. Apple calls this :doc:`App Transport Security</topics/communication/internet/using_non-secure_urls_on_macos_and_ios>`. That is only "https" URLs are allowed by default. If you need to call an "http" URL you will need to provide a plist with your app that is configured to allow these type of URLs. Refer to the :doc:`Using Non-Secure URLs on macOS and iOS</topics/communication/internet/using_non-secure_urls_on_macos_and_ios>` topic for more information.
+
+
+
+.. _/topics/communication/internet/http_(web)_communication/see_also:
+
+
+
+.. seealso::
+  
+  :doc:`URLConnection</api/networking/urlconnection>` class; :doc:`Accessing Web Services</topics/communication/internet/accessing_web_services>`, :doc:`Using Non-Secure URLs on macOS and iOS</topics/communication/internet/using_non-secure_urls_on_macos_and_ios>` topics
+
+
+

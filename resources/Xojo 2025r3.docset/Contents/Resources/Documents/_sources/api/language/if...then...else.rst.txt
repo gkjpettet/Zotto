@@ -1,0 +1,172 @@
+Keyword
+
+================
+If...Then...Else
+================
+
+
+----
+
+
+
+Description
+-----------
+Conditionally executes a group of statements, depending on the value of a :doc:`boolean</api/data_types/boolean>` expression.
+
+.. _/api/language/if...then...else/usage:
+
+Usage
+-----
+
+.. code:: xojo
+   
+   If condition Then
+     [ statements ]
+   [ ElseIf condition-n Then
+     elseIfStatements ... ]
+   [ Else
+     elseStatements ]
+   End [ If ]
+
+
+**or**
+
+.. code:: xojo
+   
+   If condition Then statement [ Else statement ]
+
+
+.. csv-table::
+   :header: "Part", "Description"
+   :widths: auto
+
+   "condition", "Required. A :doc:`boolean</api/data_types/boolean>`, numeric, or :doc:`string</api/data_types/string>` expression that evaluates to :doc:`True</api/language/true>` or :doc:`False</api/language/false>`."
+   "statements", "Optional. One or more statements that are executed if *condition* is :doc:`True</api/language/true>`."
+   "condition-n", "Optional. Same as *condition*."
+   "elseIfStatements", "Optional. One or more statements executed that are executed if the associated *condition-n* is :doc:`True</api/language/true>`."
+   "elseStatements", "Optional. One or more statements executed if no previous *condition* or *condition-n* expression is :doc:`True</api/language/true>`."
+
+
+
+
+
+
+Notes
+-----
+For conditional compilation, see :doc:`＃If...＃Endif</api/compiler_directives/if...endif>`.
+
+When executing an If statement, the condition is tested. If *condition* is :doc:`True</api/language/true>`, the statements associated with the If statement following the Then statement are executed. If *condition* is :doc:`False</api/language/false>` and an Else clause follows, its statements will be executed. If *condition* is :doc:`False</api/language/false>` and there is no Else clause or it is preceded by an ElseIf statement, the condition following the ElseIf statement is tested. After executing the statements following Then, ElseIf or Else execution continues with the statement that follows End If.
+
+When writing an If statement, you can use a couple of shortcuts. First, you can write only the statements that are executed if the condition is :doc:`True</api/language/true>`. Then select the statements, display the Code Editor's contextual menu, and choose Wrap in If...End if. The Code Editor will then add an If statement above the selected lines and an End If statement below them. All you need to do is write the condition.
+
+The other shortcut is this: Write the "If condition" portion of the statement and then press :kbd:`Ctrl Shift Return` (:kbd:`⌘ ⇧ Return` on macOS). The Code Editor will then add the Then and the End If and put the cursor between them.
+
+An If statement can be written on one line, provided the code that follows the Then and Else statements can be written on one line. Using this syntax, you omit the End if statement. For example, the following examples are valid:
+
+.. code:: xojo
+    
+    If error = 123 Then MessageBox("An error occurred.")
+    If error = 123 Then MessageBox("An error occurred.") Else MessageBox("Never mind!")
+
+
+The following is not valid because the Then clause requires two lines:
+
+.. code:: xojo
+    
+    If error = 123 Then System.Beep MessageBox("An error occurred.") ' Syntax error
+
+
+You can declare variables using the :doc:`Var</api/language/var>` statement inside an If statement. However, such variables go out of scope after the End If statement. For example:
+
+.. code:: xojo
+    
+    If error = -123 Then
+      Var a As String
+      a = "Whoops! An error occured."
+    End If
+    MessageBox(a) ' Error: This method or property does not exist because a has gone out of scope
+
+
+
+
+Sample code
+-----------
+This example shows a simple If statement:
+
+.. code:: xojo
+    
+    If error = -123 Then
+      System.Beep
+      MessageBox("Whoops! An error occured.")
+    End If
+
+
+----
+
+This example shows an If statement that includes the use of ElseIf and Else clauses:
+
+.. code:: xojo
+    
+    Var theNumber As Integer
+    Var digits As Integer
+    theNumber = 33
+    If theNumber < 10 Then
+      digits = 1
+    ElseIf theNumber < 100 Then
+      digits = 2
+    ElseIf theNumber < 1000 Then
+      digits = 3
+    Else
+      digits = 4
+    End If
+
+
+----
+
+This example demonstrates using And to combine multiple conditions:
+
+.. code:: xojo
+    
+    Var theNumber As Integer = 50
+      
+    If theNumber > 10 And theNumber < 60 Then
+      MessageBox("In range")
+    Else
+      MessageBox("Out of range")
+    End If
+
+
+----
+
+By default, this code will display "In Range" because 50 is between 10 and 60.
+
+This example uses Or to combine multiple conditions:
+
+.. code:: xojo
+    
+    Var theNumber As Integer = 5
+      
+    If theNumber <= 10 Or theNumber >= 60 Then
+      MessageBox("Out of range")
+    Else
+      MessageBox("In range")
+    End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Select Case</api/language/select_case>` statement, :doc:`If</api/language/if>` operator, :doc:`＃If...＃Endif</api/compiler_directives/if...endif>`

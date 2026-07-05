@@ -1,0 +1,60 @@
+.. meta::
+   :robots: noindex
+
+Method
+
+==============================
+FolderItem.OpenAsVectorPicture
+==============================
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2019r2. Please use :ref:`Picture.OpenVector<picture.openvector>` as a replacement.
+
+
+
+Description
+-----------
+Opens the **FolderItem** to be read as a vector :doc:`Picture</api/graphics/picture>`. 
+
+
+
+Notes
+-----
+
+It will do its best to convert a PICT file (on macOS) or an .emf file (Windows) to a Picture composed of :doc:`Object2D</api/graphics/object2d>` objects. The original file may contain elements that do not have an equivalent :doc:`Object2D</api/graphics/object2d>` object. This method will do its best to map these objects, but there may be some loss of information, depending on the characteristics of the original file. PICTs support unrotated Rectangles, Lines, Ellipses, RoundRects, Polygons, Text, Pixmaps, and Arcs.
+
+.emf files support unrotated Rectangles, Lines, Ellipses, RoundRects, Polygons, Text, Pixmaps and Arcs.	
+
+.emf files are displayed as actual size. For the most part this is huge; you probably will want to scale them down before viewing (pic1.objects.scale = scalingFactor). We find that a scale factor of 0.045 is a good value.
+
+
+
+Sample code
+-----------
+The following example opens an ancient PICT file as a :doc:`Picture</api/graphics/picture>`. The image/x-pict file type has been added using the File Types Editor.
+
+
+
+.. code:: xojo
+    
+    Dim f As New FolderItem
+      
+    f = GetOpenFolderItem("image/x-pict")
+    Dim p As Picture
+      
+    p = f.OpenAsVectorPicture
+    If p <> Nil Then
+      MsgBox(Str(p.ImageCount))
+    Else
+      MsgBox("Open failed!")
+    End If
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.

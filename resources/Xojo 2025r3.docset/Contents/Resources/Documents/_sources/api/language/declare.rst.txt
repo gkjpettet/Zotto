@@ -1,0 +1,184 @@
+Keyword
+
+=======
+Declare
+=======
+
+
+----
+
+
+
+Description
+-----------
+Used to make API calls. DLLs can be called on Windows. Shared libraries can be called on Android, iOS, macOS and Linux. 
+
+.. _/api/language/declare/usage:
+
+Usage
+-----
+
+.. code:: xojo
+   
+   [Soft] Declare Sub / Function Name Lib LibraryName [Alias AliasName] [Selector theSelector] ([ Parameters ]) [As ReturnType] 
+
+
+.. csv-table::
+   :header: "Part", "Type", "Description"
+   :widths: auto
+
+   "Name", "Name", "The method or function name that will be used in your Xojo code. It is typically the name of the OS API."
+   "LibraryName", "String Literal or String Constant", "The Library (DLL, shared library or framework) containing name. This must be in quotes."
+   "AliasName", ":doc:`String</api/data_types/string>`", "**(Optional)** If the API call (name) has the same name as a built-in method (or you want a different name), `declare` the call with a different name and use the alias to refer to the actual API method name. The aliasName must be in quotes."
+   "Selector", ":doc:`String</api/data_types/string>`", "\ **(macOS and iOS)**\  Used to specify the parameters to uniquely identify a Cocoa method. The parameters are separated by colons (no spaces) and must end in a colon. This is mutually exclusive with the Alias. This must be in quotes. For example: ""addSubview:"" like in:"
+   "Parameters", "", "The parameters of the API call. You can pass :doc:`Nil</api/language/nil>` to a parameter of type :doc:`Ptr</api/data_types/additional_types/ptr>`."
+   "ReturnType", "", "**(Optional)** The data type of the value returned by the call if it is a function."
+
+Notes
+-----
+.. note::  Incorrect Declares, such as Declares that use an incorrect library, method, parameter or selector will crash your Xojo app. You will need to review system logs (such as Console on Mac) to see what the OS reports as the cause of the crash.
+
+For iOS, you can `Declare` into Cocoa Touch APIs.
+
+Sub/Function names are always case-sensitive. For example, SetLocalTime works on Win32, but setlocaltime does not.
+
+You can use constants in place of libraryName.
+
+`Declare` can be used to call external functions that return structure values.
+
+You can pass :doc:`Nil</api/language/nil>` to a parameter of type :doc:`Ptr</api/data_types/additional_types/ptr>`, but passing :doc:`Nil</api/language/nil>` is not the same as passing a :doc:`Nil</api/language/nil>` :doc:`MemoryBlock</api/language/memoryblock>`. The former is a constant and the latter requires a conversion at runtime. If the :doc:`MemoryBlock</api/language/memoryblock>` is :doc:`Nil</api/language/nil>`, the conversion will raise a :doc:`NilObjectException</api/exceptions/nilobjectexception>`.
+
+----
+
+.. _/api/language/declare/data_types:
+
+Data types
+**********
+
+
+The following data types can be used with the `Declare` command: :doc:`Boolean</api/data_types/boolean>`, :doc:`Integer</api/data_types/integer>`, :doc:`Int8</api/data_types/additional_types/int8>`, :doc:`Int16</api/data_types/additional_types/int16>`, :doc:`Int32</api/data_types/additional_types/int32>`, :doc:`Int64</api/data_types/additional_types/int64>`, :doc:`UInt8</api/data_types/additional_types/uint8>`, :doc:`Byte</api/data_types/additional_types/byte>`, :doc:`UInt16</api/data_types/additional_types/uint16>`, :doc:`UInt32</api/data_types/additional_types/uint32>`, :doc:`UInt64</api/data_types/additional_types/uint64>`, :doc:`CFStringRef</api/data_types/additional_types/cfstringref>`, :doc:`CGFloat</api/data_types/additional_types/cgfloat>`, :doc:`Double</api/data_types/double>`, :doc:`Single</api/data_types/single>`, :doc:`CString</api/data_types/additional_types/cstring>`, :doc:`OSType</api/data_types/additional_types/ostype>`, :doc:`PString</api/data_types/additional_types/pstring>`, :doc:`Ptr</api/data_types/additional_types/ptr>`, :doc:`WString</api/data_types/additional_types/wstring>`, and :doc:`Structure</api/language/structure>`.
+
+You can pass :doc:`Nil</api/language/nil>` in place of a :doc:`CString</api/data_types/additional_types/cstring>`, :doc:`WString</api/data_types/additional_types/wstring>`, :doc:`CFStringRef</api/data_types/additional_types/cfstringref>`, or :doc:`PString</api/data_types/additional_types/pstring>`.
+
+You can use the :doc:`WString</api/data_types/additional_types/wstring>` and :doc:`CFStringRef</api/data_types/additional_types/cfstringref>` types with declares that need a ``wchar_t *`` or :doc:`CFStringRef</api/data_types/additional_types/cfstringref>`, respectively. Their usage is the same as with :doc:`CString</api/data_types/additional_types/cstring>`, and all data is cleaned up when appropriate. For example:
+
+
+.. code:: xojo
+    
+    Declare Sub Foo Lib "Bar" (utf16Str As WString)
+
+
+----
+
+.. _/api/language/declare/mac_and_ios:
+
+macOS and iOS
+*************
+
+
+On macOS and iOS you `Declare` into Objective-C library calls using the Selector part of the `Declare` command.
+
+On macOS, the libraryname is automatically expanded to the full path of the library. For example, ``CoreMIDI`` would expand to ``/System/Library/Frameworks/CoreMIDI.framework/CoreMIDI``.
+
+----
+
+.. _/api/language/declare/soft_declares:
+
+Soft Declares
+*************
+
+
+Soft `Declare` statements are resolved at runtime only when your application tries to use the `Declare`. 
+
+In most cases, you should use a Soft `Declare` in order to prevent your app from failing to launch due to missing libraries or library functions.
+
+For example rather than creating a `Declare` to a specific version of LibC (on Linux) like this:
+
+.. code:: xojo
+    
+    Declare Function getpid Lib "libc-2.3.2.so" () As Integer
+
+
+You can instead use a soft `Declare` and allow it to resolve to the appropriate version at runtime:
+
+.. code:: xojo
+    
+    Soft Declare Function getpid Lib "libc" () As Integer
+
+
+By default, all declares used in projects that target macOS or iOS are *soft* even if you do not specify the Soft keyword.
+
+----
+
+.. _/api/language/declare/checking_function_availability:
+
+Checking function availability
+******************************
+
+
+To check whether a function can be resolved, you can use the :ref:`System.IsFunctionAvailable<system.isfunctionavailable>` function of the :doc:`System</api/os/system>` module. It determines whether a function can be resolved without having to actually `Declare` it and try to call into it. However, this only works for real functions.
+
+With macOS, Cocoa objects communicate through messages (i.e. selectors) but, as objects are defined at runtime, there is no predefined function to check against, so System.IsFunctionAvailable will fail. However, you can check whether a class or an object can respond to a given selector with the following functions:
+
+* class_respondsToSelector to check if a class accepts a given selector (a shared method in Xojo's terminology).
+* [NSObject respondsToSelector:] to check if an NSObject can handle the given selector.
+
+----
+
+.. _/api/language/declare/alias_names:
+
+Alias names
+***********
+
+
+You can use the Alias keyword when you want to refer to the method by a different name:
+
+.. code:: xojo
+    
+    Declare Function GetProcessID Lib "libc" Alias "getpid" As Integer
+
+
+----
+
+.. _/api/language/declare/limitations:
+
+Limitations
+***********
+
+
+Xojo declares don't officially support variadic functions, although they may work on i386 because the calling convention happens to match up.
+
+----
+
+.. _/api/language/declare/namespace_and_library_lookup_information:
+
+Namespace and library lookup information
+****************************************
+
+
+`Declare` libraries are baked into the Mach-O binaries as LC_LOAD_DYLIB load commands. These commands contain a path for the dylib, a current version, and a compatibility version. Some frameworks in the system use these versions to detect which version of the Xcode SDK you linked with and provide different behavior.
+When a library name is found these are the steps for expanding the library name into a path:
+
+* If the name contains a slash, the name is used as-is.
+* If the name does not contain a slash and it ends with ".dylib", the name is used as-is.
+* If the name does not contain a slash and it ends with ".framework", it is treated as a framework name. For the name "AppKit.framework", it would expand it to "/System/Library/Frameworks/AppKit.framework/AppKit".
+* If none of the conditions above are met, the name is treated as a framework name. For the name "AppKit", it would expand to "/System/Library/Frameworks/AppKit.framework/AppKit".
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    * :doc:`TargetLinux</api/compiler_directives/targetlinux>`, :doc:`TargetMacOS</api/compiler_directives/targetmacos>`, :doc:`TargetMachO</api/compiler_directives/targetmacho>`, :doc:`TargetWindows</api/compiler_directives/targetwindows>` constants; :ref:`System.IsFunctionAvailable<system.isfunctionavailable>` method, :doc:`FunctionNotFound</api/exceptions/functionnotfoundexception>` exception; :doc:`Byte</api/data_types/additional_types/byte>`, :doc:`CFStringRef</api/data_types/additional_types/cfstringref>`, :doc:`CString</api/data_types/additional_types/cstring>`, :doc:`ObjCException</api/exceptions/objcexception>`, :doc:`OSType</api/data_types/additional_types/ostype>`, :doc:`PString</api/data_types/additional_types/pstring>`, :doc:`Ptr</api/data_types/additional_types/ptr>`, :doc:`Int16</api/data_types/additional_types/int16>`, :ref:`DesktopWindow.Handle<desktopwindow.handle>`, :doc:`WString</api/data_types/additional_types/wstring>` data types.
+    * :doc:`Calling Native Linux APIs</topics/declares/calling_native_linux_apis>`, :doc:`Calling Native macOS APIs</topics/declares/calling_native_macos_apis>`, :doc:`Calling Native Windows APIs</topics/declares/calling_native_windows_apis>`, :doc:`Calling Native iOS APIs</topics/declares/calling_native_ios_apis>` topics

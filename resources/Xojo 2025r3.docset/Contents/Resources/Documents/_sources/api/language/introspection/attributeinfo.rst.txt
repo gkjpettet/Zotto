@@ -1,0 +1,130 @@
+Class
+
+=============
+AttributeInfo
+=============
+
+.. rst-class:: forsearch
+
+Introspection
+
+----
+
+
+
+Description
+-----------
+Provides information on the attributes of an item via the :doc:`Introspection</api/language/introspection/introspection>` system. Attributes are added to project items using the Inspector.
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Name<attributeinfo.name>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`Value<attributeinfo.value>`, :doc:`Variant</api/data_types/variant>`,✓
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _attributeinfo.name:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+AttributeInfo.Name
+
+**Name** As :doc:`String</api/data_types/string>`
+
+  The name of the item. This is only the class name. To get the full namespace path, use FullName instead.
+
+  This property is read-only.
+
+  This code gets the list of properties for the passed type instance.
+
+  .. code:: xojo
+      
+      Var d As DateTime = DateTime.Now
+
+      For Each prop As Introspection.PropertyInfo In Introspection.GetType(d).GetProperties
+        ListBox1.AddRow(prop.Name)
+      Next
+
+
+.. _attributeinfo.value:
+
+----
+
+.. rst-class:: forsearch
+
+AttributeInfo.Value
+
+**Value** As :doc:`Variant</api/data_types/variant>`
+
+  The optional value of the attribute. 
+
+  This property is read-only.
+
+
+
+Notes
+-----
+For attributes of classes, attributes are inherited from the parent class and attribute values are overridden if redefined by the subclass.
+
+Add attributes to project items, methods, properties, constants, etc. by using the "Advanced" tab on the Inspector.
+
+
+
+Sample code
+-----------
+Suppose Window1 has three attributes: The first attribute contains the Name only and the others have both a Name and Value:
+
+.. csv-table::
+   :header: "Name", "Value"
+   :widths: auto
+
+   "myName1", ""
+   "myName2", """Foo"""
+   "myName3", "23"
+
+The following code retrieves the attributes and displays them in a :doc:`ListBox</api/user_interface/desktop/desktoplistbox>`:
+
+.. code:: xojo
+    
+    For Each attribute As Introspection.AttributeInfo In Introspection.GetType(window1).GetAttributes
+      ListBox1.AddRow(attribute.Name)
+      If attribute.Value.IsNull Then
+        ListBox1.CellTextAt(ListBox1.LastAddedRowIndex,1) = "No Value"
+      Else
+        ListBox1.CellTextAt(ListBox1.LastAddedRowIndex,1) = attribute.Value
+      End If
+    Next
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`ConstructorInfo</api/language/introspection/constructorinfo>`, :doc:`MemberInfo</api/language/introspection/memberinfo>`, :doc:`MethodInfo</api/language/introspection/methodinfo>`, :doc:`ObjectIterator</api/language/introspection/objectiterator>`, :doc:`ParameterInfo</api/language/introspection/parameterinfo>`, :doc:`PropertyInfo</api/language/introspection/propertyinfo>`, :doc:`TypeInfo</api/language/introspection/typeinfo>` classes; :doc:`Introspection</api/language/introspection/introspection>` module; :doc:`GetTypeInfo</api/language/introspection/gettypeinfo>` function; :doc:`Introspection</api/language/introspection/introspection>` namespace

@@ -1,0 +1,351 @@
+.. meta::
+   :robots: noindex
+
+Class
+
+====================
+Xojo.Core.Dictionary
+====================
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2020r2. Please use :doc:`Dictionary</api/language/dictionary>` as a replacement.
+
+
+
+Description
+-----------
+The Dictionary class is an unordered, mutable, key-value store that is loosely typed. It implements the Iterable interface, allowing efficient and easy iteration over all key-value pairs.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Count<xojo.core.dictionary.count>`, :doc:`Integer</api/data_types/integer>`, ✓,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Clone<xojo.core.dictionary.clone>`, "", ":doc:`Dictionary</api/language/dictionary>`",
+   :ref:`GetIterator<xojo.core.dictionary.getiterator>`, "", ":doc:`Iterator</api/language/iterator>`",
+   :ref:`HasKey<xojo.core.dictionary.haskey>`, "key As :doc:`Variant</api/data_types/variant>`", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`Lookup<xojo.core.dictionary.lookup>`, "key As :doc:`Variant</api/data_types/variant>`, defaultValue As :doc:`Variant</api/data_types/variant>`", ":doc:`Variant</api/data_types/variant>`",
+   :ref:`Remove<xojo.core.dictionary.remove>`, "key As :doc:`Variant</api/data_types/variant>`", "",
+   :ref:`RemoveAll<xojo.core.dictionary.removeall>`, "", "",
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`CompareKeys<xojo.core.dictionary.comparekeys>`, "lhs As :doc:`Variant</api/data_types/variant>`, rhs As :doc:`Variant</api/data_types/variant>`", ""
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _xojo.core.dictionary.count:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.Core.Dictionary.Count
+
+**Count** As :doc:`Integer</api/data_types/integer>`
+
+The number of entries in the Dictionary.
+
+This property is read-only.
+
+
+
+Method descriptions
+-------------------
+
+
+.. _xojo.core.dictionary.clone:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.Core.Dictionary.Clone
+
+**Clone**  As :doc:`Dictionary</api/language/dictionary>`
+
+
+
+Performs a shallow clone of the Dictionary, resulting in a new Dictionary that can be manipulated independently of the first. A shallow clone means that if a Dictionary Value or Key refers to a class instance, its contents are not also cloned.
+
+Clone a dictionary and then change the original:
+
+
+.. code:: xojo
+    
+    Var d1 As New Xojo.Core.Dictionary
+    d1.Value("Test") = "Hello, World!"
+    
+    Var d2 As Xojo.Core.Dictionary
+    d2 = d1.Clone
+    
+    d1.Value("Test") = "Changed!"
+    
+    ' d2.Value("Test") is still "Hello, World!"
+
+
+.. _xojo.core.dictionary.getiterator:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.Core.Dictionary.GetIterator
+
+**GetIterator**  As :doc:`Iterator</api/language/iterator>`
+
+Creates a new iterator for the Dictionary which will yield DictionaryEntry objects for its values that you can iterate through using :doc:`For Each...Next</api/language/loops/for_each...next>`. Part of the xojo.core.iterable interface.
+
+You will not access this method directly. Instead use the ability to iterate over the Dictionary using a :doc:`For Each...Next</api/language/loops/for_each...next>` loop.
+
+Iterate over the Dictionary entries using For Each..Next:
+
+
+.. code:: xojo
+    
+    Var d As New Xojo.Core.Dictionary
+    d.Value("One") = "Testing"
+    d.Value("Two") = "Iterator"
+    
+    For Each entry As Xojo.Core.DictionaryEntry In d
+      TextArea1.Text = TextArea1.Text + " " + entry.Key + " " + entry.Value
+    Next
+
+
+.. _xojo.core.dictionary.haskey:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.Core.Dictionary.HasKey
+
+**HasKey**\(key As :doc:`Variant</api/data_types/variant>`) As :doc:`Boolean</api/data_types/boolean>`
+
+
+
+Determines whether or not the Dictionary contains a value for the specified key.
+
+Check if "Test" is used as a key value:
+
+
+.. code:: xojo
+    
+    If Not d1.HasKey("Test") Then
+      d1.Value("Test") = "Initial value"
+    End If
+
+
+.. _xojo.core.dictionary.lookup:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.Core.Dictionary.Lookup
+
+**Lookup**\(key As :doc:`Variant</api/data_types/variant>`, defaultValue As :doc:`Variant</api/data_types/variant>`) As :doc:`Variant</api/data_types/variant>`
+
+
+
+Returns the value associated with the specified key. If there is no such entry, the defaultValue parameter is returned and no exception is raised.
+
+If the User ID is not found in the Dictionary, return "UnknownUser":
+
+
+.. code:: xojo
+    
+    Var userID As Integer = 123
+    Var user As Text
+    user = d1.Lookup(userID, "UnknownUser")
+
+
+.. _xojo.core.dictionary.remove:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.Core.Dictionary.Remove
+
+**Remove**\(key As :doc:`Variant</api/data_types/variant>`)
+
+Removes a single entry with the specified key from the Dictionary, invalidating all iterators that were created from the Dictionary. If there is no entry in the Dictionary for the key, a KeyNotFoundException is raised.
+
+Remove the entry for the value "Test" in the Dictionary:
+
+
+.. code:: xojo
+    
+    d1.Remove("Test")
+
+
+.. _xojo.core.dictionary.removeall:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.Core.Dictionary.RemoveAll
+
+**RemoveAll**
+
+Removes all entries from the Dictionary. This invalidates all iterators that were created from the Dictionary.
+
+Remove all entries from a Dictionary:
+
+
+.. code:: xojo
+    
+    d1.RemoveAll
+
+
+
+
+Event descriptions
+------------------
+
+
+.. _xojo.core.dictionary.comparekeys:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.Core.Dictionary.CompareKeys
+
+**CompareKeys**\(lhs As :doc:`Variant</api/data_types/variant>`, rhs As :doc:`Variant</api/data_types/variant>`)
+
+Implement this event handler if you would like the Dictionary to support case-sensitive keys.
+
+This code does a case-sensitive comparison of the text value of the specified keys:
+
+
+.. code:: xojo
+    
+    Var lhsText As Text = lhs
+    Var rhsText As Text = rhs
+    Return lhsText.Compare(rhsText, Text.CompareCaseSensitive)
+
+
+
+
+Notes
+-----
+As shown on GetIterator, if you change the Dictionary while iterating over it using For Each...Next, an exception will be raised. If you find you need to iterate and change the data, you can add a method to get all the keys into an array and then iterate through the array to access the Dictionary values. A method could be something like this:
+
+
+.. code:: xojo
+    
+    Function EagerlyEvaluateIterable(obj As Xojo.Core.Iterable) As Auto()
+      Var results() As Auto
+      For Each item As Auto In obj
+        results.Append(item)
+      Next
+      Return results
+    End Function
+
+Now you can call the method to get an array where you can then modify the contents:
+
+
+.. code:: xojo
+    
+    For Each entry As Xojo.Core.DictionaryEntry In EagerlyEvaluateIterable(d)
+      ' Stuff that can mutate the dictionary
+    Next
+
+
+
+
+Sample code
+-----------
+Add items to a Dictionary and loop through them:
+
+
+.. code:: xojo
+    
+    Var months As New Xojo.Core.Dictionary
+    months.Value("January") = 31
+    months.Value("February") = 28
+    months.Value("March") = 31
+    months.Value("April") = 30
+    months.Value("May") = 31
+    months.Value("June") = 30
+    months.Value("July") = 31
+    months.Value("August") = 31
+    months.Value("September") = 30
+    months.Value("October") = 31
+    months.Value("November") = 30
+    months.Value("December") = 31
+    
+    For Each days As Xojo.Core.DictionaryEntry In months
+      Var numDays As Integer = days.Value
+    Next
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+:doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`Variant</api/data_types/variant>` data type; :doc:`KeyNotFoundException</api/exceptions/keynotfoundexception>`, :doc:`Dictionary</api/language/dictionary>` classes

@@ -1,0 +1,283 @@
+Class
+
+=================
+KeychainException
+=================
+
+
+----
+
+
+
+Description
+-----------
+A method of the :doc:`Keychain</api/macos/keychain>` or :doc:`KeychainItem</api/macos/keychainitem>` classes failed. See the error code returned by `KeychainException` to diagnose the problem. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`ErrorNumber<keychainexception.errornumber>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`Message<keychainexception.message>`, :doc:`String</api/data_types/string>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Constructor<keychainexception.constructor0>`, "message As :doc:`String</api/data_types/string>` = \""\"", errorNumber As :doc:`Integer</api/data_types/integer>` = 0", "",
+   :ref:`Stack<keychainexception.stack>`, "", ":doc:`String()</api/data_types/string>`",
+   :ref:`StackFrames<keychainexception.stackframes>`, "", ":doc:`StackFrame()</api/exceptions/stackframe>`",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _keychainexception.errornumber:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+KeychainException.ErrorNumber
+
+**ErrorNumber** As :doc:`Integer</api/data_types/integer>`
+
+  Used to contain an error number that describes the runtime error. 
+
+  The following example displays a message box if, for example, you try to create more than one :doc:`KeychainItem</api/macos/keychainitem>` for the same application.
+
+  .. code:: xojo
+      
+      Var newItem As KeychainItem
+      If System.KeychainCount > 0 Then
+        newItem = New KeychainItem
+        ' Indicate the name of the application
+        newItem.ServiceName = "MyApplication"
+      
+        ' Create a new keychain item for the application and assign the password
+        System.Keychain.AddPassword(newItem, "SecretPassword")
+      Else
+        System.Beep
+        MessageBox("You don't have a key chain.")
+      End If
+      Exception err As KeychainException
+        MessageBox(err.Message + ". Error Code: " + err.ErrorNumber.ToString)
+
+
+.. _keychainexception.message:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+KeychainException.Message
+
+**Message** As :doc:`String</api/data_types/string>`
+
+  Used to contain descriptive text to display when the runtime exception is encountered. 
+
+  The following example displays a message box if, for example, you try to create more than one :doc:`KeychainItem</api/macos/keychainitem>` for the same application.
+
+  .. code:: xojo
+      
+      Var newItem As KeyChainItem
+      If System.KeyChainCount > 0 Then
+        newItem = New KeyChainItem
+        ' Indicate the name of the application
+        newItem.ServiceName = "MyApplication"
+      
+        ' Create a new keychain item for the application and assign the password
+        System.KeyChain.AddPassword(newItem, "SecretPassword")
+      Else
+        System.Beep
+        MessageBox("You don't have a key chain.")
+      End If
+      Exception err As KeyChainException
+        MessageBox(err.Message + ". Error Code: " + err.ErrorNumber.ToString)
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _keychainexception.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+KeychainException.Constructor
+
+**Constructor**\(message As :doc:`String</api/data_types/string>` = \"\", errorNumber As :doc:`Integer</api/data_types/integer>` = 0)
+
+  .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+  Used to raise your own :doc:`RuntimeException</api/exceptions/runtimeexception>` with a *message* and optional error number.
+
+.. _keychainexception.stack:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+KeychainException.Stack
+
+**Stack** As :doc:`String()</api/data_types/string>`
+
+  Returns a :doc:`String</api/data_types/string>` array that contains a list of all of the methods in the stack from the main entrypoint to the point at which the exception was invoked. 
+
+  The stack contains all the method names up and including the current method name.
+
+  This feature only works if the **IncludeFunctionNames** property on the App object is selected in the Shared Build Settings.
+
+  In addition to your own method calls, you will also see framework method calls, but these may not always be completely accurate due to insufficient symbols for the OS to resolve.
+
+.. _keychainexception.stackframes:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+KeychainException.StackFrames
+
+**StackFrames** As :doc:`StackFrame()</api/exceptions/stackframe>`
+
+  Returns an array containing the stack when the exception was first raised.
+
+
+
+Notes
+-----
+The following tables shows the values of ErrorNumber and the associated text returned in the Message property.
+
+.. csv-table::
+   :header: "Error Number", "Message"
+   :widths: auto
+
+   "-128", "User Cancelled."
+   "-25291", "Keychain not available."
+   "-25292", "Keychain read only."
+   "-25293", "Keychain Authorization failed."
+   "-25294", "No such Keychain."
+   "-25295", "Invalid Keychain."
+   "-25296", "Duplicate Keychain."
+   "-25797", "Keychain Duplicate Callback."
+   "-25298", "Keychain Invalid Callback."
+   "-25299", "Keychain Duplicate Item."
+   "-25300", "Keychain Item Not Found."
+   "-25301", "Keychain Buffer Too Small."
+   "-25302", "Keychain Data Too Large."
+   "-25303", "Keychain No Such Attribute."
+   "-25304", "Keychain Invalid Item Reference."
+   "-25305", "Keychain Invalid Search Reference."
+   "-25306", "Keychain No Such Class."
+   "-25307", "No Default Keychain."
+   "-25308", "Keychain Interaction Not Allowed."
+   "-25309", "Keychain Read Only Attribute."
+   "-25310", "Wrong Keychain Version."
+   "-25311", "Keychain Key Size Not Allowed."
+   "-25312", "Keychain No Storage Module."
+   "-25313", "Keychain No Certificate Module."
+   "-25314", "Keychain No Policy Module."
+   "-25315", "Keychain Interaction Required."
+   "-25316", "Keychain Data Not Available."
+   "-25317", "Keychain Data Not Modifiable."
+   "-25318", "Keychain Create Chain Failed."
+
+
+
+
+Sample code
+-----------
+The following example displays a message box if, for example, you try to create more than one :doc:`KeychainItem</api/macos/keychainitem>` for the same application.
+
+.. code:: xojo
+    
+    Var NewItem As KeychainItem
+    If System.KeychainCount > 0 Then
+      newItem = New KeychainItem
+      ' Indicate the name of the application
+      newItem.ServiceName = "MyApplication"
+    
+      Try
+        ' Create a new keychain item for the application and assign the password
+        System.Keychain.AddPassword(newItem, "SecretPassword")
+      Catch error As KeychainException
+        MessageBox(error.Message + ". Error Code: " + error.errorNumber.ToString)
+      End Try
+    Else
+      System.Beep
+      MessageBox("You don't have a key chain.")
+    End If
+
+
+----
+
+The following example uses an :doc:`Exception</api/exceptions/exception>` block to display a message box if the application specified by ServiceName does not have a :doc:`KeychainItem</api/macos/keychainitem>`.
+
+.. code:: xojo
+    
+    Var itemToFind As KeychainItem
+    Var password As String
+    
+    itemToFind = New KeychainItem
+    
+    ' Indicate the name of the application whose keychain item you wish to find
+    itemToFind.ServiceName = "MyApplication"
+    
+    Try
+      ' get application's password from the system keychain
+      password = System.Keychain.FindPassword(itemToFind)
+      MessageBox("The password for this item is: " + password)
+    Catch error As KeychainException
+      MessageBox("Can't find item: " + error.Message)
+    End Try
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`RuntimeException</api/exceptions/runtimeexception>` parent class; :doc:`Keychain</api/macos/keychain>`, :doc:`KeychainItem</api/macos/keychainitem>` classes; :doc:`System</api/os/system>` module.

@@ -1,0 +1,67 @@
+.. meta::
+   :robots: noindex
+
+Property
+
+========================
+FolderItem.LastErrorCode
+========================
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2019r2. Please use :doc:`IOException</api/exceptions/ioexception>` as a replacement.
+
+
+
+Description
+-----------
+Contains the error code for the last supported operation on the :doc:`FolderItem</api/files/folderitem>`. `LastErrorCode` will be set for any error. 
+
+
+
+Notes
+-----
+To determine which error code was returned in the `LastErrorCode` property, you can test it against one of the :doc:`FolderItem</api/files/folderitem>` error constants. They are given in the following table:
+
+
+.. csv-table::
+   :header: "Error Code", "Constant", "Description"
+   :widths: auto
+
+   "0", "NoError", "{Newinversion|2005r1}}"
+   "100", "DestDoesNotExistError", "Destination does not exist. You will get this error only on CopyFileTo and MoveFileTo."
+   "101", "FileNotFound", "The File was not found."
+   "102", "AccessDenied", "Access was denied."
+   "103", "NotEnoughMemory", "You ran out of memory."
+   "104", "FileInUse", "The file is in use."
+   "105", "InvalidName", "You used an Invalid name."
+
+
+LastErrorCode may also return operating system-specific error codes if the error does not map to one of the above errors. These codes may have values less than 0. For more information about OS-specific codes, check here:
+* Windows: `Error Codes at MSDN <http://msdn.microsoft.com/en-us/library/ms681382%28v=VS.85%29.aspx>`_
+* MacOS: Use the macerror command in Terminal to find a description of an error. For example: ``macerror -49`` which displays: ``Mac OS error -49 (opWrErr): file already open with write permission`` In addition you can check the older `Mac OS System Error Codes <https://support.apple.com/kb/ht2088>`_, which are can still be useful since `LastErrorCode` uses older Carbon error codes.
+* Linux: `C Error Codes in Linux <http://www.virtsync.com/c-error-codes-include-errno>`_
+
+
+
+Sample code
+-----------
+This code displays the error code if an error occurred.
+
+
+.. code:: xojo
+    
+    Dim f As New FolderItem
+    f = GetOpenFolderItem("text/plain")
+    If f.LastErrorCode <> 0 Then 
+      MsgBox(Str(f.LastErrorCode))
+    End If
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.

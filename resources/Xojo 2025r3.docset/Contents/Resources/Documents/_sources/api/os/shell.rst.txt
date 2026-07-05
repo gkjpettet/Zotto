@@ -1,0 +1,657 @@
+Class
+
+=====
+Shell
+=====
+
+
+----
+
+
+
+Description
+-----------
+Used to execute Unix or DOS `Shell` commands under Windows, macOS or Linux. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Arguments<shell.arguments>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Backend<shell.backend>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Canonical<shell.canonical>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`ExecuteMode<shell.executemode>`, :ref:`ExecuteModes<shell.executemodes>`,,
+   :ref:`ExitCode<shell.exitcode>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`IsRunning<shell.isrunning>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`PID<shell.pid>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`Result<shell.result>`, :doc:`String</api/data_types/string>`,,
+   :ref:`TimeOut<shell.timeout>`, :doc:`Integer</api/data_types/integer>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Close<shell.close>`, "", "",
+   :ref:`Execute<shell.execute>`, "command As :doc:`String</api/data_types/string>`", "",
+   "", "command As :doc:`String</api/data_types/string>`, parameters As :doc:`String</api/data_types/string>`", "",
+   :ref:`Poll<shell.poll>`, "", "",
+   :ref:`ReadAll<shell.readall>`, "", ":doc:`String</api/data_types/string>`",
+   :ref:`Write<shell.write>`, "s As :doc:`String</api/data_types/string>`", "",
+   :ref:`WriteLine<shell.writeline>`, "s As :doc:`String</api/data_types/string>`", "",
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`Completed<shell.completed>`, "", ""
+   :ref:`DataAvailable<shell.dataavailable>`, "", ""
+
+
+
+
+
+
+Enumerations
+------------
+
+
+
+
+.. _shell.executemodes:
+
+.. rst-class:: forsearch
+
+Shell.ExecuteModes
+
+ExecuteModes
+************
+
+  Specifies the types of modes in which the `Shell` can execute.
+
+  .. csv-table::
+    :header: "Enum", "Description"
+    :widths: auto
+
+    "Synchronous", "(Default) The `shell` executes its command and returns the result in the Result property when the script has finished running. Synchronous shells block the main UI thread, even when they are in a thread themselves. For long-running `shell` processes, use one of the other `shell` modes instead."
+    "Asynchronous", "The `shell` executes its command and returns data via the :ref:`DataAvailable<shell.dataavailable>` event. It does not wait for a command to finish before executing the next command. An asynchronous shell script can run in the background. You'll need to make sure the `Shell` instance does not go out of scope while you are waiting for operations to complete."
+    "Interactive", "The script can display a prompt and the user can interact with the `shell` script while it is running. Data can be sent to a running `shell` session with the Write method and data is returned via the :ref:`DataAvailable<shell.dataavailable>` event. Refer the interactive `shell` Example included with your installation (Advanced/Shell). You'll need to make sure the `Shell` instance does not go out of scope while you are waiting for operations to complete."
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _shell.arguments:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Shell.Arguments
+
+**Arguments** As :doc:`String</api/data_types/string>`
+
+  Specifies the arguments to pass to the `Shell` backend. The default is ``-c``. 
+
+.. _shell.backend:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Shell.Backend
+
+**Backend** As :doc:`String</api/data_types/string>`
+
+  Changes the `Shell` backend that is used.
+  
+  The default on macOS and Linux is ``bash``; on Windows ``cmd``. macOS/Linux can also use ``bourne``. Windows can also use ``powershell``.
+
+  Change the `Shell` backend to Bourne `Shell` (if available):
+
+  .. code:: xoj
+      
+    Var sh As New Shell
+
+    sh.Backend = "bourne"
+    sh.Execute("ls")
+
+    TextArea1.Text = sh.Result
+
+
+.. _shell.canonical:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Shell.Canonical
+
+**Canonical** As :doc:`Boolean</api/data_types/boolean>`
+
+  :doc:`True</api/language/true>` to allow control characters to be sent to the `Shell`. 
+
+  Use this property to support special control characters like :kbd:`Ctrl A` (go to first line), and :kbd:`Ctrl E` (go to last line), etc. which normally just transmit as actual binary data to the `Shell`.
+
+  :doc:`False</api/language/false>` (default) means current behavior (i.e. receiving input without the need for a new-line), but if enabled then the `Shell` will operate in Canonical mode (i.e. waiting on input until a new-line is received which allows these special character to work). The Canonical mode must be set before calling Execute to be effective, just like the `Shell`.Mode property.
+
+.. _shell.executemode:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Shell.ExecuteMode
+
+**ExecuteMode** As :ref:`ExecuteModes<shell.executemodes>`
+
+  Controls the mode in which the `Shell` operates. The `Shell` can be running in Synchronous, Asynchronous, or Interactive modes. 
+
+  To access the :ref:`DataAvailable<shell.dataavailable>` event handler, you can subclass `Shell` or use :doc:`AddHandler</api/language/addhandler>`.
+
+  The following terminal application allows you to submit Unix commands using the interactive mode. The interface consists of two :doc:`TextFields</api/user_interface/desktop/desktoptextfield>`, InputField, in which the user can enter a command, and OutputField that displays the results.
+
+  The :ref:`Opening<desktopwindow.opening>` event for the window initializes the `Shell` object (declared as a property of the window).
+
+  .. code:: xojo
+      
+    mShell = New Shell
+    mShell.ExecuteMode = Shell.ExecuteModes.Interactive
+
+
+  The user can type a unix command into the :doc:`TextField</api/user_interface/desktop/desktoptextfield>`, InputField. When they press Return, the following code in the :doc:`TextField</api/user_interface/desktop/desktoptextfield>`'s KeyDown event runs. The Write method sends the command to the `Shell`'s input buffer.
+
+  .. code:: xojo
+      
+    If Key = EndOfLine.CR Then
+      
+      If Not mShell.IsRunning Then
+        mShell.Execute "sh"
+      End If
+      
+      mShell.Write(InputField.Text)
+      mShell.Write(EndOfLine.CR)
+      InputField.Text = ""
+      Return True
+    
+    Else
+      Return False
+    End If
+
+
+  A :doc:`Timer</api/language/timer>` calls the ReadAll method in its Action event and displays the output in OutputField:
+
+  .. code:: xojo
+      
+    If mShell <> Nil Then
+    
+      Var output As String = mShell.ReadAll
+    
+      If Not output.IsEmpty Then
+        OutputField.SelectedText = output
+      End If
+    
+    End If
+
+
+.. _shell.exitcode:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Shell.ExitCode
+
+**ExitCode** As :doc:`Integer</api/data_types/integer>`
+
+  The exit code returned by the `Shell`. 
+
+  It returns ``0`` if the Execute method was executed successfully. Otherwise, it returns a system-supplied exit code. On Windows, it returns ``-1`` if execution fails.
+
+  This example checks the value of exit code and prints it if it is not zero.
+
+  .. code:: xojo
+      
+    Var sh As New Shell
+        
+    sh.Backend = TextField1.Text
+    sh.Arguments = TextField2.Text
+    sh.Execute TextField3.Text
+    TextArea1.Text = sh.Result
+    
+    If sh.ExitCode <> 0 Then
+      MessageBox("The exit code is: " + sh.ExitCode.ToString)
+    End If
+
+
+.. _shell.isrunning:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Shell.IsRunning
+
+**IsRunning** As :doc:`Boolean</api/data_types/boolean>`
+
+  :doc:`True</api/language/true>` if an asynchronous or interactive `Shell` process is running. 
+
+  This example checks whether the `Shell` is running before trying to use it.
+
+  .. code:: xojo
+      
+    If sh.IsRunning Then
+      sh.Poll
+    End If
+
+
+.. _shell.pid:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Shell.PID
+
+**PID** As :doc:`Integer</api/data_types/integer>`
+
+  The ID of the interactive `Shell` process.
+
+  On Windows, this is the process handle rather than the ID of the process.
+
+.. _shell.result:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Shell.Result
+
+**Result** As :doc:`String</api/data_types/string>`
+
+  Contains the contents of the output buffer without clearing the buffer. 
+
+  This example runs the ``ls`` command in a `Shell` and displays the results:
+
+  .. code:: xojo
+      
+    Var sh As New Shell
+      
+    sh.Execute("ls")
+    TextArea1.Text = sh.Result
+
+
+.. _shell.timeout:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Shell.TimeOut
+
+**TimeOut** As :doc:`Integer</api/data_types/integer>`
+
+  The time (in milliseconds) that specifies how long a process can run before it is automatically terminated (Windows only). The default is ``2000`` or ``2`` seconds. Use ``-1`` to indicate no timeout.  
+
+  Timeout is only used on Microsoft Windows.
+
+  .. code:: xojo
+      
+    Var s As New Shell
+    
+    s.ExecuteMode = Shell.ExecuteModes.Synchronous
+    s.TimeOut = 10000
+    s.Execute("DIR")
+      
+    Select Case s.ExitCode
+    Case -2
+      'the command timed out
+    Case 0
+      'the command succeeded
+    Else
+      'Something else happened
+    End Select
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _shell.close:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Shell.Close
+
+**Close**
+
+  Shuts down the running command. Calling Close triggers the Completed event. 
+
+  .. code:: xojo
+      
+    Var sh As New Shell
+    .
+    .
+    sh.Close
+
+
+.. _shell.execute:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Shell.Execute
+
+**Execute**\(command As :doc:`String</api/data_types/string>`)
+
+**Execute**\(command As :doc:`String</api/data_types/string>`, parameters As :doc:`String</api/data_types/string>`)
+
+  Executes a one-line Unix or DOS `Shell` command. 
+
+  If you are in **Synchronous mode** (mode 0), the :ref:`Result<shell.result>` property will contain the results. The *command* parameter is the path/name of the executable to run and the second parameter contains the arguments to pass to the executable. You can specify the executable without passing a second parameter. On Windows, if the path/name of the executable contains spaces and you want to pass arguments to it, it is safer to separate the two.
+
+  If you are in **Asynchronous mode** (mode 1 or 2), use the *Execute* method for the first command to be executed. In **Interactive mode** (mode 2), you can then later use :ref:`Write<shell.write>` or :ref:`WriteLine<shell.writeline>` to send data or new commands to the `Shell`.
+
+  Execute the ``ls`` command in a `Shell` and display the results in a :doc:`TextArea</api/user_interface/desktop/desktoptextarea>`:
+
+  .. code:: xojo
+      
+    Var sh As New Shell
+        
+    sh.Execute("ls")
+    TextArea1.Text = sh.Result
+
+
+.. _shell.poll:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Shell.Poll
+
+**Poll**
+
+  Looks for data returned from the running `Shell` and may trigger a DataAvailable event. 
+
+  .. code:: xojo
+      
+    Var sh As New Shell
+    .
+    .
+    sh.Poll
+
+
+.. _shell.readall:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Shell.ReadAll
+
+**ReadAll** As :doc:`String</api/data_types/string>`
+
+  Returns the contents of the output buffer and clears the buffer. As a consequence, the property :ref:`Result<shell.result>` will return an empty string. 
+
+.. _shell.write:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Shell.Write
+
+**Write**\(s As :doc:`String</api/data_types/string>`)
+
+  Sends the passed string to the `Shell`'s input buffer. 
+
+.. _shell.writeline:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Shell.WriteLine
+
+**WriteLine**\(s As :doc:`String</api/data_types/string>`)
+
+  Sends the passed string ending in a linefeed to the `Shell`'s input buffer. 
+
+
+
+Event descriptions
+------------------
+
+
+.. _shell.completed:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Shell.Completed
+
+**Completed**
+
+  Called only in modes Asynchronous and Interactive. Triggered whenever the executed command is finished or the Close method is called. 
+
+.. _shell.dataavailable:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Shell.DataAvailable
+
+**DataAvailable**
+
+  Occurs when additional data has come into the internal receive buffer.
+
+
+
+Notes
+-----
+Use the `Shell` class to execute DOS or Unix commands and get the results. The :ref:`Execute<shell.execute>` method executes a one-line command in Synchronous mode. This causes two properties of the `Shell` object to change: :ref:`ExitCode<shell.exitcode>`, which is a system-supplied error code or 0 for no error; and :ref:`Result<shell.result>`, which is a :doc:`string</api/data_types/string>` containing the output of the command. The :ref:`TimeOut<shell.timeout>` property specifies how long (in milliseconds) a process can run before it is automatically terminated. A value of -1 means the process can run indefinitely. This property currently applies only to Windows.
+
+The process running in the `Shell` is killed when the object gets out of scope even if running in asynchronous or interactive modes.
+
+The `Shell` is not equivalent to the Terminal or Command app for your OS. Paths and other default settings will likely not be the same. If you need to do configuration of the `Shell` before you use it, be sure to set it up to be interactive so you can set up the configuration before calling other `Shell` commands. Alternatively you could create a batch file that sets everything up and call that instead.
+
+.. warning:: If you send a unavailable command to the `Shell`, a :doc:`ShellNotAvailableException</api/exceptions/shellnotavailableexception>` will be raised.
+
+----
+
+.. _/api/os/shell/shell_differences_on_windows:
+
+`Shell` differences on windows
+******************************
+
+It appears that some Windows `Shell` commands such as ftp or telnet will not work as expected due to these tools not using the standard IO streams that can be read by the `Shell` class.
+
+Some workarounds:
+
+* Take advantage of the ftp commands built-in scripting capability.
+* Spawn the ftp app in a hidden console window and read its input using low-level console IO functions as described in this Microsoft document: http://msdn.microsoft.com/en-us/library/ms684965(VS.85).aspx
+* Use a 3rd part ftp or telnet class.
+
+
+
+Sample code
+-----------
+Using the synchronous mode, the following code lists the current directory's files using the ``dir`` command on Windows and ``ls`` on macOS and Linux.
+
+.. code:: xojo
+    
+  Var s As New Shell
+
+  #If TargetWindows Then
+    s.Execute("dir")
+  #ElseIf TargetMacOS Or TargetLinux Then
+    s.Execute("ls -la")
+  #Endif
+
+  If s.ExitCode = 0 Then
+    TextField1.Text= s.Result
+  Else
+    MessageBox("Error code: " + s.ExitCode.ToString)
+  End If
+
+
+----
+
+The following example gets the names and values of the environment variables on the user's computer and displays the information in a :doc:`TextField</api/user_interface/desktop/desktoptextfield>`. You can use the :ref:`EnvironmentVariable<system.environmentvariable>` method of the :doc:`System</api/os/system>` module to get or set individual environment variables.
+
+.. code:: xojo
+    
+  Var s As New Shell
+  Var cmd As String
+
+  #If TargetMacOS Or TargetLinux Then
+    cmd = "env"
+  #ElseIf TargetWindows Then
+    cmd = "set"
+  #Endif
+
+  s.Execute(cmd)
+
+  If s.ExitCode = 0 Then
+    TextField1.Text = s.Result
+  Else
+    TextField1.Text = "Error " + s.ExitCode.ToString
+  End If
+
+
+----
+
+The following terminal application allows you to submit Unix commands using the interactive mode. The interface consists of two :doc:`TextFields</api/user_interface/desktop/desktoptextfield>`, InputField, in which the user can enter a command, and OutputField that displays the results.
+
+The Opening event for the window initializes the `Shell` object (declared as a property of the window).
+
+.. code:: xojo
+    
+  mShell = New Shell
+  mShell.ExecuteMode = Shell.ExecuteModes.Interactive
+
+
+----
+
+The user can type a unix command into the :doc:`TextField</api/user_interface/desktop/desktoptextfield>`, InputField. When he presses Return, the following code in the :doc:`TextField</api/user_interface/desktop/desktoptextfield>`'s KeyDown event runs. The Write method sends the command to the `Shell`'s input buffer.
+
+.. code:: xojo
+    
+  If key = EndOfLine.CR Then
+  
+    If Not mShell.IsRunning Then
+      mShell.Execute("sh")
+    End If
+  
+    mShell.Write(InputField.Text)
+    mShell.Write(EndOfLine.CR)
+    InputField.Text = ""
+    Return True
+  
+  Else
+    Return False
+  End If
+
+
+----
+
+A :doc:`Timer</api/language/timer>` calls the ReadAll method in its Action event and displays the output in OutputField:
+
+.. code:: xojo
+    
+  If mShell <> Nil Then
+  
+    Var output As String = mShell.ReadAll
+  
+    If Not output.IsEmpty Then
+      OutputField.SelectedText = output
+    End If
+  
+  End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+    
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`TargetLinux</api/compiler_directives/targetlinux>`, :doc:`TargetMachO</api/compiler_directives/targetmacho>`, :doc:`TargetMacOS</api/compiler_directives/targetmacos>`, :doc:`TargetWindows</api/compiler_directives/targetwindows>`, :doc:`TargetX86</api/compiler_directives/targetx86>` constants.

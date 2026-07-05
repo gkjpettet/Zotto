@@ -1,0 +1,219 @@
+Class
+
+============
+XMLException
+============
+
+
+----
+
+
+
+Description
+-----------
+This exception occurs for a variety of reasons, such as errors in parsing XML. See the Message and ErrorNumber properties of the :doc:`RuntimeException</api/exceptions/runtimeexception>` class for information about the error. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`ErrorNumber<xmlexception.errornumber>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`Line<xmlexception.line>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Message<xmlexception.message>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Node<xmlexception.node>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Token<xmlexception.token>`, :doc:`String</api/data_types/string>`
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Constructor<xmlexception.constructor0>`, "message As :doc:`String</api/data_types/string>` = \""\"", errorNumber As :doc:`Integer</api/data_types/integer>` = 0", "",
+   :ref:`Stack<xmlexception.stack>`, "", ":doc:`String()</api/data_types/string>`",
+   :ref:`StackFrames<xmlexception.stackframes>`, "", ":doc:`StackFrame()</api/exceptions/stackframe>`",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _xmlexception.errornumber:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+XMLException.ErrorNumber
+
+**ErrorNumber** As :doc:`Integer</api/data_types/integer>`
+
+  Used to contain an error number that describes the runtime error. 
+
+.. _xmlexception.line:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+XMLException.Line
+
+**Line** As :doc:`String</api/data_types/string>`
+
+  If it is a parsing error, the line number at which parsing failed. 
+
+.. _xmlexception.message:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+XMLException.Message
+
+**Message** As :doc:`String</api/data_types/string>`
+
+  Used to contain descriptive text to display when the runtime exception is encountered. 
+
+.. _xmlexception.node:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+XMLException.Node
+
+**Node** As :doc:`String</api/data_types/string>`
+
+  If it is a parsing error, the node at which the parsing failed. 
+
+.. _xmlexception.token:
+
+----
+
+.. rst-class:: forsearch
+
+XMLException.Token
+
+**Token** As :doc:`String</api/data_types/string>`
+
+  If it is a parsing error, the Token is invalid. 
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _xmlexception.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+XMLException.Constructor
+
+**Constructor**\(message As :doc:`String</api/data_types/string>` = \"\", errorNumber As :doc:`Integer</api/data_types/integer>` = 0)
+
+  .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+  Used to raise your own :doc:`RuntimeException</api/exceptions/runtimeexception>` with a *message* and optional error number.
+
+.. _xmlexception.stack:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+XMLException.Stack
+
+**Stack** As :doc:`String()</api/data_types/string>`
+
+  Returns a :doc:`String</api/data_types/string>` array that contains a list of all of the methods in the stack from the main entrypoint to the point at which the exception was invoked. 
+
+  The stack contains all the method names up and including the current method name.
+
+  This feature only works if the **IncludeFunctionNames** property on the App object is selected in the Shared Build Settings.
+
+  In addition to your own method calls, you will also see framework method calls, but these may not always be completely accurate due to insufficient symbols for the OS to resolve.
+
+.. _xmlexception.stackframes:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+XMLException.StackFrames
+
+**StackFrames** As :doc:`StackFrame()</api/exceptions/stackframe>`
+
+  Returns an array containing the stack when the exception was first raised.
+
+
+
+Sample code
+-----------
+This example prompts the user to choose an XML file to load catches an exception when an invalid XML file is selected:
+
+.. code:: xojo
+    
+  Var xmlFile As FolderItem = FolderItem.ShowOpenFileDialog("")
+      
+  If xmlFile <> Nil Then
+  
+    Var xml As New XmlDocument
+        
+    Try
+      xml.LoadXml(xmlFile)
+    Catch e As XmlException
+      MessageBox("XML error: " + e.Message)
+    End Try
+  End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+   :doc:`RuntimeException</api/exceptions/runtimeexception>` parent class.

@@ -1,0 +1,69 @@
+Method
+
+=====================
+Operator_Redim
+=====================
+
+.. rst-class:: forsearch
+
+Operator
+
+----
+
+
+
+Description
+-----------
+The :doc:`Redim</api/language/redim>` statement can be overloaded by a class. To use it, implement `Operator_Redim` in your class.It makes the :doc:`Redim</api/language/redim>` statement available for objects that were not declared as arrays.
+
+.. important:: This is not currently supported for Android.
+
+
+
+Sample code
+-----------
+
+.. code:: xojo
+    
+    Class OneBasedArray
+      Sub Constructor(bounds As Integer = 0)
+        Redim mArray(bounds - 1)
+      End Sub
+    
+      Function Count() As Integer
+        Return mArray.LastIndex + 1
+      End Function
+    
+      Sub Operator_Redim(newSize As Integer)
+        Redim mArray(newSize - 1)
+      End Sub
+    
+      Function Operator_Subscript(index As Integer) As Variant
+        Return mArray(index - 1)
+      End Function
+    
+      Sub Operator_Subscript(index As Integer, Assigns v As Variant)
+        mArray(index - 1) = v
+      End Sub
+    
+      Private mArray() As Variant
+    End Class
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Mobile, Web"
+  "**Operating Systems**", "iOS, Linux, macOS, Windows"
+
+
+
+.. seealso::
+    
+    :doc:`Operator Overloading</api/language/operators/operator_overloads/operator_overloading>`, :doc:`Operator Subscript</api/language/operators/operator_overloads/operator_subscript>`, :doc:`Redim</api/language/redim>` statements.

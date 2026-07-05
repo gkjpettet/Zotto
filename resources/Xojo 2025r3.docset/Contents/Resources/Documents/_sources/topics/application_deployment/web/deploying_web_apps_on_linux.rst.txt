@@ -1,0 +1,181 @@
+===========================
+Deploying web apps on Linux
+===========================
+
+
+
+.. _/topics/application_deployment/web/deploying_web_apps_on_linux/introduction:
+
+
+
+Introduction
+------------
+
+Web apps are often much simpler for your users and customers to use than desktop apps. They don't have to worry about installing any software or dealing with updates because now you do. Instead of your customers deploying your software on their computers, you have to deploy the software on your web servers.
+
+You can deploy your web apps to Virtual Private Servers (VPS) with proper configuration. Shared Hosting typically does not work due to general lack of configurability. For the simplest hosting and deployment experience, you should consider using :doc:`Xojo Cloud</topics/xojo_cloud/introduction_to_xojo_cloud>`.
+
+Additional information here:
+
+* Web App Deployment Overview
+* Web App Deployment Details
+
+
+.. _/topics/application_deployment/web/deploying_web_apps_on_linux/deployment_steps:
+
+
+
+Deployment steps
+----------------
+
+1. Build your web app for Linux.
+
+#. Connect to your web server using the SFTP client of your choice.
+
+#. Navigate to the folder where you want your web app.
+
+#. Upload your web app (including the Libs and Resources folders) using **Binary mode**.
+
+#. Verify execute flag.
+
+Now you need to run your web app on the server. You'll need to connect to the server in order to do this, using ssh (Secure Shell). Secure Shell (and the ssh command) are available from the terminal or command line or Windows, macOS and Linux.
+
+1. Connect to the server using ssh (secure shell) with this command: ssh login@mywebsite.co
+
+#. Enter the password when prompted.
+
+#. Navigate to the folder where you uploaded your web app.
+
+#. Start the app using this command: ./TestApp
+
+You can now access your web app in your web browser using the domain name and port. If "TestApp" was compiled to use port 8080, you can access it using a URL like this:
+
+    http://www.mywebsite.com:8080
+
+Note that if you exit from ssh your web app will terminate unless you daemonize it. Use this code in the App.Opening event to daemonize a standalone web app:
+
+
+.. code:: xojo
+    
+    Call Daemonize
+
+
+On macOS, the use of Daemonize is `discouraged by Apple <http://developer.apple.com/library/ios/#DOCUMENTATION/System/Conceptual/ManPages_iPhoneOS/man3/daemon.3.html>`_. You should use `launchd <https://developer.apple.com/documentation/xpc/launchd/>`_ instead.
+
+
+.. note::  Xojo does not provide support for configuring your web server for use with Xojo web apps. If you require easy, one-click deployment of your Xojo web apps consider using :doc:`Xojo Cloud</topics/xojo_cloud/introduction_to_xojo_cloud>`.
+
+
+.. _/topics/application_deployment/web/deploying_web_apps_on_linux/load_balancing:
+
+
+
+Load balancing
+**************
+
+Using load balancing software such as HAProxy or NGINX with standalone web apps can be a way to greatly increase concurrent users and improve performance.
+
+Watch this XDC video for more information:
+`Load Balancing and Other Techniques for Enterprise Web Apps <https://youtu.be/AGIeRvSMONw>`_
+
+
+.. note::  Xojo does not provide support for configuring your web server for use with Xojo web apps. If you require easy, one-click deployment of your Xojo web apps consider using :doc:`Xojo Cloud</topics/xojo_cloud/introduction_to_xojo_cloud>`.
+
+
+.. _/topics/application_deployment/web/deploying_web_apps_on_linux/troubleshooting:
+
+
+
+Troubleshooting
+---------------
+
+Things don't always go this smoothly, however. This section has some tips for you as you troubleshoot.
+
+
+.. _/topics/application_deployment/web/deploying_web_apps_on_linux/32-bit_libraries:
+
+
+
+32-bit libraries
+****************
+
+By default, 64-bit version of Linux do not include the 32-bit libraries that are needed by 32-bit Xojo web apps. Please refer to the System Requirements for details on how to apply the 32-bit libraries to your Linux distribution. Also make sure that the libicu library is available. You can avoid this step by building your web app as a 64-bit app.
+
+
+.. _/topics/application_deployment/web/deploying_web_apps_on_linux/dependencies:
+
+
+
+Dependencies
+************
+
+Not all Linux installations have the necessary dependencies for Xojo apps pre-installed. Refer to the System Requirements for details. To determine which libraries are used by Xojo, you can use the ldd command:
+
+.. code:: plain
+    
+    ldd Xojo
+
+
+.. _/topics/application_deployment/web/deploying_web_apps_on_linux/web_logs:
+
+
+
+Web logs
+********
+
+If you get an "Internal Server Error" or any error, you need to check the web server log for specifics. A common source of problems is incorrect permissions.
+
+
+.. _/topics/application_deployment/web/deploying_web_apps_on_linux/permissions:
+
+
+
+Permissions
+***********
+
+Your web app needs to have the correct permissions enabled so that the web server can run the web app. This is done using the chown and chmod commands. The necessary permissions vary by the Linux distribution and Apache installation. Permissions of "755" are often a good starting point.
+
+
+.. _/topics/application_deployment/web/deploying_web_apps_on_linux/executable_settings:
+
+
+
+Executable settings
+*******************
+
+When uploading your web app to the server, ensure the app and its libs folder are uploaded in binary mode, everything else in ASCII mode. Many FTP clients get this correct automatically, but some do not.
+
+
+.. _/topics/application_deployment/web/deploying_web_apps_on_linux/unable_to_locate_a_library_in_libs_folder:
+
+
+
+Unable to locate a library in libs folder
+*****************************************
+
+First, ensure you have uploaded all the contents of the Libs folder in Binary mode.
+
+Check the Options FollowSymLinks in your Apache configuration.
+
+
+.. _/topics/application_deployment/web/deploying_web_apps_on_linux/internal_server_error:
+
+
+
+Internal server error
+*********************
+
+This can mean any number of things. Check your web server logs.
+
+
+.. _/topics/application_deployment/web/deploying_web_apps_on_linux/see_also:
+
+
+
+.. seealso::
+
+   :doc:`Deployment Overview</topics/application_deployment/web/deployment_overview>`, :doc:`Deployment Details</topics/application_deployment/web/deployment_details>` topics
+
+
+
+

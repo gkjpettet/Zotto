@@ -1,0 +1,44 @@
+=====
+Stack
+=====
+
+
+The **stack**, aka **call stack**, is a block of memory allocated in each process to store various data whenever a method calls another method or returns.
+
+
+
+.. _/getting_started/debugging/stack/return_addresses:
+
+
+
+Return addresses
+----------------
+
+Each method is stored at a specific location in memory. Such location is called *address* or *pointer* (which corresponds to a :doc:`Ptr</api/data_types/additional_types/ptr>` in Xojo). Whenever you call a method, the calling method puts its return address on top of the stack. Depending on the call and the operating system, the calling method can also put some parameters' addresses on the stack.
+
+On the other side, the called method will (if necessary) read parameters from the stack and execute its code. When it encounters a :doc:`Return</api/language/return>` statement or the end of the method, it reads from the stack the *return address*, i.e. the location in memory from which execution of the code should continue. Of course, that address is somewhere inside the calling method's code.
+
+
+
+.. _/getting_started/debugging/stack/stack_errors:
+
+
+
+Stack errors
+------------
+
+There may be different errors related to a bad use of the stack which usually lead to (1) your application crashing or (2) raising a :doc:`Runtime Exception</api/exceptions/runtimeexception>`.
+
+1. A bad value onto the stack can happen when using an invalid :doc:`Ptr</api/data_types/additional_types/ptr>`. It can cause different types of crash.
+
+#. When a method is calling itself (aka recursion), there is a limit in the number of times a method can call itself. See :doc:`StackOverFlowException</api/exceptions/stackoverflowexception>`.
+
+
+
+.. _/getting_started/debugging/stack/see_also:
+
+
+
+.. seealso::
+  
+  `Call stack <http://en.wikipedia.org/wiki/Call_stack>`_ on Wikipedia.

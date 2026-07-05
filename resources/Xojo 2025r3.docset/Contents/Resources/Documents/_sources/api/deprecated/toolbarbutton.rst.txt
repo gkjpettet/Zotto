@@ -1,0 +1,380 @@
+.. meta::
+   :robots: noindex
+
+Class
+
+==========================
+ToolbarButton (deprecated)
+==========================
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2021r3. Please use :doc:`DesktopToolbarButton</api/user_interface/desktop/desktoptoolbarbutton>` as a replacement.
+
+
+
+Description
+-----------
+A button for a :doc:`Toolbar</api/deprecated/toolbar>`. Use the `ToolbarButton` class to create the items in cross-platform toolbars. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`ButtonStyle<toolbarbutton.buttonstyle>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`Caption<toolbarbutton.caption>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Enabled<toolbarbutton.enabled>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`Icon<toolbarbutton.icon>`, :doc:`Picture</api/graphics/picture>`,,
+   :ref:`Menu<toolbarbutton.menu>`, :doc:`MenuItem</api/deprecated/menuitem>`,,
+   :ref:`Name<toolbarbutton.name>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Pressed<toolbarbutton.pressed>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`Tag<toolbarbutton.tag>`, :doc:`Variant</api/data_types/variant>`,,
+   :ref:`Tooltip<toolbarbutton.tooltip>`, :doc:`String</api/data_types/string>`,,
+
+
+
+Enumerations
+------------
+
+.. _toolbarbutton.buttonstyles:
+
+.. rst-class:: forsearch
+
+ToolbarButton.ButtonStyles
+
+ButtonStyles
+************
+
+
+Specifies the type of button.
+
+.. csv-table::
+   :header: "enum", "Description"
+   :widths: auto
+
+   "PushButton", "The ToolButton is a pushbutton."
+   "ToggleButton", "The ToolbarButton is a button that toggles between its normal and depressed state. It does not affect the state of any other Toggle buttons in the Toolbar. On macOS, only a single ToggleButton may be in the ""Pressed"" state at one time. Pressing one changes the state of the other toggle buttons, effectively making them work similarly to RadioButtons."
+   "Separator", "The ToolbarButton is a separator. Not supported on macOS."
+   "DropDown", "The ToolbarButton is a drop-down menu. On Windows, an arrow is drawn by default. To specify the menu, assign it to the :ref:`Menu<desktoptoolbarbutton.menu>` property of the :doc:`DesktopToolbarButton</api/user_interface/desktop/desktoptoolbarbutton>` class. Handle the selected menu item in the :ref:`MenuItemSelected<desktoptoolbar.menuitemselected>` event of the :doc:`DesktopToolbar</api/user_interface/desktop/desktoptoolbar>` class. See the example for the ToolbarButton class."
+   "SeparateDropDown", "The ToolbarButton is a drop-down menu with a separate down arrow on its right. There is room for the caption and the icon. To specify the menu, assign it to the :ref:`Menu<desktoptoolbarbutton.menu>` property of the :doc:`DesktopToolbarButton</api/user_interface/desktop/desktoptoolbarbutton>` class. Handle the selected menu item in the :ref:`MenuItemSelected<desktoptoolbar.menuitemselected>` event of the :doc:`DesktopToolbar</api/user_interface/desktop/desktoptoolbar>` class. See the example for the DesktopToolbarButton class."
+   "Space", "The ToolbarButton is a fixed-width space between ToolbarButtons. This is not supported on Windows, so no extra button or space appears."
+   "FlexibleSpace", "The ToolbarButton is a variable-width space between ToolbarButtons. It right-aligns the buttons to its right as the window is resized. This is not supported on Windows, so no extra space or button will be inserted."
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _toolbarbutton.buttonstyle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ToolbarButton.ButtonStyle
+
+**ButtonStyle** As :doc:`Integer</api/data_types/integer>`
+
+Determines the type of button. 
+
+Get and set this property using the :ref:`ButtonStyles<toolbarbutton.buttonstyles>` enumeration.
+
+.. _toolbarbutton.caption:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ToolbarButton.Caption
+
+**Caption** As :doc:`String</api/data_types/string>`
+
+The caption of the ToolbarItem.
+
+This property can be set inside the IDE or programmatically.
+
+To set an accelerator character, precede the character in the Caption with an ampersand.  In order to show an ampersand in the Caption, use two ampersands in a row.
+
+This code sets the caption of the ToolBarItem to "Bold".
+
+
+.. code:: xojo
+    
+    Me.Caption = "Bold"
+
+
+.. _toolbarbutton.enabled:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ToolbarButton.Enabled
+
+**Enabled** As :doc:`Boolean</api/data_types/boolean>`
+
+:doc:`True</api/language/true>` if the **ToolbarItem** is enabled. 
+
+.. _toolbarbutton.icon:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ToolbarButton.Icon
+
+**Icon** As :doc:`Picture</api/graphics/picture>`
+
+The picture to be displayed by the `ToolbarButton`. 
+
+This example adds icons to the Cities menu and each MenuItem in the Initialized event of the Toolbar.
+
+
+
+.. code:: xojo
+    
+    DropDownButton = New ToolButton
+    DropDownButton.ButtonStyle = ToolbarButton.ButtonStyles.DropDown
+    DropDownButton.Caption = "Cities"
+    
+    ' create a menu
+    Var myMenu As New MenuItem
+    Var myMenuItem1 As New MenuItem
+    Var myMenuItem2 As New MenuItem
+    Var myMenuitem3 As New MenuItem
+    
+    DropDownButton.Name = "Cities Menu"
+    myMenu.Text = "Cities"
+    myMenu.Icon = IndiaImage
+    
+    myMenuItem1.Text = "Grand Blanc"
+    myMenuItem2.Text = "Bad Axe"
+    myMenuitem3.Text = "Flint"
+    ' icons added to the project
+    myMenuItem1.Icon = SaturnImage
+    myMenuItem2.icon = VenusImage
+    myMenuItem3.icon = UranusImage
+    myMenu.Add(myMenuItem1)
+    myMenu.Add(myMenuItem2)
+    myMenu.Add(myMenuItem3)
+    
+    ' assign the new menu to the toolitem..
+    DropDownButton.Menu = myMenu
+    
+    ' add to the toolbar
+    Me.Add(DropDownButton)
+
+
+.. _toolbarbutton.menu:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ToolbarButton.Menu
+
+**Menu** As :doc:`MenuItem</api/deprecated/menuitem>`
+
+The menu that is used with a button of style DropDown or SeparateDropDown. Use the :ref:`ButtonStyle<toolbarbutton.buttonstyle>` property to set the type of button. 
+
+This example is in the `ToolbarButton` example discussed on the page for this class. This code is in the Initialized event of the `ToolbarButton`. It builds the menu, attaches it to a DropDownButton, and adds it to the toolbar.
+
+
+
+.. code:: xojo
+    
+    DropDownButton = New ToolbarButton
+    DropDownButton.ButtonStyle = ToolbarButton.ButtonStyles.DropDown
+    DropDownButton.Caption = "Cities"
+      
+    ' create a menu
+    Var myMenu As New MenuItem
+    Var myMenuItem1 As New MenuItem
+    Var myMenuItem2 As New MenuItem
+    Var myMenuitem3 As New MenuItem
+      
+    DropDownButton.Name = "Cities Menu"
+    myMenu.Text = "Cities"
+      
+    myMenuItem1.Text = "Grand Blanc"
+    myMenuItem2.Text = "Bad Axe"
+    myMenuitem3.Text = "Flint"
+    myMenu.Add(myMenuItem1)
+    myMenu.Add(myMenuItem2)
+    myMenu.Add(myMenuItem3)
+      
+    ' assign the new menu to the toolitem..
+    DropDownButton.DMenu = myMenu
+      
+    ' add to the toolbar
+    Me.Add(DropDownButton)
+
+
+.. _toolbarbutton.name:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ToolbarButton.Name
+
+**Name** As :doc:`String</api/data_types/string>`
+
+The name of the **ToolbarItem**. 
+
+.. _toolbarbutton.pressed:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ToolbarButton.Pressed
+
+**Pressed** As :doc:`Boolean</api/data_types/boolean>`
+
+True if the `ToolbarButton` was pressed. It can be used to set the toggled state of a toggle-style `ToolbarButton` at runtime. 
+
+.. _toolbarbutton.tag:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ToolbarButton.Tag
+
+**Tag** As :doc:`Variant</api/data_types/variant>`
+
+A “hidden” value associated with the toolbar item. 
+
+
+The tag is accessible via code when the user chooses the toolbar item but, unlike the Caption property, is not displayed in the toolbar.
+
+This example is in the Toolbar Initialized event of the main window.
+
+
+
+.. code:: xojo
+    
+      Me.SaveButton.Tag = folderItemToSave
+
+
+.. _toolbarbutton.tooltip:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ToolbarButton.Tooltip
+
+**Tooltip** As :doc:`String</api/data_types/string>`
+
+The tooltip that is displayed when the pointer is over the **ToolbarItem**. 
+
+
+
+Sample code
+-----------
+This code creates a `ToolbarButton` of style Drop-down and adds it to the toolbar. The window has a property DropDownButton as `ToolbarButton`. The :ref:`Open<control.open>` event of the Toolbar in the window has the following code:
+
+
+.. code:: xojo
+    
+    Var dropDownButton As New ToolbarButton
+    dropDownButton.ButtonStyle = ToolbarButton.ButtonStyles.DropDownMenu
+    dropDownButton.Caption = "Cities"
+    dropDownButton.Name = "CitiesMenu"
+      
+    ' Create a menu
+    Var myMenu As New MenuItem
+    myMenu.Add(New MenuItem("Grand Blanc"))
+    myMenu.Add(New MenuItem("Bad Axe"))
+    myMenu.Add(New MenuItem("Flint"))
+      
+    ' Assign the new menu to the toolitem..
+    dropDownButton.Menu = myMenu
+      
+    ' Add to the toolbar
+    Me.Add(dropDownButton)
+
+
+----
+
+The following code in the :doc:`Toolbar's</api/deprecated/toolbar>` MenuItemSelected event handles the menu selection.
+
+
+.. code:: xojo
+    
+    Event MenuItemSelected(button As ToolbarItem, selectedItem As MenuItem)
+      Select Case selectedItem.Text
+      Case "Grand Blanc"
+        MessageBox("You chose Grand Blanc from the " + selectedItem.Name + " .")
+      Case "Flint"
+        MessageBox("You chose Flint from the " + selectedItem.Name + " .")
+      Case "Bad Axe"
+        MessageBox("you chose Bad Axe from the " + selectedItem.Name + " .")
+      End Select
+    End Event
+
+
+----
+
+This code adds a toggle style button to the toolbar. This code is in the :ref:`Open<control.open>` event of the Toolbar:
+
+
+.. code:: xojo
+    
+    Var toggleButton As New ToolbarButton
+    toggleButton.ButtonStyle = ToolbarButton.ButtonStyles.ToggleButton
+    toggleButton.Caption = "Toggle"
+    Me.Add(toggleButton)
+
+
+----
+
+This code will push a toggle style button that is the first button on a toolbar (code is in the :ref:`Open<control.open>` event handler of the Toolbar):
+
+
+.. code:: xojo
+    
+    ToolButton.Pressed = Not ToolbarButton.Pressed
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+:doc:`ToolbarItem</api/deprecated/toolbaritem>` parent class; :doc:`Toolbar</api/deprecated/toolbar>`, :doc:`ToolbarItem</api/deprecated/toolbaritem>` classes.

@@ -1,0 +1,492 @@
+Class
+
+============
+ServerSocket
+============
+
+
+----
+
+
+
+Description
+-----------
+Used to support multiple connections on the same port. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Handle<serversocket.handle>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`IsListening<serversocket.islistening>`, :doc:`Boolean</api/data_types/boolean>`, ✓,
+   :ref:`LocalAddress<serversocket.localaddress>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`MaximumSocketsConnected<serversocket.maximumsocketsconnected>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`MinimumSocketsAvailable<serversocket.minimumsocketsavailable>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`NetworkInterface<serversocket.networkinterface>`, :doc:`NetworkInterface</api/networking/networkinterface>`,,
+   :ref:`Port<serversocket.port>`, :doc:`Integer</api/data_types/integer>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`ActiveConnections<serversocket.activeconnections>`, "", ":doc:`TCPSocket()</api/networking/tcpsocket>`",
+   :ref:`Listen<serversocket.listen>`, "", "",
+   :ref:`StopListening<serversocket.stoplistening>`, "", "",
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`AddSocket<serversocket.addsocket>`, "", ":doc:`TCPSocket</api/networking/tcpsocket>`"
+   :ref:`Error<serversocket.error>`, "errorCode As :doc:`Integer</api/data_types/integer>`, err As :doc:`RuntimeException</api/exceptions/runtimeexception>`", ""
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _serversocket.handle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServerSocket.Handle
+
+**Handle** As :doc:`Integer</api/data_types/integer>`
+
+    This is the `ServerSocket`'s internal descriptor and it can be used with :doc:`Declare</api/language/declare>` statements. 
+
+    The descriptor is platform-specific. If *Handle* is less than zero, the descriptor is not available.
+
+    This property is read-only.
+
+.. _serversocket.islistening:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServerSocket.IsListening
+
+**IsListening** As :doc:`Boolean</api/data_types/boolean>`
+
+    :doc:`True</api/language/true>` when the `ServerSocket` is listening for incoming connections. 
+
+    This property is read-only.
+
+    This example checks to see that the `ServerSocket` is listening.
+
+    .. code:: xojo
+        
+        If mServerSocket.IsListening Then
+        MessageBox(mServerSocket.NetworkInterface.IPAddress)
+        Else
+        MessageBox("Not listening")
+        End If
+
+
+.. _serversocket.localaddress:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServerSocket.LocalAddress
+
+**LocalAddress** As :doc:`String</api/data_types/string>`
+
+    The local address that the `ServerSocket` is using. 
+
+    This property is read-only.
+
+    This example gets the local address of the computer that is running the `ServerSocket`.
+
+    .. code:: xojo
+        
+        TextField1.Text = mServerSocket.LocalAddress
+
+
+.. _serversocket.maximumsocketsconnected:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServerSocket.MaximumSocketsConnected
+
+**MaximumSocketsConnected** As :doc:`Integer</api/data_types/integer>`
+
+    The maximum number of connections the `ServerSocket` will allow to connect. 
+
+    When a socket disconnects from the `ServerSocket`, the server will allow one more connection.
+
+    Default value:
+
+    * When instantiated in code, this defaults to 1. Starting with 2017r2, this defaults to 10.
+    * When a `ServerSocket` is dragged onto the Window, this defaults to 10.
+
+    This example sets the MaximumSocketsConnected and MinimumSocketsAvailable properties.
+
+    .. code:: xojo
+        
+        mServerSocket.MaximumSocketsConnected = 25
+        mServerSocket.MinimumSocketsAvailable = 2
+
+
+.. _serversocket.minimumsocketsavailable:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServerSocket.MinimumSocketsAvailable
+
+**MinimumSocketsAvailable** As :doc:`Integer</api/data_types/integer>`
+
+    The smallest number of sockets available in the server's pool of socket connections. 
+
+    If the `ServerSocket` falls below this number, it will call the AddSocket event to replenish its supply of sockets.
+
+    Default value:
+
+    * When instantiated in code, this defaults to 1. Starting with 2017r2, this defaults to 2.
+    * When a `ServerSocket` is dragged onto the Window, this defaults to 2.
+
+    This example sets the MaximumSocketsConnected and MinimumSocketsAvailable properties.
+
+    .. code:: xojo
+        
+        mServerSocket.MaximumSocketsConnected = 25
+        mServerSocket.MinimumSocketsAvailable = 2
+
+
+.. _serversocket.networkinterface:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServerSocket.NetworkInterface
+
+**NetworkInterface** As :doc:`NetworkInterface</api/networking/networkinterface>`
+
+    The :doc:`NetworkInterface</api/networking/networkinterface>` that the `ServerSocket` is bound to. 
+
+    See the examples for the :doc:`NetworkInterface</api/networking/networkinterface>`. This example gets the IPAddress that is being used.
+
+    .. code:: xojo
+        
+        If mServerSocket.IsListening Then
+        MessageBox(mServerSocket.NetworkInterface.IPAddress)
+        Else
+        MessageBox("Not listening")
+        End If
+
+
+.. _serversocket.port:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServerSocket.Port
+
+**Port** As :doc:`Integer</api/data_types/integer>`
+
+    The port to bind to for listening. 
+
+    This example gets the Port that is being used by the `ServerSocket`.
+
+    .. code:: xojo
+        
+        TextField1.Text = mServerSocket.Port.ToString
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _serversocket.activeconnections:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServerSocket.ActiveConnections
+
+**ActiveConnections** As :doc:`TCPSocket()</api/networking/tcpsocket>`
+
+    Gets the array of active sockets managed by the `ServerSocket`. Returns an array of :doc:`TCPSockets</api/networking/tcpsocket>`. These are the :doc:`TCPSockets</api/networking/tcpsocket>` that were added via the AddSocket event and are now connected. 
+
+    This example gets the array of connections. The array was declared as a property of the window. 
+
+    .. code:: xojo
+        
+        Var ms() As TCPSocket
+        ms = mServerSocket.ActiveConnections
+
+
+.. _serversocket.listen:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServerSocket.Listen
+
+**Listen**
+
+    Begins the listening process for the `ServerSocket` with the properties you specified. 
+
+    Start listening on a previously created `ServerSocket`:
+
+    .. code:: xojo
+        
+        mServerSocket.Listen
+
+
+.. _serversocket.stoplistening:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServerSocket.StopListening
+
+**StopListening**
+
+    Terminates listening on the `ServerSocket`. It does not terminate any established connections. 
+
+    This example terminates listening.
+
+    .. code:: xojo
+        
+        mServerSocket.StopListening
+
+
+
+
+Event descriptions
+------------------
+
+
+.. _serversocket.addsocket:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServerSocket.AddSocket
+
+**AddSocket** As :doc:`TCPSocket</api/networking/tcpsocket>`
+
+    The `ServerSocket` is requesting that you add a socket to its internal pool. 
+
+    This is called when the `ServerSocket` first begins listening. This socket must stay resident (it cannot be a local variable) and must be non-:doc:`Nil</api/language/nil>`. It returns a :doc:`TCPSocket</api/networking/tcpsocket>`. Since UDP is a connectionless protocol, it does not make sense for a `ServerSocket` to deal with UDPSockets.
+
+.. _serversocket.error:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ServerSocket.Error
+
+**Error**\(errorCode As :doc:`Integer</api/data_types/integer>`, err As :doc:`RuntimeException</api/exceptions/runtimeexception>`)
+
+    Occurs when the socket has an error. 
+
+    Standard operating system error codes or Xojo-specific errors are returned.
+
+
+
+Notes
+-----
+A `ServerSocket` is a permanent socket that listens on a single port for multiple connections. When a connection attempt is made on that port, the `ServerSocket` hands the connection off to another socket, and continues listening on the same port. Without the `ServerSocket`, it is difficult to implement this functionality due to the latency between a connection coming in, being handed off, creating a new listening socket, and restarting the listening process. If you had two connections coming in at about the same time, one of the connections may be dropped because there was no listening socket available on that port.
+
+You can change the MinimumSocketsAvailable and MaximumSocketsConnected properties after establishing the listening socket. If you change the MaximumSocketsConnected property, it will not kill any existing connections (it just may not allow more connections until the existing connections have been released). If you change the MinimumSocketsAvailable property, it may fire the :ref:`AddSocket<serversocket.addsocket>` event to replenish its internal buffer.
+
+Binding a `ServerSocket` to a port below 1024 requires the proper privileges on all operating systems.
+
+
+
+Sample code
+-----------
+The following example listens for connections from a client application. The interface has a DesktopListBox and a DesktopButton. A `ServerSocket`, mServerSocket, has been added to the window that has the following code in its :ref:`AddSocket<serversocket.addsocket>` event handler:
+
+.. code:: xojo
+    
+    ListBox1.AddRow("Added Socket")
+    Var ret As TCPSocket = New ClientSocket(ListBox1, curSocket)
+    curSocket = curSocket + 1
+    
+    Return ret
+
+
+----
+
+ClientSocket is a subclass of :doc:`TCPSocket</api/networking/tcpsocket>` and its constructor takes a :doc:`DesktopListBox</api/user_interface/desktop/desktoplistbox>` and an :doc:`Integer</api/data_types/integer>`.
+
+ClientSocket's Connected event is:
+
+.. code:: xojo
+    
+    ListBox1.AddRow("Socket " + mNum.ToString + " connected.")
+    Me.Write("From the server socket, I connected to you.")
+
+
+----
+
+Its DataAvailable event handler is:
+
+.. code:: xojo
+    
+    ListBox1.AddRow("Socket " + mNum.ToString + " got: " + Me.ReadAll)
+
+
+----
+
+The SendComplete event handler is:
+
+.. code:: xojo
+    
+    ListBox1.AddRow("Socket " + mNum.ToString + " send complete.")
+
+
+----
+
+The property mNum is the passed value of curSocket in its :doc:`Constructor</api/language/constructor>`.
+
+The "Listen" button calls the Listen method.
+
+.. code:: xojo
+    
+    mServerSocket.Listen
+
+
+----
+
+This triggers the :ref:`AddSocket<serversocket.addsocket>` event that creates the initial pool of sockets.
+
+The client application has a "Connect" button to connect to the `ServerSocket` application, a :doc:`ListBox</api/user_interface/desktop/desktoplistbox>` to display status information, and an array of :doc:`TCPSockets</api/networking/tcpsocket>` to make connections.
+
+The Connect button's Pressed event handler is:
+
+.. code:: xojo
+    
+    TCPSocket1(curSocket).Port = 2002
+    TCPSocket1(curSocket).Address = "127.0.0.1"
+    TCPSocket1(curSocket).Connect
+    curSocket = curSocket + 1
+
+
+----
+
+CurSocket is an :doc:`Integer</api/data_types/integer>` property of the window and is initialized to 0.
+
+The :doc:`TCPSocket</api/networking/tcpsocket>` has the following event handlers. The Connected event handler sends a message to the server application:
+
+.. code:: xojo
+    
+    ListBox1.AddRow("Socket " + Index.ToString + " connected.")
+    Me.Write("Socket " + Index.ToString + "connected!")
+
+
+----
+
+The DataAvailable event handler reads the message and sends back a reply.
+
+.. code:: xojo
+    
+    Listbox1.AddRow("Socket " + Index.ToString + ": " + Me.ReadAll)
+    Me.Write(" I got something from you.")
+
+
+----
+
+The Error event handler displays the error in the ListBox:
+
+.. code:: xojo
+    
+    Listbox1.AddRow("Socket " + Index.ToString + ": Error = " + e.Message))
+
+
+----
+
+The SendComplete event handler reports that send is complete:
+
+.. code:: xojo
+    
+    ListBox1.AddRow("Socket " + Index.ToString + " send complete.")
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`SocketCore</api/networking/socketcore>`, :doc:`SSLSocket</api/networking/sslsocket>`, :doc:`TCPSocket</api/networking/tcpsocket>` classes.

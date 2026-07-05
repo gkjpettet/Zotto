@@ -1,0 +1,87 @@
+.. meta::
+   :robots: noindex
+
+Method
+
+============
+CountFieldsB
+============
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2019r2. Please use :doc:`MemoryBlock</api/language/memoryblock>` as a replacement.
+
+
+
+Description
+-----------
+Returns the number of values (fields) in the string passed that are separated by the separator string passed. 
+
+.. _/api/deprecated/countfieldsb/usage:
+
+Usage
+-----
+\ *result*\  = \ **CountFieldsB**\ (\ *source*\ , \ *separator*\ )
+
+.. csv-table::
+   :header: "Part", "Type", "Description"
+   :widths: auto
+
+   "result", ":doc:`Integer</api/data_types/integer>`", "The number of values in \ *source*\  that are separated by \ *separator*\ ."
+   "source", ":doc:`String</api/data_types/string>`", "The original string."
+   "separator", ":doc:`String</api/data_types/string>`", "The character or characters that separates the values in \ *source*\ . \ *Separator*\  can be of any length."
+
+
+
+
+
+
+Notes
+-----
+CountFieldsB is identical to :ref:`String.CountFields<string.countfields>`, except that it treats the source string as a series of raw bytes. Use this instead of :ref:`String.CountFields<string.countfields>` if you need the function to be case-sensitive.
+
+The `CountFieldsB` function is useful for reading columns of data from a text file where the columns (fields) are delimited with a specific character or characters.
+
+If the separator is not found within *source*, `CountFieldsB` returns 1. If *source* is null, `CountFieldsB` returns zero.
+
+
+
+Sample code
+-----------
+The code below returns 5.
+
+
+.. code:: xojo
+    
+    Dim count As Integer
+    Dim s As String
+    s = "Dan*Smith*11/22/69*5125554323*Male"
+    count = CountFieldsB(s, "*")
+
+
+----
+
+The following code returns three because it counts the null "field" after the (unnecessary) final field delimiter.
+
+
+.. code:: xojo
+    
+    Dim count As Integer
+    Dim s As String
+    s = "Dan*Smith*"
+    count = CountFieldsB(s, "*")
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+:ref:`String.CountFields<string.countfields>`, :doc:`MemoryBlock</api/language/memoryblock>`, :ref:`String.SplitBytes<string.splitbytes>` functions; :doc:`TextInputStream</api/files/textinputstream>` object example

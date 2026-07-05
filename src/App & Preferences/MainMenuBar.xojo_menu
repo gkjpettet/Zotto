@@ -1,0 +1,189 @@
+#tag Menu
+Begin Menu MainMenuBar
+   Begin DesktopMenuItem FileMenu
+      SpecialMenu = 0
+      Index = -2147483648
+      Text = "&File"
+      AutoEnabled = True
+      AutoEnable = True
+      Visible = True
+      Begin DesktopMenuItem FileClose
+         SpecialMenu = 0
+         Index = -2147483648
+         Text = "#App.kFileClose"
+         ShortcutKey = "#App.kFileCloseShortcut"
+         Shortcut = "#App.kFileCloseShortcut"
+         AutoEnabled = True
+         AutoEnable = True
+         Visible = True
+      End
+      Begin DesktopMenuItem FileSeparator1
+         SpecialMenu = 0
+         Index = -2147483648
+         Text = "-"
+         AutoEnabled = True
+         AutoEnable = True
+         Visible = True
+      End
+      Begin DesktopQuitMenuItem FileQuit
+         SpecialMenu = 0
+         Index = -2147483648
+         Text = "#App.kFileQuit"
+         ShortcutKey = "#App.kFileQuitShortcut"
+         Shortcut = "#App.kFileQuitShortcut"
+         AutoEnabled = True
+         AutoEnable = True
+         Visible = True
+      End
+   End
+   Begin DesktopMenuItem EditMenu
+      SpecialMenu = 0
+      Index = -2147483648
+      Text = "&Edit"
+      AutoEnabled = True
+      AutoEnable = True
+      Visible = True
+      Begin DesktopMenuItem EditUndo
+         SpecialMenu = 0
+         Index = -2147483648
+         Text = "&Undo"
+         ShortcutKey = "Z"
+         Shortcut = "Cmd+Z"
+         MenuModifier = True
+         AutoEnabled = True
+         AutoEnable = True
+         Visible = True
+      End
+      Begin DesktopMenuItem EditSeparator1
+         SpecialMenu = 0
+         Index = -2147483648
+         Text = "-"
+         AutoEnabled = True
+         AutoEnable = True
+         Visible = True
+      End
+      Begin DesktopMenuItem EditCut
+         SpecialMenu = 0
+         Index = -2147483648
+         Text = "Cu&t"
+         ShortcutKey = "X"
+         Shortcut = "Cmd+X"
+         MenuModifier = True
+         AutoEnabled = True
+         AutoEnable = True
+         Visible = True
+      End
+      Begin DesktopMenuItem EditCopy
+         SpecialMenu = 0
+         Index = -2147483648
+         Text = "&Copy"
+         ShortcutKey = "C"
+         Shortcut = "Cmd+C"
+         MenuModifier = True
+         AutoEnabled = True
+         AutoEnable = True
+         Visible = True
+      End
+      Begin DesktopMenuItem EditPaste
+         SpecialMenu = 0
+         Index = -2147483648
+         Text = "&Paste"
+         ShortcutKey = "V"
+         Shortcut = "Cmd+V"
+         MenuModifier = True
+         AutoEnabled = True
+         AutoEnable = True
+         Visible = True
+      End
+      Begin DesktopMenuItem EditClear
+         SpecialMenu = 0
+         Index = -2147483648
+         Text = "#App.kEditClear"
+         AutoEnabled = True
+         AutoEnable = True
+         Visible = True
+      End
+      Begin DesktopMenuItem EditSeparator2
+         SpecialMenu = 0
+         Index = -2147483648
+         Text = "-"
+         AutoEnabled = True
+         AutoEnable = True
+         Visible = True
+      End
+      Begin DesktopMenuItem EditSelectAll
+         SpecialMenu = 0
+         Index = -2147483648
+         Text = "Select &All"
+         ShortcutKey = "A"
+         Shortcut = "Cmd+A"
+         MenuModifier = True
+         AutoEnabled = True
+         AutoEnable = True
+         Visible = True
+      End
+      Begin DesktopMenuItem EditSeparator3
+         SpecialMenu = 0
+         Index = -2147483648
+         Text = "-"
+         AutoEnabled = True
+         AutoEnable = True
+         Visible = True
+      End
+      Begin DesktopMenuItem EditFind
+         SpecialMenu = 0
+         Index = -2147483648
+         Text = "&Find..."
+         ShortcutKey = "F"
+         Shortcut = "Cmd+F"
+         MenuModifier = True
+         AutoEnabled = True
+         AutoEnable = True
+         Visible = True
+      End
+      Begin DesktopPreferencesMenuItem EditSettings
+         SpecialMenu = 0
+         Index = -2147483648
+         Text = "Settings..."
+         AutoEnabled = True
+         AutoEnable = True
+         Visible = True
+      End
+   End
+   Begin DesktopMenuItem WindowMenu
+      SpecialMenu = 0
+      Index = -2147483648
+      Text = "Window"
+      AutoEnabled = True
+      AutoEnable = True
+      Visible = True
+      Begin DesktopMenuItem WindowChatWindow
+         SpecialMenu = 0
+         Index = -2147483648
+         Text = "Chat Window"
+         ShortcutKey = "1"
+         Shortcut = "Cmd+1"
+         MenuModifier = True
+         AutoEnabled = True
+         AutoEnable = True
+         Visible = True
+      End
+   End
+   Begin DesktopMenuItem HelpMenu
+      SpecialMenu = 0
+      Index = -2147483648
+      Text = "&Help"
+      AutoEnabled = True
+      AutoEnable = True
+      Visible = True
+      Begin DesktopApplicationMenuItem HelpAbout
+         SpecialMenu = 0
+         Index = -2147483648
+         Text = "About Zotto"
+         AutoEnabled = True
+         AutoEnable = True
+         Visible = True
+      End
+   End
+End
+#tag EndMenu

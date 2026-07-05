@@ -1,0 +1,256 @@
+Class
+
+=======
+Barcode
+=======
+
+.. rst-class:: forsearch
+
+Hardware
+
+----
+
+Description
+-----------
+
+Uses the device's camera to read any bar code types supported by the device.
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`FullScreen<barcode.fullscreen>`, :doc:`Boolean</api/data_types/boolean>`
+
+Methods
+-------
+
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`FromImage<barcode.fromimage>`, "image As :doc:`Picture</api/graphics/picture>`", :doc:`String()</api/data_types/string>`, ✓
+   :ref:`Image<barcode.image>`, "value As :doc:`String</api/data_types/string>`, width As :doc:`Integer</api/data_types/integer>`, height As :doc:`Integer</api/data_types/integer>`, type As :ref:`Barcode.Types<barcode.types>` = :ref:`Barcode.Types.QR<barcode.types>`", :doc:`Picture</api/graphics/picture>`, ✓
+   :ref:`StartScan<barcode.startscan>`
+   :ref:`StopScan<barcode.stopscan>`
+
+Events
+------
+
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+
+   :ref:`ScanCancelled<barcode.scancancelled>`
+   :ref:`ScanCompleted<barcode.scancompleted>`, "value As :doc:`String</api/data_types/string>`"
+   :ref:`ScanFailed<barcode.scanfailed>`
+
+Enumerations
+------------
+
+.. _barcode.types:
+
+.. rst-class:: forsearch
+
+Barcode.Types
+
+Types
+*****
+
+   The types of `barcodes` that can be read.
+
+   .. csv-table::
+      :header: "Name"
+      :widths: auto
+
+      QR
+      Bar128
+
+Property descriptions
+---------------------
+
+.. _barcode.fullscreen:
+
+----
+
+.. rst-class:: forsearch
+
+Barcode.FullScreen
+
+**FullScreen** As :doc:`Boolean</api/data_types/boolean>`
+
+  If :doc:`True</api/language/true>` the `barcode` scanner will appear full screen.
+
+  This can be changed even while the `barcode` scanner is already displayed. 
+
+  .. important:: This property is only supported for iOS.
+
+Method descriptions
+-------------------
+
+.. _barcode.fromimage:
+
+----
+
+.. rst-class:: forsearch
+
+Barcode.FromImage
+
+**FromImage**\(image As :doc:`Picture</api/graphics/picture>`) As :doc:`String()</api/data_types/string>`
+
+   Returns an array of the unique identifiers from all detected `barcodes` in the *image* provided.
+
+   This method is :doc:`shared</api/language/shared>`.
+
+   .. important:: This method is not currently supported for Android.
+
+.. _barcode.image:
+
+----
+
+.. rst-class:: forsearch
+
+Barcode.Image
+
+**Image**\(value As :doc:`String</api/data_types/string>`, width As :doc:`Integer</api/data_types/integer>`, height As :doc:`Integer</api/data_types/integer>`, type As :ref:`Barcode.Types<barcode.types>` = :ref:`Barcode.Types.QR<barcode.types>`) As :doc:`Picture</api/graphics/picture>`
+
+   Returns an image with the value encoded as the specified type of `barcode`.
+
+   This method is :doc:`shared</api/language/shared>`.
+
+   .. important:: This method is not currently supported for Android.
+
+.. _barcode.startscan:
+
+----
+
+.. rst-class:: forsearch
+
+Barcode.StartScan
+
+**StartScan**
+
+   Opens the scanning user interface provided by the device to scan a `barcode`. The device will auto-detect the type of `barcode`.
+
+   .. important:: For macOS, this method requires macOS 10.15 or later.
+
+   .. important:: This method is not currently supported for Web.
+
+.. _barcode.stopscan:
+
+----
+
+.. rst-class:: forsearch
+
+Barcode.StopScan
+
+**StopScan**
+
+   Stops the process of scanning `barcodes` and closes the scanning user interface on the device.
+
+   .. important:: This method is not currently supported for Android.
+   
+   .. important:: This method is not currently supported for Web.
+
+
+
+Event descriptions
+------------------
+
+.. _barcode.scancancelled:
+
+----
+
+.. rst-class:: forsearch
+
+Barcode.ScanCancelled
+
+**ScanCancelled**
+
+   The user canceled the scan.
+
+   .. important:: This event is not currently supported for Web.
+
+.. _barcode.scancompleted:
+
+----
+
+.. rst-class:: forsearch
+
+Barcode.ScanCompleted
+
+**ScanCompleted**\(value As :doc:`String</api/data_types/string>`)
+
+   A `barcode` was successfully scanned. The *value* is the unique identifier scanned.
+
+   .. important:: This event is not currently supported for Web.
+
+.. _barcode.scanfailed:
+
+----
+
+.. rst-class:: forsearch
+
+Barcode.ScanFailed
+
+**ScanFailed**
+
+   The scan was not able to complete.
+
+   .. important:: This event is not currently supported for Web.
+
+
+
+Notes
+-----
+
+For Android Play Store installs, the Play Store will download and install the `barcode` library if it was not already installed on the device. For non Play Store-installs, the OS will download the library after it is first used (if it is not already installed). Attempting to scan before the library is installed (which could take several minutes depending on how the OS prioritizes it) will result in the :ref:`ScanFailed<barcode.scanfailed>` event will be called until it completes.
+
+On Linux, X11 is required. This class is not supported for Wayland.
+
+
+Supported `barcode` types
+*************************
+
+The following types of `barcodes` are supported:
+
+.. csv-table::
+   :header: "Type", "Description"
+   :widths: auto
+
+   "Aztec", "Two-dimensional `Barcodes` and has a characteristic square pattern in the middle. This Code is widely used by railway companies in their ticketing systems."
+   "Code39", "Widely used in a variety of industries and is part of of many governmental specifications. It encodes a set of alphanumeric symbols."
+   "Code93", "Encodes numerical input, as well as capital letters and some special characters. It used by Canada Post for additional delivery information."
+   "Code128", "Universal `barcode` with excellent data density. It is used, for example, in shipping and packaging."
+   "Data Matrix", "Two-dimensional Code that may contain text, numbers or binary data. It is widely used for labeling small electronic components or in food production, but also on mail labels."
+   "EAN8", "Derived from the longer European Article Number (EAN-13) code. It was introduced for use on small packages where an EAN-13 `barcode` would be too large."
+   "EAN13", "Codes are widely used in retail across Europe. There are several versions of EAN encoding 2, 5, 7 or 12 digits."
+   "Interleaved2of5", "Developed on the basis of Industrial Code 2 of 5 and only encodes an even number of digits. It is used in warehousing and industrial applications."
+   "ITF14", "Also called SCC-14 is used to mark shipping containers. It is also placed on cartons and pallets and signifies the type of products transported."
+   "PDF417", "Suitable for storing large amounts of data due to its two-dimensional structure. It is widely used for labeling electronic equipment or hazardous materials, but also on personal IDs."
+   "QR", "Applications include product tracking, item identification, time tracking, document management, and general marketing."
+   "UPC-E", "Only has 8 digits and is used instead of UPC-A on smaller products. It is similarly used in retail and warehousing, especially in the USA and Canada."
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+.. seealso::
+    
+    :doc:`Object</api/data_types/additional_types/object>` parent class

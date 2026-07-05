@@ -1,0 +1,82 @@
+.. meta::
+   :robots: noindex
+
+Method
+
+======
+SplitB
+======
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2019r2. Please use :ref:`String.SplitBytes<string.splitbytes>` as a replacement.
+
+
+
+Description
+-----------
+Creates a one-dimensional array from the :doc:`String</api/data_types/string>` passed. `SplitB` is identical to :ref:`String<string.split>`, except that it treats the source as binary data. 
+
+.. _/api/deprecated/splitb/usage:
+
+Usage
+-----
+\ *result*\ =\ **SplitB**\ (\ *source*\ [,\ *delimiter*\ ])
+
+\ **OR**\ 
+
+\ *source*\ .\ **SplitB**\ ([\ *delimiter*\ ])
+
+.. csv-table::
+   :header: "Part", "Type", "Description"
+   :widths: auto
+
+   "result", ":doc:`String</api/data_types/string>` array", "Array resulting from breaking \ *source*\  into elements using \ *delimiter*\  as the field delimiter."
+   "source", ":doc:`String</api/data_types/string>`", "Source string to be parsed into an array."
+   "delimiter", ":doc:`String</api/data_types/string>`", "Optional field delimiter used to parse \ *Source*\  into array elements. If \ *delimiter*\  is omitted, then a space is used as the delimiter."
+
+
+
+
+
+
+Notes
+-----
+Use the `SplitB` function to create a new :doc:`String</api/data_types/string>` array from a list of elements (or fields) that are separated by a delimiter. If the optional parameter, delimiter, is not passed, a single space is assumed as the delimiter. If the delimiter is an empty string, the source string is split into characters.
+
+According to `issue 16190 <https://tracker.xojo.com/xojoinc/xojo/-/issues/16190>`_, `SplitB` may not work in all cases as documented here. For instance, if the application is localized for Japanese, `SplitB` returns an empty array when splitting by an empty string. To be on the safe side until this has been fixed, consider assigning the string to a MemoryBlock variable and access its bytes through that instead.
+
+
+
+Sample code
+-----------
+The first example specifies the comma delimiter and the second example uses the default delimiter. They place each field into an array element, producing a three-element array. The last example parses the string into individual characters.
+
+
+
+.. code:: xojo
+    
+    Dim anArray(-1) As String
+    anArray = SplitB("Adam,Aardvark,Accountant", ",")
+    anArray = SplitB("Adam Aardvark Accountant")
+    anArray = SplitB("Adam", "")
+    ' First two using the alternate syntax:
+    Dim s As String
+    s = "Adam,Aardvark,Accountant"
+    anArray = s.SplitB(",") ' produces 3-element array
+    anArray = s.SplitB("") ' produces array of individual characters, but should be avoided for some encodings such as Japanese
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+:doc:`String</api/data_types/string>` data type; :doc:`Dim</api/language/dim>` statement; :doc:`Array</api/language/array>`, :doc:`MemoryBlock</api/language/memoryblock>`, :ref:`String<string.fromarray>`, :doc:`MemoryBlock</api/language/memoryblock>`, :ref:`Arrays<arrays.lastindex>` functions; :ref:`Arrays<arrays.add>`, :ref:`Arrays.IndexOf<arrays.indexof>`, :ref:`Arrays<arrays.addat>`, :ref:`Arrays.Pop<arrays.pop>`, :doc:`Redim</api/language/redim>`, :ref:`Arrays<arrays.removeat>`, :doc:`Shuffle</api/language/shuffle>`, :ref:`Sort<arrays.sort>`, :ref:`Arrays.Sortwith<arrays.sortwith>` methods; :doc:`ParamArray</api/language/paramarray>` keyword; :doc:`Arrays</api/language/arrays>` concept

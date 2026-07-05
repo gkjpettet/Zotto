@@ -1,0 +1,259 @@
+Class
+
+=======
+Segment
+=======
+
+
+----
+
+
+
+Description
+-----------
+A `Segment` of a :doc:`DesktopSegmentedButton</api/user_interface/desktop/desktopsegmentedbutton>`. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Caption<segment.caption>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Enabled<segment.enabled>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`Icon<segment.icon>`, :doc:`Picture</api/graphics/picture>`,,
+   :ref:`Selected<segment.selected>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`Tooltip<segment.tooltip>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Width<segment.width>`, :doc:`Integer</api/data_types/integer>`,,
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _segment.caption:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Segment.Caption
+
+**Caption** As :doc:`String</api/data_types/string>`
+
+  The caption of the segment.
+
+.. _segment.enabled:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Segment.Enabled
+
+**Enabled** As :doc:`Boolean</api/data_types/boolean>`
+
+  :doc:`True</api/language/true>` if the `Segment` is enabled. The default is :doc:`True</api/language/true>`. 
+
+  This example disables the second `Segment`. It is in the Opening event of the :doc:`DesktopSegmentedButton</api/user_interface/desktop/desktopsegmentedbutton>`.
+
+  .. code:: xojo
+      
+      Var s As Segment = Me.SegmentAt(1)
+
+      s.Enabled = False
+
+
+.. _segment.icon:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Segment.Icon
+
+**Icon** As :doc:`Picture</api/graphics/picture>`
+
+  The Picture associated with the `Segment`. 
+
+  For best results, the icon should be 16x16 points.
+
+.. _segment.selected:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Segment.Selected
+
+**Selected** As :doc:`Boolean</api/data_types/boolean>`
+
+  :doc:`True</api/language/true>` if the `Segment` is selected. 
+
+  Using the :ref:`SegmentedButton<segmentedbutton.segmentat>` method, you can get access to the properties on `Segment`. This code deselects all the segments and then selects the first one:
+
+  .. code:: xojo
+      
+      For i As Integer = 0 To SegmentedButton1.LastSegmentIndex
+        SegmentedButton1.SegmentAt(i).Selected = False
+      Next
+
+      SegmentedButton1.SegmentAt(0).Selected = True
+
+
+  You access the segments of a :doc:`DesktopSegmentedButton</api/user_interface/desktop/desktopsegmentedbutton>` from the control's :ref:`SegmentedButton<segmentedbutton.segmentat>` method. It requires a parameter that specifies the `Segment` that you want to address. In this example, the following code selects all the segments in a loop. For each `Segment`, it uses the :ref:`Selected<segment.selected>` property to determine whether the `Segment` is selected.
+
+  .. code:: xojo
+      
+      ' count down to avoid re-evaluating the Ubound all the time
+      For i As Integer = SegmentedButton1.LastSegmentIndex DownTo 0
+          
+        ' get the reference to the segment
+        Var s As Segment = SegmentedButton1.SegmentAt(i)
+          
+        ' see if the segment was selected
+        If s.Selected Then
+          ' it is selected so increase this segment in size
+          s.Width = s.Width + 2
+        End If
+
+      Next
+        
+      ' make sure the segmented button knows to resizes its drawing boundaries or you can get weird effects
+      SegmentedButton1.ResizeSegmentsToFit
+
+
+.. _segment.tooltip:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Segment.Tooltip
+
+**Tooltip** As :doc:`String</api/data_types/string>`
+
+  The tooltip associated with the `Segment`. 
+
+  This example sets the tooltip of the first `Segment`. It is in the :ref:`Opening<desktopuicontrol.opening>` event of the :doc:`DesktopSegmentedButton</api/user_interface/desktop/desktopsegmentedbutton>`.
+
+  .. code:: xojo
+      
+      Var s As Segment = Me.SegmentAt(0)
+
+      s.Tooltip = "This is the first segment."
+
+
+  This example displays the tooltip when the segmented is pressed. It is in the Pressed event of the :doc:`DesktopSegmentedButton</api/user_interface/desktop/desktopsegmentedbutton>`.
+
+  .. code:: xojo
+      
+      Select Case segmentIndex
+      Case 0
+        Var s As Segment = Me.SelectedSegment
+        MessageBox(s.Tooltip)
+      Case 1
+        ' execute code for this item..
+      Case 2
+        ' execute code for this item..
+      Else
+        MessageBox("some other case happened somehow.")
+      End Select
+
+
+.. _segment.width:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Segment.Width
+
+**Width** As :doc:`Integer</api/data_types/integer>`
+
+  The Width of the `Segment`. The default is that all the segments are evenly wide. 
+
+  This example increases the width if the segmented is selected. Notice that it calls :ref:`ResizeSegmentsToFit<segmentedbutton.resizesegmentstofit>` after it has finished testing all the segments.
+
+  .. code:: xojo
+      
+        ' count down so we avoid re-evaluating the ubound all the time
+        For i As Integer = SegmentedButton1.LastSegmentIndex DownTo 0
+          
+          ' get the reference to the segment
+          Var s As Segment = SegmentedButton1.SegmentAt(i)
+          
+          //see if the segment was selected
+          If s.Selected Then
+            ' it is so we want to increase this segment in size
+            s.Width = s.Width + 2
+          End If
+
+        Next
+        
+        ' make sure the segmented control knows to resizes its drawing boundaries or you can get weird effects
+        SegmentedButton1.ResizeSegmentsToFit
+
+
+
+
+Notes
+-----
+
+You access the segments of a :doc:`DesktopSegmentedButton</api/user_interface/desktop/desktopsegmentedbutton>` from the control's :ref:`SegmentAt<desktopsegmentedbutton.segmentat>` method. It requires a parameter that specifies the `Segment` that you want to address. For example, the following code selects all the segments in a loop. For each `Segment`, it uses the :ref:`Selected<segment.selected>` property to determine whether the `Segment` is selected.
+
+.. code:: xojo
+    
+    ' count down to avoid re-evaluating the Ubound all the time
+    For i As Integer = SegmentedButton1.LastSegmentIndex DownTo 0
+      
+      ' get the reference to the segment
+      Var s As Segment = SegmentedButton1.SegmentAt(i)
+      
+      ' see if the segment was selected
+      If s.Selected Then
+        ' it is selected so increase this segment in size
+        s.Width = s.Width + 2
+      End If
+      
+    Next
+    
+    ' make sure the segmented control knows to resizes its drawing boundaries or you can get weird effects
+    SegmentedButton1.ResizeSegmentsToFit
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Desktop"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`DesktopSegmentedButton</api/user_interface/desktop/desktopsegmentedbutton>` control.

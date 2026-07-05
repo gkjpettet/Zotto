@@ -1,0 +1,370 @@
+<html class="writer-html5" lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coding guidelines for 64-bit apps</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e38b776c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7">
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b">
+      <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=ee278ae5">
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/typesense-docsearch-css@0.3.0">
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.png">
+    <link rel="canonical" href="https://documentation.xojo.com/topics/application_structure/coding_guidelines_for_64-bit_apps.html">
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=b3ba4146"></script>
+      <script src="../../_static/doctools.js?v=888ff710"></script>
+      <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/js/custom.js?v=66c7f411"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/typesense-docsearch.js@3.0.1"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html">
+    <link rel="search" title="Search" href="../../search.html">
+    <link rel="next" title="Console apps" href="console_apps.html">
+    <link rel="prev" title="App icons" href="app_icons.html">
+<meta name="docsearch:docusaurus_tag" content="default">
+<meta name="docsearch:language" content="en">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0K88XP34FP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0K88XP34FP');
+</script>
+
+<style>footer {
+    display: none !important;
+}</style></head>
+
+<body class="wy-body-for-nav"> 
+  <!--   <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Xojo
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">GETTING STARTED</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/introduction/index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quickstarts/index.html">QuickStarts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/using_the_ide/index.html">Using the IDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/using_the_xojo_language/index.html">Using the Xojo Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/object-oriented_programming/index.html">Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/example_projects/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/debugging/index.html">Debugging</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">TOPICS</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../advanced_features/index.html">Advanced features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api_design/index.html">API design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../application_deployment/index.html">Application deployment</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Application structure</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="android/index.html">Android</a></li>
+<li class="toctree-l2"><a class="reference internal" href="app_icons.html">App icons</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Coding guidelines for 64-Bit apps</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#creating-a-64-bit-app">Creating a 64-bit app</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#coding-notes">Coding notes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#compiler-constants">Compiler constants</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#integers">Integers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#declares">Declares</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#building-notes">Building notes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#macos">macOS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#windows">Windows</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#linux">Linux</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#plugins"><cite>Plugins</cite></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#topics-application-deployment-coding-guidelines-for-64-bit-apps-ide-script-for-building">IDE script for building</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#other-64-bit-information">Other 64-bit information</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="console_apps.html">Console apps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="desktop/index.html">Desktop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ios/index.html">iOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="the_app_object.html">The App Object</a></li>
+<li class="toctree-l2"><a class="reference internal" href="web/index.html">Web</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../build_automation/index.html">Build automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code_management/index.html">Code management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../communication/index.html">Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../custom_controls/index.html">Custom controls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_processing/index.html">Data processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../declares/index.html">Declares</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../file_management/index.html">File management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../graphics/index.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../linux/index.html">Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../localizing_your_apps/index.html">Localizing your apps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migrating_from_other_tools/index.html">Migrating from other development tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../office_automation/index.html">Office Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../os_information/index.html">OS information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../raspberry_pi/index.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../text_handling/index.html">Text handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../threading/index.html">Threading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../xojo_cloud/index.html">Xojo Cloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../xojoscript/index.html">XojoScript</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/compiler_directives/index.html">Compiler directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/console/index.html">Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/cryptography/index.html">Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/data_types/index.html">Data types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/deprecated/index.html">Deprecated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/exceptions/index.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/files/index.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/graphics/index.html"><cite>Graphics</cite></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/hardware/index.html">Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/language/index.html">Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/math/index.html">Math</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/mobile/index.html">Mobile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/os/index.html">OS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/pdf/index.html">PDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/text/index.html">Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/xojocloud/index.html">Xojo Cloud</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">RESOURCES</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/deprecations.html">Deprecations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/learn_object-oriented_programming.html">Learn object-oriented programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/previous_releases/index.html">Previous releases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/programming_the_raspberry_pi_with_xojo.html">Programming the Raspberry Pi with Xojo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/release_notes/2025r3.html">Xojo 2025r3 Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/reporting_bugs_and_making_feature_requests.html">Reporting bugs and making feature requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/system_requirements_for_current_release.html">System requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/extras/index.html">Extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/updating_older_projects.html">Updating older projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/videos/index.html">Videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/xojotalk_podcast.html">XojoTalk podcast</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ESPAÑOL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/guia_rapida/index.html">Guía Rápida</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/iniciacion.html">Iniciación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/tutorial/index.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">FINE PRINT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/copyrights_and_trademarks.html">Copyrights and trademarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/end_user_license_agreement.html">End User License Agreement</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Xojo</a>
+      </nav>
+ -->
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+<!-- 
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Application structure</a></li>
+      <li class="breadcrumb-item active">Coding guidelines for 64-bit apps</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+ -->
+<p>             
+  </p><section id="coding-guidelines-for-64-bit-apps">
+<a name="//apple_ref/Section/Coding%20guidelines%20for%2064%2Dbit%20apps" class="dashAnchor"></a><h1 id="Codingguidelinesfor64bitapps">Coding guidelines for 64-bit apps</h1>
+<p>You can create 64-bit desktop, web and console apps for Mac, Windows and Linux. In most cases, you'll be able to build a 64-bit version of your existing projects without having to make any changes. As of 2017 Release 3, the Xojo IDE itself is also 64-bit.
+With 64-bit, your apps gain access to much more memory than before (32-bit apps had a 3-4GB limit) and math-based code can see significant speed increases due to the new optimizing compiler. In addition, 64-bit operating systems can run 64-bit apps more efficiently than 32-bit apps since they do not have to load an extra compatibility layer.</p>
+<section id="creating-a-64-bit-app">
+<span id="topics-application-deployment-coding-guidelines-for-64-bit-apps-creating-a-64-bit-app"></span><h2>Creating a 64-bit app</h2>
+<img alt="../../_images/coding_guidelines_for_64-bit_apps_build_architecture.png" src="../../_images/coding_guidelines_for_64-bit_apps_build_architecture.png">
+<p>The Inspector for each build target (Windows, macOS and Linux) has a property called Architecture where you can select the type of architecture you want to build. To create a 64-bit app for your existing projects, change the Architecture setting to a 64-bit target and then press the Build button.</p>
+</section>
+<section id="coding-notes">
+<span id="topics-application-deployment-coding-guidelines-for-64-bit-apps-coding-notes"></span><h2>Coding notes</h2>
+<section id="compiler-constants">
+<span id="topics-application-deployment-coding-guidelines-for-64-bit-apps-compiler-constants"></span><h3>Compiler constants</h3>
+<p>In a 32-bit app, <a class="reference internal" href="../../api/compiler_directives/target32bit.html"><span class="doc">Target32Bit</span></a> returns True and Target64Bit returns False.</p>
+<p>In a 64-bit app, <a class="reference internal" href="../../api/compiler_directives/target64bit.html"><span class="doc">Target64Bit</span></a> returns True and Target32Bit returns False.</p>
+<p>Use these two compiler constants to determine the architecture of the app.</p>
+</section>
+<section id="integers">
+<span id="topics-application-deployment-coding-guidelines-for-64-bit-apps-integers"></span><h3>Integers</h3>
+<p>in a 64-bit app, the <a class="reference internal" href="../../api/data_types/integer.html"><span class="doc">Integer</span></a> data type is an alias for <a class="reference internal" href="../../api/data_types/additional_types/int64.html"><span class="doc">Int64</span></a> and <a class="reference internal" href="../../api/data_types/additional_types/uinteger.html"><span class="doc">UInteger</span></a> is an alias for <a class="reference internal" href="../../api/data_types/additional_types/uint64.html"><span class="doc">UInt64</span></a>. In a 32-bit app, the Integer data type is an alias for <a class="reference internal" href="../../api/data_types/additional_types/int32.html"><span class="doc">Int32</span></a> and UInteger is an alias for <a class="reference internal" href="../../api/data_types/additional_types/uint32.html"><span class="doc">UInt32</span></a>.</p>
+</section>
+<section id="declares">
+<span id="topics-application-deployment-coding-guidelines-for-64-bit-apps-declares"></span><h3>Declares</h3>
+<p>In general, you'll want to review any Declares that are used in your project. In particular, if a <a class="reference internal" href="../../api/language/declare.html"><span class="doc">Declare</span></a> is using a specific Integer type, such as Int32, it may be possible that the library requires you to use Int64 in a 64-bit app. To simplify this, use the Integer data type which is an alias to Int32 in 32-bit apps and Int64 in 64-bit apps.</p>
+<p>On Mac, some macOS declares require a floating-point number. The 32-bit libraries use <a class="reference internal" href="../../api/data_types/single.html"><span class="doc">Single</span></a>, but the 64-bit libraries use <a class="reference internal" href="../../api/data_types/double.html"><span class="doc">Double</span></a>. For these situations you should use the <a class="reference internal" href="../../api/data_types/additional_types/cgfloat.html"><span class="doc">CGFloat</span></a> data type.</p>
+<p>A 64-bit app can only use 64-bit libraries. Declaring to a 32-bit library from a 64-bit app will fail. Similarly, a 32-bit app cannot use 64-bit libraries.</p>
+</section>
+</section>
+<section id="building-notes">
+<span id="topics-application-deployment-coding-guidelines-for-64-bit-apps-building-notes"></span><h2>Building notes</h2>
+<p>The type of app you need to build for your users varies based on the operating systems you need to support.</p>
+<section id="macos">
+<span id="topics-application-deployment-coding-guidelines-for-64-bit-apps-macos"></span><h3>macOS</h3>
+<p>All versions of macOS supported by Xojo are already 64-bit.</p>
+</section>
+<section id="windows">
+<span id="topics-application-deployment-coding-guidelines-for-64-bit-apps-windows"></span><h3>Windows</h3>
+<p>Windows is available in both 32-bit and 64-bit versions. The 32-bit version of Windows cannot run 64-bit apps, but the 64-bit version of Windows can run both 32-bit and 64-bit apps. This means you will likely need to create both 32-bit and 64-bit versions of your Windows apps so that your users can choose the appropriate one for their version of Windows. Keep in mind that the TargetWin32 compiler constant returns True on Windows, regardless of whether the app is 32-bit or 64-bit. This constant is indicating that the Win32 API is being used and is not an indicator of 32-bit or 64-bit systems. To check if the app is 64-bit, use the Target64bit compiler constant.</p>
+<section id="build-files">
+<span id="topics-application-deployment-coding-guidelines-for-64-bit-apps-build-files"></span><h4>Build files</h4>
+<p>For 64-bit builds, the compiler places some framework DLLs next to the executable and not into the "MyApplication Libs" (or just "Libs") folder like it did for 32-bit builds.</p>
+<p>A little history: For 32-bit Windows builds, the compiler doesn't actually spit out a native PE32 file. What it does is writes out a stub executable and then tacks all of the program data onto the end of it. The stub is responsible for loading that data into memory and performing all of the relocations and import binding that the OS loader would normally do. The stub doesn't have to link directly against any of the libraries referenced by the program (including the framework), so Xojo has the freedom to put the DLLs required by the program anywhere. However, this approach occasionally gets apps flagged as malware by antivirus programs and prevents some features Windows users have wanted for ages (like the ability to edit the app manifest).</p>
+<p>For 64-bit Windows executables, the compiler is using a native linker to generate actual PE32+ files. These executables link directly against whatever DLLs it needs and are therefore bound to the operating system's search path. In order for the loader to find the DLLs the executable need to launch, they have to be in the same folder as the executable itself. Currently, Visual Studio runtime DLLs appear next to the executable along with the Xojo framework DLL (XojoGUIFramework64.dll). If you use WebKit with HTMLViewer then CEF3 related files and DLLs also appear alongside the executable.</p>
+<p>Attempting to the make the Windows build structure look more like macOS bundles is unlikely to happen, primarily due to the DLL issue but also because in Windows, the directory is the application bundle. Microsoft expects programs to use installers and doesn't really care how 'messy' your program's folder is.
+That said, the change in directory structure does not impose a requirement that installers are used or that it has to be on the system disk. The only change is that there will be more files in the folder with the executable.</p>
+<img alt="../../_images/coding_guidelines_for_64-bit_apps_windows_64-bit_advanced_build_settings.png" src="../../_images/coding_guidelines_for_64-bit_apps_windows_64-bit_advanced_build_settings.png">
+</section>
+<section id="manifest-file">
+<span id="topics-application-deployment-coding-guidelines-for-64-bit-apps-manifest-file"></span><h4>Manifest file</h4>
+<p>For Windows 64-bit apps a standard manifest is used. The manifest includes information from the Windows Build Settings, including version information, OS settings and RunAs settings.</p>
+</section>
+</section>
+<section id="linux">
+<span id="topics-application-deployment-coding-guidelines-for-64-bit-apps-linux"></span><h3>Linux</h3>
+<p>Linux distributions are also available in both 32-bit and 64-bit versions, although 64-bit versions are far more common. In fact, some Linux distributions are no longer making 32-bit versions available.</p>
+<p>32-bit versions of Linux cannot run 64-bit apps. 64-bit versions of Linux can run 32-bit versions of app, but only if the appropriate 32-bit compatibility libraries have been installed. These libraries are not typically installed by default and are not always easy to install. This means you will likely want to create both 32-bit and 64-bit versions of your Linux apps so that your users can choose the appropriate one for their version of Linux.</p>
+</section>
+<section id="plugins">
+<span id="topics-application-deployment-coding-guidelines-for-64-bit-apps-plugins"></span><h3><cite>Plugins</cite></h3>
+<p>A 64-bit app requires <cite>plugins</cite> that support 64-bit. If your app uses <cite>plugins</cite>, you should check with your plugin vendor to see if they have updated versions that support 64-bit.</p>
+<p>Also note that since the Xojo IDE itself is 64-bit, any <cite>plugins</cite> you use must have a 64-bit plugin part in order for the IDE to recognize them. This is true even if you are building 32-bit apps.</p>
+</section>
+<section id="topics-application-deployment-coding-guidelines-for-64-bit-apps-ide-script-for-building">
+<span id="ide-script-for-building"></span><h3>IDE script for building</h3>
+<p>To make it easier to build all the different versions of your app in one step, you can use the following IDE Script:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell0"><span></span><span class="c">' Build all target platforms</span>
+<span class="kd">Const</span> <span class="nv">kOSX32</span> <span class="o">=</span> <span class="mi">7</span>
+<span class="kd">Const</span> <span class="nv">kOSX64</span> <span class="o">=</span> <span class="mi">16</span>
+<span class="kd">Const</span> <span class="nv">kWin32</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="kd">Const</span> <span class="nv">kWin64</span> <span class="o">=</span> <span class="mi">19</span>
+<span class="kd">Const</span> <span class="nv">kLin32</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="kd">Const</span> <span class="nv">kLin64</span> <span class="o">=</span> <span class="mi">17</span>
+<span class="kd">Const</span> <span class="nv">kLinARM</span> <span class="o">=</span> <span class="mi">18</span>
+
+<span class="kd">Var</span> <span class="nv">path</span> <span class="kr">As</span> <span class="n n-XojoType">String</span>
+<span class="nv">path</span> <span class="o">=</span> <span class="nv">BuildApp</span><span class="p">(</span><span class="nv">kOSX32</span><span class="p">)</span>
+<span class="nv">path</span> <span class="o">=</span> <span class="nv">BuildApp</span><span class="p">(</span><span class="nv">kOSX64</span><span class="p">)</span>
+<span class="nv">path</span> <span class="o">=</span> <span class="nv">BuildApp</span><span class="p">(</span><span class="nv">kWin32</span><span class="p">)</span>
+<span class="nv">path</span> <span class="o">=</span> <span class="nv">BuildApp</span><span class="p">(</span><span class="nv">kWin64</span><span class="p">)</span>
+<span class="nv">path</span> <span class="o">=</span> <span class="nv">BuildApp</span><span class="p">(</span><span class="nv">kLin32</span><span class="p">)</span>
+<span class="nv">path</span> <span class="o">=</span> <span class="nv">BuildApp</span><span class="p">(</span><span class="nv">kLin64</span><span class="p">)</span>
+<span class="nv">path</span> <span class="o">=</span> <span class="nv">BuildApp</span><span class="p">(</span><span class="nv">kLinARM</span><span class="p">)</span>
+
+<span class="kd">Var</span> <span class="nv">result</span> <span class="kr">As</span> <span class="n n-XojoType">String</span>
+<span class="nv">result</span> <span class="o">=</span> <span class="nv">ShowDialog</span><span class="p">(</span><span class="s">"Build All"</span><span class="p">,</span> <span class="p">_</span>
+  <span class="s">"Finished building."</span><span class="p">,</span> <span class="p">_</span>
+  <span class="s">"OK"</span><span class="p">,</span> <span class="s">""</span><span class="p">,</span> <span class="s">""</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>This script creates Windows, macOS and Linux builds for both 32-bit and 64-bit plus a Raspberry Pi build (ARM 32-bit) all in one step. You can comment out the parts you do not need to build.</p>
+</section>
+</section>
+<section id="other-64-bit-information">
+<span id="topics-application-deployment-coding-guidelines-for-64-bit-apps-other-64-bit-information"></span><h2>Other 64-bit information</h2>
+<ul class="simple">
+<li><p>For some projects, 64-bit builds can take longer to finish. Be sure to let Xojo finish building. For best speed set Optimization Level to "Default" in the Shared Build Settings.</p></li>
+<li><p>To reduce build times, ensure you do not have really long methods that can be refactored and simplified. Project items (classes, Windows, etc.) with large amounts of code can also increase build times. Break them into separate classes to reduce build times.</p></li>
+<li><p>Arrays can have a maximum index value of 2,147,483,646.</p></li>
+</ul>
+</section>
+<section id="troubleshooting">
+<span id="topics-application-deployment-coding-guidelines-for-64-bit-apps-troubleshooting"></span><h2>Troubleshooting</h2>
+<p>If you are unable to build your project as 64-bit, please create an <a class="reference internal" href="../../resources/reporting_bugs_and_making_feature_requests.html"><span class="doc">issue</span></a> and attach the project, along with additional information such as the platform you are using and anything relevant from the system log.</p>
+<div class="admonition seealso" id="topics-application-deployment-coding-guidelines-for-64-bit-apps-see-also">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="../../api/compiler_directives/target64bit.html"><span class="doc">Target64Bit</span></a> constant; <a class="reference internal" href="../../api/data_types/integer.html"><span class="doc">Integer</span></a> data type; <a class="reference internal" href="../../api/language/declare.html"><span class="doc">Declare</span></a> command; <a class="reference internal" href="desktop/desktop_apps.html"><span class="doc">Desktop Apps</span></a>, <a class="reference internal" href="web/introduction.html"><span class="doc">Web Apps</span></a>, <a class="reference internal" href="console_apps.html"><span class="doc">Console Apps</span></a> topics</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="app_icons.html" class="btn btn-neutral float-left" title="App icons" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="console_apps.html" class="btn btn-neutral float-right" title="Console apps" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p>© Copyright 2025, Xojo, Inc.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   <p>Have a suggestion about the docs? <a href="https://www.xojo.com/newissue">Let us know.</a></p><p>Docs for the Xojo programming language and IDE</p>
+<button onclick="topFunction()" class="btn btn-neutral" id="topbutton" title="Top" accesskey="t" rel="top" style="display: none;">Top <span class="fa fa-arrow-circle-up"></span></button>
+
+
+</footer>
+        
+      
+    
+  
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+
+</body></html>

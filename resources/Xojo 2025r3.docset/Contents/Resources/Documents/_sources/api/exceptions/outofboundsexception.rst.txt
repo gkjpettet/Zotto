@@ -1,0 +1,196 @@
+Class
+
+====================
+OutOfBoundsException
+====================
+
+
+----
+
+
+
+Description
+-----------
+Occurs when code tries to access an array element that doesn't exist. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`ErrorNumber<outofboundsexception.errornumber>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`Message<outofboundsexception.message>`, :doc:`String</api/data_types/string>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Constructor<outofboundsexception.constructor0>`, "message As :doc:`String</api/data_types/string>` = \""\"", errorNumber As :doc:`Integer</api/data_types/integer>` = 0", "",
+   :ref:`Stack<outofboundsexception.stack>`, "", ":doc:`String()</api/data_types/string>`",
+   :ref:`StackFrames<outofboundsexception.stackframes>`, "", ":doc:`StackFrame()</api/exceptions/stackframe>`",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _outofboundsexception.errornumber:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OutOfBoundsException.ErrorNumber
+
+**ErrorNumber** As :doc:`Integer</api/data_types/integer>`
+
+  Used to contain an error number that describes the runtime error. 
+
+.. _outofboundsexception.message:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OutOfBoundsException.Message
+
+**Message** As :doc:`String</api/data_types/string>`
+
+  Used to contain descriptive text to display when the runtime exception is encountered. 
+
+
+
+Method descriptions
+-------------------
+
+
+.. _outofboundsexception.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OutOfBoundsException.Constructor
+
+**Constructor**\(message As :doc:`String</api/data_types/string>` = \"\", errorNumber As :doc:`Integer</api/data_types/integer>` = 0)
+
+  .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+  Used to raise your own :doc:`RuntimeException</api/exceptions/runtimeexception>` with a *message* and optional error number.
+
+.. _outofboundsexception.stack:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OutOfBoundsException.Stack
+
+**Stack** As :doc:`String()</api/data_types/string>`
+
+  Returns a :doc:`String</api/data_types/string>` array that contains a list of all of the methods in the stack from the main entrypoint to the point at which the exception was invoked. 
+
+  The stack contains all the method names up and including the current method name.
+
+  This feature only works if the **IncludeFunctionNames** property on the App object is selected in the Shared Build Settings.
+
+  In addition to your own method calls, you will also see framework method calls, but these may not always be completely accurate due to insufficient symbols for the OS to resolve.
+
+.. _outofboundsexception.stackframes:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OutOfBoundsException.StackFrames
+
+**StackFrames** As :doc:`StackFrame()</api/exceptions/stackframe>`
+
+  Returns an array containing the stack when the exception was first raised.
+
+
+
+Notes
+-----
+An `OutOfBoundsException` error occurs when your code uses an array index that is out of range. This occurs, for example, if you forget that arrays are zero-based and you make an error when you try to access the last element.
+
+
+
+Sample code
+-----------
+This example is supposed to display the fonts installed on the user's computer in a :doc:`ListBox</api/user_interface/desktop/desktoplistbox>`. It generates an `OutOfBoundsException` because the loop should be from 0 to nFonts-1 rather than from 1 to nFonts. When the loop gets to nFonts, the value of i is out of range and the error occurs.
+
+.. code:: xojo
+    
+    Var nFonts As Integer
+    nFonts = System.FontCount
+    For i As Integer = 1 To nFonts
+      ListBox1.Addrow(System.FontAt(i))
+    Next
+
+
+----
+
+If you run this code in a built application, you will see a generic error message when i reaches the value of nFonts:
+
+An exception of class `OutOfBoundsException` was not handled. The application must shut down.
+
+You can handle the exception by adding the following code:
+
+.. code:: xojo
+    
+    Var nFonts As Integer
+    nFonts = System.FontCount
+    For i = 1 To nFonts
+      ListBox1.AddRow(System.FontAt(i))
+    Next
+    
+    Exception err
+    If err IsA OutOfBoundsException Then
+      MessageBox("The value: " + i.ToString + " is out of range!")
+    End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`RuntimeException</api/exceptions/runtimeexception>` parent class; :doc:`Function</api/language/function>`, :doc:`Raise</api/language/raise>`, :doc:`Sub</api/language/sub>` statements; :doc:`Nil</api/language/nil>` datatype, :doc:`Exception</api/exceptions/exception>`, :doc:`Try</api/language/try>` statements.

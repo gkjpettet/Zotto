@@ -1,0 +1,647 @@
+Class
+
+=============
+URLConnection
+=============
+
+.. rst-class:: forsearch
+
+REST
+
+----
+
+
+
+Description
+-----------
+Used to send and receive data using the HTTP 1.1+ protocol.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`AllowCertificateValidation<urlconnection.allowcertificatevalidation>`, :doc:`Boolean</api/data_types/boolean>`
+   :ref:`FollowRedirects<urlconnection.followredirects>`, :doc:`Boolean</api/data_types/boolean>`
+   :ref:`HTTPStatusCode<urlconnection.httpstatuscode>`, :doc:`Integer</api/data_types/integer>`, ✓
+   :ref:`Password<urlconnection.password>`, :doc:`String</api/data_types/string>`
+   :ref:`UserName<urlconnection.username>`, :doc:`String</api/data_types/string>`
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`ClearRequestHeaders<urlconnection.clearrequestheaders>`
+   :ref:`Disconnect<urlconnection.disconnect>`, "", "",
+   :ref:`RequestHeader<urlconnection.requestheader>`, "name As :doc:`String</api/data_types/string>`", ":doc:`String</api/data_types/string>`",
+   "", "name As :doc:`String</api/data_types/string>`, :doc:`Assigns</api/language/assigns>` value As :doc:`String</api/data_types/string>`", "",
+   :ref:`ResponseHeader<urlconnection.responseheader>`, "name As :doc:`String</api/data_types/string>`", ":doc:`String</api/data_types/string>`",
+   :ref:`ResponseHeaders<urlconnection.responseheaders>`, "", ":doc:`Iterator</api/language/iterator>`",
+   :ref:`Send<urlconnection.send>`, "method As :doc:`String</api/data_types/string>`, URL As :doc:`String</api/data_types/string>`, file As :doc:`FolderItem</api/files/folderitem>`, timeout As :doc:`Integer</api/data_types/integer>` = 60", "",
+   "", "method As :doc:`String</api/data_types/string>`, URL As :doc:`String</api/data_types/string>`, timeout As :doc:`Integer</api/data_types/integer>` = 60", "",
+   :ref:`SendSync<urlconnection.sendsync>`, "method As :doc:`String</api/data_types/string>`, URL As :doc:`String</api/data_types/string>`, file As :doc:`FolderItem</api/files/folderitem>`, timeout As :doc:`Integer</api/data_types/integer>` = 0", "",
+   "", "method As :doc:`String</api/data_types/string>`, URL As :doc:`String</api/data_types/string>`, timeout As :doc:`Integer</api/data_types/integer>` = 0", ":doc:`String</api/data_types/string>`",
+   :ref:`SetRequestContent<urlconnection.setrequestcontent>`, "content As :doc:`String</api/data_types/string>`, mimeType As :doc:`String</api/data_types/string>`", "",
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`AuthenticationRequested<urlconnection.authenticationrequested>`, "realm As :doc:`String</api/data_types/string>`, :doc:`ByRef</api/language/byref>` name As :doc:`String</api/data_types/string>`, :doc:`ByRef</api/language/byref>` password As :doc:`String</api/data_types/string>`", ":doc:`Boolean</api/data_types/boolean>`"
+   :ref:`ContentReceived<urlconnection.contentreceived>`, "URL As :doc:`String</api/data_types/string>`, HTTPStatus As :doc:`Integer</api/data_types/integer>`, content As :doc:`String</api/data_types/string>`", ""
+   :ref:`Error<urlconnection.error>`, "err As :doc:`RuntimeException</api/exceptions/runtimeexception>`", ""
+   :ref:`FileReceived<urlconnection.filereceived>`, "URL As :doc:`String</api/data_types/string>`, HTTPStatus As :doc:`Integer</api/data_types/integer>`, file As :doc:`FolderItem</api/files/folderitem>`", ""
+   :ref:`HeadersReceived<urlconnection.headersreceived>`, "URL As :doc:`String</api/data_types/string>`, HTTPStatus As :doc:`Integer</api/data_types/integer>`", ""
+   :ref:`ReceivingProgressed<urlconnection.receivingprogressed>`, "bytesReceived As :doc:`Int64</api/data_types/additional_types/int64>`, totalBytes As :doc:`Int64</api/data_types/additional_types/int64>`, newData As :doc:`String</api/data_types/string>`", ""
+   :ref:`SendingProgressed<urlconnection.sendingprogressed>`, "bytesSent As :doc:`Int64</api/data_types/additional_types/int64>`, bytesLeft As :doc:`Int64</api/data_types/additional_types/int64>`", ""
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _urlconnection.allowcertificatevalidation:
+
+----
+
+.. rst-class:: forsearch
+
+URLConnection.AllowCertificateValidation
+
+**AllowCertificateValidation** As :doc:`Boolean</api/data_types/boolean>`
+
+    When set to :doc:`True</api/language/true>`, the connection requires that the server's certificate is valid. The Error event is called if the certificate is not valid. The default value is :doc:`True</api/language/true>`.
+
+.. _urlconnection.followredirects:
+
+----
+
+.. rst-class:: forsearch
+
+URLConnection.FollowRedirects
+
+**FollowRedirects** As :doc:`Boolean</api/data_types/boolean>`
+
+    When set to :doc:`True</api/language/true>`, the request will follow redirects. When :doc:`False</api/language/false>` it will not. The default value is :doc:`True</api/language/true>`.
+
+.. _urlconnection.httpstatuscode:
+
+----
+
+.. rst-class:: forsearch
+
+URLConnection.HTTPStatusCode
+
+**HTTPStatusCode** As :doc:`Integer</api/data_types/integer>`
+
+    The HTTP status code when using the SendSync methods.
+
+    This property is read-only.
+
+    This code reads the HTTP status code after a synchronous request:
+
+    .. code:: xojo
+        
+        Var content As String
+        content = MyConnection.SendSync("GET", "http://127.0.0.1:8080/GetData", 30)
+        Var status As Integer = MyConnection.HTTPStatusCode
+
+.. _urlconnection.password:
+
+----
+
+.. rst-class:: forsearch
+
+URLConnection.Password
+
+**Password** As :doc:`String</api/data_types/string>`
+
+    The password to be used to authentication.
+
+    Unlike other supported operating systems where user authentication is done via the :ref:`AuthenticationRequested<urlconnection.authenticationrequested>` event, on Android, the :ref:`UserName<urlconnection.username>` and *Password* must be provided (via properties) before sending the request.
+
+    .. important:: This property is only supported for Android.
+
+.. _urlconnection.username:
+
+----
+
+.. rst-class:: forsearch
+
+URLConnection.UserName
+
+**UserName** As :doc:`String</api/data_types/string>`
+
+    The username to be used to authentication.
+
+    Unlike other supported operating systems where user authentication is done via the :ref:`AuthenticationRequested<urlconnection.authenticationrequested>` event, on Android, the *UserName* and :ref:`Password<urlconnection.password>` must be provided (via properties) before sending the request.
+
+    .. important:: This property is only supported for Android.
+
+
+
+Method descriptions
+-------------------
+
+
+.. _urlconnection.clearrequestheaders:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+URLConnection.ClearRequestHeaders
+
+**ClearRequestHeaders**
+
+    Clears all of the request headers, which is useful if you are using the socket to send a different request.
+
+    .. code:: xojo
+        
+        mySocket.ClearRequestHeaders
+
+
+.. _urlconnection.disconnect:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+URLConnection.Disconnect
+
+**Disconnect**
+
+    Disconnects the socket.
+
+    A disconnected socket is not set to Nil and may be reused.
+
+.. _urlconnection.requestheader:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+URLConnection.RequestHeader
+
+**RequestHeader**\(name As :doc:`String</api/data_types/string>`) As :doc:`String</api/data_types/string>`
+
+    Gets the request header with the key of name. The Name parameter's encoding is converted to ASCII. If the header does not exist in the request headers, an empty String is returned. Raises a RuntimeException if the encoding could not be converted to ASCII.
+
+----
+
+.. rst-class:: forsearch
+
+URLConnection.RequestHeader
+
+**RequestHeader**\(name As :doc:`String</api/data_types/string>`, :doc:`Assigns</api/language/assigns>` value As :doc:`String</api/data_types/string>`)
+
+    Sets the request header with the key of name. The Name parameter's encoding is converted to ASCII.
+
+    The parameter ``name`` is the name of the key to get or set and ``value`` ist the value for the key.
+
+    Sets an API key as a token in the request header:
+
+    .. code:: xojo
+        
+        Self.RequestHeader("Authorization") = "MyAPIKey"
+        mySocket.Send("GET", "http://www.webservice.com/GetData")
+
+
+.. _urlconnection.responseheader:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+URLConnection.ResponseHeader
+
+**ResponseHeader**\(name As :doc:`String</api/data_types/string>`) As :doc:`String</api/data_types/string>`
+
+    Gets a response header.
+
+.. _urlconnection.responseheaders:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+URLConnection.ResponseHeaders
+
+**ResponseHeaders** As :doc:`Iterator</api/language/iterator>`
+
+    Used to iterate over all response headers.
+
+    .. code:: xojo
+
+        Var connection As New URLConnection
+        Var headers() As Pair
+
+        For Each header As Pair In connection.ResponseHeaders
+            headers.AddRow(header.Left : header.Right)
+        Next
+
+.. _urlconnection.send:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+URLConnection.Send
+
+**Send**\(method As :doc:`String</api/data_types/string>`, URL As :doc:`String</api/data_types/string>`, file As :doc:`FolderItem</api/files/folderitem>`, timeout As :doc:`Integer</api/data_types/integer>` = 60)
+
+    Asynchronously sends a request using an HTTP method such as GET or POST. Send can be used to send both standard "http" and secure "https" requests. The *timeout* is in seconds.
+
+    If you pass "GET" as the *method*, the :ref:`FileReceived<urlconnection.filereceived>` event will be called with the file received from the server passed to it.
+
+----
+
+.. rst-class:: forsearch
+
+URLConnection.Send
+
+**Send**\(method As :doc:`String</api/data_types/string>`, URL As :doc:`String</api/data_types/string>`, timeout As :doc:`Integer</api/data_types/integer>` = 60)
+
+    Asynchronously sends a request using an HTTP method such as GET or POST. Send can be used to send both standard "http" and secure "https" requests. The *timeout* is in seconds.
+
+    If you pass "GET" as the *method*, or use the Send *method* to communicate with the server, the :ref:`ContentReceived<urlconnection.contentreceived>` event will be called with the content received from the server passed to it.
+
+    .. note:: The timeout is in seconds and currently can be a maximum of 60 seconds (75 on macOS). A connection that times out will raise the Error event. You can view the timeout length on macOS with this Terminal command: ``sysctl net.inet.tcp.keepinit``. You can change it using this command (specify the value in milliseconds): ``sysctl net.inet.tcp.keepinit=30000``.
+
+    This example sends a request. The ContentReceived event is called with the response:
+
+    .. code:: xojo
+        
+        MyConnection.Send("GET", "http://127.0.0.1:8080/GetData")
+
+
+    Sends a GET request, saving (downloading) the response to a file sent to the FileReceived event:
+
+    .. code:: xojo
+        
+        Var outputFile As FolderItem = SpecialFolder.Documents.Child("data.json")
+        MyConnection.Send("GET", "http://127.0.0.1:8080/GetData", outputFile)
+
+
+    To make a secure request, use "https" in the URL:
+
+    .. code:: xojo
+        
+        Var outputFile As FolderItem = SpecialFolder.Documents.Child("data.json")
+        MyConnection.Send("GET", "https://www.mydomain.com/GetData", outputFile)
+
+
+.. _urlconnection.sendsync:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+URLConnection.SendSync
+
+**SendSync**\(method As :doc:`String</api/data_types/string>`, URL As :doc:`String</api/data_types/string>`, file As :doc:`FolderItem</api/files/folderitem>`, timeout As :doc:`Integer</api/data_types/integer>` = 0)
+
+    Synchronously sends a request using an HTTP method such as GET or POST and returns the output in file. The results are saved to the supplied *file*. Send can be used to send both standard http and secure https requests. The *timeout* is in seconds.
+
+----
+
+.. rst-class:: forsearch
+
+URLConnection.SendSync
+
+**SendSync**\(method As :doc:`String</api/data_types/string>`, URL As :doc:`String</api/data_types/string>`, timeout As :doc:`Integer</api/data_types/integer>` = 0) As :doc:`String</api/data_types/string>`
+
+    Synchronously sends a request using an HTTP method such as GET or POST. Results are returned as a String. Send can be used to send both standard http and secure https requests. The *timeout* is in seconds.
+
+    .. Note:: Be aware that calling SendSync can cause your app's UI to "freeze" while it waits for the result. For normal processing you may want to use the asynchronous Send method instead, which calls the ContentReceived or FileReceived events when data is received.
+
+    This method raises a :doc:`RuntimeException</api/exceptions/runtimeexception>` if an App Transport Security error occurs on macOS due to using a non-secure URL without the appropriate entry in the plist.
+
+    .. code:: xojo
+        
+        Var content As String
+        content = MyConnection.SendSync("GET", "http://127.0.0.1:8080/GetData", 30)
+
+
+    Sends a GET request, saving the response to a file:
+
+    .. code:: xojo
+        
+        Var outputFile As FolderItem = SpecialFolder.Documents.Child("data.json")
+        MyConnection.SendSync("GET", "http://127.0.0.1:8080/GetData", outputFile, 30)
+
+
+    To make a secure request, use "https" in the URL:
+
+    .. code:: xojo
+        
+        Var outputFile As FolderItem = SpecialFolder.Documents.Child("data.json")
+        MyConnection.SendSync("GET", "https://www.mydomain.com/GetData", outputFile, 30)
+
+
+.. _urlconnection.setrequestcontent:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+URLConnection.SetRequestContent
+
+**SetRequestContent**\(content As :doc:`String</api/data_types/string>`, mimeType As :doc:`String</api/data_types/string>`)
+
+    Sets the *content* data and content *type* to be sent to the server.
+
+    Sends a POST request with `JSON`:
+
+    .. code:: xojo
+        
+        Var json As New JSONItem
+        json.Value("ID") = 123456
+        
+        mySocket.SetRequestContent(json.ToString, "application/json")
+        mySocket.Send("POST", "http://127.0.0.1:8080/GetCustomer")
+
+
+    To send form information, you build the String yourself:
+
+    .. code:: xojo
+        
+        ' Build form String
+        Var formText As String = "firstName=Bob&lastName=Roberts"
+        
+        ' POST it
+        mySocket.SetRequestContent(formText, "application/x-www-form-urlencoded")
+        mySocket.Send("POST", "http://www.webserviceurl.com")
+
+
+
+
+Event descriptions
+------------------
+
+
+.. _urlconnection.authenticationrequested:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+URLConnection.AuthenticationRequested
+
+**AuthenticationRequested**\(realm As :doc:`String</api/data_types/string>`, :doc:`ByRef</api/language/byref>` name As :doc:`String</api/data_types/string>`, :doc:`ByRef</api/language/byref>` password As :doc:`String</api/data_types/string>`) As :doc:`Boolean</api/data_types/boolean>`
+
+    Called when the connection requires HTTP basic authentication. Set the name and password and return :doc:`True</api/language/true>`.
+
+    .. important:: This event is not supported for Android. The :ref:`UserName<urlconnection.username>` and :ref:`Password<urlconnection.password>` properties must be populated before the connection is made.
+
+    Specify a name and password:
+
+    .. code:: xojo
+        
+        name = "MyUserName"
+        password = "MyPassword"
+        Return True
+
+
+.. _urlconnection.contentreceived:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+URLConnection.ContentReceived
+
+**ContentReceived**\(URL As :doc:`String</api/data_types/string>`, HTTPStatus As :doc:`Integer</api/data_types/integer>`, content As :doc:`String</api/data_types/string>`)
+
+    Called when a new page has been retrieved from the server as a result of calling Send.
+
+    The encoding of *content* is set to the content-type encoding (charset) of the incoming content.
+
+.. _urlconnection.error:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+URLConnection.Error
+
+**Error**\(err As :doc:`RuntimeException</api/exceptions/runtimeexception>`)
+
+    Called when an HTTP error occurs.
+
+    The ErrorNumber values in the err exception vary by platform. Here are links to errors by platform:
+
+    * `Windows HTTP Errors <https://msdn.microsoft.com/en-us/library/windows/desktop/aa383770(v=vs.85).aspx>`_
+    * `macOS NSURLError.h <https://github.com/apportable/Foundation/blob/master/System/Foundation/include/Foundation/NSURLError.h>`_
+    * `Linux libsoup status codes <https://libsoup.gnome.org/libsoup-3.0/enum.Status.html>`_
+
+    Display information about the error:
+
+    .. code:: xojo
+        
+        ErrorLabel.Text = e.Reason
+
+
+.. _urlconnection.filereceived:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+URLConnection.FileReceived
+
+**FileReceived**\(URL As :doc:`String</api/data_types/string>`, HTTPStatus As :doc:`Integer</api/data_types/integer>`, file As :doc:`FolderItem</api/files/folderitem>`)
+
+    n a download of a file is completed as a result of calling Send and passing a FolderItem.
+
+.. _urlconnection.headersreceived:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+URLConnection.HeadersReceived
+
+**HeadersReceived**\(URL As :doc:`String</api/data_types/string>`, HTTPStatus As :doc:`Integer</api/data_types/integer>`)
+
+    Called when headers are received from the server.
+
+.. _urlconnection.receivingprogressed:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+URLConnection.ReceivingProgressed
+
+**ReceivingProgressed**\(bytesReceived As :doc:`Int64</api/data_types/additional_types/int64>`, totalBytes As :doc:`Int64</api/data_types/additional_types/int64>`, newData As :doc:`String</api/data_types/string>`)
+
+    Call periodically as data is received.
+
+.. _urlconnection.sendingprogressed:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+URLConnection.SendingProgressed
+
+**SendingProgressed**\(bytesSent As :doc:`Int64</api/data_types/additional_types/int64>`, bytesLeft As :doc:`Int64</api/data_types/additional_types/int64>`)
+
+    Called periodically as data is sent/uploaded.
+
+
+
+Notes
+-----
+Usage on Linux requires libsoup3 with a fallback to libsoup2-4.
+
+`URLConnection` handles both standard "http" connections and secure "https" connections.
+
+----
+
+Standard Method Definitions
+***************************
+
+``GET`` and ``POST`` are most commonly used, but there are other methods as well. For example, to get just the headers you can use the HEAD method. The full list of methods is available on the `W3 HTTP/1.1 Method Definition <https://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html>`_ page.
+
+----
+
+Cookies
+*******
+
+When using `URLConnection` on macOS, cookies are shared globally across all sessions. On Windows and Linux they are exclusive to the `URLConnection` session. Once the connection ends, the cookies are gone.
+
+----
+
+.. _/api/networking/urlconnection/macos_information_(app_transport_security):
+
+macOS information (app transport security)
+******************************************
+
+
+
+Starting with OS X 10.11, you have to use secure "https" connections or you will get this error: "The resource could not be loaded because the App Transport Security policy requires the use of a secure connection". To continue to connect to non-secure "http" connections that you do not control you'll have to provide a plist with a temporary exception specified for each site you are accessing via http:
+
+.. code:: xml
+    
+    <?xml version="1.0" encoding="UTF-8"?>
+    <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+    <plist version="1.0">
+    <dict>
+    	<key>NSAppTransportSecurity</key>
+    	<dict>
+    		<key>NSExceptionDomains</key>
+    		<dict>
+    			<key>firstsite.com</key>
+    			<dict>
+    				<key>NSIncludesSubdomains</key>
+    				<true/>
+    				<key>NSTemporaryExceptionAllowsInsecureHTTPLoads</key>
+    				<true/>
+    			</dict>
+    			<key>secondsite.com</key>
+    			<dict>
+    				<key>NSIncludesSubdomains</key>
+    				<true/>
+    				<key>NSTemporaryExceptionAllowsInsecureHTTPLoads</key>
+    				<true/>
+    			</dict>
+    		</dict>
+    	</dict>
+    </dict>
+    </plist>
+
+
+If you don't know the specific sites, you can request access to everything using a single key:
+
+.. code:: xojo
+    
+    <key>NSAppTransportSecurity</key>
+    <dict>
+      <!-- Include to allow all connections; avoid if possible -->
+      <key>NSAllowsArbitraryLoads</key>
+          <true/>
+    </dict>
+
+
+Apple may reject an App Store submission if the app uses these settings without valid reasons.
+
+For more information about this, refer to `NSAppTransportSecurity <https://developer.apple.com/library/ios/documentation/General/Reference/InfoPlistKeyReference/Articles/CocoaKeys.html#//apple_ref/doc/uid/TP40009251-SW33>`_ in Apple's docs.
+
+For more information: :doc:`Using Non-Secure URLs on macOS and iOS</topics/communication/internet/using_non-secure_urls_on_macos_and_ios>`, :doc:`Using a plist</topics/application_structure/ios/using_a_plist>`
+
+To test a site to see what plist exceptions it might need you can use this Terminal command:
+
+``/usr/bin/nscurl --ats-diagnostics --verbose https://example.com``
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`Using Non-Secure URLs on macOS and iOS</topics/communication/internet/using_non-secure_urls_on_macos_and_ios>`, :doc:`Using a plist</topics/application_structure/ios/using_a_plist>` topics; `Paw Extension <https://github.com/xojo/Paw-XojoURLConnectionGenerator>`_ on GitHub

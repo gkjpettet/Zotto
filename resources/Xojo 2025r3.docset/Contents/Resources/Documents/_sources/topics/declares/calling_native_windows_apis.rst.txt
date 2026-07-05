@@ -1,0 +1,84 @@
+===========================
+Calling native Windows APIs
+===========================
+
+
+You can call into Win32 APIs (aka WinAPI) to use methods and properties that are not built into the framework by using the :doc:`Declare</api/language/declare>` command. To create a Declare statement you first need to track down the API you want to use using Microsoft's documentation: `Microsoft Developer Documentation <https://msdn.microsoft.com/en-us/library/windows/desktop/hh920508(v=vs.85).aspx>`_.
+
+The Win32 API is largely based on the C/C++ programming language and makes heavy use of structures.
+
+
+.. _/topics/declares/calling_native_windows_apis/flash_the_window:
+
+
+
+Flash the window
+----------------
+
+As a simple example, you can call a function to flash the window to get the user's attention. Refer to the `FlashWindow doc page <https://msdn.microsoft.com/en-us/library/windows/desktop/ms679346%28v=vs.85%29.aspx?f=255&MSPPError=-2147217396>`_ in the Microsoft Win32 docs, where you can see the declaration for this method. It looks like this:
+
+
+.. code:: xojo
+    
+    BOOL WINAPI FlashWindow(
+      _In_ HWND hWnd,
+      _In_ BOOL bInvert
+    );
+
+
+This tells you that this method is a function (the BOOL at the beginning indicates it returns a Boolean) and that it takes two parameters. The HWND parameter is the handle to the window, which you get from Xojo as Window.Handle (it is an Integer). The BOOL parameter is a Boolean. At the bottom of the doc page there is a section that tells you the Windows OS library that contains this function, which is "User32.lib". With this information you can create the :doc:`Declare</api/language/declare>` statement to this function, which looks like this:
+
+
+.. code:: xojo
+    
+    Declare Function FlashWindow Lib "User32" (handle As Ptr, invert As Boolean) As Boolean
+
+
+You can call this function by passing in a window handle, so if you had the above Declare on a button's Pressed event handler you could flash the window with this code:
+
+
+.. code:: xojo
+    
+    Call FlashWindow(MyWindow.Handle, True)
+
+
+Since the return value is not needed, the Call statement is used to avoid having to declare a variable to store the result.
+
+If you wanted to make this more easily accessible you could use the Extends method feature to make this available for any window. To do this, create a global method on a module with this code:
+
+
+.. code:: xojo
+    
+    Public Sub Flash(Extends w As DesktopWindow)
+      #If TargetWindows Then
+        Declare Function FlashWindow Lib "User32" (handle As Ptr, invert As Boolean) As Boolean
+        Call FlashWindow(w.Handle, True)
+      #EndIf
+    End Sub
+
+
+You could then call this method from code on a Window like this:
+
+
+.. code:: xojo
+    
+    Self.Flash
+
+
+
+.. _/topics/declares/calling_native_windows_apis/related_information:
+
+
+
+Related information
+-------------------
+
+
+* `WinAPILib open-source library <https://github.com/paullefebvre/winapilib>`_
+* :doc:`Windows Declare Examples</topics/declares/examples_for_windows>`
+* `Windows API Data Conversions for Xojo <https://blog.samphire.net/2017/01/22/windows-to-xojo-data-type-conversion/>`_
+* `I Wish I Knew How To… Implement Declares with Xojo on Windows <http://scispec.ca/index.php/books/23-implement-win32-declares-with-xojo-on-windows>`_ book
+* `Windows Functionality Suite open-source library <https://github.com/arbp/WFS>`_
+* Examples/Platform-Specific/Windows
+
+

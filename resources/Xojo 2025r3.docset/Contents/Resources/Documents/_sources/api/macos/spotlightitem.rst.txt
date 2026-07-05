@@ -1,0 +1,131 @@
+Class
+
+=============
+SpotlightItem
+=============
+
+
+----
+
+
+
+Description
+-----------
+Used to manage results from a :doc:`SpotlightQuery</api/macos/spotlightquery>`. Supported only on macOS. It does nothing on other operating systems. 
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`File<spotlightitem.file>`, "", ":doc:`FolderItem</api/files/folderitem>`",
+   :ref:`Handle<spotlightitem.handle>`, "", ":doc:`Integer</api/data_types/integer>`",
+   :ref:`Value<spotlightitem.value>`, "key As :doc:`String</api/data_types/string>`", ":doc:`Variant</api/data_types/variant>`",
+
+
+
+Method descriptions
+-------------------
+
+
+.. _spotlightitem.file:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SpotlightItem.File
+
+**File** As :doc:`FolderItem</api/files/folderitem>`
+
+  References the file that this `SpotlightItem` represents.
+
+  This example uses File to access two items for each file in the loop.
+
+  .. code:: xojo
+      
+      Var query As New SpotlightQuery("kMDItemContentTypeTree == 'public.audio'")
+      query.Synchronous = True
+      query.Run
+
+      For i As Integer = 0 To query.Count - 1
+        ListBox1.AddRow(query.Item(i).File.DisplayName)
+        ListBox1.CellTextAt(ListBox1.LastAddedRowIndex, 1) = query.Item(i).Value("kMDItemDurationSeconds")
+      Next
+      
+      Exception e As SpotlightException
+        MessageBox("A Spotlight error occurred.")
+
+
+.. _spotlightitem.handle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SpotlightItem.Handle
+
+**Handle** As :doc:`Integer</api/data_types/integer>`
+
+  Returns a handle to an MDItemRef.
+
+  This can be used in :doc:`Declare</api/language/declare>` statements to access features that are not provided by :doc:`SpotlightQuery</api/macos/spotlightquery>`.
+
+
+.. _spotlightitem.value:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SpotlightItem.Value
+
+**Value**\(key As :doc:`String</api/data_types/string>`) As :doc:`Variant</api/data_types/variant>`
+
+  Returns the value of the specified property.
+
+  The properties can be any of the ones listed in MDItem.h or any custom properties. Value returns :doc:`Nil</api/language/nil>` if the specified property is not present.
+
+  This example displays the name and the duration of the audio file in a :doc:`ListBox</api/user_interface/desktop/desktoplistbox>`.
+
+  .. code:: xojo
+      
+      Var query As New SpotlightQuery("kMDItemContentTypeTree == 'public.audio'")
+      query.Synchronous = True
+      query.Run
+      For i As Integer = 0 To query.Count - 1
+        ListBox1.AddRow(query.Item(i).File.DisplayName)
+        ListBox1.CellTextAt(ListBox1.LastAddedRowIndex, 1) = query.Item(i).Value("kMDItemDurationSeconds")
+      Next
+      
+      Exception e As SpotlightException
+        MessageBox("A Spotlight error occurred.")
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "macOS"
+
+
+
+.. seealso::
+   
+   object parent class; :doc:`SpotlightException</api/exceptions/spotlightexception>`, :doc:`SpotlightQuery</api/macos/spotlightquery>` classes.

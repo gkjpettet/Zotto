@@ -1,0 +1,105 @@
+.. meta::
+   :robots: noindex
+
+Method
+
+========
+NthField
+========
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2019r2. Please use :ref:`String.NthField<string.nthfield>` as a replacement.
+
+
+
+Description
+-----------
+Returns a field from a row of data. The first field is numbered 1. If you need to parse binary data, use :doc:`MemoryBlock</api/language/memoryblock>` instead.
+
+.. _/api/deprecated/nthfield/usage:
+
+Usage
+-----
+\ *result*\ =\ **NthField**\ (\ *source*\ , \ *separator*\ , \ *fieldNumber*\ )
+
+\ **OR**\ 
+
+\ *result*\ =\ *stringVariable*\ .\ **NthField**\ (\ *separator*\ , \ *fieldNumber*\ )
+
+.. csv-table::
+   :header: "Part", "Type", "Description"
+   :widths: auto
+
+   "result", ":doc:`String</api/data_types/string>`", "The field value desired."
+   "source", ":doc:`String</api/data_types/string>`", "The string that contains the desired field, with the field separated by the \ *Separator*\  string."
+   "separator", ":doc:`String</api/data_types/string>`", "The string that separates columns of data."
+   "fieldNumber", ":doc:`Integer</api/data_types/integer>`", "The column number of the desired field. The first field is numbered 1."
+   "stringVariable", ":doc:`String</api/data_types/string>`", "Any variable of type :doc:`String</api/data_types/string>`."
+
+
+
+
+
+
+Notes
+-----
+The `NthField` function returns the field value from the source that precedes the *fieldNumber* occurrence of the separator in the source.
+
+The separator may be a string of any length.
+
+If *fieldNumber* is out of bounds, an empty string is returned. `NthField` is not case-sensitive.
+.. note:: Using `NthField` in a loop to extract fields from a string is inefficient.  You should use :ref:`String.Split<string.split>` for this purpose.
+
+
+
+Sample code
+-----------
+This example returns "Smith"
+
+
+
+.. code:: xojo
+    
+    Dim field As String
+    field = NthField("Dan*Smith*11/22/69*5125554323*Male", "*", 2)
+
+
+----
+
+Using the second syntax:
+
+
+
+.. code:: xojo
+    
+    Dim s, field As String
+    s = "Dan*Smith*11/22/69*5125554323*Male"
+    field = s.NthField("*", 2)
+    MsgBox(field)
+
+
+----
+
+This example demonstrates the use of a multiple character separator.
+
+
+.. code:: xojo
+    
+    Dim days As String = "Monday--Tuesday--Wednesday--Thursday--Friday--Saturday--Sunday"
+    Dim theDay As String = NthField(days, "--", 3)  ' sets theDay to "Wednesday"
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+:ref:`String.CountFields<string.countfields>`, :doc:`MemoryBlock</api/language/memoryblock>`, :ref:`String.Split<string.split>` functions.

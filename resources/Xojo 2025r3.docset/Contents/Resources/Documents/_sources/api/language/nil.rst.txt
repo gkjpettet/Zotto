@@ -1,0 +1,86 @@
+Keyword
+
+====
+Nil
+====
+
+
+----
+
+
+
+Description
+-----------
+Used to determine if an object is `Nil` (no value). 
+
+.. _/api/language/nil/usage:
+
+Usage
+-----
+
+.. code:: xojo
+   
+  expression = Nil
+
+
+Notes
+-----
+`Nil` means no value. When an object is first instantiated, it is automatically initialized to `Nil`. Some functions will return a `Nil` value under certain circumstances. :ref:`FolderItem<folderitem.showopenfiledialog>` will return `Nil` if the user clicks the Cancel button when :ref:`FolderItem<folderitem.showopenfiledialog>` presents the standard open file dialog box.
+
+`Nil` is a constant of its own datatype, not an :doc:`Object</api/data_types/additional_types/object>`. It can convert itself to any object class, any array type, or any of the pointer types (:doc:`Ptr</api/data_types/additional_types/ptr>`, :ref:`Window<window.handle>`, :doc:`CString</api/data_types/additional_types/cstring>`, :doc:`PString</api/data_types/additional_types/pstring>`, :doc:`WString</api/data_types/additional_types/wstring>`, and :doc:`CFStringRef</api/data_types/additional_types/cfstringref>`).
+
+You can pass `Nil` for any of the string parameter types above (:doc:`CString</api/data_types/additional_types/cstring>`, :doc:`PString</api/data_types/additional_types/pstring>`, :doc:`WString</api/data_types/additional_types/wstring>`), but not for :doc:`String</api/data_types/string>`. Passing `Nil` is not the same as passing the empty string, "". Passing `Nil` means you want to pass a null pointer. Passing "" means you want to pass a non-null pointer to the representation of "" for the declared format.
+
+If you try to access an object that has a `Nil` value, a :doc:`NilObjectException</api/exceptions/nilobjectexception>` error will be generated. If you don't handle the exception, execution will stop. If you are testing the application in the IDE, you can choose Project > Break on Exceptions to halt execution whenever a runtime exception error occurs and open the Debugger. 
+
+If the code executes in a built application, the user will see a generic error message before the application quits.
+
+To prevent this, you should always test for `Nil` values, either with an :doc:`If</api/language/if>` statement or by including a :doc:`Try</api/language/try>` or :doc:`Exception</api/exceptions/exception>` block at the end of the method.
+
+
+
+Sample code
+-----------
+This example uses `Nil` to determine if the user clicked the Cancel button in the standard open file dialog box presented by the :ref:`FolderItem<folderitem.showopenfiledialog>` function.
+
+.. code:: xojo
+    
+  Var f As FolderItem.ShowOpenFileDialog("")
+  
+  If f <> Nil Then
+    ' use the FolderItem
+  End If
+
+
+----
+
+This example uses an :doc:`Try</api/language/try>` block to handle :doc:`NilObjectExceptions</api/exceptions/nilobjectexception>`.
+
+.. code:: xojo
+    
+  Var d As Dictionary
+
+  Try
+    d.Value("Name") = "Mary"
+  Catch err As NilObjectException
+    ErrorLabel.Text = err.Message
+  End Try
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`RuntimeException</api/exceptions/runtimeexception>` class; :doc:`Exception</api/exceptions/exception>`, :doc:`Try</api/language/try>` statements; :doc:`NilObjectException</api/exceptions/nilobjectexception>` error.

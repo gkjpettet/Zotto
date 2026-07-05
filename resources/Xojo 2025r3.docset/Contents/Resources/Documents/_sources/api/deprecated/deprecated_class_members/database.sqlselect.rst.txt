@@ -1,0 +1,78 @@
+.. meta::
+   :robots: noindex
+
+Method
+
+========================
+Database_Class.SQLSelect
+========================
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2019r2. Please use :ref:`Database.SelectSQL<database.selectsql>` as a replacement.
+
+
+
+Description
+-----------
+This is an SQL statement that returns a :doc:`RowSet</api/databases/rowset>`. *SelectString* contains the SQL statement. 
+
+
+
+Notes
+-----
+Typically only SQL SELECT statements return a RecordSet, but some databases return a :doc:`RowSet</api/databases/rowset>` for SQL commands such as INSERT, UPDATE or stored procedures.
+
+If the SQL does not return data then Nil is returned. Nil is also usually returned if there is an error in the SQL statement, but you should instead check :doc:`DatabaseException</api/exceptions/databaseexception>` to check if an error occurred.
+
+To avoid `SQL Injection <http://developer.xojo.com/userguide/sql-injection>`_, be sure to use :doc:`Prepared SQL Statements</api/databases/preparedsqlstatement>`.
+
+
+
+Sample code
+-----------
+This code gets the names of the tables in a SQLite database using its built-in'sqlite_master' table:
+
+
+.. code:: xojo
+    
+    Dim dbFile As FolderItem
+    dbFile = FolderItem.ShowOpenFileDialog("") ' Choose a SQLite DB
+    
+    Dim db As New SQLiteDatabase
+    db.DatabaseFile = dbFile
+    
+    If db.Connect Then
+      Dim rs As RecordSet
+      rs = db.SQLSelect("SELECT * FROM sqlite_master;")
+    
+        If db.Error Then
+          MsgBox("Error: " + db.ErrorMessage)
+          Return
+        End If
+    
+      If rs <> Nil Then
+        While Not rs.EOF
+           If rs.Field("type").StringValue = "table" Then
+             MsgBox("Table: " + rs.Field("name").StringValue)
+           End If
+           rs.MoveNext
+        Wend
+        rs.Close
+      End If
+      db.Close
+    Else
+        If db.Error Then
+          MsgBox("Error: " + db.ErrorMessage)
+          Return
+        End If
+    End If
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.

@@ -1,0 +1,542 @@
+Class
+
+=====
+Timer
+=====
+
+
+----
+
+
+
+Description
+-----------
+A `Timer` is an object that can run code after a specified period of time has elapsed or at repeated time intervals. If added to a layout, it is not visible in the UI since it is not a control.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+  :header: "Name", "Type", "Read-Only", "Shared"
+  :widths: auto
+
+  :ref:`Enabled<timer.enabled>`, :doc:`Boolean</api/data_types/boolean>`,,
+  :ref:`Period<timer.period>`, :doc:`Integer</api/data_types/integer>`,,
+  :ref:`RunMode<timer.runmode>`, :ref:`RunModes<timer.runmodes>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+  :header: "Name", "Parameters", "Returns", "Shared"
+  :widths: auto
+
+  :ref:`AddActionNotificationReceiver<timer.addactionnotificationreceiver>`, "receiver As :doc:`ActionNotificationReceiver</api/language/actionnotificationreceiver>`", "",
+  :ref:`CallLater<timer.calllater>`, "afterMilliseconds As :doc:`Integer</api/data_types/integer>`, method As :ref:`Timer.TimerCallLater<timer.timercalllater>`", "", ✓
+  "", "afterMilliseconds As :doc:`Integer</api/data_types/integer>`, method As :ref:`Timer.TimerCallLaterWithValue<timer.timercalllaterwithvalue>`, value As :doc:`Variant</api/data_types/variant>`", "", ✓
+  :ref:`CancelCallLater<timer.cancelcalllater>`, "method As :ref:`Timer.TimerCallLater<timer.timercalllater>`", "", ✓
+  "", "method As :ref:`Timer.TimerCallLaterWithValue<timer.timercalllaterwithvalue>`", "", ✓
+  :ref:`RemoveActionNotificationReceiver<timer.removeactionnotificationreceiver>`, "receiver As :doc:`ActionNotificationReceiver</api/language/actionnotificationreceiver>`", "",
+  :ref:`Reset<timer.reset>`, "", "",
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+  :header: "Name", "Parameters", "Returns"
+  :widths: auto
+
+  :ref:`Action<timer.action>`, "", ""
+  :ref:`Run<timer.run>`, "", ""
+
+
+
+
+.. _/api/language/timer/delegate_methods:
+
+Delegate Methods
+----------------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+  :header: "Name", "Parameters", "Returns"
+  :widths: auto
+
+  :ref:`TimerCallLater<timer.timercalllater>`, "", ""
+  :ref:`TimerCallLaterWithValue<timer.timercalllaterwithvalue>`, "value As :doc:`Variant</api/data_types/variant>`", ""
+
+
+
+
+
+
+Enumerations
+------------
+
+
+
+
+.. _timer.runmodes:
+
+.. rst-class:: forsearch
+
+Timer.RunModes
+
+RunModes
+********
+
+  Specifies the mode (off, single or multiple) in which the `Timer` will run.
+
+  .. csv-table::
+    :header: "Enum", "Description"
+    :widths: auto
+
+    "Off", "Disables the `Timer`. The Action/Run event handler is no longer called. This is the default."
+    "Single", "Calls the Action/Run event handler once after the Period is reached, then turns the `Timer` to Off."
+    "Multiple", "Call the Action/Run event handler each time the Period is reached."
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _timer.enabled:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Timer.Enabled
+
+**Enabled** As :doc:`Boolean</api/data_types/boolean>`
+
+  Enables you to turn the `Timer` on or off. 
+
+  When Enabled is :doc:`True</api/language/true>`, the `Timer` is on. Enabled is set to :doc:`True</api/language/true>` when you instantiate a `Timer`. If you turn the `Timer` off and then turn it on, it resets itself to the start of the period. Defaults to :doc:`True</api/language/true>`.
+
+  This example is in the Pressed event of a button control.
+
+  .. code:: xojo
+      
+    Timer1.Enabled = False
+
+
+.. _timer.period:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Timer.Period
+
+**Period** As :doc:`Integer</api/data_types/integer>`
+
+  The time (in milliseconds) between executions. 
+
+  Periods of less than or equal to zero default to a value of 1 millisecond. The default value is 1000. The rate that a `Timer` can actually fire depends on the speed of the host computer, the operating system, and other tasks the computer is doing. It is possible to set Period to a value that cannot be achieved by the computer that is running the application.
+
+  This example (in the Windows Opening event) sets the Period to 500 milliseconds.
+
+  .. code:: xojo
+      
+    Timer1.Period = 500
+
+
+.. _timer.runmode:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Timer.RunMode
+
+**RunMode** As :ref:`RunModes<timer.runmodes>`
+
+  The interval at which the Action/Run event will be executed. The default is Multiple for Timers added as a control. The default is Off for Timers created in code. 
+
+  See :ref:`RunModes<timer.runmodes>` for a list of possible modes.
+
+  Setting RunMode will restart the `Timer`, the same as calling :ref:`Reset<timer.reset>`, even if the value hasn't changed.
+
+  Set the mode to Single:
+
+  .. code:: xojo
+      
+    Timer1.RunMode = Timer.RunModes.Single
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _timer.addactionnotificationreceiver:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Timer.AddActionNotificationReceiver
+
+**AddActionNotificationReceiver**\(receiver As :doc:`ActionNotificationReceiver</api/language/actionnotificationreceiver>`)
+
+  Registers an :doc:`ActionNotificationReceiver</api/language/actionnotificationreceiver>`. 
+
+.. _timer.calllater:
+
+----
+
+.. rst-class:: forsearch
+
+Timer.CallLater
+
+**CallLater**\(afterMilliseconds As :doc:`Integer</api/data_types/integer>`, method As :ref:`Timer.TimerCallLater<timer.timercalllater>`)
+
+  Used to call a method (without parameters) once after the specified delay in milliseconds.
+
+  This method is :doc:`shared</api/language/shared>`.
+
+  Multiple uses of CallLater for the same Delegate method will schedule multiple calls to the method.
+
+**CallLater**\(afterMilliseconds As :doc:`Integer</api/data_types/integer>`, method As :ref:`Timer.TimerCallLaterWithValue<timer.timercalllaterwithvalue>`, value As :doc:`Variant</api/data_types/variant>`)
+
+  Used to call a method (with a parameter) once after the specified delay in milliseconds.
+
+  This method is :doc:`shared</api/language/shared>`.
+
+  Multiple uses of CallLater for the same Delegate method will schedule multiple calls to the method.
+
+  To pass a parameter to your CallLater method, the method signature must exactly match the `Timer` Delegate signature. Specifically this means that the method must have a single parameter that is of type :doc:`Variant</api/data_types/variant>`. No other type will work (even if it can convert to Variant).
+
+  Refer to the sample below to see how this is done.
+
+  Suppose you want to display some help text for a few seconds and then hide it. You can do this by creating a method to clear a Label (ClearLabel):
+
+  .. code:: xojo
+      
+    Sub ClearLabel
+      MyLabel.Text = ""
+    End Sub
+
+
+  In the initial method, you set the Label help text and then use CallLater to set it to clear it after 2 seconds:
+
+  .. code:: xojo
+      
+    MyLabel.Text = "Help text goes here"
+    Timer.CallLater(2000, AddressOf ClearLabel)
+
+
+  Suppose you want to display some help text for a few seconds and then replace it with different text. You can do this by creating a method that takes the text to display as a parameter (SetLabel). Remember the Delegate method parameter must be of type :doc:`Variant</api/data_types/variant>` as shown here:
+
+  .. code:: xojo
+      
+    Sub SetLabel(helpText As Variant)
+      MyLabel.Text = helpText
+    End Sub
+
+
+  In the initial method, you set up the Label help text and use CallLater to change it after 2 seconds:
+
+  .. code:: xojo
+      
+    MyLabel.Text = "First help text goes here"
+    Timer.CallLater(2000, AddressOf SetLabel, "Second help text goes here")
+
+
+.. _timer.cancelcalllater:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Timer.CancelCallLater
+
+**CancelCallLater**\(method As :ref:`Timer.TimerCallLater<timer.timercalllater>`)
+
+**CancelCallLater**\(method As :ref:`Timer.TimerCallLaterWithValue<timer.timercalllaterwithvalue>`)
+
+  Used to cancel a previously scheduled CallLater that has not yet been run.
+
+  This method is :doc:`shared</api/language/shared>`.
+
+  If there are multiple pending calls for the Delegate method, all will be canceled.
+
+  Cancel the ClearLabel callback:
+
+  .. code:: xojo
+      
+    Timer.CancelCallLater(AddressOf ClearLabel)
+
+
+  Cancel the SetLabel callback:
+
+  .. code:: xojo
+      
+    Timer.CancelCall(AddressOf SetLabel)
+
+
+.. _timer.removeactionnotificationreceiver:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Timer.RemoveActionNotificationReceiver
+
+**RemoveActionNotificationReceiver**\(receiver As :doc:`ActionNotificationReceiver</api/language/actionnotificationreceiver>`)
+
+  Unregisters an ActionNotificationReceiver. 
+
+.. _timer.reset:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Timer.Reset
+
+**Reset**
+
+  Restarts the `Timer`, but does not change its settings. 
+
+  Setting :ref:`RunMode<timer.runmode>` will also restart the `Timer`, even if its value has not changed.
+
+  This code is in the Pressed event of a button:
+
+  .. code:: xojo
+      
+    Timer1.Reset
+
+
+
+
+Event descriptions
+------------------
+
+
+.. _timer.action:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Timer.Action
+
+**Action**
+
+  The Action event handler contains the code that will execute after the specified Period and in the specified RunMode.
+
+  .. important:: This event is supported for desktop and console projects only. For mobile projects, use the :ref:`Run<timer.run>` event.
+
+  This example reports the arrow key the user pressed.
+
+  .. code:: xojo
+      
+    If Keyboard.AsyncKeyDown(&h7B) Then
+      ' do something with the left arrow key
+      MessageBox("Left")
+    End If
+
+    If Keyboard.AsyncKeyDown(&h7C) Then
+      ' do something with the right arrow key...
+      MessageBox("Right")
+    End If
+
+    If Keyboard.AsyncKeyDown(&h7D) Then
+      ' do something with the down arrow key...
+      MessageBox("Down")
+    End If
+
+    If Keyboard.AsyncKeyDown(&h7E) Then
+      ' do something with the Up arrow key...
+      MessageBox("Up")
+    End If
+
+
+.. _timer.run:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Timer.Run
+
+**Run**
+
+  The Run event handler contains the code that will execute after the specified Period and in the specified RunMode.
+
+  .. important:: This event is supported for mobile projects only. For desktop and console projects, use the :ref:`Action<timer.action>` event.
+
+.. _/api/language/timer/delegate_descriptions:
+
+
+
+Delegate descriptions
+---------------------
+
+
+.. _timer.timercalllater:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Timer.TimerCallLater
+
+**TimerCallLater**
+
+  Any method that does not have a parameter can be used with CallLater and CancelCallLater.
+
+.. _timer.timercalllaterwithvalue:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Timer.TimerCallLaterWithValue
+
+**TimerCallLaterWithValue**\(value As :doc:`Variant</api/data_types/variant>`)
+
+  Any method with a single Variant parameter can be used with CallLater or CancelCallLater.
+
+
+
+Notes
+-----
+Because it is subclassed from :doc:`Object</api/data_types/additional_types/object>` rather than :doc:`DesktopUIControl</api/user_interface/desktop/desktopuicontrol>`, you can instantiate it via code with the :doc:`New</api/language/new>` operator.
+
+`Timer` code runs in the main thread, the same as all other non-:doc:`Thread</api/language/threading/thread>` code. This means a `Timer` cannot run if other code in the main thread is running. If you have a long-running process in the main thread, it could prevent your `Timer` from running at the intervals specified.
+
+Although the `Timer` appears in the list of Built-in controls in the Library, this is done only as a convenience to programmers. In terms of the object hierarchy, the `Timer` is not a control. It is subclassed from :doc:`Object</api/data_types/additional_types/object>`. This means you can create `Timers` in your code via the :doc:`New</api/language/new>` operator, just as with other objects. 
+
+The :ref:`RunMode<timer.runmode>` property controls the interval used to execute the `Timer`'s Action/Run event handler. If the :ref:`RunMode<timer.runmode>` is not :ref:`RunModes<timer.runmodes>`.Off, the `Timer` waits for the Period to pass before executing the Action/Run event handler. If the :ref:`RunMode<timer.runmode>` is set to :ref:`RunModes<timer.runmodes>`.Off at Runtime, the `Timer` will immediately cease waiting and the Action/Run event handler will no longer be executed.
+
+The `Timer` will continue to execute its Action/Run event handler (assuming the :ref:`RunMode<timer.runmode>` property is not set to :ref:`RunModes<timer.runmodes>`.Off) regardless of whether the window is frontmost or not. The visibility of the window also has no impact on the execution of a `Timer`'s Action/Run event handler. The `Timer` has been designed so that it yields time to other applications running on the computer so as not to bog down the machine.
+
+----
+
+.. _/api/language/timer/timers_in_web_projects:
+
+`Timers` in web projects
+*************************
+
+
+`Timers` in web projects will execute outside of all sessions. If you need a `Timer` that knows the session in which it is executing, use a :doc:`WebTimer</api/web/webtimer>` instead.
+
+----
+
+.. _/api/language/timer/using_a_timer_with_addhandler:
+
+Using a `Timer` with AddHandler
+********************************
+
+
+When creating a `Timer` in code, the `Timer` starts when you set the mode to either :ref:`RunModes<timer.runmodes>`.Single or :ref:`RunModes<timer.runmodes>`.Multiple. Refer to the :doc:`AddHandler</api/language/addhandler>` command for an example on how to use a method to handle the `Timer`'s Action/Run event.
+
+----
+
+.. _/api/language/timer/limitations_on_microsoft_windows:
+
+Limitations on Microsoft Windows
+********************************
+
+
+On Windows, the standard system `Timer` is used which has a default resolution of about 15ms.
+
+Source: `Stack Overflow <http://stackoverflow.com/questions/3744032/why-are-net-timers-limited-to-15-ms-resolution>`_
+
+----
+
+.. _/api/language/timer/updating_the_user_interface_using_a_timer:
+
+Updating the user interface using a `Timer`
+******************************************
+
+
+Because a `Timer` (and thus its Run event handler) always runs in the main thread, it can be used to update the user interface for long-running processes within threads.
+
+Typically you put long-running processes within a :doc:`Thread</api/language/threading/thread>` to keep the user interface responsive. See the :doc:`Thread</api/language/threading/thread>` class for information on how to properly update your application's user interface from a :doc:`Thread</api/language/threading/thread>`.
+
+
+
+Sample code
+-----------
+A `Timer` can be used to monitor keydown events. The following code in the :ref:`Action<timer.action>` event of a `Timer` (:ref:`RunModes<timer.runmodes>`.Multiple, :ref:`Period<timer.period>` = 100) detects whether the Up, Down, Left, or Right arrow keys are pressed.
+ 
+.. code:: xojo
+    
+  If Keyboard.AsyncKeyDown(123) Then
+    Label1.Text = "left arrow key"
+  End If
+  
+  If Keyboard.AsyncKeyDown(124) Then
+    Label1.Text = "right arrow key"
+  End If
+
+  If Keyboard.AsyncKeyDown(125) Then
+    Label1.Text = "down arrow key"
+  End If
+
+  If Keyboard.AsyncKeyDown(126) Then
+    Label1.Text = "Up arrow key"
+  End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+  :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`Object</api/data_types/additional_types/object>`, :doc:`Thread</api/language/threading/thread>`, :doc:`WebTimer</api/web/webtimer>` classes; :doc:`AddHandler</api/language/addhandler>` command.

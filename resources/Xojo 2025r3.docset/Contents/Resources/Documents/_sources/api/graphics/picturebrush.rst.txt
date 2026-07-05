@@ -1,0 +1,142 @@
+Class
+
+============
+PictureBrush
+============
+
+----
+
+Description
+-----------
+Uses the supplied image to draw an area based upon the mode set.
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Image<picturebrush.image>`, :doc:`Picture</api/graphics/picture>`,,
+   :ref:`Mode<picturebrush.mode>`, :ref:`Modes<picturebrush.modes>`,,
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Constructor<picturebrush.constructor>`, "image As :doc:`Picture</api/graphics/picture>`, mode As :ref:`PictureBrush.Modes<picturebrush.modes>` = :ref:`PictureBrush.Modes.Default<picturebrush.modes>`"
+
+Enumerations
+------------
+
+.. _picturebrush.modes:
+
+.. rst-class:: forsearch
+
+PictureBrush.Modes
+
+Modes
+*****
+
+   The various ways in which the picture can be used as a brush.
+
+   .. csv-table::
+      :header: "Enum", "Description"
+      :widths: auto
+
+      "Default", "The default mode is Pad."
+      "Pad", "Draws the picture in the upper-left corner then extends the pixels at the right and bottom sides to the right and bottom sides of the graphics area. Not supported for macOS or iOS."
+      "Tile", "Repeats the picture over and over in rows and columns."
+      "Mirror", "Like Tile, except that each image is a horizontal mirror of the previous and alternating rows are vertical mirror of the previous rows. Not supported for macOS or iOS."
+
+Property descriptions
+---------------------
+
+.. _picturebrush.image:
+
+----
+
+.. rst-class:: forsearch
+
+PictureBrush.Image
+
+**Image** As :doc:`Picture</api/graphics/picture>`
+
+   The :doc:`Picture</api/graphics/picture>` to be used as a brush. 
+
+.. _picturebrush.mode:
+
+----
+
+.. rst-class:: forsearch
+
+PictureBrush.Mode
+
+**Mode** As :ref:`Modes<picturebrush.modes>`
+
+   The mode to be used when drawing the :ref:`Image<picturebrush.image>` in the drawing. 
+
+   Not all modes are supported on all platforms. See the :ref:`Modes<picturebrush.modes>` enumeration for details.
+
+   .. warning::  Setting this property to a mode that is not supported on the OS upon which the app is running will result in an :doc:`UnsupportedFormatException</api/exceptions/unsupportedformatexception>` occurring.
+
+   In this example, the Mode of the `PictureBrush` is set to Tile in the :ref:`Paint<desktopcanvas.paint>` event of a :doc:`Canvas</api/user_interface/desktop/desktopcanvas>`:
+
+   .. code:: xojo
+      
+      Var pb As New PictureBrush
+      pb.Image = Moon
+      pb.Mode = PictureBrush.Modes.Tile
+
+Method descriptions
+-------------------
+
+.. _picturebrush.constructor:
+
+----
+
+.. rst-class:: forsearch
+
+PictureBrush.Constructor
+
+**Constructor**\(image As :doc:`Picture</api/graphics/picture>`, mode As :ref:`PictureBrush.Modes<picturebrush.modes>` = :ref:`PictureBrush.Modes.Default<picturebrush.modes>`)
+
+   Creates a `PictureBrush` from the parameters passed.
+
+Notes
+-----
+Not all draw modes are supported on all platforms. See the :ref:`Modes<picturebrush.modes>` property for details.
+
+Sample code
+-----------
+This example draws a picture (a project item named "Moon") into a rectangle the size of the a :doc:`Canvas</api/user_interface/desktop/desktopcanvas>` using the Tile mode:
+
+.. code:: xojo
+    
+    Var pbrush As New PictureBrush
+    pbrush.Image = Moon
+    pbrush.Mode = PictureBrush.Modes.Tile
+    g.Brush = pbrush
+    
+    g.FillRectangle(0, 0, g.Width, g.Height)
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+  
+
+.. seealso::
+    
+    :doc:`GraphicsBrush</api/graphics/graphicsbrush>` parent class; :doc:`Graphics</api/graphics/graphics>`, :doc:`LinearGradientBrush</api/graphics/lineargradientbrush>`, :doc:`ShadowBrush</api/graphics/shadowbrush>`, and :doc:`RadialGradientBrush</api/graphics/radialgradientbrush>` classes.

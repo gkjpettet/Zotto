@@ -1,0 +1,163 @@
+Interface
+
+========
+Readable
+========
+
+.. rst-class:: forsearch
+
+Reading
+
+----
+
+Description
+-----------
+Provides "specs" for reading with the `Readable` class interface. 
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`EndOfFile<readable.endoffile>`, "", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`Read<readable.read>`, "Count As :doc:`Integer</api/data_types/integer>`, encoding As :doc:`TextEncoding</api/text/encoding_text/textencoding>` = :doc:`Nil</api/language/nil>`", ":doc:`String</api/data_types/string>`"
+   :ref:`ReadError<readable.readerror>`, "", :doc:`Boolean</api/data_types/boolean>`
+
+Method descriptions
+-------------------
+
+
+.. _readable.endoffile:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Readable.EndOfFile
+
+**EndOfFile** As :doc:`Boolean</api/data_types/boolean>`
+
+  Returns :doc:`True</api/language/true>` when there's no more data left to read. 
+
+  This code reads the rows and columns of data from a tab-delimited text file into a :doc:`ListBox</api/user_interface/desktop/desktoplistbox>`:
+
+  .. code:: xojo
+      
+      Var f As FolderItem
+      Var textInput As TextInputStream
+      Var rowFromFile As String
+      
+      f = FolderItem.ShowOpenFileDialog("text/plain") ' defined as a FileType
+      If f <> Nil Then
+        textInput = TextInputStream.Open(f)
+        textInput.Encoding = Encodings.UTF8
+      
+        Do
+          rowFromFile = textInput.ReadLine
+          Var values() As String = rowFromFile.ToArray(String.Chr(9))
+          ListBox1.ColumnCount = values.Count
+          ListBox1.AddRow("")
+          Var col As Integer
+          For Each value As String In values
+            ListBox1.CellTextAt(ListBox1.LastAddedRowIndex, col) = value
+            col = col + 1
+          Next
+        Loop Until textInput.EndOfFile
+      
+        textInput.Close
+      End If
+
+
+  This example reads each pair of bytes from a file and writes them in reverse order to a new file. The user chooses the source file using the Open-file dialog box and saves the new file using the Save as dialog box. The EOF property is used to terminate the :doc:`Do...Loop</api/language/loops/do...loop>`.
+
+  .. code:: xojo
+      
+      Var readFile As FolderItem = FolderItem.ShowOpenFileDialog("text")
+      If readFile <> Nil Then
+        Var ReadStream As BinaryStream = BinaryStream.Open(readFile, False)
+        ReadStream.LittleEndian = True
+        Var writeFile As FolderItem = FolderItem.ShowSaveFileDialog("", "")
+        If writeFile <> Nil Then
+          Var writeStream As BinaryStream = BinaryStream.Create(writeFile, True)
+          writeStream.LittleEndian = True
+          Do Until ReadStream.EndOfFile
+            writeStream.WriteInt8(ReadStream.ReadInt8)
+          Loop
+          writeStream = Nil
+        End If
+        readStream = Nil
+      End If
+
+
+.. _readable.read:
+
+----
+
+.. rst-class:: forsearch
+
+Readable.Read
+
+**Read**\(Count As :doc:`Integer</api/data_types/integer>`, encoding As :doc:`TextEncoding</api/text/encoding_text/textencoding>` = :doc:`Nil</api/language/nil>`) As :doc:`String</api/data_types/string>`
+
+  Reads *Count* bytes from the input stream and returns a :doc:`String</api/data_types/string>`. 
+
+  If provided, the optional parameter *encoding* specifies the text encoding to be defined for the :doc:`String</api/data_types/string>` to be read.
+
+  If *Count* is higher than the amount of bytes currently available in the stream, all available bytes will be returned. Therefore, make sure to always consider the case that you get less than you requested. To see if you received all requested bytes, check the returned string's :ref:`String<string.bytes>` property (avoid using :ref:`Length<binarystream.length>` as it may give a different number if the encoding is not nil).
+
+  If not enough memory is available, you get back an empty string.
+
+  This example reads the first 1000 bytes from a :doc:`BinaryStream</api/files/binarystream>`.
+
+  .. code:: xojo
+      
+      Var readFile As FolderItem = FolderItem.ShowOpenFileDialog("text/plain")
+      If readFile <> Nil Then
+        Var ReadStream As BinaryStream = BinaryStream.Open(readFile, False)
+        ReadStream.LittleEndian = True
+        TextArea1.Text = ReadStream.Read(1000, Encodings.UTF8)
+      End If
+
+.. _readable.readerror:
+
+----
+
+.. rst-class:: forsearch
+
+Readable.ReadError
+
+**ReadError** As :doc:`Boolean</api/data_types/boolean>`
+
+  If :doc:`True</api/language/true>` then an error occurred during reading.
+
+
+
+Notes
+-----
+
+The :doc:`BinaryStream</api/files/binarystream>`, :doc:`IPCSocket</api/networking/ipcsocket>`, :doc:`Pop3SecureSocket</api/networking/pop3securesocket>`, :doc:`SMTPSecureSocket</api/networking/smtpsecuresocket>`, :doc:`SSLSocket</api/networking/sslsocket>`, :doc:`SerialConnection</api/hardware/serialconnection>`, :doc:`TCPSocket</api/networking/tcpsocket>`, and :doc:`TextInputStream</api/files/textinputstream>` provide the `Readable` class interface. If you implement this class interface in your application, you must provide the methods with the parameters as shown here.
+
+If an error occurs while reading, a :doc:`RuntimeException</api/exceptions/runtimeexception>` will occur.
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`BinaryStream</api/files/binarystream>`, :doc:`IPCSocket</api/networking/ipcsocket>`, :doc:`SerialConnection</api/hardware/serialconnection>`, :doc:`StdIn</api/console/stdin>`, :doc:`TCPSocket</api/networking/tcpsocket>`, :doc:`TextInputStream</api/files/textinputstream>` classes, :doc:`Writeable</api/files/writeable>` interface.

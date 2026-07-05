@@ -1,0 +1,266 @@
+Class
+
+========
+FileType
+========
+
+
+----
+
+
+
+Description
+-----------
+Specifies types of files for use by your application.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`All<filetype.all>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`Extensions<filetype.extensions>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Name<filetype.name>`, :doc:`String</api/data_types/string>`,,
+   :ref:`UTI<filetype.uti>`, :doc:`String</api/data_types/string>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`ConformsTo<filetype.conformsto>`, "", :doc:`String</api/data_types/string>`
+   :ref:`Imported<filetype.imported>`, "", :doc:`Boolean</api/data_types/boolean>`
+   :ref:`MIMEType<filetype.mimetype>`, "", :doc:`String</api/data_types/string>`
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _filetype.all:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+FileType.All
+
+**All** As :doc:`String</api/data_types/string>`
+
+    This property is read-only.
+
+.. _filetype.extensions:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+FileType.Extensions
+
+**Extensions** As :doc:`String</api/data_types/string>`
+
+    The file extension for the file type, or several extensions separated by semicolons, e.g., "jpg;jpeg". A period before the file type is required on Windows, but is optional on other platforms.
+
+    The following example dynamically creates two FileTypes, one for JPEG files and one for PNG files. You must provide a value for the Extensions properties. It then displays an Open File dialog box that allows the selection of only those two file types.
+
+    .. code:: xojo
+        
+        Var jpegType As New FileType
+        jpegType.Name = "image/jpeg"
+        
+        jpegType.Extensions = "jpg;jpeg"
+        
+        Var pngType As New FileType
+        pngType.Name = "image/png"
+        pngType.Extensions = ".png"
+
+.. _filetype.name:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+FileType.Name
+
+**Name** As :doc:`String</api/data_types/string>`
+
+    The MIME name used to refer to the File Type in your code. 
+
+    This is what is shown in some open/save file dialogs. The Name property can be specified by a constant. When using dynamic constants, the names are automatically localized on macOS. On other platforms, the Name property will return the dynamic constant value, which allows you to register/update your file type with the system using the localized name.
+
+    You can see a list of common MIME names by opening the :doc:`File Type Group Editor</getting_started/using_the_ide/file_type_group_editor>` and choosing the command bar button to add a common file type. The menu will show some common types and you can click "More.." to open a chooser at the bottom that shows many more.
+
+    The following defines the jpeg file type in code:
+
+    .. code:: xojo
+        
+        Var jpegType As New FileType
+        jpegType.Name = "image/jpeg"
+        jpegType.Extensions = "jpg;jpeg"
+
+
+.. _filetype.uti:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+FileType.UTI
+
+**UTI** As :doc:`String</api/data_types/string>`
+
+    Uniform Type Indicator used by macOS for opening files. Can only be set in the File Types Set Editor.
+
+    Read about `UTI <http://en.wikipedia.org/wiki/Uniform_Type_Identifier>`_ on Wikipedia.
+
+
+
+Method descriptions
+---------------------
+
+.. _filetype.conformsto:
+
+----
+
+.. rst-class:: forsearch
+
+FileType.ConformsTo
+
+**ConformsTo** As :doc:`String</api/data_types/string>`
+
+    Returns a comma-delimited list of UTIs to which the file type conforms. These UTIs represent the parent categories to which your custom file type belongs.
+
+.. _filetype.imported:
+
+----
+
+.. rst-class:: forsearch
+
+FileType.Imported
+
+**Imported** As :doc:`Boolean</api/data_types/boolean>`
+
+    If :doc:`True</api/language/true>`, this File Type is one defined by another company or organization.
+
+.. _filetype.mimetype:
+
+----
+
+.. rst-class:: forsearch
+
+FileType.MIMEType
+
+**MIMEType** As :doc:`String</api/data_types/string>`
+
+    The MIME type associated with the file type.
+
+----
+
+
+.. _filetype.notes:
+
+Notes
+-----
+
+You can use the `FileType` class to dynamically create file types, although dynamically created File Types do not have access to all the properties that are available for File Types created in the File Types Set Editor. Specifically, you cannot use All, UTI or Icon.
+
+The `FileType` class has a built-in conversion to :doc:`String</api/data_types/string>`. This enables you to use a `FileType` object anywhere you would normally use a :doc:`String</api/data_types/string>` to indicate the file type. It also has built-in addition operators that let you add two FileTypes, or a `FileType` and a :doc:`String</api/data_types/string>`, to get a :doc:`String</api/data_types/string>`. The result is the name of the `FileType` joined with the other one (or the :doc:`String</api/data_types/string>`) with a semicolon. This is the format required by functions like :ref:`FolderItem.ShowOpenFileDialog<folderitem.showopenfiledialog>`. These built-in operators make it possible to work with `FileType` objects as if they were strings. The example illustrates the operators. You can, of course, specify the file type as a string by passing its name.
+
+
+.. _filetype.notes.file_type_sets:
+
+File type sets
+**************
+
+
+In the File Types Set Editor, each file type is shown as one row in the list. A File Type Set created in the File Types Set Editor has the :doc:`String</api/data_types/string>` property :ref:`All<filetype.all>` that returns all of the file types in the set. Use All instead of multiple file types when you want to refer to the group of file types. Suppose you create a File Type Set called ImageTypes in which you specify all of the valid image types that your application can open. You can specify the entire list of image types with a line such as:
+
+.. code:: xojo
+    
+    f = FolderItem.ShowOpenFileDialog(ImageTypes.All)
+
+
+An advantage of using All is that you can modify the members of the ImageTypes set and you won't need to update your code.  Otherwise you would have to add each individual file type together to get the entire set:
+
+.. code:: xojo
+    
+    f = FolderItem.ShowOpenFileDialog(ImageTypes.JPEG + ImageTypes.PNG)
+
+
+(This assumes that the file types JPEG and PNG are the members of the ImageTypes set)
+
+
+
+Sample code
+-----------
+The following code dynamically creates two FileTypes, one for JPEG files and one for PNG files. You must provide a value for the Extensions property. It then displays an Open File dialog box that allows the selection of only those two file types.
+
+.. code:: xojo
+    
+    Var jpegType As New FileType
+    jpegType.Name = "image/jpeg"
+    jpegType.Extensions = "jpg;jpeg"
+    
+    Var pngType As New FileType
+    pngType.Name = "image/png"
+    pngType.Extensions = "png"
+    
+    Var f As FolderItem
+    
+    ' Use the addition and conversion operators to combine the file types
+    f= FolderItem.ShowOpenFileDialog(jpegType + pngType)
+
+
+----
+
+To specify the Display Name using a constant, set the name property equal to the name of the constant. In the following example a global constant, ``kMyPNGType``, has been created in a module.
+
+.. code:: xojo
+    
+    Var pngType As New FileType
+    pngType.Name = kMyPNGType ' name of a constant
+    pngType.Extensions = "png"
+    
+    Var f As FolderItem
+    
+    f = FolderItem.ShowOpenFileDialog(pngType)
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Mobile, Web"
+  "**Operating Systems**", "iOS, Linux, macOS, Windows"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`FolderItem</api/files/folderitem>`, :doc:`FolderItemDialog</api/user_interface/desktop/folderitemdialog>`, :ref:`FolderItem.ShowOpenFileDialog<folderitem.showopenfiledialog>`, :ref:`FolderItem.ShowSaveFileDialog<folderitem.showsavefiledialog>`, :doc:`OpenFileDialog</api/user_interface/desktop/openfiledialog>`, :doc:`SaveFileDialog</api/user_interface/desktop/savefiledialog>` classes; :doc:`File Type Group Editor</getting_started/using_the_ide/file_type_group_editor>` topic

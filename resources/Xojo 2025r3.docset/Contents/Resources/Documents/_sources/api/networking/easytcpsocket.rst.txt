@@ -1,0 +1,921 @@
+Class
+
+=============
+EasyTCPSocket
+=============
+
+
+----
+
+
+
+Description
+-----------
+Communicates with remote Xojo applications with a proprietary protocol that is implemented over TCP. It is provided so that a user who is new to TCP/IP communications can use a higher-level class than the :doc:`TCPSocket</api/networking/tcpsocket>` class to network their applications. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Address<easytcpsocket.address>`, :doc:`String</api/data_types/string>`,,
+   :ref:`BytesAvailable<easytcpsocket.bytesavailable>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`BytesLeftToSend<easytcpsocket.byteslefttosend>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`Handle<easytcpsocket.handle>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`IsConnected<easytcpsocket.isconnected>`, :doc:`Boolean</api/data_types/boolean>`, ✓,
+   :ref:`LocalAddress<easytcpsocket.localaddress>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`NetworkInterface<easytcpsocket.networkinterface>`, :doc:`NetworkInterface</api/networking/networkinterface>`,,
+   :ref:`Port<easytcpsocket.port>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`RemoteAddress<easytcpsocket.remoteaddress>`, :doc:`String</api/data_types/string>`, ✓,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Close<easytcpsocket.close>`, "", "",
+   :ref:`Connect<easytcpsocket.connect>`, "", "",
+   :ref:`Disconnect<easytcpsocket.disconnect>`, "", "",
+   :ref:`EndOfFile<easytcpsocket.endoffile>`, "", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`Flush<easytcpsocket.flush>`, "", "",
+   :ref:`Listen<easytcpsocket.listen>`, "", "",
+   :ref:`Lookahead<easytcpsocket.lookahead>`, "encoding As :doc:`TextEncoding</api/text/encoding_text/textencoding>` = :doc:`Nil</api/language/nil>`", ":doc:`String</api/data_types/string>`",
+   :ref:`Poll<easytcpsocket.poll>`, "", "",
+   :ref:`Purge<easytcpsocket.purge>`, "", "",
+   :ref:`Read<easytcpsocket.read>`, "count As :doc:`Integer</api/data_types/integer>`", ":doc:`String</api/data_types/string>`",
+   :ref:`ReadAll<easytcpsocket.readall>`, "", ":doc:`String</api/data_types/string>`",
+   :ref:`ReadError<easytcpsocket.readerror>`, "", :doc:`Boolean</api/data_types/boolean>`
+   :ref:`SendMessage<easytcpsocket.sendmessage>`, "Command As :doc:`Int32</api/data_types/additional_types/int32>`, Data As :doc:`String</api/data_types/string>`", "",
+   :ref:`WaitForConnection<easytcpsocket.waitforconnection>`, "Timeout As :doc:`Integer</api/data_types/integer>`", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`WaitForMessage<easytcpsocket.waitformessage>`, "Command As :doc:`Int32</api/data_types/additional_types/int32>`, Timeout As :doc:`Integer</api/data_types/integer>`", ":doc:`String</api/data_types/string>`",
+   :ref:`Write<easytcpsocket.write>`, "Data As :doc:`String</api/data_types/string>`", "",
+   :ref:`WriteError<easytcpsocket.writeerror>`, "", :doc:`Boolean</api/data_types/boolean>`
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`Connected<easytcpsocket.connected>`, "", ""
+   :ref:`Error<easytcpsocket.error>`, "e As :doc:`RuntimeException</api/exceptions/runtimeexception>`", ""
+   :ref:`ReceivedMessage<easytcpsocket.receivedmessage>`, "Command As :doc:`Int32</api/data_types/additional_types/int32>`, Data As :doc:`String</api/data_types/string>`", ""
+   :ref:`SendComplete<easytcpsocket.sendcomplete>`, "UserAborted As :doc:`Boolean</api/data_types/boolean>`", ""
+   :ref:`SendProgress<easytcpsocket.sendprogress>`, "BytesSent As :doc:`Integer</api/data_types/integer>`, BytesLeft As :doc:`Integer</api/data_types/integer>`", ":doc:`Boolean</api/data_types/boolean>`"
+
+
+.. _/api/networking/easytcpsocket/constants:
+
+Constants
+---------
+
+  These constants indicate which error occurred. They are the same error codes returned by :doc:`SocketCore</api/networking/socketcore>`. When an Error event occurs, check the value of the passed parameter Code against these class constants.
+
+  .. csv-table::
+    :header: "Error Code", "Class Constant"
+    :widths: auto
+
+    "100", "OpenDriverError"
+    "102", "LostConnection"
+    "103", "NameResolutionError"
+    "105", "AddressInUseError"
+    "106", "InvalidStateError"
+    "107", "InvalidPortError"
+    "108", "OutOfMemoryError"
+
+
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _easytcpsocket.address:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.Address
+
+**Address** As :doc:`String</api/data_types/string>`
+
+  The TCP/IP address to try to connect to. 
+
+  In this example, the address has been entered into a :doc:`TextField</api/user_interface/desktop/desktoptextfield>`.
+
+  .. code:: xojo
+      
+    EasyTCPSocket1.Address = TextField1.Text
+
+
+.. _easytcpsocket.bytesavailable:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.BytesAvailable
+
+**BytesAvailable** As :doc:`Integer</api/data_types/integer>`
+
+  The number of bytes of data are available in the internal receive buffer. 
+
+  This property is read-only.
+
+  .. code:: xojo
+      
+    TextField1.Text = Me.BytesAvailable.ToString
+
+
+.. _easytcpsocket.byteslefttosend:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.BytesLeftToSend
+
+**BytesLeftToSend** As :doc:`Integer</api/data_types/integer>`
+
+  The number of bytes left in the queue remaining to be sent. 
+
+  This property is read-only.
+
+  This enables you to create a synchronous socket without needing to subclass it.
+
+  .. code:: xojo
+      
+    TextField1.Text = Me.BytesLeftToSend.ToString
+
+
+.. _easytcpsocket.handle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.Handle
+
+**Handle** As :doc:`Integer</api/data_types/integer>`
+
+  This is the socket's internal descriptor and it can be used with :doc:`Declare</api/language/declare>` statements. 
+
+  This property is read-only.
+
+  * On Windows, Handle is a Socket, suitable for use in :doc:`Declares</api/language/declare>` on Windows.
+  * On macOS and Linux, Handle is a UNIX socket descriptor.
+
+  The descriptor is platform-specific. If *Handle* is less than zero, the descriptor is not available.
+
+.. _easytcpsocket.isconnected:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.IsConnected
+
+**IsConnected** As :doc:`Boolean</api/data_types/boolean>`
+
+  Indicates whether the socket is currently connected. 
+
+  This property is read-only.
+
+  For :doc:`TCPSockets</api/networking/tcpsocket>`, a connection means you can send and receive data and are connected to a remote machine. For :doc:`UDPSockets</api/networking/udpsocket>`, this means that you are bound to the port and are able to send, receive, join or leave multicast groups, or set socket options.
+
+  .. code:: xojo
+      
+    If EasyTCPSocket1.IsConnected Then
+      ' proceed using the connection
+    Else
+      MessageBox("Connection failed!")
+    End If
+
+
+.. _easytcpsocket.localaddress:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.LocalAddress
+
+**LocalAddress** As :doc:`String</api/data_types/string>`
+
+  The local IP address of the computer. 
+
+  This property is read-only.
+
+  .. code:: xojo
+      
+    Var localIP As String = EasyTCPSocket1.LocalAddress
+
+
+.. _easytcpsocket.networkinterface:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.NetworkInterface
+
+**NetworkInterface** As :doc:`NetworkInterface</api/networking/networkinterface>`
+
+  Specifies which network interface the socket should use when binding. 
+
+  You can get the network interface(s) of the user's computer by calling the :ref:`GetNetworkInterface<system.networkinterface>` method of the :doc:`System</api/os/system>` module.
+
+  Leaving this property set to :doc:`Nil</api/language/nil>` will use the currently selected interface. In the case of :doc:`UDPSockets</api/networking/udpsocket>`, if you assign a non-:doc:`Nil</api/language/nil>` value, the socket may not be able to receive broadcast messages. The behavior is OS-dependent; it appears to work on Windows but not on other supported operating systems. If you wish to send broadcast packets out, then you should not bind to a specific interface because the behavior is undefined.
+
+  This example specifies that the `EasyTCPSocket` will use the first Network Interface on the user's computer.
+
+  .. code:: xojo
+      
+    EasyTCPSocket1.NetworkInterface = System.NetworkInterface(0)
+
+
+.. _easytcpsocket.port:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.Port
+
+**Port** As :doc:`Integer</api/data_types/integer>`
+
+  The port to bind on or connect to. 
+
+  On most operating systems, attempting to bind to a port less than 1024 causes a :ref:`Error<socketcore.error>` event to fire with an error number 107 unless the application is running with administrative permissions. This is due to security features built into the underlying OS. 
+
+  You need to set the port property explicitly before any call to Listen or Connect as the Port property will be modified to reflect what the actual bound port is during the various stages of operation.
+
+  For instance, if you listen on port 8080 and a connection comes in, you can check the Port property to ensure that you're still listening on port 8080 (that the port hasn't been hijacked). Or, if you connect to a socket on port 8080, once the connection occurs, you can check to see what port the OS has bound you to. This will be a random-seeming port number.
+
+  This trick can be very useful when you do things like Listen on port 0. In that case, the OS will pick a port for you and listen on it. Then you can check the Port property to see which port the OS picked. This functionality is used for various protocols, such as FTP.
+
+  This example sets the Port to 8080.
+
+  .. code:: xojo
+      
+    EasyTCPSocket1.Port = 8080
+
+
+.. _easytcpsocket.remoteaddress:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.RemoteAddress
+
+**RemoteAddress** As :doc:`String</api/data_types/string>`
+
+  The address of the remote machine you are connected to. 
+
+  This property is read-only.
+
+  Use this instead of the Address property to determine the address of the machine you are actually connected to.
+
+  This example reports the address of the remote machine that the user is connected to. It is in the Connected event.
+
+  .. code:: xojo
+      
+    TextField1.Text = Me.RemoteAddress
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _easytcpsocket.close:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.Close
+
+**Close**
+
+  Closes the socket's connection, closes any connections the socket may have, and resets the socket. 
+
+  The only information that is retained after calling Close is the socket's port, address (in the case of :doc:`TCPSockets</api/networking/tcpsocket>`), LastErrorCode properties, and data left in the socket's receive buffer. All other information is discarded.
+
+  This example closes the `EasyTCPSocket` that were open. The sockets were added to the main window.
+
+  .. code:: xojo
+      
+    Connector.Close
+    Listener.Close
+
+
+.. _easytcpsocket.connect:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.Connect
+
+**Connect**
+
+  Attempts to connect. 
+
+  For :doc:`TCPSockets</api/networking/tcpsocket>`, the address and port properties must be set. For :doc:`UDPSockets</api/networking/udpsocket>`, the port property must be set. The Connect method binds a socket to a port. After calling Connect, the Port property will report the actual port you are bound to.
+
+.. _easytcpsocket.disconnect:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.Disconnect
+
+**Disconnect**
+
+  Disconnects the socket, resets it, and fires a :doc:`SocketCore</api/networking/socketcore>` Error event with a 102 error to let you know that the socket has been disconnected. 
+
+  This example disconnects the `EasyTCPSocket` that were opened.
+
+  .. code:: xojo
+      
+    Connector.Disconnect
+    Listener.Disconnect
+
+
+.. _easytcpsocket.endoffile:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.EndOfFile
+
+**EndOfFile** As :doc:`Boolean</api/data_types/boolean>`
+
+  Returns :doc:`True</api/language/true>` when there's no more data left to read. 
+
+  This code reads the rows and columns of data from a tab-delimited text file into a :doc:`ListBox</api/user_interface/desktop/desktoplistbox>`:
+
+  .. code:: xojo
+      
+    Var f As FolderItem = FolderItem.ShowOpenFileDialog("text/plain") ' defined as a FileType
+    
+    If f <> Nil Then
+    
+      Var textInput As TextInputStream
+      Var rowFromFile As String
+
+      textInput = TextInputStream.Open(f)
+      textInput.Encoding = Encodings.UTF8
+      
+      Do
+    
+        rowFromFile = textInput.ReadLine
+
+        Var values() As String = rowFromFile.ToArray(String.Chr(9))
+
+        ListBox1.ColumnCount = values.Count
+        ListBox1.AddRow("")
+
+        Var col As Integer
+    
+        For Each value As String In values
+    
+          ListBox1.CellTextAt(ListBox1.LastAddedRowIndex, col) = value
+          col = col + 1
+    
+        Next
+    
+      Loop Until textInput.EndOfFile
+      
+      textInput.Close
+    
+    End If
+
+
+  This example reads each pair of bytes from a file and writes them in reverse order to a new file. The user chooses the source file using the Open-file dialog box and saves the new file using the Save as dialog box. The EOF property is used to terminate the :doc:`Do...Loop</api/language/loops/do...loop>`.
+
+  .. code:: xojo
+      
+    Var readFile As FolderItem = FolderItem.ShowOpenFileDialog("text")
+    
+    If readFile <> Nil Then
+    
+      Var ReadStream As BinaryStream = BinaryStream.Open(readFile, False)
+      Var writeFile As FolderItem = FolderItem.ShowSaveFileDialog("", "")
+    
+      ReadStream.LittleEndian = True
+
+      If writeFile <> Nil Then
+    
+        Var writeStream As BinaryStream = BinaryStream.Create(writeFile, True)
+        writeStream.LittleEndian = True
+    
+        Do Until ReadStream.EndOfFile
+          writeStream.WriteInt8(ReadStream.ReadInt8)
+        Loop
+    
+        writeStream = Nil
+    
+      End If
+    
+      readStream = Nil
+    
+    End If
+
+
+.. _easytcpsocket.flush:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.Flush
+
+**Flush**
+
+  Immediately sends the contents of internal write buffers to disk or to the output stream. 
+
+  This function can be useful in point-to-point communication over sockets and similar connections: To optimize for transmission performance, some types of output streams try to collect small pieces of written data into one larger piece for sending instead of sending each piece out individually. By calling Flush, the data collection is stopped and the data is sent without further delay, reducing latency.
+
+  When using this on a stream that ends up as a file on disk, it is useful, too: Any short parts of previously written data are written to disk right away, ensuring the data is actually on disk if the application terminates abruptly, e.g. due to a crash.
+
+  Avoid calling this method too often. For example, do not call it between successive Write calls because you'll slow down performance without getting much benefit.
+
+  A typical use case would look like this:
+
+  .. code:: xojo
+      
+    mySocket.Write("you typed: ")
+    mySocket.Write(key)
+    mySocket.Write(".")
+    mySocket.Flush
+
+
+.. _easytcpsocket.listen:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.Listen
+
+**Listen**
+
+  Attempts to listen for incoming connections on the currently specified port. 
+
+  After calling Listen, the Port property will report the actual port you are bound to.
+
+.. _easytcpsocket.lookahead:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.Lookahead
+
+**Lookahead**\(encoding As :doc:`TextEncoding</api/text/encoding_text/textencoding>` = :doc:`Nil</api/language/nil>`) As :doc:`String</api/data_types/string>`
+
+  Returns a :doc:`String</api/data_types/string>`, containing the data that is available in the internal queue without removing it. 
+
+  The optional *encoding* parameter enables you to specify the text encoding of the data to be returned. The default is :doc:`Nil</api/language/nil>`. Use the :doc:`Encodings</api/text/encoding_text/encodings>` module to specify an encoding.
+
+  This example adds the contents of the internal queue to a :doc:`TextArea</api/user_interface/desktop/desktoptextarea>`. The Listener `EasyTCPSocket` has been added to the window.
+
+  .. code:: xojo
+      
+    TextArea1.AddText(listener.Lookahead)
+
+
+.. _easytcpsocket.poll:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.Poll
+
+**Poll**
+
+  Polls the socket manually, which allows a socket to be used synchronously. 
+
+  The following example polls the `EasyTCPSocket`.
+
+  .. code:: xojo
+      
+    Listener.Poll
+
+
+.. _easytcpsocket.purge:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.Purge
+
+**Purge**
+
+  Removes all data from the socket's internal receive buffer. It does not affect the socket's internal send buffer. 
+
+  .. code:: xojo
+      
+    Listener.Purge
+
+
+.. _easytcpsocket.read:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.Read
+
+**Read**\(count As :doc:`Integer</api/data_types/integer>`) As :doc:`String</api/data_types/string>`
+
+  Reads *count* bytes from the input stream and returns a :doc:`String</api/data_types/string>`. 
+
+  If *count* is higher than the amount of bytes currently available in the stream, all available bytes will be returned. Therefore, make sure to always consider the case that you get less than you requested. To see if you received all requested bytes, check the returned string's :ref:`String<string.bytes>` property (avoid using :ref:`Length<binarystream.length>` as it may give a different number if the encoding is not nil).
+
+  If not enough memory is available, you get back an empty string.
+
+  This example reads the first 1000 bytes from a :doc:`BinaryStream</api/files/binarystream>`.
+
+  .. code:: xojo
+      
+    Var readFile As FolderItem = FolderItem.ShowOpenFileDialog("text/plain")
+    
+    If readFile <> Nil Then
+    
+      Var ReadStream As BinaryStream = BinaryStream.Open(readFile, False)
+    
+      ReadStream.LittleEndian = True
+      TextArea1.Text = ReadStream.Read(1000, Encodings.UTF8)
+    
+    End If
+
+
+.. _easytcpsocket.readall:
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.ReadAll
+
+**ReadAll** As :doc:`String</api/data_types/string>`
+
+  Reads all the data from the internal buffer. 
+
+  This example reads all the data in the buffer into a :doc:`TextArea</api/user_interface/desktop/desktoptextarea>`.
+
+  .. code:: xojo
+      
+    TextField1.AddText(listener.ReadAll)
+
+.. _easytcpsocket.readerror:
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.ReadError
+
+**ReadError** As :doc:`Boolean</api/data_types/boolean>`
+
+  If :doc:`True</api/language/true>` then an error occurred during reading.
+
+.. _easytcpsocket.sendmessage:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.SendMessage
+
+**SendMessage**\(Command As :doc:`Int32</api/data_types/additional_types/int32>`, Data As :doc:`String</api/data_types/string>`)
+
+  Sends a message, consisting of the code *command* and the text, *data*. 
+
+  Effective with 2017r3, the *command* parameter is Int32 instead of Integer to prevent incorrect behavior in 64-bit apps.
+
+.. _easytcpsocket.waitforconnection:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.WaitForConnection
+
+**WaitForConnection**\(Timeout As :doc:`Integer</api/data_types/integer>`) As :doc:`Boolean</api/data_types/boolean>`
+
+  Waits for a connection until *Timeout* elapses. *Timeout* is in seconds. 
+
+  Returns :doc:`True</api/language/true>` if a connection is made; otherwise it returns :doc:`False</api/language/false>`.
+
+  .. code:: xojo
+      
+    If EasyTCPSocket1.WaitForConnection(10) Then
+      ' execute communications
+    Else
+      ' connection failed
+    End If
+
+
+.. _easytcpsocket.waitformessage:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.WaitForMessage
+
+**WaitForMessage**\(Command As :doc:`Int32</api/data_types/additional_types/int32>`, Timeout As :doc:`Integer</api/data_types/integer>`) As :doc:`String</api/data_types/string>`
+
+  Waits for a message identified by the value of *Command*. 
+
+  Effective with 2017r3, the *command* parameter is Int32 instead of Integer to prevent incorrect behavior in 64-bit apps.
+
+  Returns a :doc:`String</api/data_types/string>`, containing the message text. The *timeout* is the amount of time in seconds that the socket will wait for a message before stopping.
+
+  The *command* parameter can be used as a code to identify the type of data that is sent. For example, you could send a command ID of 100 to mean that the string data is actually a memory block containing a :doc:`FolderItem</api/files/folderitem>`. Or, you could define ID 101 as the username of a remote application. This message mode is enforced on you in that you cannot use an arbitrary Write command. If you'd like to send arbitrary data, then you can make up a miscellaneous command ID and send your arbitrary data.
+
+  Command IDs less than 0 are reserved for internal use. When you are sending messages, you should not use a command ID less than 0, as it may very well cause issues with other classes.
+
+.. _easytcpsocket.write:
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.Write
+
+**Write**\(Data As :doc:`String</api/data_types/string>`)
+
+  Writes the passed data to the output stream. 
+
+  Note that in order to make sure that the data actually ends up on disk or gets sent to the socket it is connected to, the stream must either get closed or the :ref:`Flush<writeable.flush>` method be called. Otherwise, the data, if small, may end up temporarily in a write buffer before either a certain time has passed or more data is written. This buffering increases performance when writing lots of small pieces of data, but may be causing unwanted delays when another process, e.g. the other end of a socket connection, is waiting for the data. Consider calling the :ref:`Flush<writeable.flush>` method to reduce latencies that this buffering may cause in such cases.
+
+  If Write fails, an :doc:`IOException</api/exceptions/ioexception>` will be raised.
+
+  This example displays the Save As dialog box and writes the contents of the TextArea1 to a text file.
+
+  .. code:: xojo
+      
+    Var f As FolderItem = FolderItem.ShowSaveFileDialog(FileTypes1.Text, "Untitled.txt")
+    
+    If f<> Nil Then
+
+      Var stream As BinaryStream
+
+      stream = BinaryStream.Create(f, True)
+      stream.Write(TextArea1.Text)
+      stream.Close
+    
+    End If
+
+.. _easytcpsocket.writeerror:
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.WriteError
+
+**WriteError** As :doc:`Boolean</api/data_types/boolean>`
+
+  If :doc:`True</api/language/true>` then an error occurred during writing.
+
+
+
+
+Event descriptions
+------------------
+
+
+.. _easytcpsocket.connected:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.Connected
+
+**Connected**
+
+  Executes when the connection is established with the server. 
+
+.. _easytcpsocket.error:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.Error
+
+**Error**\(e As :doc:`RuntimeException</api/exceptions/runtimeexception>`)
+
+  Occurs when an error occurs with the socket.
+
+  These error codes provide you with key information about your socket, and it is not advisable to ignore them.
+
+  When an error occurs, the :ref:`RuntimeException.ErrorNumber<runtimeexception.errornumber>` property will likely contain one of the following error codes:
+
+  .. csv-table::
+    :header: "Error Code", "Description"
+    :widths: auto
+
+    "0", "No error occurred."
+    "100", "There was an error opening and initializing the drivers."
+    "101", "This error code is no longer used."
+    "102", "This code means that you lost your connection."
+    "103", "The socket was unable to resolve the address that was specified."
+    "104", "This error code is no longer used."
+    "105", "The address is currently in use."
+    "106", "This is an invalid state error, which means that the socket is not in the proper state to be doing a certain operation."
+    "107", "This error means that the port you specified is invalid."
+    "108", "This error indicates that your application has run out of memory."
+
+
+  Information on :doc:`additional error codes</api/networking/socket_error_codes>` is available.
+
+  The following example in the Error event handler displays the error code.
+
+  .. code:: xojo
+      
+    MessageBox(e.ErrorNumber.ToString)
+
+
+.. _easytcpsocket.receivedmessage:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.ReceivedMessage
+
+**ReceivedMessage**\(Command As :doc:`Int32</api/data_types/additional_types/int32>`, Data As :doc:`String</api/data_types/string>`)
+
+  A message, consisting of an identifying integer, *Command*, and the text *Data*, has been received.
+
+  Effective with 2017r3, the *command* parameter is Int32 instead of Integer to prevent incorrect behavior in 64-bit apps.
+
+.. _easytcpsocket.sendcomplete:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.SendComplete
+
+**SendComplete**\(UserAborted As :doc:`Boolean</api/data_types/boolean>`)
+
+  Occurs when a send has completed. 
+
+  Use this to determine when all your data has been sent. *UserAborted* will be :doc:`True</api/language/true>` if the user aborted the send by returning :doc:`True</api/language/true>` from the SendProgress event. You can use this information to update different status variables or to inform user about the success or failure of the transfer. If the send was completed, this value is :doc:`False</api/language/false>`. UserAborted will always be :doc:`False</api/language/false>` for UDP sockets.
+
+.. _easytcpsocket.sendprogress:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EasyTCPSocket.SendProgress
+
+**SendProgress**\(BytesSent As :doc:`Integer</api/data_types/integer>`, BytesLeft As :doc:`Integer</api/data_types/integer>`) As :doc:`Boolean</api/data_types/boolean>`
+
+  Occurs when your network provider queues your data in chunks and is about to send the next chunk.
+
+  The parameters indicate the amount of progress that has been made during the send. Returns a :doc:`Boolean</api/data_types/boolean>`. 
+
+  Returning :doc:`True</api/language/true>` from this event causes the send to be cancelled. This does not close the socket's connection; it only clears the buffer. After all of the data has been transferred you will get a final SendProgress event followed by a :ref:`SendComplete<socketcore.sendcomplete>` event.
+
+  *bytesSent* is the number of bytes that were sent in the chunk, not the total number of bytes sent.
+
+.. _/api/networking/easytcpsocket/interfaces:
+
+Interfaces
+----------
+
+This class implements the :doc:`Readable</api/files/readable>` and :doc:`Writeable</api/files/writeable>` class interfaces.
+
+
+
+Notes
+-----
+Even though you have access to the Write, Read and ReadAll methods of the :doc:`TCPSocket</api/networking/tcpsocket>` class, you should never call them. Doing so will cause a :doc:`RuntimeException</api/exceptions/runtimeexception>` to be raised (with an appropriate message set). This is so the internal protocol is enforced.
+
+If you are subclassing a `EasyTCPSocket`, you must call the Super class's constructor in your own subclass's constructor. The subclass will not work or exhibit “strange” behavior unless this is done. Use the :doc:`Super</api/language/super>` keyword.
+
+The *Command* parameter can be used as a code to identify the type of data that is sent. For example, you could send a command ID of 100 to mean that the string data is actually a memory block containing a :doc:`FolderItem</api/files/folderitem>`. Or, you could define ID 101 as the username of a remote application. This message mode is enforced on you in that you cannot use an arbitrary Write command. If you'd like to send arbitrary data, then you can make up a miscellaneous command ID and send your arbitrary data.
+
+Command IDs less than 0 are reserved for internal use. When you are sending messages, you should not use a command ID less than 0, as it may very well cause issues with other classes.
+
+The `EasyTCPSocket` class allows you to establish connections and communicate via the TCP protocol with a remote machine. The main difference between the `EasyTCPSocket` class and the regular :doc:`TCPSocket</api/networking/tcpsocket>` class is the message-based aspects of the protocol. The connection process is identical to a regular :doc:`TCPSocket</api/networking/tcpsocket>`. However, when you want to send data to a remote machine you must use the SendMessage method to do so. 
+
+When you receive data, you are not given a DataAvailable event, as is you are for :doc:`TCPSocket</api/networking/tcpsocket>`. Instead, the entire message is passed to you via the ReceivedMessage event. Because of this, we do not allow you to read in arbitrary data using the Read or ReadAll methods of the :doc:`TCPSocket</api/networking/tcpsocket>` class.When you receive a message sent via this protocol, you handle it via the ReceivedMessage event handler. 
+
+For synchronous communications, there is a WaitForConnection method which will synchronously wait a predetermined amount of time for a connection to be established. If the connection is made, it returns :doc:`True</api/language/true>`, otherwise, it returns :doc:`False</api/language/false>`. 
+
+For synchronous communications, use the WaitForMessage method. This method waits for a message to come in with the command ID you specify. Once that message comes in, it will return the string data portion of that message. If a message comes in with a command ID that is different from the one you are expecting, it will drop that message.
+
+The `EasyTCPSocket` class is designed only for easy communication among Xojo applications on the network. It is not designed to be the basis for custom TCP-based communication protocols. It works only for other applications that implement the `EasyTCPSocket` protocol.
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+    
+    :doc:`TCPSocket</api/networking/tcpsocket>` parent class; :doc:`AutoDiscovery</api/networking/autodiscovery>`, :doc:`EasyUDPSocket</api/networking/easyudpsocket>`, :doc:`TCPSocket</api/networking/tcpsocket>`, :doc:`UDPSocket</api/networking/udpsocket>` classes.

@@ -1,0 +1,1066 @@
+Class
+
+==============
+WebApplication
+==============
+
+
+----
+
+
+
+Description
+-----------
+`WebApplication` is the base class for web apps.  It stores information about the app such as its version number, the name of the built app, the ports it uses, etc. A Web app project has an object called **App** whose super class is `WebApplication`. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`AcceptingConnections<webapplication.acceptingconnections>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`ApplicationIdentifier<webapplication.applicationidentifier>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`AutoQuit<webapplication.autoquit>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`AutoQuitTimeout<webapplication.autoquittimeout>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`BaseURL<webapplication.baseurl>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`BugVersion<webapplication.bugversion>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`Copyright<webapplication.copyright>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`Description<webapplication.description_property>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`ExecutableFile<webapplication.executablefile>`, :doc:`FolderItem</api/files/folderitem>`, ✓,
+   :ref:`HTMLHeader<webapplication.htmlheader>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`LastSessionIndex<webapplication.lastsessionindex>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`MajorVersion<webapplication.majorversion>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`MinorVersion<webapplication.minorversion>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`NonReleaseVersion<webapplication.nonreleaseversion>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`Port<webapplication.port>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`ProcessID<webapplication.processid>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`RegionCode<webapplication.regioncode>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`Security<webapplication.security>`,:doc:`WebAppSecurityOptions</api/web/webappsecurityoptions>`, ✓
+   :ref:`SessionTimeout<webapplication.sessiontimeout>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`SSLPort<webapplication.sslport>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`StageCode<webapplication.stagecode>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`URL<webapplication.url>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`Version<webapplication.version>`, :doc:`String</api/data_types/string>`, ✓,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Daemonize<webapplication.daemonize>`, "", ":doc:`Boolean</api/data_types/boolean>`"
+   :ref:`DefaultPage<webapplication.defaultpage>`, :doc:`WebPage</api/user_interface/web/webpage>`
+   :ref:`DoEvents<webapplication.doevents>`, "milliseconds As :doc:`Integer</api/data_types/integer>` = 10", "",
+   :ref:`Quit<webapplication.quit>`, "", "",
+   :ref:`SessionAt<webapplication.sessionat>`, "index As :doc:`Integer</api/data_types/integer>`", ":doc:`Session</api/web/session>`",
+   :ref:`SessionCount<webapplication.sessioncount>`, "", :doc:`Integer</api/data_types/integer>`
+   :ref:`SessionForControl<webapplication.sessionforcontrol>`, "ctl As :doc:`WebControl</api/user_interface/web/webcontrol>`", ":doc:`Session</api/web/session>`",
+   :ref:`SessionForControlID<webapplication.sessionforcontrolid>`, "controlID As :doc:`String</api/data_types/string>`", ":doc:`Session</api/web/session>`",
+   :ref:`Sessions<webapplication.sessions>`, "", ":doc:`Iterable</api/language/iterable>`",
+   :ref:`SessionWithIdentifier<webapplication.sessionwithidentifier>`, "identifier As :doc:`String</api/data_types/string>`", ":doc:`WebSession</api/web/websession>`",
+   :ref:`SleepCurrentThread<webapplication.sleepcurrentthread>`, "milliseconds as :doc:`Integer</api/data_types/integer>`", "", ""
+   :ref:`YieldToNextThread<webapplication.yieldtonextthread>`, "", ""
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`Closed<webapplication.closed>`, "", ""
+   :ref:`HandleURL<webapplication.handleurl>`, "Request As :doc:`WebRequest</api/web/webrequest>`, Response As :doc:`WebResponse</api/web/webresponse>`", ":doc:`Boolean</api/data_types/boolean>`"
+   :ref:`Opening<webapplication.opening>`, "args() As :doc:`String</api/data_types/string>`", ""
+   :ref:`Pausing<webapplication.pausing>`, "", ""
+   :ref:`Resumed<webapplication.resumed>`, "", ""
+   :ref:`Stopping<webapplication.stopping>`, "shuttingDown As :doc:`Boolean</api/data_types/boolean>`", ""
+   :ref:`UnhandledException<webapplication.unhandledexception>`, "error As :doc:`RuntimeException</api/exceptions/runtimeexception>`", ":doc:`Boolean</api/data_types/boolean>`"
+
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _webapplication.acceptingconnections:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.AcceptingConnections
+
+**AcceptingConnections** As :doc:`Boolean</api/data_types/boolean>`
+
+    Allows you to Start/Stop a web app's ability to accept connections. Setting this property to :doc:`False</api/language/false>` will stop the server(s) and disconnect all active sockets immediately.  
+
+    Stop allowing connections:
+
+    .. code:: xojo
+        
+        App.AcceptingConnections = False
+
+
+.. _webapplication.applicationidentifier:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.ApplicationIdentifier
+
+**ApplicationIdentifier** As :doc:`String</api/data_types/string>`
+
+    A unique string to identify your `WebApplication`.  Typically written in reverse domain name order: com.example.webappname. 
+
+    This property is read-only.
+
+    .. note::  ApplicationIdentifier must be specified in order for your web app to work.
+
+.. _webapplication.autoquit:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.AutoQuit
+
+**AutoQuit** As :doc:`Boolean</api/data_types/boolean>`
+
+    If :doc:`True</api/language/true>`, the server will shutdown automatically when all sessions have ended, which is the default when running from the debugger. If :doc:`False</api/language/false>`, the server will not shutdown. This is the default for deployed web apps. 
+
+    In the App.Opening event handler, you can change this behavior:
+
+    .. code:: xojo
+        
+        App.AutoQuit = False
+
+
+.. _webapplication.autoquittimeout:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.AutoQuitTimeout
+
+**AutoQuitTimeout** As :doc:`Integer</api/data_types/integer>`
+
+    The number of seconds after the last WebSession ends that the application will quit. The default value is 60. 
+
+    This property is read-only.
+
+    The web app is only quit if :ref:`AutoQuit<webapplication.autoquit>` is :doc:`True</api/language/true>`.
+
+    Change the timeout to 30 seconds:
+
+    .. code:: xojo
+        
+        App.Timeout = 30
+    
+.. _webapplication.baseurl:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.BaseURL
+
+**BaseURL** As :doc:`String</api/data_types/string>`
+
+    The application will use the specified folder/directory as the entry point to serve its web pages and resources, allowing the web application to coexist with other applications under the same domain.
+
+    BaseURL will be automatically configured based on the hostname, port, and other variables in the application's setup. 
+
+    This property is read-only.
+
+
+.. _webapplication.bugversion:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.BugVersion
+
+**BugVersion** As :doc:`Integer</api/data_types/integer>`
+
+The Bug version of the :doc:`ConsoleApplication</api/console/consoleapplication>`. This can only be set in the IDE, but you can read the value in your code.
+
+    Typically version numbers are written as 1.2.3.4 (MajorVersion.MinorVersion.BugVersion.NonReleaseVersion).
+
+    This property is read-only.
+
+    Put all the individual versions together to create the full version:
+
+    .. code:: xojo
+        
+        Var fullVersion As String
+        fullVersion = MajorVersion.ToString + "." + MinorVersion.ToString + "." + BugVersion.ToString + "." + NonReleaseVersion.ToString
+
+
+.. _webapplication.copyright:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.Copyright
+
+**Copyright** As :doc:`String</api/data_types/string>`
+
+    Copyright information of the `WebApplication`.
+
+    Copyright usually contains the application name, version number and copyright information.
+
+    This property is read-only.
+
+    Logs the app version:
+
+    .. code:: xojo
+        
+        System.DebugLog("Copyright: " + App.Copyright)
+
+.. _webapplication.description_property:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.Description
+
+**Description** As :doc:`String</api/data_types/string>`
+
+    The description of the application, corresponding to the version information.
+
+    This property can be set only in the IDE.
+
+    This property is read-only.
+
+.. _webapplication.executablefile:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.ExecutableFile
+
+**ExecutableFile** As :doc:`FolderItem</api/files/folderitem>`
+
+    Points to the actual executable file even if it is inside a bundle. 
+
+    This property is read-only.
+
+    To get the app executable name:
+
+    .. code:: xojo
+        
+        Var appName As String = App.ExecutableFile.Name
+
+
+.. _webapplication.htmlheader:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.HTMLHeader
+
+**HTMLHeader** As :doc:`String</api/data_types/string>`
+
+    The HTML in the Header area. This property is design-time only. The developer can read the value of the property in code, but cannot change it. 
+
+    This property is read-only.
+
+.. _webapplication.lastsessionindex:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.LastSessionIndex
+
+**LastSessionIndex** As :doc:`Integer</api/data_types/integer>`
+
+    The index of the last active session.
+
+    This property is read-only.
+
+.. _webapplication.majorversion:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.MajorVersion
+
+**MajorVersion** As :doc:`Integer</api/data_types/integer>`
+
+    The major version of the :doc:`ConsoleApplication</api/console/consoleapplication>`, corresponding to the version information. The range is from 0 to 255.  This can only be set in the IDE, but you can read the value in your code.
+
+    Typically version numbers are written as 1.2.3.4 (MajorVersion.MinorVersion.BugVersion.NonReleaseVersion).
+
+    This property is read-only.
+
+    Put all the individual versions together to create the full version:
+
+    .. code:: xojo
+        
+        Var fullVersion As String
+        fullVersion = MajorVersion.ToString + "." + MinorVersion.ToString + "." + BugVersion.ToString + "." + NonReleaseVersion.ToString
+
+
+.. _webapplication.minorversion:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.MinorVersion
+
+**MinorVersion** As :doc:`Integer</api/data_types/integer>`
+
+    Minor version of the :doc:`ConsoleApplication</api/console/consoleapplication>`, corresponding to the version information. The range is from 0 to 255.  This can only be set in the IDE, but you can read the value in your code.
+
+    Typically version numbers are written as 1.2.3.4 (MajorVersion.MinorVersion.BugVersion.NonReleaseVersion).
+
+    This property is read-only.
+
+    Put all the individual versions together to create the full version:
+
+    .. code:: xojo
+        
+        Var fullVersion As String
+        fullVersion = MajorVersion.ToString + "." + MinorVersion.ToString + "." + BugVersion.ToString + "." + NonReleaseVersion.ToString
+
+
+.. _webapplication.nonreleaseversion:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.NonReleaseVersion
+
+**NonReleaseVersion** As :doc:`Integer</api/data_types/integer>`
+
+    The NonRelease version of the :doc:`ConsoleApplication</api/console/consoleapplication>`, corresponding to the version information. Sometimes referred to as the build number.  This can only be set in the IDE, but you can read the value in your code.
+
+    Typically version numbers are written as 1.2.3.4 (MajorVersion.MinorVersion.BugVersion.NonReleaseVersion).
+
+    This property is read-only.
+
+    If AutoIncrementVersionInformation is checked, the IDE increases NonReleaseVersion by one each time you build your project, but not when you run it.
+
+    Put all the individual versions together to create the full version:
+
+    .. code:: xojo
+        
+        Var fullVersion As String
+        fullVersion = MajorVersion.ToString + "." + MinorVersion.ToString + "." + BugVersion.ToString + "." + NonReleaseVersion.ToString
+
+
+.. _webapplication.port:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.Port
+
+**Port** As :doc:`Integer</api/data_types/integer>`
+
+    The port number used to communicate with the standalone web app when it is built and deployed.
+
+    This property is read-only.
+
+    In addition to being set in the Build Settings for the web app, this value can also be set at launch time by appending the --port command line parameter. 
+
+    Usage: ``MyApp --port=9000``
+
+    On macOS and Linux, port numbers below 1024 (including the common port 80) require elevated permissions, so you will have to start the web app using the "sudo" command.
+
+.. _webapplication.processid:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.ProcessID
+
+**ProcessID** As :doc:`Integer</api/data_types/integer>`
+
+  Returns the system process ID for the app that you would see in something like Activity Monitor (macOS) or Task Manager (Windows).
+
+  This property is read-only.
+
+.. _webapplication.regioncode:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.RegionCode
+
+**RegionCode** As :doc:`Integer</api/data_types/integer>`
+
+    The Region Code of the application, corresponding to the version information. Not supported on Windows. This property can be set only in the IDE.
+
+    This property is read-only.
+
+.. _webapplication.security:
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.Security
+
+**Security** As :doc:`WebAppSecurityOptions</api/web/webappsecurityoptions>`
+
+    Controls whether or not a web app can appear in an ``<iframe>`` tag on another html page or allows you to change the SSL connection type that is used. 
+
+    This property is read-only.
+
+    This example, in the App.Opening event, allows a web app to appear in an ``<iframe>`` on any web page from any server:
+
+    .. code:: xojo
+        
+        Self.Security.FrameEmbedding = WebAppSecurityOptions.FrameOptions.Allow
+
+    This example, in the App.Opening event, uses an older connection type (not recommended):
+
+    .. code:: xojo
+        
+        Self.Security.ConnectionType = WebAppSecurityOptions.ConnectionTypes.TLSv1
+
+.. _webapplication.sessiontimeout:
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.SessionTimeout
+
+**SessionTimeout** As :doc:`Integer</api/data_types/integer>`
+
+    The number of seconds after a browser disconnects that the session will actually be removed from memory. The default is 180. 
+
+    This is the period of time that a Session stays around to avoid the overhead of starting up a new Session, should the user come "right back". Use this property to adjust this time up or down based on your system and user requirements. It should not be set too low. Since it defines the amount of time that passes since the last communication from the browser to when the Session is actually closed, setting it too low could disconnect active users.
+
+    In most cases you should not need to change this property.
+
+    This property is read-only.
+
+.. _webapplication.sslport:
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.SSLPort
+
+**SSLPort** As :doc:`Integer</api/data_types/integer>`
+
+    The port number that will be used to communicate securely with the web app.
+
+    This property is read-only.
+
+    SSL options are only valid for stand-alone web apps. The Certificate must be located next to the app and its name must match the app name. For example, if the web app is called "MyApp" then the certificate must be called "MyApp.crt".
+
+    If you are setting this in code, be sure to set it in the :ref:`Opening<webapplication.opening>` event handler.
+
+    The SSLPort value can also be set at launch time by appending the --secureport command line parameter.
+
+    Usage:
+
+    .. code::
+        
+        MyApp --secureport=9000
+
+.. _webapplication.stagecode:
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.StageCode
+
+**StageCode** As :doc:`Integer</api/data_types/integer>`
+
+    Stage Code of the application, corresponding to the version information.
+
+    This property is read-only.
+
+    Use the four Application class constants to set/get the Stage. Stage can be set only in the IDE.
+
+    .. csv-table::
+        :header: "Value", "Description"
+        :widths: auto
+
+        "0", "Development"
+        "1", "Alpha"
+        "2", "Beta"
+        "3", "Final"
+   
+.. _webapplication.url:
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.URL
+
+**URL** As :doc:`String</api/data_types/string>`
+
+    The base URL of the running web application
+
+    This property is read-only.
+
+    .. code:: xojo
+
+        Var baseURL As String
+        baseURL = WebApplication.URL
+
+.. _webapplication.version:
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.Version
+
+**Version** As :doc:`String</api/data_types/string>`
+
+    Version of the :doc:`ConsoleApplication</api/console/consoleapplication>`.
+
+    This property can be set only in the IDE.
+
+    Typically version numbers are written as 1.2.3.4.
+    
+    Version is displayed by the file information windows on macOS (Finder, Get Info) and Windows (Windows Explorer, Properties).
+
+    This property is read-only.
+
+
+
+Method descriptions
+-------------------
+
+
+.. _webapplication.daemonize:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.Daemonize
+
+**Daemonize** As :doc:`Boolean</api/data_types/boolean>`
+
+    Converts the app from a regular console app to a daemon process that runs in the background on macOS or Linux. 
+
+    Since daemonized console apps cannot be run from the IDE, you should build and test as a non-daemonized console app and then daemonize it when you build.  Use :ref:`System.Log<system.log>` to handle debugging.
+
+    Although you can also use the Daemonize method on macOS, Apple would rather you use `launchd <https://developer.apple.com/library/mac/#documentation/darwin/reference/manpages/man5/launchd.plist.5.html>`_ to start daemon processes.
+
+    To create a background console application on Windows, you need to use :doc:`ServiceApplication</api/console/serviceapplication>`.
+
+    A typical use of the Daemonize method is as follows:
+
+    .. code:: xojo
+        
+        #If Not DebugBuild Then ' Do not try to daemonize a debug build
+          If (args(1) = "start" Or args(1) = "-d") Then ' Check for command-line parameter to daemonize
+            If Not App.Daemonize Then
+              System.Log(System.LogLevelCritical, "Could not daemonize the app.")
+              Return -1
+            End If
+          End If
+        #Endif
+
+.. _webapplication.defaultpage:
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.DefaultPage
+
+**DefaultPage** As :doc:`WebPage</api/user_interface/web/webpage>`
+
+    Returns the page set via the Default Web Page popup menu in the Inspector. This page is displayed each time a new session is created. 
+
+.. _webapplication.doevents:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.DoEvents
+
+**DoEvents**\(milliseconds As :doc:`Integer</api/data_types/integer>` = 10)
+
+    Yields time back to your app so that it can handle other events. 
+
+    .. code:: xojo
+        
+        ' In the Run event of your console application
+        Var consoleTimer As New MyTimerSubclass
+
+        consoleTimer.RunMode = Timer.RunModes.Multiple  ' Don't forget this one
+        consoleTimer.Period = 1000  ' Call every second
+        
+        Do
+          App.DoEvents
+        Loop
+
+
+.. _webapplication.quit:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.Quit
+
+**Quit**\(errorCode As :doc:`Integer</api/data_types/integer>` = 0)
+
+    Quits the web app. 
+
+    Works the same as calling the global :doc:`Quit</api/language/quit>` method.
+
+.. _webapplication.sessionat:
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.SessionAt
+
+**SessionAt**\(index As :doc:`Integer</api/data_types/integer>`) As :doc:`Session</api/web/session>`
+
+    The :doc:`WebSession</api/web/websession>` referred to by the passed *index*.
+
+    This code in a Button on a page will display a Message Box on the current page for all connected Sessions:
+
+    .. code:: xojo
+        
+        For i As Integer = 0 To App.SessionCount - 1
+          Var sessionContext As New WebSessionContext(App.SessionAt(i))
+          MessageBox("The app will be shutting down in 5 minutes.")
+        Next
+
+.. _webapplication.sessioncount:
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.SessionCount
+
+**SessionCount** As :doc:`Integer</api/data_types/integer>`
+
+    Returns the number of active sessions. 
+
+    Each session corresponds to a user that is connected to the web app. Each session uses 2 or more sockets. Typically 4 sockets are used when setting up the initial session and then 2 sockets are used thereafter.
+
+    By default a web app allows for a maximum of 200 sockets. This means a maximum of 50 to 100 users can be connected to a web app at one time, presuming the app is not doing significant processing and you have enough RAM on the server. If you want to enable additional concurrent users you can increase the maximum sockets using the command-line options described on the `WebApplication` page like this:
+    ``MyApp --MaxSockets=300``
+
+    If you are using SSL, you'll need to set the maximum secure sockets with a command like this:
+    ``MyApp --MaxSecureSockets=300``
+
+    This code in a Button on a page will display a Message Box on the current page for all connected Sessions:
+
+    .. code:: xojo
+        
+        For i As Integer = 0 To App.SessionCount - 1
+          MessageBox("App shutdown.")
+        Next
+
+.. _webapplication.sessionforcontrol:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.SessionForControl
+
+**SessionForControl**\(ctl As :doc:`WebControl</api/user_interface/web/webcontrol>`) As :doc:`Session</api/web/session>`
+
+    The :doc:`WebSession</api/web/websession>` referred to by the passed :doc:`WebControl</api/user_interface/web/webcontrol>`. 
+
+.. _webapplication.sessionforcontrolid:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.SessionForControlID
+
+**SessionForControlID**\(controlID As :doc:`String</api/data_types/string>`) As :doc:`Session</api/web/session>`
+
+    The :doc:`WebSession</api/web/websession>` referred to by the passed *controlID*. 
+
+.. _webapplication.sessions:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.Sessions
+
+**Sessions** As :doc:`Iterable</api/language/iterable>`
+
+    Allows you to iterate through all the active sessions.
+
+    This example adds to a :doc:`WebListBox</api/user_interface/web/weblistbox>` the name of the current page for each active session:
+
+    .. code:: xojo
+        
+        For Each activeSession As WebSession In App.Sessions
+          ListBox1.AddRow(activeSession.CurrentPage.Name)
+        Next
+
+
+.. _webapplication.sessionwithidentifier:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.SessionWithIdentifier
+
+**SessionWithIdentifier**\(identifier As :doc:`String</api/data_types/string>`) As :doc:`WebSession</api/web/websession>`
+
+    The :doc:`WebSession</api/web/websession>` referred to by the passed *identifier*. A session identifier can be obtained from :ref:`WebSession.Identifier<websession.identifier>`. 
+
+    Starting with 2015r4, Sessions are not disconnected when changing networks. This means that IP addresses are no longer associated with Sessions.
+
+.. _webapplication.sleepcurrentthread:
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.SleepCurrentThread
+
+**SleepCurrentThread**\(milliseconds as :doc:`Integer</api/data_types/integer>`)
+
+    Pauses the current thread for the specified number of *milliseconds*.
+
+
+.. _webapplication.yieldtonextthread:
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.YieldToNextThread
+
+**YieldToNextThread**
+
+    Yields execution to the next thread in the application. This is useful for applications that require background tasks to maintain responsiveness by ensuring time is distributed among active threads.
+
+    This method does not take any parameters and does not return a value. Here's an example:
+
+    .. code:: xojo
+        
+        ' Perform a background calculation
+        While backgroundTask.IsRunning
+          App.YieldToNextThread
+        Wend
+
+
+Event descriptions
+------------------
+
+
+.. _webapplication.closed:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.Closed
+
+**Closed**
+
+    The web app has closed. 
+
+    :doc:`Session</api/web/session>` is not available from this event handler.
+
+.. _webapplication.handleurl:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.HandleURL
+
+**HandleURL**\(Request As :doc:`WebRequest</api/web/webrequest>`, Response As :doc:`WebResponse</api/web/webresponse>`) As :doc:`Boolean</api/data_types/boolean>`
+
+    This event fires when an http *Request* comes to your app which would otherwise result in a 404 Page Missing *Response*.
+
+    Return a custom 404 page:
+
+    .. code:: xojo
+        
+        ' Don't override an empty request, or a session won't start.
+        If Not Request.Path.IsEmpty Then
+          ' First, create the HTML answer
+          Response.Write "<body>"
+          Response.Write "Oops! You took a wrong turn. "
+          Response.Write "Please put it in reverse and try again."
+          Response.Write "</body>"
+        
+          ' Set the status code. The default value is 404, 
+          ' but if you leave it that way, some browsers
+          ' will show their own. A value of 200 will make 
+          ' the browser show your text instead.
+          Response.Status = 200
+        
+          ' You MUST return True if you want to override the output.
+          Return True
+        End If
+
+
+.. _webapplication.opening:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.Opening
+
+**Opening**\(args() As :doc:`String</api/data_types/string>`)
+
+    The web app has launched and is starting. The command-line parameters used to start the web app are in *args*.
+
+    :doc:`Session</api/web/session>` is not available from this event handler.
+
+    You can add or modify the provided arguments by changing the contents of the *args* parameter.
+
+    For example, to increase the number of sockets:
+
+    .. code:: xojo
+
+        args.Add("MaxSockets=300")
+
+.. _webapplication.pausing:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.Pausing
+
+**Pausing**
+
+    Occurs when the user selects Pause from the Service Control Manager on Windows. 
+
+    When the user selects Pause, they expects the service to stop performing whatever action it was doing. It should continue to halt execution until the :ref:`Resumed<webapplication.resumed>` event is fired.
+
+.. _webapplication.resumed:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.Resumed
+
+**Resumed**
+
+    Occurs when the user selects Continue from the Service Control Manager on Windows, assuming that a Pausing event has already occurred. 
+
+    The Resumed event is not called unless the `WebApplication` is paused.  Use this event to continue running your `WebApplication`.
+
+.. _webapplication.stopping:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.Stopping
+
+**Stopping**\(shuttingDown As :doc:`Boolean</api/data_types/boolean>`)
+
+    Occurs in two situations: When the user selects Stop from the Service Control Manager on Windows or when the computer is shutting down. 
+
+    If the user selected Stop, *shuttingDown* is :doc:`False</api/language/false>`. 
+
+    If the computer is shutting down, *shuttingDown* is :doc:`True</api/language/true>`. This event occurs when you call the :doc:`Quit</api/language/quit>` method on any platform or when the service terminates. The *shuttingDown* parameter is supported only on Windows.
+
+.. _webapplication.unhandledexception:
+
+----
+
+.. rst-class:: forsearch
+
+WebApplication.UnhandledException
+
+**UnhandledException**\(error As :doc:`RuntimeException</api/exceptions/runtimeexception>`) As :doc:`Boolean</api/data_types/boolean>`
+
+    If a :doc:`RuntimeException</api/exceptions/runtimeexception>` is not caught anywhere else (using :doc:`Exception</api/exceptions/exception>` or :doc:`Try</api/language/try>`), this event is called so you may handle the exception. Return :doc:`True</api/language/true>` to suppress the quit behavior. Return :doc:`False</api/language/false>` to use the default quit behavior.
+
+    If a :doc:`RuntimeException</api/exceptions/runtimeexception>` is not caught anywhere else, this event is called so you may handle the exception. See the example.
+
+    This code in the UnhandledException event of the App class catches any unhanded exceptions and displays the name of the exception along with the error stack:
+
+    .. code:: xojo
+        
+        If error <> Nil Then
+          Var type As String = Introspection.GetType(error).Name
+          MessageBox(type + EndOfLine + EndOfLine + String.FromArray(error.Stack, EndOfLine))
+        End If
+
+
+
+
+Notes
+-----
+App quit defaults:
+
+* Apps do not quit unless the Quit method is called (:ref:`AutoQuit<webapplication.autoquit>` can be used to change this default).
+
+:doc:`Session</api/web/session>` is not available from `WebApplication` event handlers.
+
+.. note:: ApplicationIdentifier must be specified in order for your web application to work.
+
+----
+
+.. _/api/web/webapplication/command-line_parameters:
+
+Command-line parameters
+***********************
+
+When starting a stand-alone web application, you can supply these parameters on the command line:
+
+.. csv-table::
+   :header: "Command", "Description"
+   :widths: auto
+
+   "--BaseURL", "The application will use the specified folder/directory as the entry point to serve its web pages and resources, allowing the web application to coexist with other applications under the same domain."
+   "--Certificate","The path to the SSL certificate."
+   "--Logging", "The path to where the HTTP Log file is or will be created."
+   "--MaxSecureSockets", "The maximum number of allowed secure connected sockets. This is not the number of maximum users as the number of connections does not map one-to-one with the number of connected users. Do not set the value too high as it will increase memory and CPU usage. The default is 200."
+   "--MaxSockets", "The maximum number of allowed connected sockets for unsecured connections. This is not the number of maximum users as the number of connections does not map one-to-one with the number of connected users. Do not set the value too high as it will increase memory and CPU usage. The default is 200. If you do not want any unsecured connections, set this value to 0."
+   "--MinSockets", "The minimum number of allowed connected sockets. The default is 20."
+   "--NetworkInterfaceIndex", "The index value (of NetworkInterfaces) to use as the NIC for connections. You can also use the value *Loopback* to allow listening only on the loopback interface. The default is to listen on all interfaces."
+   "--Port", "The standard (not secure) port the web app listens to for a connection. This can be used to change the port that was used to build the web app."
+   "--SecureNetworkInterfaceIndex", "The index value (of NetworkInterfaces) to use as the NIC for secure connections. You can also use the value *Loopback* to allow listening only on the loopback interface."
+   "--SecurePort", "The port the web app listens to for a secure connection. You must specify this port via the command-line in order for the web app to allow secure connections."
+   "--SslType", "Allows you to specify the type of security used. You can use these integer values: 3 (TLSv1), 4 (TLSv11), 5 (TLSv12, the default)"
+   "--UploadPath", "Changes the default path used to save files that are uploaded or other large requests. (New in 2020r1)"
+   "--UrlLength", "Allows you to change the maximum number of characters allowed in a URL from 256 (the default) to a maximum of 2048."
+
+
+
+
+----
+
+.. _/api/web/webapplication/using_ssl_with_standalone_web_apps:
+
+Using ssl with standalone web apps
+**********************************
+
+Refer to the :doc:`SSL for Web Apps</topics/web/ssl_for_web_apps>` topic for more details on how to set up a web app with SSL.
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`ServiceApplication</api/console/serviceapplication>` parent class; :doc:`WebSession</api/web/websession>`, :doc:`Session</api/web/session>`, :doc:`WebPage</api/user_interface/web/webpage>` classes; :doc:`App</api/language/app>` function; :doc:`Web Application Structure</topics/application_structure/web/introduction>`, :doc:`SSL for Web Apps</topics/web/ssl_for_web_apps>` topics

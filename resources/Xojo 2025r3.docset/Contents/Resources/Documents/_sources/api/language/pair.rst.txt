@@ -1,0 +1,216 @@
+Class
+
+====
+Pair
+====
+
+
+----
+
+
+
+Description
+-----------
+Stores *key-value* pairs. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Left<pair.left>`, :doc:`Variant</api/data_types/variant>`, ✓,
+   :ref:`Right<pair.right>`, :doc:`Variant</api/data_types/variant>`, ✓,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Constructor<pair.constructor0>`, "left As :doc:`Variant</api/data_types/variant>`, right As :doc:`Variant</api/data_types/variant>`", "",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _pair.left:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Pair.Left
+
+**Left** As :doc:`Variant</api/data_types/variant>`
+
+    The left value of the `Pair`. 
+
+    This property is read-only.
+
+.. _pair.right:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Pair.Right
+
+**Right** As :doc:`Variant</api/data_types/variant>`
+
+    The right value of the `Pair`. 
+
+    This property is read-only.
+
+
+
+Method descriptions
+-------------------
+
+
+.. _pair.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Pair.Constructor
+
+**Constructor**\(left as :doc:`Variant</api/data_types/variant>`, right as :doc:`Variant</api/data_types/variant>`)
+
+    .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+    Creates a `Pair` instance that is populated by the passed values. 
+
+    The following creates the `Pair` 1:2:
+
+    .. code:: xojo
+        
+        Var p As New Pair(1, 2)
+
+
+    You can also use the :doc:`:</api/language/operators/pair_operator>` operator, so the following is equivalent:
+
+    .. code:: xojo
+        
+        Var p As Pair = 1 : 2
+
+
+
+
+Notes
+-----
+Use the :doc:`:</api/language/operators/pair_operator>` operator to assign the Left and Right values of a single `Pair` in a :doc:`Var</api/language/var>` statement. For example:
+
+.. code:: xojo
+    
+    Var p As Pair = 1 : 2
+
+
+This statement assigns the "1" to the Left property and the "2" to the Right property.
+
+The following is also acceptable:
+
+.. code:: xojo
+    
+    Var p As New Pair(1, 2)
+
+
+The values of the Left and Right properties cannot be assigned using the :doc:`=</api/language/operators/comparison/equals_operator>` operator. For example, the following code will result in a :doc:`Cannot Assign a Value to this Property</api/errors>` error:
+
+.. code:: xojo
+    
+    Var p As Pair = 1 : 2
+    p.Left = 23 'This will produce a Cannot Assign a Value to This Property error
+
+
+
+
+Sample code
+-----------
+This example creates a `Pair` instance and assigns its Left and Right properties to a String:
+
+.. code:: xojo
+    
+    Var p As Pair = 5 : 6
+    Var values As String = p.Left.StringValue + ", " + p.Right.StringValue
+
+
+----
+
+To create a linked list:
+
+.. code:: xojo
+    
+    Var p As Pair = 1 : 2 : 3 : 4
+
+
+----
+
+The Left property of the first `Pair` will contain the "1" and the right property will contain a second `Pair`. The second `Pair`'s Left property will contain the "2" and its Right property will contain the third `Pair`, and so forth. This statement creates four linked pairs.
+
+This example uses an array of Pairs to obtain a class instance's properties and values using the :doc:`Introspection</api/language/introspection/introspection>` system:
+
+.. code:: xojo
+    
+    Var tcp As New TCPSocket
+    Var ti As Introspection.TypeInfo = Introspection.GetType(tcp)
+    Var props() As Pair
+    For Each prop As Introspection.PropertyInfo In ti.GetProperties
+      props.Add(prop.Name : prop.Value(tcp))
+    Next prop
+
+
+----
+
+The following code displays the Name/Value pairs that were obtained in the previous example in a two-column :doc:`ListBox</api/user_interface/desktop/desktoplistbox>`:
+
+.. code:: xojo
+    
+    For Each p As Pair In props
+      Try
+        Listbox1.AddRow(p.Left.StringValue)
+        Listbox1.CellTextAt(Listbox1.LastAddedRowIndex, 1) = p.Right.StringValue
+      Catch err As TypeMismatchException
+        ' ignore the problem
+      End Try
+    Next
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`Dictionary</api/language/dictionary>` class; :doc:`Pair operator</api/language/operators/pair_operator>`.

@@ -1,0 +1,278 @@
+DataType
+
+======
+Single
+======
+
+.. rst-class:: forsearch
+
+DataType
+
+----
+
+
+
+Description
+-----------
+A `Single` is an intrinsic data type that represents a `Single`-precision floating-point number. The default value of a `Single` is 0.0. 
+
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Equals<single.equals>`, "numValue As :doc:`Double</api/data_types/double>`, maxUIps As :doc:`Integer</api/data_types/integer>`", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`FromString<single.fromstring>`, "value As :doc:`String</api/data_types/string>`, locale As :doc:`Locale</api/os/locale>` = :doc:`Nil</api/language/nil>`", "Single", ✓
+   :ref:`IsInfinite<single.isinfinite>`, "", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`IsNotANumber<single.isnotanumber>`, "", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`Parse<single.parse>`, "value As :doc:`String</api/data_types/string>`, :doc:`Optional</api/language/optional>` locale As :doc:`Locale</api/os/locale>`", "Single", ✓
+   :ref:`ToString<single.tostring>`, "locale As :doc:`Locale</api/os/locale>` = :doc:`Nil</api/language/nil>`, format As :doc:`String</api/data_types/string>` = \""\""", ":doc:`String</api/data_types/string>`",
+
+
+
+Method descriptions
+-------------------
+
+
+.. _single.equals:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Single.Equals
+
+**Equals**\(numValue As :doc:`Double</api/data_types/double>`, maxUIps As :doc:`Integer</api/data_types/integer>`) As :doc:`Boolean</api/data_types/boolean>`
+
+    Tests whether two `Single` or :doc:`Double</api/data_types/double>` numbers are equal within a specified tolerance. 
+
+    Use Equals rather than :doc:`=</api/language/operators/comparison/equals_operator>` when you need to determine whether two floating point numbers are close enough in value to be considered “equal.” This can be used to account for the imprecision of floating point division on computers, for example. It allows for a user-specified rounding error. 
+
+    For *maxUIps*, the last position refers to the the last byte in the binary representation of the mantissa. *maxUIps* is the amount of difference between the last byte of the 2 numbers that is still acceptable. For example, consider these 2 numbers:
+
+    .. code:: xojo
+        
+        3.1415926535897932 ' last byte value is 0x18
+        3.141592653589795 ' last byte value is 0x1C
+
+    A maxUIps of 3 will result in "not equal", while a maxUIps of 4 will result in "equal".
+
+    More information: https://randomascii.wordpress.com/2012/02/25/comparing-floating-point-numbers-2012-edition/
+
+    Compare two values:
+
+    .. code:: xojo
+        
+        ' 2 double values that vary by a tiny bit
+        Var d1 As Double = 3.1415926535897935
+        Var d2 As Double = 3.1415926535897933
+        
+        If d1 = d2 Then
+        ' Will not get here because they are not an exact match
+        End If
+        
+        If d1.Equals(d2, 1) Then
+        ' Will get here because they are "close enough"
+        End If
+
+
+.. _single.fromstring:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Single.FromString
+
+**FromString**\(value As :doc:`String</api/data_types/string>`, locale As :doc:`Locale</api/os/locale>` = :doc:`Nil</api/language/nil>`) As Single
+
+    Converts a String value that containing a number that can be represented as a `Single` to a `Single`.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+    If no *locale* is specified, then :ref:`Locale.Raw<locale.raw>` is used.
+
+    .. important:: The *locale* parameter is not currently supported for Android.
+
+    Convert a String value to a `Single`:
+
+    .. code:: xojo
+        
+        Var userValue As String
+        userValue = "123.45"
+        
+        Var d As Single
+        d = Single.FromString(userValue)
+
+
+.. _single.isinfinite:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Single.IsInfinite
+
+**IsInfinite** As :doc:`Boolean</api/data_types/boolean>`
+
+    Returns :doc:`True</api/language/true>` if the value is infinite.
+
+.. _single.isnotanumber:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Single.IsNotANumber
+
+**IsNotANumber** As :doc:`Boolean</api/data_types/boolean>`
+
+    Returns :doc:`True</api/language/true>` if the value is Not-A-Number.
+
+.. _single.parse:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Single.Parse
+
+**Parse**\(value As :doc:`String</api/data_types/string>`, locale As :doc:`Locale</api/os/locale>` = :doc:`Nil</api/language/nil>`) As Single
+
+    Converts value to a `Single` value.
+
+    This method is :doc:`shared</api/language/shared>`.
+
+    If no *locale* is specified, then :ref:`Locale.Raw<locale.raw>` is used.
+
+    .. important:: The *locale* parameter is not currently supported for Android.
+
+    Numbers are converted only if they are found at the beginning of the text. Any numbers that follow a non-numeric value are ignored. Empty text returns 0.
+
+    .. code:: xojo
+        
+        Var d As Single
+        d = Single.Parse("123ABC")
+        ' d = 123
+
+
+.. _single.tostring:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Single.ToString
+
+**ToString**\(:doc:`Extends</api/language/extends>` value As Single, locale As :doc:`Locale</api/os/locale>` = :doc:`Nil</api/language/nil>`, format As :doc:`String</api/data_types/string>` = "") As :doc:`String</api/data_types/string>`
+
+    Converts a `Single` value to a String value using the supplied locale and format.
+
+    If no *locale* is specified, then :ref:`Locale.Raw<locale.raw>` is used.
+
+    Refer to `Unicode Number Format Patterns <http://unicode.org/reports/tr35/tr35-4.html#Number_Format_Patterns>`_ for a list of formats.
+
+    Convert Singles values to String:
+
+    .. code:: xojo
+        
+        Var s As Single = 123.45
+        MessageBox(s.ToString)
+        
+        Var n As Single = 1239.4567
+        Var t As String = n.ToString(Locale.Current, "#,###.##") ' t = 1,239.46
+        
+        Var n2 As Single = 12
+        Var t2 As String = n.ToString(Locale.Current, "#.00") ' t2 = 12.00
+
+
+
+Notes
+-----
+
+Single is an IEEE `Single`-precision, floating-point value that uses 4 bytes. This means it is speedy but has some limitations in the type of values it can contain. For more information, refer to the wikipedia page about floating point.
+
+In nearly all cases you should use a :doc:`Double</api/data_types/double>` instead of a `Single`. The only practical cases where you ought to use a `Single` is when you need to specifically pass a `Single`-precision floating point number to an external function using a :doc:`Declare</api/language/declare>`.
+
+You should use :doc:`Currency</api/data_types/currency>` when dealing with monetary values.
+
+The :doc:`VarType</api/language/vartype>` function returns a value of 4 when passed a `Single`.
+
+----
+
+.. _/api/data_types/single/numerical_limits:
+
+Numerical limits
+****************
+
+
+* The maximum value of a `Single` is: ±3.40282346638528859811704183484516925e+38
+* The minimum value towards zero is: ±1.40129846432481707092372958328991613e-45
+
+----
+
+.. _/api/data_types/single/nan_and_infinity:
+
+Nan and infinity
+****************
+
+
+Singles can hold some special values described below:
+
+* **NaN** (i.e. "Not a Number"): occurs if you attempted to perform an illegal mathematical operation, like getting the square root of a negative number. Any further calculation made with a NaN will lead to a NaN value. :doc:`Str</api/text/str>` or :doc:`Format</api/text/format>` methods return a string beginning with "NaN", e.g. "NaN(021)".
+* **Infinity**: some calculations lead to an infinite result (positive or negative), e.g. Log( 0 ), or you may exceed the maximum value which can be hold. In such a case, a `Single` will be set to a special value, whose :doc:`Str</api/text/str>` will return "INF" (for INFinity) or "-INF" (negative INFinity). Any further calculation will lead to a NaN or infinity value.
+
+You can test for these using the :ref:`IsInfinite<single.isinfinite>` and :ref:`IsNotANumber<single.isnotanumber>` methods.
+
+
+
+Sample code
+-----------
+The `Single` and :doc:`Double</api/data_types/double>` data types allow you to store and manage floating point numbers. 
+
+
+
+.. code:: xojo
+    
+    Var s As Single
+    s = 3.1416
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+   :widths: auto
+   :header-rows: 0
+
+   "**Project Types**", "All"
+   "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    * `Single precision floating point format on Wikipedia <http://en.wikipedia.org/wiki/Single_precision_floating-point_format>`_ to learn more about the internal structure of a `Single`.
+    * :doc:`Double</api/data_types/double>`, :doc:`CGFloat</api/data_types/additional_types/cgfloat>`, :doc:`Currency</api/data_types/currency>` data types; :doc:`-</api/language/operators/mathematical/->`, :doc:`+</api/language/operators/mathematical/+>`, :doc:`*</api/language/operators/mathematical/x>`, :doc:`/</api/language/operators/mathematical/division>`, :doc:`<</api/language/operators/comparison/less_than>`, :doc:`\<=</api/language/operators/comparison/less_than_or_equal>`, :doc:`=</api/language/operators/comparison/equals_operator>`, :doc:`\>=</api/language/operators/comparison/greater_than_or_equal>`, :doc:`\></api/language/operators/comparison/greater_than>`, :doc:`<></api/language/operators/comparison/not_equal>`, :doc:`IsNumeric</api/language/isnumeric>`, :doc:`Mod</api/language/operators/mathematical/mod>`, :doc:`Val</api/text/val>`, :doc:`Str</api/text/str>`, :doc:`VarType</api/language/vartype>`, functions; :doc:`Var</api/language/var>` statement.
+    * :doc:`Equals</api/language/equals>` to compare Singles with a certain tolerance range.

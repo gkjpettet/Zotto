@@ -1,0 +1,288 @@
+Class
+
+======
+Worker
+======
+
+.. rst-class:: forsearch
+
+Multicore
+
+----
+
+
+
+Description
+-----------
+Use a `Worker` to run code on multiple CPU cores.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`CorePercent<worker.corepercent>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`MaximumCoreCount<worker.maximumcorecount>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`ProjectItemsToInclude<worker.projectitemstoinclude>`, :doc:`String</api/data_types/string>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`SendJobCompleted<worker.sendjobcompleted>`, "jobResult As :doc:`String</api/data_types/string>`", "",
+   :ref:`SendProgress<worker.sendprogress>`, "progressData As :doc:`String</api/data_types/string>`", "",
+   :ref:`Start<worker.start>`, "", "",
+   :ref:`Stop<worker.stop>`, "", "",
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`Error<worker.error>`, "jobData As :doc:`String</api/data_types/string>`", ""
+   :ref:`JobCompleted<worker.jobcompleted>`, "jobResult As :doc:`String</api/data_types/string>`", ""
+   :ref:`JobProgressed<worker.jobprogressed>`, "progressData As :doc:`String</api/data_types/string>`", ""
+   :ref:`JobRequested<worker.jobrequested>`, "", ""
+   :ref:`JobRun<worker.jobrun>`, "jobData As :doc:`String</api/data_types/string>`", ""
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _worker.corepercent:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Worker.CorePercent
+
+**CorePercent** As :doc:`Integer</api/data_types/integer>`
+
+   The the maximum number of cores to use expressed as a percent of total CPU cores.
+
+.. _worker.maximumcorecount:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Worker.MaximumCoreCount
+
+**MaximumCoreCount** As :doc:`Integer</api/data_types/integer>`
+
+   The maximum number of cores to use. Regardless of the percent, this is the most CPU cores that will be used. This should be 1 or greater.
+
+.. _worker.projectitemstoinclude:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Worker.ProjectItemsToInclude
+
+**ProjectItemsToInclude** As :doc:`String</api/data_types/string>`
+
+   List of Project Items to include in the `Worker` Console app. No classes or modules are included by default. Enter one project item per line. To include all classes and modules, enter ``IncludeAllClassesAndModules``.
+
+
+
+Method descriptions
+-------------------
+
+
+.. _worker.sendjobcompleted:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Worker.SendJobCompleted
+
+**SendJobCompleted**\(jobResult As :doc:`String</api/data_types/string>`)
+
+   Manually call JobCompleted event sending along the result in the parameter.
+
+.. _worker.sendprogress:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Worker.SendProgress
+
+**SendProgress**\(progressData As :doc:`String</api/data_types/string>`)
+
+   Calls the JobProgressed event sending along the data in the parameter. This should only be called from the JobRun event (or methods it calls from the event).
+
+.. _worker.start:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Worker.Start
+
+**Start**
+
+   Starts the `Worker` by creating the separate helpers based on your core settings.
+
+.. _worker.stop:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Worker.Stop
+
+**Stop**
+
+   Stops the `Worker` and all its helpers.
+
+
+
+Event descriptions
+------------------
+
+
+.. _worker.error:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Worker.Error
+
+**Error**\(jobData As :doc:`String</api/data_types/string>`)
+
+   If there is an error, the job data is provided here so you can determine which job caused the error.
+
+   .. note:: This event runs in your application, not in the worker console application.
+
+.. _worker.jobcompleted:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Worker.JobCompleted
+
+**JobCompleted**\(jobResult As :doc:`String</api/data_types/string>`)
+
+   Called when JobRun completes and contains the results returned by JobRun.
+
+   The encoding of the *jobResult* that is not preserved from the value returned by JobRun. Apply the encoding as necessary.
+
+   .. note:: This event runs in your application, not in the worker console application.
+
+.. _worker.jobprogressed:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Worker.JobProgressed
+
+**JobProgressed**\(progressData As :doc:`String</api/data_types/string>`)
+
+   Called by SendProgress method to provide information about the progress of the job.
+
+.. note:: This event runs in your application, not in the worker console application.
+
+.. _worker.jobrequested:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Worker.JobRequested
+
+**JobRequested**
+
+   Return something that indicates the job to process. This information is supplied as the parameter to JobRun. You should avoid passing around large chunks of data as that will not be memory efficient. If you have large data (pictures, data, databases, etc.) then pass along information on how to get the data using other means such as file access or connecting to the database and fetching what is needed.
+   Returning an empty string indicates that there are no more jobs to process and that the `Worker` should quit.
+
+   The encoding of the jobData that you return is not preserved. Apply the encoding in JobRun as necessary.
+
+   .. note:: This event runs in your application, not in the worker console application.
+
+.. _worker.jobrun:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Worker.JobRun
+
+**JobRun**\(jobData As :doc:`String</api/data_types/string>`)
+
+   When a job is completed, the JobCompleted event is called passing along the results returned from JobRun.
+
+   The *jobData* that you receive has no encoding. Apply the encoding as necessary.
+
+   .. note:: This event runs in the worker console application, not in your application.
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Desktop"
+  "**Operating Systems**", "All"
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`Faster Processing using the Worker Class</topics/data_processing/faster_processing_using_the_worker_class>`

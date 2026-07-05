@@ -1,0 +1,463 @@
+<html class="writer-html5" lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exception handling</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e38b776c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7">
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b">
+      <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=ee278ae5">
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/typesense-docsearch-css@0.3.0">
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.png">
+    <link rel="canonical" href="https://documentation.xojo.com/getting_started/debugging/exception_handling.html">
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=b3ba4146"></script>
+      <script src="../../_static/doctools.js?v=888ff710"></script>
+      <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/js/custom.js?v=66c7f411"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/typesense-docsearch.js@3.0.1"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html">
+    <link rel="search" title="Search" href="../../search.html">
+    <link rel="next" title="Remote debugging" href="remote_debugging.html">
+    <link rel="prev" title="Code Profiler" href="code_profiler.html">
+<meta name="docsearch:docusaurus_tag" content="default">
+<meta name="docsearch:language" content="en">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0K88XP34FP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0K88XP34FP');
+</script>
+
+<style>footer {
+    display: none !important;
+}</style></head>
+
+<body class="wy-body-for-nav"> 
+  <!--   <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Xojo
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">GETTING STARTED</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstarts/index.html">QuickStarts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../using_the_ide/index.html">Using the IDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../using_the_xojo_language/index.html">Using the Xojo Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../object-oriented_programming/index.html">Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../example_projects/examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Debugging</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="debugger_usage.html">Debugger Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code_profiler.html">Code Profiler</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Exception Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#nilobject-exceptions">NilObject exceptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#try-catch">Try Catch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#exception">Exception</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#app-unhandledexception">App.UnhandledException</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#android-apps">Android apps</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#desktop-apps">Desktop apps</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ios-apps">iOS apps</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#web-apps">Web apps</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#creating-your-own-exceptions">Creating your own exceptions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="remote_debugging.html">Remote Debugging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stack.html">Stack</a></li>
+<li class="toctree-l2"><a class="reference internal" href="system_error_codes.html">System Error Codes</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">TOPICS</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/advanced_features/index.html">Advanced features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/api_design/index.html">API design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/application_deployment/index.html">Application deployment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/application_structure/index.html">Application structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/build_automation/index.html">Build automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/code_management/index.html">Code management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/communication/index.html">Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/custom_controls/index.html">Custom controls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/data_processing/index.html">Data processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/debugging/index.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/declares/index.html">Declares</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/file_management/index.html">File management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/graphics/index.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/linux/index.html">Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/localizing_your_apps/index.html">Localizing your apps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/migrating_from_other_tools/index.html">Migrating from other development tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/office_automation/index.html">Office Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/os_information/index.html">OS information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/raspberry_pi/index.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/text_handling/index.html">Text handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/threading/index.html">Threading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/xojo_cloud/index.html">Xojo Cloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/xojoscript/index.html">XojoScript</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/compiler_directives/index.html">Compiler directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/console/index.html">Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/cryptography/index.html">Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/data_types/index.html">Data types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/deprecated/index.html">Deprecated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/exceptions/index.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/files/index.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/graphics/index.html"><cite>Graphics</cite></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/hardware/index.html">Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/language/index.html">Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/math/index.html">Math</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/mobile/index.html">Mobile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/os/index.html">OS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/pdf/index.html">PDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/text/index.html">Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/xojocloud/index.html">Xojo Cloud</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">RESOURCES</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/deprecations.html">Deprecations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/learn_object-oriented_programming.html">Learn object-oriented programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/previous_releases/index.html">Previous releases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/programming_the_raspberry_pi_with_xojo.html">Programming the Raspberry Pi with Xojo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/release_notes/2025r3.html">Xojo 2025r3 Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/reporting_bugs_and_making_feature_requests.html">Reporting bugs and making feature requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/system_requirements_for_current_release.html">System requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/extras/index.html">Extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/updating_older_projects.html">Updating older projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/videos/index.html">Videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/xojotalk_podcast.html">XojoTalk podcast</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ESPAÑOL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/guia_rapida/index.html">Guía Rápida</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/iniciacion.html">Iniciación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/tutorial/index.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">FINE PRINT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/copyrights_and_trademarks.html">Copyrights and trademarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/end_user_license_agreement.html">End User License Agreement</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Xojo</a>
+      </nav>
+ -->
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+<!-- 
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Debugging</a></li>
+      <li class="breadcrumb-item active">Exception handling</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+ -->
+<p>             
+  </p><section id="exception-handling">
+<a name="//apple_ref/Section/Exception%20handling" class="dashAnchor"></a><h1 id="Exceptionhandling">Exception handling</h1>
+<p>The debugger can help you verify that your code is working as you expect and it can help you find errors. Once you've found the source of errors, you want to make sure you handle them properly.</p>
+<p>Exceptions are a type of error that occur when something unexpected happens. These errors will crash your application if you do not handle them in some way. The act of causing an exception to occur is called raising an exception.</p>
+<p>All exception are subclasses of the <a class="reference internal" href="../../api/exceptions/runtimeexception.html"><span class="doc">RuntimeException</span></a> class.</p>
+<p>When an exception is encountered in your code, you can choose to have the Debugger displayed at the line causing the exception. To do this, select Project &gt; Break On Exceptions in the menu so that it has a checkmark next to it.</p>
+<p>Since exceptions are for unexpected behavior, if you are able to avoid an error by preventing the exception from occurring then it is more efficient to do so. One reason is that when testing, the <a class="reference internal" href="debugger_usage.html"><span class="doc">Debugger</span></a> is displayed for any event that is raised if you have "Break On Exceptions" enabled in the Project menu. For example, with a <a class="reference internal" href="../../api/language/dictionary.html"><span class="doc">Dictionary</span></a> you use the <a class="reference internal" href="../../api/language/dictionary.html#dictionary-value"><span class="std std-ref">Value</span></a> method to fetch a value based on a key. If the key is not found you'll get a <a class="reference internal" href="../../api/exceptions/keynotfoundexception.html"><span class="doc">KeyNotFoundException</span></a>. But you can avoid that by using either the <a class="reference internal" href="../../api/language/dictionary.html#dictionary-lookup"><span class="std std-ref">Dictionary</span></a> (to apply a default if the key is not found) or the <a class="reference internal" href="../../api/language/dictionary.html#dictionary-haskey"><span class="std std-ref">Dictionary</span></a> methods. So if you do expect situations where a key may not be found then you can account for it with these methods. And since that is not something unexpected, relying on the KeyNotFoundException is unnecessary.</p>
+<section id="nilobject-exceptions">
+<span id="getting-started-debugging-exception-handling-nilobject-exceptions"></span><h2>NilObject exceptions</h2>
+<p>The most common type of exception that occurs is a <a class="reference internal" href="../../api/exceptions/nilobjectexception.html"><span class="doc">NilObjectException</span></a>. This exception occurs when you attempt to use an object but don't have an instance of it. If a NilObjectException occurs in your built app, then a dialog appears:</p>
+<p>If you are running your app in debug mode from within the Xojo IDE, then first the Debugger appears showing you the line of code that caused the exception and you can see the exception in the Variables pane of the Debugger. When you Resume, the above dialog will be displayed if your app does not handle the exception. If your app handles the exception then the exception handler runs and your code continues.</p>
+<p>The simplest example of how you can get a NilObjectException is forgetting to use New to get an instance before you try to use a property or call a method on it:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell0"><span></span><span class="kd">Var</span> <span class="nv">d</span> <span class="kr">As</span> <span class="n n-XojoType">Dictionary</span>
+
+<span class="nv">d</span><span class="p">.</span><span class="nv">Value</span><span class="p">(</span><span class="s">"ID"</span><span class="p">)</span> <span class="o">=</span> <span class="s">"Test"</span> <span class="c">' NilObjectException</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The above code raises a NilObjectException because you did not use New to create a Dictionary instance (or an object). The correct way to write this code is with the New command:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell1"><span></span><span class="kd">Var</span> <span class="nv">d</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">Dictionary</span>
+
+<span class="nv">d</span><span class="p">.</span><span class="nv">Value</span><span class="p">(</span><span class="s">"ID"</span><span class="p">)</span> <span class="o">=</span> <span class="s">"Test"</span> <span class="c">' NilObjectException</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Another place to check for this is in the return value of methods that return an instance. Some methods return Nil in certain situations, such as FolderItem.ShowOpenFileDialog which returns Nil if the user clicks Cancel:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell2"><span></span><span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span> <span class="o">=</span> <span class="nv">FolderItem</span><span class="p">.</span><span class="nv">ShowOpenFileDialog</span><span class="p">(</span><span class="s">""</span><span class="p">)</span>
+
+<span class="kr">If</span> <span class="nv">f</span><span class="p">.</span><span class="nv">Exists</span> <span class="kr">Then</span> <span class="c">' NilObjectException</span>
+  <span class="c">' Do something</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>To prevent these types of errors, which is preferred, you should always check if the value is Nil before you attempt to access it:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell3"><span></span><span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span> <span class="o">=</span> <span class="nv">FolderItem</span><span class="p">.</span><span class="nv">ShowOpenFileDialog</span><span class="p">(</span><span class="s">""</span><span class="p">)</span>
+
+<span class="kr">If</span> <span class="nv">f</span> <span class="o">&lt;&gt;</span> <span class="kc">Nil</span> <span class="kr">Then</span>
+  <span class="kr">If</span> <span class="nv">f</span><span class="p">.</span><span class="nv">Exists</span> <span class="kr">Then</span>
+    <span class="c">' Do something</span>
+  <span class="kr">End</span> <span class="kr">If</span>
+<span class="kr">End</span> <span class="kr">If</span><span class="o">&lt;</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="try-catch">
+<span id="getting-started-debugging-exception-handling-try-catch"></span><h2>Try Catch</h2>
+<p>Sometimes you may find that an exception is a normal part of processing. What you want to do in these situations is catch the exception so that you can deal with it appropriately rather than letting your app crash. The <a class="reference internal" href="../../api/language/try.html"><span class="doc">Try</span></a> command is used for this purpose.</p>
+<p>For example, loading an XML file can raise an XMLException if the file is not valid XML. You can check for this exception by using a Try..Catch block:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell4"><span></span><span class="kd">Var</span> <span class="nv">xmlFile</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span> <span class="o">=</span> <span class="nv">FolderItem</span><span class="p">.</span><span class="nv">ShowOpenFileDialog</span><span class="p">(</span><span class="s">""</span><span class="p">)</span>
+
+<span class="kr">If</span> <span class="nv">xmlFile</span> <span class="o">&lt;&gt;</span> <span class="kc">Nil</span> <span class="kr">Then</span>
+  <span class="kr">Try</span>
+    <span class="kd">Var</span> <span class="nv">xml</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">XmlDocument</span>
+    <span class="nv">xml</span><span class="p">.</span><span class="nv">LoadXml</span><span class="p">(</span><span class="nv">xmlFile</span><span class="p">)</span>
+  <span class="kr">Catch</span> <span class="nv">e</span> <span class="kr">As</span> <span class="n n-XojoType">XmlException</span>
+    <span class="nv">MessageBox</span><span class="p">(</span><span class="s">"Not an XML file!"</span><span class="p">)</span>
+    <span class="kr">Return</span>
+  <span class="kr">End</span> <span class="kr">Try</span>
+<span class="kr">End</span> <span class="kr">If</span>
+<span class="c">' Process the XML</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>If no XMLException is raised then the code in after the End Try section runs. If an XMLException is raised, then the code in the Try block stops running and the code in the Catch block is run, which in this case displays a message and allows the app to continue running.</p>
+<p>When you are running in debug mode, the Debugger appears when the exception is raised, even if you have code to handle the exception (when Project &gt; Break On Exceptions is turned on). Choose Resume to have your app continue running.</p>
+<p>If you'd like to avoid the Debugger from appearing in specific situations you can temporarily turn this behavior off by using a Pragma:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell5"><span></span><span class="kr">#Pragma</span> <span class="nv">BreakOnExceptions</span> <span class="nv">Off</span>
+
+<span class="kr">Try</span>
+  <span class="c">' your code</span>
+<span class="kr">Catch</span> <span class="nv">e</span> <span class="kr">As</span> <span class="n n-XojoType">NilObjectException</span>
+  <span class="c">' handle exception</span>
+<span class="kr">End</span> <span class="kr">Try</span>
+
+<span class="kr">#Pragma</span> <span class="nv">BreakOnExceptions</span> <span class="nv">Default</span> <span class="c">' Restore setting from Project menu</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell5">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="exception">
+<span id="getting-started-debugging-exception-handling-exception"></span><h2>Exception</h2>
+<p>The <a class="reference internal" href="../../api/exceptions/exception.html"><span class="doc">Exception</span></a> command is a simplified version of <a class="reference internal" href="../../api/language/try.html"><span class="doc">Try</span></a>. Rather than focusing on a specific block of code, Exception catches errors for the entire method.</p>
+<p>The Exception command goes at the end of the method and is called if an exception is generated anywhere in the method. The preceding example could be written like this using the Exception command:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell6"><span></span><span class="kd">Var</span> <span class="nv">xmlFile</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span> <span class="o">=</span> <span class="nv">FolderItem</span><span class="p">.</span><span class="nv">ShowOpenFileDialog</span><span class="p">(</span><span class="s">""</span><span class="p">)</span>
+
+<span class="kr">If</span> <span class="nv">xmlFile</span> <span class="o">&lt;&gt;</span> <span class="kc">Nil</span> <span class="kr">Then</span>
+  <span class="kd">Var</span> <span class="nv">xml</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">XmlDocument</span>
+  <span class="nv">xml</span><span class="p">.</span><span class="nv">LoadXml</span><span class="p">(</span><span class="nv">xmlFile</span><span class="p">)</span>
+<span class="kr">End</span> <span class="kr">If</span>
+<span class="c">' Process the XML</span>
+
+<span class="kr">Exception</span> <span class="nv">e</span> <span class="kr">As</span> <span class="n n-XojoType">XmlException</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="s">"Not an XML file!"</span><span class="p">)</span>
+  <span class="kr">Return</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell6">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Although this is simpler, it is not as obvious what is occurring (especially if there is even more code in the method) and it is also far less flexible since it only works on the entire method. In most cases you should use Try...Catch.</p>
+</section>
+<section id="app-unhandledexception">
+<span id="getting-started-debugging-exception-handling-app-unhandledexception"></span><h2>App.UnhandledException</h2>
+<p>There is a special event handler in the App object of your project that is called if an unhandled exception is not caught using Try...Catch or Exception.</p>
+<p>The event has one parameter, error, which is the exception itself. You can put code in this event handler to display a message to the user, capture log information or anything else you want. Return <a class="reference internal" href="../../api/language/true.html"><span class="doc">True</span></a> to hide the default unhandled exception error dialog and attempt to allow you application to continue, but this is not recommended because your app may no longer be stable depending on what caused the exception.</p>
+<section id="android-apps">
+<span id="getting-started-debugging-exception-handling-android-apps"></span><h3>Android apps</h3>
+<p>Android apps cannot continue after the <a class="reference internal" href="../../api/mobile/mobileapplication.html#mobileapplication-unhandledexception"><span class="std std-ref">UnhandledException</span></a> event occurs. The app will always quit. Returning <a class="reference internal" href="../../api/language/true.html"><span class="doc">True</span></a> or <a class="reference internal" href="../../api/language/false.html"><span class="doc">False</span></a> from this event has no effect.</p>
+</section>
+<section id="desktop-apps">
+<span id="getting-started-debugging-exception-handling-desktop-apps"></span><h3>Desktop apps</h3>
+<p>This code in <a class="reference internal" href="../../api/deprecated/application.html#application-unhandledexception"><span class="std std-ref">App.UnhandledException</span></a> displays a friendlier message to the user and then quits the application:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell7"><span></span><span class="kd">Var</span> <span class="nv">msg</span> <span class="kr">As</span> <span class="n n-XojoType">String</span> <span class="o">=</span> <span class="s">"An error occurred. Please notify the author."</span>
+<span class="nv">MessageBox</span><span class="p">(</span><span class="nv">msg</span><span class="p">)</span>
+
+<span class="nv">Quit</span>
+<span class="kr">Return</span> <span class="kc">True</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell7">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>You can also display the runtime stack so it can be used to help pinpoint the location of the problem so you can fix it:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell8"><span></span><span class="kd">Var</span> <span class="nv">msg</span> <span class="kr">As</span> <span class="n n-XojoType">String</span> <span class="o">=</span> <span class="s">"An error occurred. Please notify the author.  Stack: "</span>
+<span class="nv">MessageBox</span><span class="p">(</span><span class="nv">msg</span> <span class="o">+</span> <span class="nv">error</span><span class="p">.</span><span class="nv">Stack</span><span class="p">.</span><span class="nv">FromArray</span><span class="p">(</span><span class="nv">EndOfLine</span><span class="p">))</span>
+
+<span class="nv">Quit</span>
+<span class="kr">Return</span> <span class="kc">True</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell8">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="ios-apps">
+<span id="getting-started-debugging-exception-handling-ios-apps"></span><h3>iOS apps</h3>
+<p>iOS apps do not display an error dialog for unhandled exceptions; the app just terminates. You'll need to add your own code to <a class="reference internal" href="../../api/deprecated/iosapplication.html#iosapplication-unhandledexception"><span class="std std-ref">App.UnhandledException</span></a> to display unhandled exceptions.</p>
+</section>
+<section id="web-apps">
+<span id="getting-started-debugging-exception-handling-web-apps"></span><h3>Web apps</h3>
+<p>The default error dialog displays information about the error and provides a field for users to add additional information if <a class="reference internal" href="../../api/web/webapplication.html#webapplication-unhandledexception"><span class="std std-ref">App.UnhandledException</span></a> is not implemented or returns <a class="reference internal" href="../../api/language/false.html"><span class="doc">False</span></a>. This information is written to an errors.log file alongside the web app. If the dialog that is displayed, if the user clicked "Send" you can also get the information in the WebSession.JavaScriptError event handler so that you can log it yourself.</p>
+<p>Remember, if this event handler has been called and you return <a class="reference internal" href="../../api/language/false.html"><span class="doc">False</span></a> (the default) it means your entire web app is going to stop running. Return <a class="reference internal" href="../../api/language/true.html"><span class="doc">True</span></a> to hide the default error dialog and prevent the web app from quitting.</p>
+</section>
+</section>
+<section id="creating-your-own-exceptions">
+<span id="getting-started-debugging-exception-handling-creating-your-own-exceptions"></span><h2>Creating your own exceptions</h2>
+<p>Since RuntimeException is a class like any other, you can subclass it to create your own exceptions. This allows you to raise your own exceptions that you have defined.</p>
+<p>If you create a RuntimeException subclass called InvalidXMLFileFormatException then you can raise it using this syntax:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell9"><span></span><span class="kr">If</span> <span class="nv">incorrectXmlFileFormat</span> <span class="kr">Then</span>
+  <span class="nb">Raise</span> <span class="kr">New</span> <span class="nv">InvalidXMLFileFormatException</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell9">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<div class="admonition seealso" id="getting-started-debugging-exception-handling-see-also">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="../../api/language/try.html"><span class="doc">Try...Catch</span></a>, <a class="reference internal" href="../../api/exceptions/exception.html"><span class="doc">Exception</span></a> commands; <a class="reference internal" href="../../api/exceptions/runtimeexception.html"><span class="doc">RuntimeException</span></a> class; <a class="reference internal" href="debugger_usage.html"><span class="doc">Debugger Usage</span></a> topic</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="code_profiler.html" class="btn btn-neutral float-left" title="Code Profiler" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="remote_debugging.html" class="btn btn-neutral float-right" title="Remote debugging" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p>© Copyright 2025, Xojo, Inc.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   <p>Have a suggestion about the docs? <a href="https://www.xojo.com/newissue">Let us know.</a></p><p>Docs for the Xojo programming language and IDE</p>
+<button onclick="topFunction()" class="btn btn-neutral" id="topbutton" title="Top" accesskey="t" rel="top" style="display: none;">Top <span class="fa fa-arrow-circle-up"></span></button>
+
+
+</footer>
+        
+      
+    
+  
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+
+</body></html>

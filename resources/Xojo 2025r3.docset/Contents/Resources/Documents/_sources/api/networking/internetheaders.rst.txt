@@ -1,0 +1,290 @@
+Class
+
+===============
+InternetHeaders
+===============
+
+
+----
+
+
+
+Description
+-----------
+Used to manage HTTP and Email headers. 
+
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`AddHeader<internetheaders.addheader>`, "Name As :doc:`String</api/data_types/string>`, Value As :doc:`String</api/data_types/string>`", "",
+   :ref:`CommaSeparatedValues<internetheaders.commaseparatedvalues>`, "Name As :doc:`String</api/data_types/string>`", ":doc:`String</api/data_types/string>`",
+   :ref:`Count<internetheaders.count>`, "", ":doc:`Integer</api/data_types/integer>`",
+   :ref:`Name<internetheaders.name>`, "Index As :doc:`Integer</api/data_types/integer>`", ":doc:`String</api/data_types/string>`",
+   :ref:`NameCount<internetheaders.namecount>`, "Name As :doc:`String</api/data_types/string>`", ":doc:`Integer</api/data_types/integer>`",
+   :ref:`RemoveAllHeaders<internetheaders.removeallheaders>`, "", "",
+   :ref:`RemoveHeader<internetheaders.removeheader>`, "Name As :doc:`String</api/data_types/string>`, index As :doc:`Integer</api/data_types/integer>` = -1", "",
+   :ref:`Source<internetheaders.source>`, "", ":doc:`String</api/data_types/string>`",
+   :ref:`Value<internetheaders.value>`, "Name As :doc:`String</api/data_types/string>`, index As :doc:`Integer</api/data_types/integer>` = -1", ":doc:`String</api/data_types/string>`",
+   :ref:`ValueAt<internetheaders.valueat>`, "index As :doc:`Integer</api/data_types/integer>`", ":doc:`String</api/data_types/string>`",
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _internetheaders.addheader:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+InternetHeaders.AddHeader
+
+**AddHeader**\(Name As :doc:`String</api/data_types/string>`, Value As :doc:`String</api/data_types/string>`)
+
+    Adds a new header. 
+
+    .. code:: xojo
+        
+        ' populate a email message
+        Var mail As New EmailMessage
+        mail.FromAddress = FromAddressField.Text
+        mail.Subject = SubjectField.Text
+        mail.BodyPlainText = BodyField.Text
+        mail.BodyHTML = HtmlField.Text
+        mail.Headers.AddHeader("X-Mailer","Example SMTP Demo")
+
+
+.. _internetheaders.commaseparatedvalues:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+InternetHeaders.CommaSeparatedValues
+
+**CommaSeparatedValues**\(Name As :doc:`String</api/data_types/string>`) As :doc:`String</api/data_types/string>`
+
+    Returns the value of the header corresponding to the passed *Name*. 
+
+    The following example returns the value of the "X-Mailer" header.
+
+    .. code:: xojo
+        
+        ' mail is an EmailMessage
+        Var s As String
+        s = mail.Headers.CommaSeparatedValues("X-Mailer")
+
+
+.. _internetheaders.count:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+InternetHeaders.Count
+
+**Count** As :doc:`Integer</api/data_types/integer>`
+
+    Returns the number of headers as an :doc:`Integer</api/data_types/integer>`. 
+
+    .. code:: xojo
+        
+        Var i As Integer = mail.Headers.Count
+
+
+.. _internetheaders.name:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+InternetHeaders.Name
+
+**Name**\(Index As :doc:`Integer</api/data_types/integer>`) As :doc:`String</api/data_types/string>`
+
+    Returns as a :doc:`String</api/data_types/string>` the name of the header specified by its index. *Index* is zero-based. 
+
+    This example reads the first header.
+
+    .. code:: xojo
+        
+        Var s As String
+        s = mail.Headers.Name(0)
+
+
+.. _internetheaders.namecount:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+InternetHeaders.NameCount
+
+**NameCount**\(Name As :doc:`String</api/data_types/string>`) As :doc:`Integer</api/data_types/integer>`
+
+    Returns as an :doc:`Integer</api/data_types/integer>` the number of headers with the name passed to it. 
+
+    Internet headers can have multiple headers with the same name.
+
+    .. code:: xojo
+        
+        Var i As Integer
+        i = mail.Headers.NameCount("X-Mailer").ToString
+
+
+.. _internetheaders.removeallheaders:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+InternetHeaders.RemoveAllHeaders
+
+**RemoveAllHeaders**
+
+    Removes all headers. 
+
+    This example removes all the headers.
+
+    .. code:: xojo
+        
+        Var mail As New EmailMessage
+        mail.Headers.RemoveAllHeaders
+
+
+.. _internetheaders.removeheader:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+InternetHeaders.RemoveHeader
+
+**RemoveHeader**\(Name As :doc:`String</api/data_types/string>`, index As :doc:`Integer</api/data_types/integer>` = -1)
+
+    Removes the specified header. 
+
+    .. code:: xojo
+        
+        mail.Headers.RemoveHeader("X-Mailer")
+
+
+.. _internetheaders.source:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+InternetHeaders.Source
+
+**Source** As :doc:`String</api/data_types/string>`
+
+    Returns a :doc:`String</api/data_types/string>` containing the raw source text of the headers. 
+
+    The Name and Value are separated by a colon for each header and the headers are delimited by an :doc:`EndOfLine</api/text/endofline>`.
+
+    This example retrieves the internet headers and displays them in a :doc:`TextArea</api/user_interface/desktop/desktoptextarea>`.
+
+    .. code:: xojo
+        
+        Var mail As New EmailMessage
+        TextArea1.Text = mail.Headers.Source
+
+
+.. _internetheaders.value:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+InternetHeaders.Value
+
+**Value**\(Name As :doc:`String</api/data_types/string>`, index As :doc:`Integer</api/data_types/integer>` = -1) As :doc:`String</api/data_types/string>`
+
+    Returns a :doc:`String</api/data_types/string>` containing the value of the specified header. More than one header can have the same name. 
+
+    .. code:: xojo
+        
+        Var s As String
+        s = mail.Headers.Value("X-Mailer")
+
+
+    .. code:: xojo
+        
+        Var s As String
+        s = mail.Headers.Value(1)
+
+
+    .. code:: xojo
+        
+        Var s As String
+        s = mail.Headers.Value("X-Mailer", 1)
+
+
+.. _internetheaders.valueat:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+InternetHeaders.ValueAt
+
+**ValueAt**\(index As :doc:`Integer</api/data_types/integer>`) As :doc:`String</api/data_types/string>`
+
+    Returns the header at the specified *index*. 
+
+    .. code:: xojo
+        
+        Var s As String
+        s = mail.Headers.ValueAt(1)
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`EmailAttachment</api/networking/emailattachment>`, :doc:`EmailHeaders</api/networking/emailheaders>`, :doc:`EmailMessage</api/networking/emailmessage>`, :doc:`URLConnection</api/networking/urlconnection>`, :doc:`POP3SecureSocket</api/networking/pop3securesocket>`, :doc:`SMTPSecureSocket</api/networking/smtpsecuresocket>`, :doc:`SMTPSecureSocket</api/networking/smtpsecuresocket>` classes.

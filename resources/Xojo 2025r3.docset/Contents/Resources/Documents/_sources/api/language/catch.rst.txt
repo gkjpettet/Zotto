@@ -1,0 +1,98 @@
+Keyword
+
+=====
+Catch
+=====
+
+
+----
+
+
+
+Description
+-----------
+Used to handle :doc:`RuntimeException</api/exceptions/runtimeexception>` errors in a :doc:`Try</api/language/try>` statement. 
+
+.. _/api/language/catch/usage:
+
+Usage
+-----
+
+.. code:: xojo
+   
+   Catch [ [ ErrorParameter As ] ErrorType ]
+
+
+.. csv-table::
+   :header: "Part", "Description"
+   :widths: auto
+
+   "ErrorParameter", "Optional: Used to determine the type of runtime exception."
+   "ErrorType", "Optional: Used to `catch` a particular type of runtime error. This can only be used in conjunction with an *ErrorParameter*."
+
+
+
+
+
+
+Notes
+-----
+The :doc:`Try</api/language/try>` statement is similar to the :doc:`Exception</api/exceptions/exception>` statement. Exceptions that occur within the :doc:`Try</api/language/try>` block are caught by the `Catch` statement. It has the same syntax as the :doc:`Exception</api/exceptions/exception>` statement. See the :doc:`RuntimeException</api/exceptions/runtimeexception>` statement or the Runtime Errors theme for descriptions of each type of runtime error.
+
+Unlike the :doc:`Exception</api/exceptions/exception>` statement, :doc:`Try</api/language/try>` statements can be nested. If a :doc:`Try</api/language/try>` statement does not handle an exception or re-raises it, it can be handled by the next outermost :doc:`Try</api/language/try>` statement, or by the :doc:`Exception</api/exceptions/exception>` statement itself if there are no containing :doc:`Try</api/language/try>` statements.
+
+Local variables that are declared inside a `Catch` statement exist only within the `Catch` statement's scope rather than inside the whole method's scope. This means that multiple `Catch` statements at the same level can use the same exception variable name.
+
+A :doc:`Try</api/language/try>` block can contain its own :doc:`Finally</api/language/finally>` statement. The code in the :doc:`Finally</api/language/finally>` statement will execute regardless of whether or not an exception was raised within the :doc:`Try</api/language/try>` block. 
+
+
+
+Sample code
+-----------
+This example uses the `Catch` statement to handle an out of range key that is passed to a :doc:`Dictionary</api/language/dictionary>`.
+
+.. code:: xojo
+    
+    Try
+      Var a(5) As Integer
+      a(6) = 45 ' Raises an OutOfBoundsException
+    Catch e As OutOfBoundsException
+      ' The above exception is caught here for you to handle
+      ErrorLabel.Text = "Exceeded size of array"
+    End Try
+
+
+----
+
+You can also `Catch` multiple exceptions:
+
+.. code:: xojo
+    
+    Try
+      Var f As New FolderItem("test.txt", FolderItem.PathModes.Native)
+
+      ListBox1.CellTextAt(10, 10) = "Hello"
+    Catch noe As NilObjectException
+      ' code
+    Catch oobe As OutOfBoundsException
+      ' code
+    End Try
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Exception</api/exceptions/exception>`, :doc:`Try</api/language/try>` statements; :doc:`Finally</api/language/finally>`, :doc:`Function</api/language/function>`, :doc:`Sub</api/language/sub>` statements; :doc:`RuntimeException</api/exceptions/runtimeexception>` error.

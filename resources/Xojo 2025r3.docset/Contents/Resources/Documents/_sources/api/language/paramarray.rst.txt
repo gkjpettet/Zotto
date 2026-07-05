@@ -1,0 +1,118 @@
+Keyword
+
+==========
+ParamArray
+==========
+
+
+----
+
+
+
+Description
+-----------
+Used in a :doc:`Sub</api/language/sub>` or :doc:`Function</api/language/function>` statement to indicate that an arbitrary number of parameters of the specified data type can be passed. 
+
+.. _/api/language/paramarray/usage:
+
+Usage
+-----
+
+.. code:: xojo
+   
+   ParamArray parameterName As DataType
+
+
+.. csv-table::
+   :header: "Part", "Description"
+   :widths: auto
+
+   "parameterName", "Name of parameter for which an indefinite number of arguments will be passed."
+   "DataType", "Data type of the parameter. It can be any valid data type."
+
+
+
+
+
+
+Notes
+-----
+The `ParamArray` keyword enables you to pass an indefinite number of values of a specific data type without formally using an array. A call to a method or function that has been declared using `ParamArray` uses a comma-delimited list of values rather than an array. The `ParamArray` parameter is treated as an array in the method code.
+
+`ParamArray` can only be used with the last parameter in a method.
+
+
+
+Sample code
+-----------
+The following function adds a list of numbers that are passed via `ParamArray`.
+
+.. code:: xojo
+    
+    Function AddNumbers(ParamArray nums As Integer) As Integer
+      ' nums is treated as an array
+      Var i, total As Integer
+      For Each i In nums
+        total = total + i
+      Next
+      Return Total
+    End Function
+
+
+----
+
+This function can now be called like this:
+
+.. code:: xojo
+    
+    Var sum As Integer
+    sum = AddNumbers(1, 2, 3, 4, 5)
+    ' sum = 15
+
+
+----
+
+Any number of integers can be passed to AddNumbers.
+
+This approach is equivalent to the use of a manually populated array as shown below:
+
+.. code:: xojo
+    
+    Function AddArray(nums() As Integer) As Integer
+      Var i, total As Integer
+      For Each i In nums
+        total = total + i
+      Next
+      Return total
+    End Function
+
+
+----
+
+You can initialize the array and call the function in the following way:
+
+.. code:: xojo
+    
+    Var myArray(-1) As Integer ' create array without specifying size
+    Var n As Integer
+    myArray = Array(5, 10, 20) ' assign 3 elements
+    n = AddArray(myArray)
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Array</api/language/array>` function; :doc:`Var</api/language/var>`, :doc:`Function</api/language/function>`, :doc:`Sub</api/language/sub>` statements.

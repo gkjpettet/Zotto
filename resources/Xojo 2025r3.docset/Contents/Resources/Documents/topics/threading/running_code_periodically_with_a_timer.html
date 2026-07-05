@@ -1,0 +1,440 @@
+<html class="writer-html5" lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Running code periodically with a Timer</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e38b776c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7">
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b">
+      <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=ee278ae5">
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/typesense-docsearch-css@0.3.0">
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.png">
+    <link rel="canonical" href="https://documentation.xojo.com/topics/threading/running_code_periodically_with_a_timer.html">
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=b3ba4146"></script>
+      <script src="../../_static/doctools.js?v=888ff710"></script>
+      <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/js/custom.js?v=66c7f411"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/typesense-docsearch.js@3.0.1"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html">
+    <link rel="search" title="Search" href="../../search.html">
+    <link rel="next" title="User interface" href="../user_interface/index.html">
+    <link rel="prev" title="Running Code in a Thread" href="running_code_in_a_thread.html">
+<meta name="docsearch:docusaurus_tag" content="default">
+<meta name="docsearch:language" content="en">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0K88XP34FP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0K88XP34FP');
+</script>
+
+<style>footer {
+    display: none !important;
+}</style></head>
+
+<body class="wy-body-for-nav"> 
+  <!--   <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Xojo
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">GETTING STARTED</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/introduction/index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quickstarts/index.html">QuickStarts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/using_the_ide/index.html">Using the IDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/using_the_xojo_language/index.html">Using the Xojo Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/object-oriented_programming/index.html">Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/example_projects/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/debugging/index.html">Debugging</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">TOPICS</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../advanced_features/index.html">Advanced features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api_design/index.html">API design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../application_deployment/index.html">Application deployment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../application_structure/index.html">Application structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build_automation/index.html">Build automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code_management/index.html">Code management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../communication/index.html">Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../custom_controls/index.html">Custom controls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_processing/index.html">Data processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../declares/index.html">Declares</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../file_management/index.html">File management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../graphics/index.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../linux/index.html">Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../localizing_your_apps/index.html">Localizing your apps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migrating_from_other_tools/index.html">Migrating from other development tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../office_automation/index.html">Office Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../os_information/index.html">OS information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../raspberry_pi/index.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../text_handling/index.html">Text handling</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Threading</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="creating_helper_apps.html">Creating Helper Apps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="running_code_in_a_thread.html">Running Code in a Thread</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Running Code periodically with a Timer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#types-of-timers">Types of Timers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#using-a-timer-in-a-desktop-project">Using a Timer in a desktop project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#using-a-timer-in-a-web-project">Using a Timer in a web project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#using-addhandler-with-a-timer">Using AddHandler with a Timer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#using-timer-in-a-console-project">Using Timer in a console project</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../xojo_cloud/index.html">Xojo Cloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../xojoscript/index.html">XojoScript</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/compiler_directives/index.html">Compiler directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/console/index.html">Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/cryptography/index.html">Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/data_types/index.html">Data types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/deprecated/index.html">Deprecated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/exceptions/index.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/files/index.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/graphics/index.html"><cite>Graphics</cite></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/hardware/index.html">Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/language/index.html">Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/math/index.html">Math</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/mobile/index.html">Mobile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/os/index.html">OS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/pdf/index.html">PDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/text/index.html">Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/xojocloud/index.html">Xojo Cloud</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">RESOURCES</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/deprecations.html">Deprecations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/learn_object-oriented_programming.html">Learn object-oriented programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/previous_releases/index.html">Previous releases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/programming_the_raspberry_pi_with_xojo.html">Programming the Raspberry Pi with Xojo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/release_notes/2025r3.html">Xojo 2025r3 Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/reporting_bugs_and_making_feature_requests.html">Reporting bugs and making feature requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/system_requirements_for_current_release.html">System requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/extras/index.html">Extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/updating_older_projects.html">Updating older projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/videos/index.html">Videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/xojotalk_podcast.html">XojoTalk podcast</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ESPAÑOL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/guia_rapida/index.html">Guía Rápida</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/iniciacion.html">Iniciación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/tutorial/index.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">FINE PRINT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/copyrights_and_trademarks.html">Copyrights and trademarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/end_user_license_agreement.html">End User License Agreement</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Xojo</a>
+      </nav>
+ -->
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+<!-- 
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Threading</a></li>
+      <li class="breadcrumb-item active">Running code periodically with a Timer</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+ -->
+<p>             
+  </p><section id="running-code-periodically-with-a-timer">
+<a name="//apple_ref/Section/Running%20code%20periodically%20with%20a%20Timer" class="dashAnchor"></a><h1 id="RunningcodeperiodicallywithaTimer">Running code periodically with a Timer</h1>
+<p>A Timer is a class that runs code periodically on some sort of interval (or period). They provide a great way to your application to be doing some processing while it might otherwise be idle, which can sometimes be a simple way to give the illusion of concurrency.</p>
+<p>Timers are often used in conjunction with threads to provide UI updates for background processing.</p>
+<section id="types-of-timers">
+<span id="topics-threading-running-code-periodically-with-a-timer-types-of-timers"></span><h2>Types of Timers</h2>
+<p>Desktop and iOS projects can use the Timer class to create timers.</p>
+<p>Web projects can use the WebTimer or Timer class to create timers. In most case you will want to use the WebTimer class which creates a Timer that runs in the browser. Timers created using Timerr run on the server.</p>
+<p>Timers on the Desktop have an Action event handler (on Mobile and Web it's called Run) where you can put the code you want to run along with Period and Mode properties that let you specify how often the Action/Run event handler is called. In all cases, <strong>code run from a Timer runs in the main (UI) thread</strong> so it is best to not have long-running code called by a timer as it will block the rest of your app from being able to do anything. This also means that if your app is busy doing processing it will be unable to call the Timer when its period is reached. If you need more precise control of your processing you will want to use Threading.</p>
+<p>Avoid having long-running code called by a Timer as it will block the rest of your app.</p>
+</section>
+<section id="using-a-timer-in-a-desktop-project">
+<span id="topics-threading-running-code-periodically-with-a-timer-using-a-timer-in-a-desktop-project"></span><h2>Using a Timer in a desktop project</h2>
+<p>For desktop projects, you use the Timer class to create a Timer.</p>
+<p>The code that you want to run periodically goes in the Action event. You specify the period in milliseconds using the Period property. It tells the Timer how frequently the Action event is called. The RunMode property is used in conjunction with this to specify if the Timer is set to run multiple times, just a single time or is off completely.</p>
+<p>You can drag a Timer from the Library onto your layout to create a Timer subclass that you can use. When you do this you get the classic Timer class. You put the code you want to run when the timer period is reached in its Action event handler. For a Timer that is set to run multiple times (<code class="docutils literal notranslate"><span class="pre">RunMode</span> <span class="pre">=</span> <span class="pre">Timer.RunModes.Multiple</span></code>) and with a Period of 500 (1/2 second).</p>
+<p>The following code in a Timer will increase a counter displayed in a Label about every 1/2 second:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell0"><span></span><span class="kd">Var</span> <span class="nv">value</span> <span class="kr">As</span> <span class="n n-XojoType">Integer</span>
+
+<span class="nv">value</span> <span class="o">=</span> <span class="nv">CounterLabel</span><span class="p">.</span><span class="nv">Text</span><span class="p">.</span><span class="nv">ToInteger</span>
+<span class="nv">value</span> <span class="o">=</span> <span class="nv">value</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nv">CounterLabel</span><span class="p">.</span><span class="nv">Text</span> <span class="o">=</span> <span class="nv">value</span><span class="p">.</span><span class="nv">ToString</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>You can set a Tolerance to tell the OS how precise you need the Timer to be. A less precise Timer makes better use of system resources and will not impact the battery on portable devices as much. Timer also has CallLater methods that are handy for when you need a one-time timer (for example to update the UI after a short period of time) and don't want to create a subclass.</p>
+<p>For example, suppose you want to display some help text for a few seconds and then hide it. You can do this by creating a method to clear a Label (ClearLabel):</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell1"><span></span><span class="kr">Sub</span> <span class="nf">ClearLabel</span>
+  <span class="nv">MyLabel</span><span class="p">.</span><span class="nv">Text</span> <span class="o">=</span> <span class="s">""</span>
+<span class="kr">End</span> <span class="kr">Sub</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>In another method, you set the Label help text and then use CallLater to tell the Timer to call the Clear method after 2 seconds:
+MyLabel.Text = "Help text goes here"</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell2"><span></span><span class="nv">Timer</span><span class="p">.</span><span class="nv">CallLater</span><span class="p">(</span><span class="mi">2000</span><span class="p">,</span> <span class="ow">AddressOf</span> <span class="nv">ClearLabel</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="using-a-timer-in-a-web-project">
+<span id="topics-threading-running-code-periodically-with-a-timer-using-a-timer-in-a-web-project"></span><h2>Using a Timer in a web project</h2>
+<p>Web projects can use the WebTimer class to create a Timer that runs in the web browser. This is useful for creating a session-specific Timer that updates the UI. The simplest way to do this is to drag a Timer from the Library onto your layout, set the Period and RunMode properties and add the Action event.</p>
+<p>The same code from above also works with a web project increase a counter displayed in a Label every 1/2 second:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell3"><span></span><span class="kd">Var</span> <span class="nv">value</span> <span class="kr">As</span> <span class="n n-XojoType">Integer</span>
+
+<span class="nv">value</span> <span class="o">=</span> <span class="nv">CounterLabel</span><span class="p">.</span><span class="nv">Text</span><span class="p">.</span><span class="nv">ToInteger</span>
+<span class="nv">value</span> <span class="o">=</span> <span class="nv">value</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nv">CounterLabel</span><span class="p">.</span><span class="nv">Text</span> <span class="o">=</span> <span class="nv">value</span><span class="p">.</span><span class="nv">ToString</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>You can also use Timer in a web app but these will run on the server and will not be session-specific so they are far less useful.</p>
+<p id="topics-threading-running-code-periodically-with-a-timer-using-a-timer-in-an-ios-project">Using a Timer in Mobile projects
+-------------------------------_</p>
+<p>Mobile projects also use the Timer class to create a Timer. You can drag the Timer from the Library onto your layout to add a Timer. Set its RunMode and Period properties and add the Run event for your code.</p>
+<p>With a Period of 500 (milliseconds) and a RunMode of Multiple, this code will increment a counter in a Label:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell4"><span></span><span class="kd">Var</span> <span class="nv">value</span> <span class="kr">As</span> <span class="n n-XojoType">Integer</span>
+
+<span class="nv">value</span> <span class="o">=</span> <span class="kt">Integer</span><span class="p">.</span><span class="nv">FromString</span><span class="p">(</span><span class="nv">CounterLabel</span><span class="p">.</span><span class="nv">Text</span><span class="p">)</span>
+<span class="nv">value</span> <span class="o">=</span> <span class="nv">value</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nv">CounterLabel</span><span class="p">.</span><span class="nv">Text</span> <span class="o">=</span> <span class="nv">value</span><span class="p">.</span><span class="nv">ToString</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="using-addhandler-with-a-timer">
+<span id="topics-threading-running-code-periodically-with-a-timer-using-addhandler-with-a-timer"></span><h2>Using AddHandler with a Timer</h2>
+<p>You can also use a Timer without adding it to the layout, at least in desktop and Mobile projects. In this case you would create a Timer instance in a property, create a method to serve as its Action/Run event and then use the AddHandler command to tell the Timer that the method will be called in place of the Action/Run event.</p>
+<p>Below is how you would do it for an Mobile project.</p>
+<p>Start by adding a property to the layout:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell5"><span></span><span class="nv">MyTimer</span> <span class="kr">As</span> <span class="n n-XojoType">Timer</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell5">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Next, add a ProgressBar to the layout (this example code uses MobileProgressBar). The Timer will simply update the ProgressBar.
+In the Opening event handler of the layout, instantiate the Timer and indicate that its RUn event handler should be handled by a method, TimerRun, that you will add to the layout:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell6"><span></span><span class="nv">MyTimer</span> <span class="o">=</span> <span class="kr">New</span> <span class="nv">Timer</span>
+<span class="nv">MyTimer</span><span class="p">.</span><span class="nv">Period</span> <span class="o">=</span> <span class="mi">1000</span>
+<span class="nv">MyTimer</span><span class="p">.</span><span class="nv">RunMode</span> <span class="o">=</span> <span class="nv">Timer</span><span class="p">.</span><span class="nv">RunModes</span><span class="p">.</span><span class="nv">Multiple</span>
+<span class="nb">AddHandler</span> <span class="nv">MyTimer</span><span class="p">.</span><span class="nv">Run</span><span class="p">,</span> <span class="ow">AddressOf</span> <span class="nv">TimerRun</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell6">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Now add the TimerRun method to the layout:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell7"><span></span><span class="kr">Sub</span> <span class="nf">TimerRun</span><span class="p">(</span><span class="nv">sender</span> <span class="kr">As</span> <span class="n n-XojoType">Timer</span><span class="p">)</span>
+  <span class="c">' This code works on mobile projects and uses MobileProgressBar.</span>
+  <span class="c">' Change the properties as appropriate for desktop apps.</span>
+  <span class="kr">If</span> <span class="nv">ProgressBar1</span><span class="p">.</span><span class="nv">Value</span> <span class="o">&lt;</span> <span class="nv">ProgressBar1</span><span class="p">.</span><span class="nv">MaximumValue</span> <span class="kr">Then</span>
+    <span class="nv">ProgressBar1</span><span class="p">.</span><span class="nv">Value</span> <span class="o">=</span> <span class="nv">ProgressBar1</span><span class="p">.</span><span class="nv">Value</span> <span class="o">+</span> <span class="mi">1</span>
+  <span class="kr">Else</span>
+    <span class="c">' Stop Timer and Remove the handler</span>
+    <span class="nv">sender</span><span class="p">.</span><span class="nv">RunMode</span> <span class="o">=</span> <span class="nv">Timer</span><span class="p">.</span><span class="nv">RunModes</span><span class="p">.</span><span class="nv">Off</span>
+    <span class="nb">RemoveHandler</span> <span class="nv">MyTimer</span><span class="p">.</span><span class="nv">Run</span><span class="p">,</span> <span class="ow">AddressOf</span> <span class="nv">TimerRun</span>
+  <span class="kr">End</span> <span class="kr">If</span>
+<span class="kr">End</span> <span class="kr">Sub</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell7">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>It is important that the first parameter to TimerRun must be of the type of the original object, in this case Timer.
+When you run the project, the ProgressBar is updated once per second.</p>
+</section>
+<section id="using-timer-in-a-console-project">
+<span id="topics-threading-running-code-periodically-with-a-timer-using-timer-in-a-console-project"></span><h2>Using Timer in a console project</h2>
+<p>To use Timer in a Console project you have to either subclass the Timer or use AddHandler to map the Action event to a method as shown above. In addition you have to add an event loop to your Console project using DoEvents.</p>
+<p>As an example, the following code uses a Timer with AddHandler to display output to the terminal about once a second.</p>
+<p>Create a new Console project and add a property to the App object:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell8"><span></span><span class="nv">MyTimer</span> <span class="kr">As</span> <span class="n n-XojoType">Timer</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell8">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Add the Action event to the App object and put this code to initialize the Timer and map its Action event to the TimerAction method:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell9"><span></span><span class="nv">MyTimer</span> <span class="o">=</span> <span class="kr">New</span> <span class="nv">Timer</span>
+<span class="nv">MyTimer</span><span class="p">.</span><span class="nv">Period</span> <span class="o">=</span> <span class="mi">1000</span>
+<span class="nv">MyTimer</span><span class="p">.</span><span class="nv">RunMode</span> <span class="o">=</span> <span class="nv">Timer</span><span class="p">.</span><span class="nv">RunModes</span><span class="p">.</span><span class="nv">Multiple</span>
+<span class="nb">AddHandler</span> <span class="nv">MyTimer</span><span class="p">.</span><span class="nv">Action</span><span class="p">,</span> <span class="ow">AddressOf</span> <span class="nv">TimerAction</span>
+
+<span class="kr">While</span> <span class="kc">True</span>
+  <span class="nv">App</span><span class="p">.</span><span class="nv">DoEvents</span>
+<span class="kr">Wend</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell9">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Now add the TimerAction method:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell10"><span></span><span class="kr">Public</span> <span class="kr">Sub</span> <span class="nf">TimerAction</span><span class="p">(</span><span class="nv">sender</span> <span class="kr">As</span> <span class="n n-XojoType">Timer</span><span class="p">)</span>
+  <span class="nv">Print</span><span class="p">(</span><span class="s">"Timer called."</span><span class="p">)</span>
+<span class="kr">End</span> <span class="kr">Sub</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell10">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Run the project and you'll see "Timer called." output to the Terminal (or Command shell) about once a second. Press Control-C to quit the console app.</p>
+<div class="admonition seealso" id="topics-threading-running-code-periodically-with-a-timer-see-also">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="../../api/language/timer.html"><span class="doc">Timer</span></a>, <a class="reference internal" href="../../api/web/webtimer.html"><span class="doc">WebTimer</span></a> classes</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="running_code_in_a_thread.html" class="btn btn-neutral float-left" title="Running Code in a Thread" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../user_interface/index.html" class="btn btn-neutral float-right" title="User interface" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p>© Copyright 2025, Xojo, Inc.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   <p>Have a suggestion about the docs? <a href="https://www.xojo.com/newissue">Let us know.</a></p><p>Docs for the Xojo programming language and IDE</p>
+<button onclick="topFunction()" class="btn btn-neutral" id="topbutton" title="Top" accesskey="t" rel="top" style="display: none;">Top <span class="fa fa-arrow-circle-up"></span></button>
+
+
+</footer>
+        
+      
+    
+  
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+
+</body></html>

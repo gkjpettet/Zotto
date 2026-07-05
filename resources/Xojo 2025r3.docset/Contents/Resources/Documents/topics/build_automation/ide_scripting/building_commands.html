@@ -1,0 +1,817 @@
+<html class="writer-html5" lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building commands</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=e38b776c">
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7">
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b">
+      <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=a5c4661c">
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=ee278ae5">
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/typesense-docsearch-css@0.3.0">
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.png">
+    <link rel="canonical" href="https://documentation.xojo.com/topics/build_automation/ide_scripting/building_commands.html">
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script data-url_root="../../../" id="documentation_options" src="../../../_static/documentation_options.js?v=b3ba4146"></script>
+      <script src="../../../_static/doctools.js?v=888ff710"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=4825356b"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../_static/js/custom.js?v=66c7f411"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/typesense-docsearch.js@3.0.1"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html">
+    <link rel="search" title="Search" href="../../../search.html">
+    <link rel="next" title="Constants" href="constants.html">
+    <link rel="prev" title="Introduction to IDE scripting" href="introduction.html">
+<meta name="docsearch:docusaurus_tag" content="default">
+<meta name="docsearch:language" content="en">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0K88XP34FP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0K88XP34FP');
+</script>
+
+<style>footer {
+    display: none !important;
+}</style></head>
+
+<body class="wy-body-for-nav"> 
+  <!--   <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Xojo
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">GETTING STARTED</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/introduction/index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/quickstarts/index.html">QuickStarts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/using_the_ide/index.html">Using the IDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/using_the_xojo_language/index.html">Using the Xojo Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/object-oriented_programming/index.html">Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/example_projects/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/debugging/index.html">Debugging</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">TOPICS</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../advanced_features/index.html">Advanced features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api_design/index.html">API design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../application_deployment/index.html">Application deployment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../application_structure/index.html">Application structure</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Build automation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">IDE scripting</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Building commands</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#description">Description</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#properties">Properties</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#methods">Methods</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#property-descriptions">Property descriptions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#method-descriptions">Method descriptions</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="constants.html">Constants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="docommand.html">DoCommand</a></li>
+<li class="toctree-l3"><a class="reference internal" href="input_output_commands.html">Input output commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notification_commands.html">Notification commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="project_commands.html">Project commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="text_commands.html">Text commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../ide_communicator.html">IDE Communicator</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../code_management/index.html">Code management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../communication/index.html">Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../custom_controls/index.html">Custom controls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../data_processing/index.html">Data processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../debugging/index.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../declares/index.html">Declares</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../file_management/index.html">File management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../graphics/index.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../linux/index.html">Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../localizing_your_apps/index.html">Localizing your apps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../migrating_from_other_tools/index.html">Migrating from other development tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../office_automation/index.html">Office Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../os_information/index.html">OS information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../raspberry_pi/index.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../text_handling/index.html">Text handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../threading/index.html">Threading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../xojo_cloud/index.html">Xojo Cloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../xojoscript/index.html">XojoScript</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/compiler_directives/index.html">Compiler directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/console/index.html">Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/cryptography/index.html">Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/data_types/index.html">Data types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/deprecated/index.html">Deprecated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/exceptions/index.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/files/index.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/graphics/index.html"><cite>Graphics</cite></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/hardware/index.html">Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/language/index.html">Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/math/index.html">Math</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/mobile/index.html">Mobile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/os/index.html">OS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/pdf/index.html">PDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/text/index.html">Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/xojocloud/index.html">Xojo Cloud</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">RESOURCES</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/deprecations.html">Deprecations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/learn_object-oriented_programming.html">Learn object-oriented programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/previous_releases/index.html">Previous releases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/programming_the_raspberry_pi_with_xojo.html">Programming the Raspberry Pi with Xojo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/release_notes/2025r3.html">Xojo 2025r3 Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/reporting_bugs_and_making_feature_requests.html">Reporting bugs and making feature requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/system_requirements_for_current_release.html">System requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/extras/index.html">Extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/updating_older_projects.html">Updating older projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/videos/index.html">Videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/xojotalk_podcast.html">XojoTalk podcast</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ESPAÑOL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../espanol/guia_rapida/index.html">Guía Rápida</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../espanol/iniciacion.html">Iniciación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../espanol/tutorial/index.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">FINE PRINT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../fine_print/copyrights_and_trademarks.html">Copyrights and trademarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../fine_print/end_user_license_agreement.html">End User License Agreement</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Xojo</a>
+      </nav>
+ -->
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+<!-- 
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Build automation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">IDE Scripting</a></li>
+      <li class="breadcrumb-item active">Building commands</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+ -->
+<p>             
+  </p><section id="building-commands">
+<a name="//apple_ref/Section/Building%20commands" class="dashAnchor"></a><h1 id="Buildingcommands">Building commands</h1>
+<hr class="docutils">
+<section id="description">
+<h2>Description</h2>
+<p>These commands are related to building projects.</p>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<div class="wy-table-responsive"><table class="table-centered-columns-3-and-4 docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Read-Only</p></th>
+<th class="head"><p>Shared</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="#ide-scripting-building-commands-buildcurrentplatform"><span class="std std-ref">BuildCurrentPlatform</span></a></p></td>
+<td><p><a class="reference internal" href="../../../api/data_types/boolean.html"><span class="doc">Boolean</span></a></p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ide-scripting-building-commands-buildlanguage"><span class="std std-ref">BuildLanguage</span></a></p></td>
+<td><p><a class="reference internal" href="../../../api/data_types/string.html"><span class="doc">String</span></a></p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ide-scripting-building-commands-buildlinux"><span class="std std-ref">BuildLinux</span></a></p></td>
+<td><p><a class="reference internal" href="../../../api/data_types/boolean.html"><span class="doc">Boolean</span></a></p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ide-scripting-building-commands-buildmac"><span class="std std-ref">BuildMac</span></a></p></td>
+<td><p><a class="reference internal" href="../../../api/data_types/boolean.html"><span class="doc">Boolean</span></a></p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ide-scripting-building-commands-buildwebdebugport"><span class="std std-ref">BuildWebDebugPort</span></a></p></td>
+<td><p><a class="reference internal" href="../../../api/data_types/integer.html"><span class="doc">Integer</span></a></p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ide-scripting-building-commands-buildwebport"><span class="std std-ref">BuildWebPort</span></a></p></td>
+<td><p><a class="reference internal" href="../../../api/data_types/integer.html"><span class="doc">Integer</span></a></p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ide-scripting-building-commands-buildwin32"><span class="std std-ref">BuildWin32</span></a></p></td>
+<td><p><a class="reference internal" href="../../../api/data_types/boolean.html"><span class="doc">Boolean</span></a></p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ide-scripting-building-commands-currentbuildappname"><span class="std std-ref">CurrentBuildAppName</span></a></p></td>
+<td><p><a class="reference internal" href="../../../api/data_types/string.html"><span class="doc">String</span></a></p></td>
+<td><p>✓</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ide-scripting-building-commands-currentbuildlocation"><span class="std std-ref">CurrentBuildLocation</span></a></p></td>
+<td><p><a class="reference internal" href="../../../api/data_types/string.html"><span class="doc">String</span></a></p></td>
+<td><p>✓</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ide-scripting-building-commands-currentbuildlocationnative"><span class="std std-ref">CurrentBuildLocationNative</span></a></p></td>
+<td><p><a class="reference internal" href="../../../api/data_types/string.html"><span class="doc">String</span></a></p></td>
+<td><p>✓</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ide-scripting-building-commands-currentbuildtarget"><span class="std std-ref">CurrentBuildTarget</span></a></p></td>
+<td><p><a class="reference internal" href="../../../api/data_types/integer.html"><span class="doc">Integer</span></a></p></td>
+<td><p>✓</p></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="methods">
+<h2>Methods</h2>
+<div class="wy-table-responsive"><table class="table-centered-column-4 docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Parameters</p></th>
+<th class="head"><p>Returns</p></th>
+<th class="head"><p>Shared</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="#ide-scripting-building-commands-buildapp"><span class="std std-ref">BuildApp</span></a></p></td>
+<td><p>buildType As <a class="reference internal" href="../../../api/data_types/integer.html"><span class="doc">Integer</span></a>, reveal As <a class="reference internal" href="../../../api/data_types/boolean.html"><span class="doc">Boolean</span></a> = <a class="reference internal" href="../../../api/language/false.html"><span class="doc">False</span></a></p></td>
+<td><p><a class="reference internal" href="../../../api/data_types/string.html"><span class="doc">String</span></a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ide-scripting-building-commands-cancelbuild"><span class="std std-ref">CancelBuild</span></a></p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ide-scripting-building-commands-propertyvalue"><span class="std std-ref">PropertyValue</span></a></p></td>
+<td><p>attribute As <a class="reference internal" href="../../../api/data_types/string.html"><span class="doc">String</span></a></p></td>
+<td><p><a class="reference internal" href="../../../api/data_types/string.html"><span class="doc">String</span></a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>attribute As <a class="reference internal" href="../../../api/data_types/string.html"><span class="doc">String</span></a>, <a class="reference internal" href="../../../api/language/assigns.html"><span class="doc">Assigns</span></a> value As <a class="reference internal" href="../../../api/data_types/string.html"><span class="doc">String</span></a></p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="property-descriptions">
+<h2>Property descriptions</h2>
+<hr class="docutils" id="ide-scripting-building-commands-buildcurrentplatform">
+<p class="forsearch">BuildCurrentPlatform</p>
+<p><strong>BuildCurrentPlatform</strong> As <a class="reference internal" href="../../../api/data_types/boolean.html"><span class="doc">Boolean</span></a></p>
+<blockquote>
+<div><p>Gets or sets whether to build the project for the current OS platform.</p>
+</div></blockquote>
+<hr class="docutils" id="ide-scripting-building-commands-buildlanguage">
+<p class="forsearch">BuildLanguage</p>
+<p><strong>BuildLanguage</strong> As <a class="reference internal" href="../../../api/data_types/string.html"><span class="doc">String</span></a></p>
+<blockquote>
+<div><p>Used to get or set the build language. This is the “Language” property on the Shared Build Settings.</p>
+<p>Change the language to English:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell0"><span></span><span class="kr">If</span> <span class="nv">BuildLanguage</span> <span class="o">=</span> <span class="s">"Default"</span> <span class="kr">Then</span>
+  <span class="nv">BuildLanguage</span> <span class="o">=</span> <span class="s">"English"</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div></blockquote>
+<hr class="docutils" id="ide-scripting-building-commands-buildlinux">
+<p class="forsearch">BuildLinux</p>
+<p><strong>BuildLinux</strong> As <a class="reference internal" href="../../../api/data_types/boolean.html"><span class="doc">Boolean</span></a></p>
+<blockquote>
+<div><p>Gets or sets whether to build the project for Linux.</p>
+<p>This is also set to true when "This Computer" is selected and Xojo is running on Linux.</p>
+<p>Create a Linux build:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell1"><span></span><span class="nv">BuildLinux</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="nv">DoCommand</span><span class="p">(</span><span class="s">"BuildApp"</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div></blockquote>
+<hr class="docutils" id="ide-scripting-building-commands-buildmac">
+<p class="forsearch">BuildMac</p>
+<p><strong>BuildMac</strong> As <a class="reference internal" href="../../../api/data_types/boolean.html"><span class="doc">Boolean</span></a></p>
+<blockquote>
+<div><p>Gets or sets whether to build the project for macOS.</p>
+<p>This is also set to true when "This Computer" is selected and Xojo is running on macOS.</p>
+<p>Build for macOS, but not Windows:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell2"><span></span><span class="nv">BuildMac</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="nv">BuildWin32</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="nv">DoCommand</span><span class="p">(</span><span class="s">"BuildApp"</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div></blockquote>
+<hr class="docutils" id="ide-scripting-building-commands-buildwebdebugport">
+<p class="forsearch">BuildWebDebugPort</p>
+<p><strong>BuildWebDebugPort</strong> As <a class="reference internal" href="../../../api/data_types/integer.html"><span class="doc">Integer</span></a></p>
+<blockquote>
+<div><p>Gets or sets the web port for running debug apps.</p>
+<p>Set the debug port:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell3"><span></span><span class="nv">BuildWebDebugPort</span> <span class="o">=</span> <span class="mi">8100</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div></blockquote>
+<hr class="docutils" id="ide-scripting-building-commands-buildwebport">
+<p class="forsearch">BuildWebPort</p>
+<p><strong>BuildWebPort</strong> As <a class="reference internal" href="../../../api/data_types/integer.html"><span class="doc">Integer</span></a></p>
+<blockquote>
+<div><p>Gets or sets the web port for built apps.</p>
+<p>Use a value of -1 to choose a port automatically.</p>
+<p>Set the port:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell4"><span></span><span class="nv">BuildWebPort</span> <span class="o">=</span> <span class="mi">8080</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div></blockquote>
+<hr class="docutils" id="ide-scripting-building-commands-buildwin32">
+<p class="forsearch">BuildWin32</p>
+<p><strong>BuildWin32</strong> As <a class="reference internal" href="../../../api/data_types/boolean.html"><span class="doc">Boolean</span></a></p>
+<blockquote>
+<div><p>Gets or sets whether to build the project for Windows.</p>
+<p>This is also set to <a class="reference internal" href="../../../api/language/true.html"><span class="doc">True</span></a> when "This Computer" is selected and Xojo is running on Windows.</p>
+<p>Build for Windows, but not macOS:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell5"><span></span><span class="nv">BuildMac</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="nv">BuildWin32</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="nv">DoCommand</span><span class="p">(</span><span class="s">"BuildApp"</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell5">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div></blockquote>
+<hr class="docutils" id="ide-scripting-building-commands-currentbuildappname">
+<p class="forsearch">CurrentBuildAppName</p>
+<p><strong>CurrentBuildAppName</strong> As <a class="reference internal" href="../../../api/data_types/string.html"><span class="doc">String</span></a></p>
+<blockquote>
+<div><p>Returns the name of the app that was built. This can only be used in a Build Automation IDE Script that runs after the Build Step. This just the app name, so spaces and other special characters are not escaped.</p>
+<p>This property is read-only.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For macOS apps, this includes the full appname and extension.</p>
+</div>
+<p>Display the built app's name:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell6"><span></span><span class="nv">Print</span><span class="p">(</span><span class="nv">CurrentBuildAppName</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell6">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div></blockquote>
+<hr class="docutils" id="ide-scripting-building-commands-currentbuildlocation">
+<p class="forsearch">CurrentBuildLocation</p>
+<p><strong>CurrentBuildLocation</strong> As <a class="reference internal" href="../../../api/data_types/string.html"><span class="doc">String</span></a></p>
+<blockquote>
+<div><p>Returns the shell path to the app that was built. This can only be used in a Build Automation IDE Script that runs after the Build Step. Since this is a shell path, spaces and other special characters are properly escaped.</p>
+<p>This property is read-only.</p>
+<p>Display the built app's shell path:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell7"><span></span><span class="nv">Print</span><span class="p">(</span><span class="nv">CurrentBuildLocation</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell7">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div></blockquote>
+<hr class="docutils" id="ide-scripting-building-commands-currentbuildlocationnative">
+<p class="forsearch">CurrentBuildLocationNative</p>
+<p><strong>CurrentBuildLocationNative</strong> As <a class="reference internal" href="../../../api/data_types/string.html"><span class="doc">String</span></a></p>
+<blockquote>
+<div><p>Returns the native (unescaped) path to the app that was built. This can only be used in a Build Automation IDE Script that runs after the Build Step.</p>
+<p>This property is read-only.</p>
+<p>Display the built app's native path:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell8"><span></span><span class="nv">Print</span><span class="p">(</span><span class="nv">CurrentBuildLocationNative</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell8">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div></blockquote>
+<hr class="docutils" id="ide-scripting-building-commands-currentbuildtarget">
+<p class="forsearch">CurrentBuildTarget</p>
+<p><strong>CurrentBuildTarget</strong> As <a class="reference internal" href="../../../api/data_types/integer.html"><span class="doc">Integer</span></a></p>
+<blockquote>
+<div><p>Returns an <a class="reference internal" href="../../../api/data_types/integer.html"><span class="doc">Integer</span></a> that specifies the type of app that was built. This can only be used in a Build Automation IDE Script that runs after the Build Step.</p>
+<p>This property is read-only.</p>
+<p>The return value is one of these values:</p>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Value</p></th>
+<th class="head"><p>Build Target</p></th>
+<th class="head"><p>32/64-bit</p></th>
+<th class="head"><p>Architecture</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Windows</p></td>
+<td><p>32-bit</p></td>
+<td><p>Intel</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Linux</p></td>
+<td><p>32-bit</p></td>
+<td><p>Intel</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>macOS Universal</p></td>
+<td><p>64-bit</p></td>
+<td><p>Intel &amp; ARM</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>iOS Simulator</p></td>
+<td><p>64-bit</p></td>
+<td><p>ARM</p></td>
+</tr>
+<tr class="row-even"><td><p>12</p></td>
+<td><p>Xojo Cloud</p></td>
+<td><p>64-bit</p></td>
+<td><p>Intel</p></td>
+</tr>
+<tr class="row-odd"><td><p>14</p></td>
+<td><p>iOS Simulator</p></td>
+<td><p>64-bit</p></td>
+<td><p>Intel</p></td>
+</tr>
+<tr class="row-even"><td><p>15</p></td>
+<td><p>iOS Device</p></td>
+<td><p>64-bit</p></td>
+<td><p>ARM</p></td>
+</tr>
+<tr class="row-odd"><td><p>16</p></td>
+<td><p>macOS (all)</p></td>
+<td><p>64-bit</p></td>
+<td><p>Intel</p></td>
+</tr>
+<tr class="row-even"><td><p>17</p></td>
+<td><p>Linux</p></td>
+<td><p>64-bit</p></td>
+<td><p>Intel</p></td>
+</tr>
+<tr class="row-odd"><td><p>18</p></td>
+<td><p>Linux</p></td>
+<td><p>32-bit</p></td>
+<td><p>ARM</p></td>
+</tr>
+<tr class="row-even"><td><p>19</p></td>
+<td><p>Windows</p></td>
+<td><p>64-bit</p></td>
+<td><p>Intel</p></td>
+</tr>
+<tr class="row-odd"><td><p>21</p></td>
+<td><p>Android Emulator</p></td>
+<td><p>64-bit</p></td>
+<td><p>Intel &amp; ARM</p></td>
+</tr>
+<tr class="row-even"><td><p>23</p></td>
+<td><p>Android Device</p></td>
+<td><p>64-bit</p></td>
+<td><p>ARM</p></td>
+</tr>
+<tr class="row-odd"><td><p>24</p></td>
+<td><p>macOS</p></td>
+<td><p>64-bit</p></td>
+<td><p>ARM</p></td>
+</tr>
+<tr class="row-even"><td><p>25</p></td>
+<td><p>Windows</p></td>
+<td><p>64-bit</p></td>
+<td><p>ARM</p></td>
+</tr>
+<tr class="row-odd"><td><p>26</p></td>
+<td><p>Linux</p></td>
+<td><p>64-bit</p></td>
+<td><p>ARM</p></td>
+</tr>
+</tbody>
+</table></div>
+<p>Get the value for the target that was built:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell9"><span></span><span class="kd">Var</span> <span class="nv">result</span> <span class="kr">As</span> <span class="n n-XojoType">Integer</span> <span class="o">=</span> <span class="nv">CurrentBuildTarget</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell9">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div></blockquote>
+</section>
+<section id="method-descriptions">
+<h2>Method descriptions</h2>
+<hr class="docutils" id="ide-scripting-building-commands-buildapp">
+<p class="forsearch">BuildApp</p>
+<p><strong>BuildApp</strong>(buildType As <a class="reference internal" href="../../../api/data_types/integer.html"><span class="doc">Integer</span></a>, reveal As <a class="reference internal" href="../../../api/data_types/boolean.html"><span class="doc">Boolean</span></a> = <a class="reference internal" href="../../../api/language/false.html"><span class="doc">False</span></a>) As <a class="reference internal" href="../../../api/data_types/string.html"><span class="doc">String</span></a></p>
+<blockquote>
+<div><p>Starts building the current project.</p>
+<p>The <em>buildType</em> can be one of these values:</p>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Value</p></th>
+<th class="head"><p>Build Target</p></th>
+<th class="head"><p>32/64-bit</p></th>
+<th class="head"><p>Architecture</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Windows</p></td>
+<td><p>32-bit</p></td>
+<td><p>Intel</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Linux</p></td>
+<td><p>32-bit</p></td>
+<td><p>Intel</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>macOS Universal</p></td>
+<td><p>64-bit</p></td>
+<td><p>Intel &amp; ARM</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>iOS Simulator</p></td>
+<td><p>64-bit</p></td>
+<td><p>ARM</p></td>
+</tr>
+<tr class="row-even"><td><p>12</p></td>
+<td><p>Xojo Cloud</p></td>
+<td><p>64-bit</p></td>
+<td><p>Intel</p></td>
+</tr>
+<tr class="row-odd"><td><p>13</p></td>
+<td><p>iOS Simulator</p></td>
+<td><p>64-bit</p></td>
+<td><p>Intel</p></td>
+</tr>
+<tr class="row-even"><td><p>14</p></td>
+<td><p>iOS Device</p></td>
+<td><p>64-bit</p></td>
+<td><p>ARM</p></td>
+</tr>
+<tr class="row-odd"><td><p>16</p></td>
+<td><p>macOS (all)</p></td>
+<td><p>64-bit</p></td>
+<td><p>Intel</p></td>
+</tr>
+<tr class="row-even"><td><p>17</p></td>
+<td><p>Linux</p></td>
+<td><p>64-bit</p></td>
+<td><p>Intel</p></td>
+</tr>
+<tr class="row-odd"><td><p>18</p></td>
+<td><p>Linux</p></td>
+<td><p>32-bit</p></td>
+<td><p>ARM</p></td>
+</tr>
+<tr class="row-even"><td><p>19</p></td>
+<td><p>Windows</p></td>
+<td><p>64-bit</p></td>
+<td><p>Intel</p></td>
+</tr>
+<tr class="row-odd"><td><p>21</p></td>
+<td><p>Android Emulator</p></td>
+<td><p>64-bit</p></td>
+<td><p>Intel &amp; ARM</p></td>
+</tr>
+<tr class="row-even"><td><p>23</p></td>
+<td><p>Android Device</p></td>
+<td><p>64-bit</p></td>
+<td><p>ARM</p></td>
+</tr>
+<tr class="row-odd"><td><p>24</p></td>
+<td><p>macOS</p></td>
+<td><p>64-bit</p></td>
+<td><p>ARM</p></td>
+</tr>
+<tr class="row-even"><td><p>25</p></td>
+<td><p>Windows</p></td>
+<td><p>64-bit</p></td>
+<td><p>ARM</p></td>
+</tr>
+<tr class="row-odd"><td><p>26</p></td>
+<td><p>Linux</p></td>
+<td><p>64-bit</p></td>
+<td><p>ARM</p></td>
+</tr>
+</tbody>
+</table></div>
+<p>If <em>reveal</em> is <a class="reference internal" href="../../../api/language/true.html"><span class="doc">True</span></a>, the built app is displayed using the OS file manager.</p>
+<p>Returns a <a class="reference internal" href="../../../api/data_types/string.html"><span class="doc">String</span></a> containing the Shell path of the built app.</p>
+<p>BuildApp cannot be used in an IDE Script that is called by a Build Automation Script.</p>
+<p>The code displays the location of a Mac build:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell10"><span></span><span class="kd">Var</span> <span class="nv">appPath</span> <span class="kr">As</span> <span class="n n-XojoType">String</span>
+<span class="nv">appPath</span> <span class="o">=</span> <span class="nv">BuildApp</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span> <span class="c">' Mac 64-bit build</span>
+<span class="nv">Print</span><span class="p">(</span><span class="s">"Built: "</span> <span class="o">+</span> <span class="nv">appPath</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell10">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div></blockquote>
+<hr class="docutils" id="ide-scripting-building-commands-cancelbuild">
+<p class="forsearch">CancelBuild</p>
+<p><strong>CancelBuild</strong></p>
+<blockquote>
+<div><p>Cancels the current build in IDE Pre-Build Scripts. In a Post-Build script this is ignored.</p>
+<p>Cancel a build:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell11"><span></span><span class="nv">CancelBuild</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell11">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div></blockquote>
+<hr class="docutils" id="ide-scripting-building-commands-propertyvalue">
+<p class="forsearch">PropertyValue</p>
+<p><strong>PropertyValue</strong>(attribute As <a class="reference internal" href="../../../api/data_types/string.html"><span class="doc">String</span></a>) As <a class="reference internal" href="../../../api/data_types/string.html"><span class="doc">String</span></a></p>
+<p><strong>PropertyValue</strong>(attribute As <a class="reference internal" href="../../../api/data_types/string.html"><span class="doc">String</span></a>, <a class="reference internal" href="../../../api/language/assigns.html"><span class="doc">Assigns</span></a> value As <a class="reference internal" href="../../../api/data_types/string.html"><span class="doc">String</span></a>)</p>
+<blockquote>
+<div><p>Allows you to set some attributes of the build target.</p>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Names</p></th>
+<th class="head"><p>Values</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>App.MacArchitecture, App.WindowsArchitecture, App.LinuxArchitecture</p></td>
+<td><p>x32, x64, ARM32, ARM64</p></td>
+</tr>
+<tr class="row-odd"><td><p>macOSMinimumVersion</p></td>
+<td><p>A version string - for example: 13.0.1</p></td>
+</tr>
+</tbody>
+</table></div>
+<p>If the property doesn't support the <em>value</em> passed, the build target will be unchanged.</p>
+<p>This example sets the macOS architecture to x64:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell12"><span></span><span class="nv">PropertyValue</span><span class="p">(</span><span class="s">"App.MacArchitecture"</span><span class="p">)</span> <span class="o">=</span> <span class="s">"x64"</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell12">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div></blockquote>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="introduction.html" class="btn btn-neutral float-left" title="Introduction to IDE scripting" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="constants.html" class="btn btn-neutral float-right" title="Constants" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p>© Copyright 2025, Xojo, Inc.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   <p>Have a suggestion about the docs? <a href="https://www.xojo.com/newissue">Let us know.</a></p><p>Docs for the Xojo programming language and IDE</p>
+<button onclick="topFunction()" class="btn btn-neutral" id="topbutton" title="Top" accesskey="t" rel="top" style="display: none;">Top <span class="fa fa-arrow-circle-up"></span></button>
+
+
+</footer>
+        
+      
+    
+  
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+
+</body></html>

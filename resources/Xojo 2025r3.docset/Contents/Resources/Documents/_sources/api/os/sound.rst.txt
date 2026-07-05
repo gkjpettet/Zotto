@@ -1,0 +1,361 @@
+Class
+
+=====
+Sound
+=====
+
+.. rst-class:: forsearch
+
+Sound
+
+.. rst-class:: forsearch
+
+Music
+
+.. rst-class:: forsearch
+
+Audio
+
+.. rst-class:: forsearch
+
+Media
+
+----
+
+
+
+Description
+-----------
+Used to play sounds. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Pan<sound.pan>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`Rate<sound.rate>`, :doc:`Double</api/data_types/double>`,,
+   :ref:`Volume<sound.volume>`, :doc:`Integer</api/data_types/integer>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Clone<sound.clone>`, "", "Sound",
+   :ref:`Handle<sound.handle>`, "", ":doc:`Ptr</api/data_types/additional_types/ptr>`",
+   :ref:`IsPlaying<sound.isplaying>`, "", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`Open<sound.open>`, "soundFile As :doc:`FolderItem</api/files/folderitem>`", "Sound",✓,
+   :ref:`Play<sound.play>`, "", "",
+   :ref:`PlayLooping<sound.playlooping>`, "", "",
+   :ref:`Stop<sound.stop>`, "", "",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _sound.pan:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Sound.Pan
+
+**Pan** As :doc:`Integer</api/data_types/integer>`
+
+  Specifies the relative volume (balance) between the left and right speakers. 
+
+  The range is from -100 to +100, with 0 indicating equal volume in the left and right channels. -100 plays `Sound` in the left channel only; 100 plays `Sound` in the right channel only. The default is 0.
+
+.. _sound.rate:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Sound.Rate
+
+**Rate** As :doc:`Double</api/data_types/double>`
+
+  Controls the playback speed of the `Sound`. Default is 1.0.
+
+.. _sound.volume:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Sound.Volume
+
+**Volume** As :doc:`Integer</api/data_types/integer>`
+
+  Controls the volume of the `Sound`. 
+
+  The range is from 0 to 100; 0 mutes the `Sound` and 100 plays the `Sound` at the "normal" volume set in the computer's volume setting. Default is 100.
+
+
+
+Method descriptions
+-------------------
+
+
+.. _sound.clone:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Sound.Clone
+
+**Clone** As Sound
+
+  Returns a clone of the `Sound` as a `Sound`, but can be played, stopped, and modified independently of the original `Sound`. 
+
+  Use Clone instead of opening the same `Sound` file twice, because Clone is likely to be substantially more efficient.
+
+  This example clones a `Sound` that has been added to the project and plays it.
+
+  .. code:: xojo
+      
+      Var mySound As New Sound
+      mySound= chimes.Clone
+      mySound.pan = pan.Value
+      mySound.volume = VolumeValue.Value
+      mySound.Play
+
+
+.. _sound.handle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Sound.Handle
+
+**Handle** As :doc:`Ptr</api/data_types/additional_types/ptr>`
+
+  Returns a :doc:`Ptr</api/data_types/additional_types/ptr>` to the underlying OS `Sound` object for use with :doc:`Declares</api/language/declare>`.
+
+  On iOS, returns a :doc:`Ptr</api/data_types/additional_types/ptr>` to the underlying AVAudioPlayer object.
+
+  .. important:: This method is not supported for Android.
+
+.. _sound.isplaying:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Sound.IsPlaying
+
+**IsPlaying** As :doc:`Boolean</api/data_types/boolean>`
+
+  Returns :doc:`True</api/language/true>` if the `Sound` is playing. 
+
+  This example stops a `Sound` that was played using PlayLooping. It checks to see if the `Sound` is still playing.
+
+  .. code:: xojo
+      
+      If chimes.IsPlaying Then
+        chimes.Stop
+      End If
+
+
+.. _sound.open:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Sound.Open
+
+**Open**\(soundFile As :doc:`FolderItem</api/files/folderitem>`) As Sound
+
+  Opens the FolderItem to be read and returns its contents as a `Sound` object.
+
+  This method is :doc:`shared</api/language/shared>`.
+
+  On macOS, the `Sound` class recognizes `Sound` formats that `Core Audio can play <https://developer.apple.com/library/ios/documentation/MusicAudio/Conceptual/CoreAudioOverview/SupportedAudioFormatsMacOSX/SupportedAudioFormatsMacOSX.html>`_.
+
+  The Open method is not support for iOS.
+
+  On Windows WAVs, WMAs, MP3s, and MIDI files can be played, but only WAVs play with `DirectSound <http://msdn.microsoft.com/en-us/library/windows/desktop/ee416960(v=vs.85).aspx>`_ (this allows individual pan and volume settings for each `Sound`. You can also play multiple sounds simultaneously).
+
+  On Linux `GStreamer <http://gstreamer.freedesktop.org>`_, `xine <http://www.xine-project.org/home>`_, or `libsndfile <http://en.wikipedia.org/wiki/Libsndfile>`_ is used (in that order if available).  :doc:`Nil</api/language/nil>` is returned if the `Sound` can't be read or isn't a `Sound` file at all.
+
+  This example loads a `Sound` file called “hello.mp3” from the desktop into a `Sound` object and plays it.
+
+  .. code:: xojo
+      
+      Var f As FolderItem = SpecialFolder.Desktop.Child("hello.mp3")
+      If f <> Nil And f.Exists Then
+        Var s As Sound
+        s = s.Open(f)
+        s.Play
+      End If
+
+
+.. _sound.play:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Sound.Play
+
+**Play**
+
+  Plays the `Sound`. 
+
+.. _sound.playlooping:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Sound.PlayLooping
+
+**PlayLooping**
+
+  Plays the `Sound` in an infinite loop. 
+
+  Playlooping can be called instead of Play when you want an indefinite `Sound`.
+
+  .. code:: xojo
+      
+      chimes.PlayLooping
+
+
+.. _sound.stop:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Sound.Stop
+
+**Stop**
+
+  Stops a `Sound` that is playing. 
+
+  Stop can be called to stop a `Sound` that was played by PlayLooping.
+
+  .. code:: xojo
+      
+      chimes.Stop
+
+
+
+
+Notes
+-----
+Sounds that have been added to the project can be accessed via their object name. Sounds can also be loaded from disk by calling the :ref:`Open<sound.open>` method of a `Sound`. 
+
+Sound can play `Sound` formats and simultaneous sounds as determined by the system.
+
+On Windows, `Sound` can play a variety of `Sound` formats but can only play WAV sounds simultaneously.
+
+On Linux, `Sound` uses GStreamer (requires version 0.10+) by default, which supports a wide range of `Sound formats <https://gstreamer.freedesktop.org/documentation/plugin-development/advanced/media-types.html#table-of-audio-types>`_. `Xine <https://en.wikipedia.org/wiki/Xine>`_ is used when GStreamer is not available.
+
+On macOS, AVFoundation is used to play sounds with support for a wide variety of `Sound formats <https://developer.apple.com/library/archive/documentation/MusicAudio/Conceptual/CoreAudioOverview/SupportedAudioFormatsMacOSX/SupportedAudioFormatsMacOSX.html>`_.
+
+
+
+Sample code
+-----------
+This code plays a `Sound` called "SledgeHammer" which has been added to the project:
+
+.. code:: xojo
+    
+    SledgeHammer.Play
+
+
+----
+
+This code loads a `Sound` file called "TaDa.mp3" from the desktop into a `Sound` object and plays it.
+
+.. code:: xojo
+    
+    Var soundFile As FolderItem = SpecialFolder.Desktop.Child("TaDa.mp3")
+    If soundFile.Exists Then
+      Try
+        Var tada As Sound = Sound.Open(soundFile)
+        tada.Play
+      Catch error As IOException
+        MessageBox("The sound file could not be opened. Error: " + error.Message)
+      End Try
+    End If
+
+
+----
+
+The following code plays the `Sound` "Giggle", which has been added to the project, in an endless loop.
+
+.. code:: xojo
+    
+    Giggle.PlayLooping
+
+
+----
+
+This code stops "Giggle".
+
+.. code:: xojo
+    
+    Giggle.Stop
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Desktop, Mobile"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+    
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`DesktopNotePlayer</api/user_interface/desktop/desktopnoteplayer>` control.

@@ -1,0 +1,267 @@
+Module
+
+===============
+GameInputDevice
+===============
+
+.. rst-class:: forsearch
+
+Gaming
+
+.. rst-class:: forsearch
+
+Hardware
+
+----
+
+
+
+Description
+-----------
+Manages a specific game input device. Not supported on Linux. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Connected<gameinputdevice.connected>`, :doc:`Boolean</api/data_types/boolean>`, ✓,
+   :ref:`ElementCount<gameinputdevice.elementcount>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`Index<gameinputdevice.index>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`Name<gameinputdevice.name>`, :doc:`String</api/data_types/string>`, ✓,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Element<gameinputdevice.element>`, "index As :doc:`Integer</api/data_types/integer>`", ":doc:`GameInputElement</api/hardware/gameinputelement>`",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _gameinputdevice.connected:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+GameInputDevice.Connected
+
+**Connected** As :doc:`Boolean</api/data_types/boolean>`
+
+  If :doc:`True</api/language/true>`, the device is currently connected. :doc:`False</api/language/false>` indicates that the device is not connected. 
+
+  This property is read-only.
+
+  This example checks to see that the selected device in a :doc:`ListBox</api/user_interface/desktop/desktoplistbox>` is connected.
+
+  .. code:: xojo
+      
+      Var i, maxi As Integer
+      Var device As GameInputDevice
+        
+      device = mManager.Device(Listbox1.SelectedRowIndex)
+        
+      If device.Connected Then
+        MessageBox("connected")
+      Else
+        MessageBox("not connected")
+      End If
+
+
+.. _gameinputdevice.elementcount:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+GameInputDevice.ElementCount
+
+**ElementCount** As :doc:`Integer</api/data_types/integer>`
+
+  The number of elements the device has. 
+
+  This property is read-only.
+
+  This example gets the number of GameInputDevices and then populates a :doc:`PopupMenu</api/user_interface/desktop/desktoppopupmenu>` with the names of those devices.
+
+  .. code:: xojo
+      
+      Var i, maxi As Integer
+      Var device As GameInputDevice
+        
+      ElementPop.RemoveAllRows
+      device = mManager.Device(Me.SelectedRowIndex) ' selected device in Device popup
+
+      If device <> Nil Then
+
+        maxi = device.ElementCount - 1
+
+        For i = 0 To maxi
+          ElementPop.AddRow(device.Element(i).Name)
+        Next
+
+      End If
+        
+      mElement = Nil
+
+
+.. _gameinputdevice.index:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+GameInputDevice.Index
+
+**Index** As :doc:`Integer</api/data_types/integer>`
+
+  The index of this device in the :doc:`GameInputManager</api/hardware/gameinputmanager>`. 
+
+  This property is read-only.
+
+  This example reports the number of the selected :doc:`GameInputManager</api/hardware/gameinputmanager>` in a :doc:`ListBox</api/user_interface/desktop/desktoplistbox>`.
+
+  .. code:: xojo
+      
+      Var i, maxi As Integer
+      Var device As GameInputDevice
+        
+      device = mManager.Device(ListBox1.SelectedIndex)
+        
+      If device.Connected Then
+        MessageBox(device.Index.ToString + " is connected.")
+      Else
+        MessageBox("not connected.")
+      End If
+
+
+.. _gameinputdevice.name:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+GameInputDevice.Name
+
+**Name** As :doc:`String</api/data_types/string>`
+
+  The human-readable unique name of this device. 
+
+  This property is read-only.
+
+  This example loads the names of all the devices into a :doc:`PopupMenu</api/user_interface/desktop/desktoppopupmenu>`.
+
+  .. code:: xojo
+      
+      Var i, maxi As Integer
+      Var device As GameInputDevice
+      
+      ElementPop.RemoveAllRows
+      device = mManager.Device(Me.SelectedRowIndex) ' selected device in Device popup
+
+      If device <> Nil Then
+
+        maxi = device.ElementCount - 1
+
+        For i = 0 To maxi
+          ElementPop.AddRow(device.Element(i).Name)
+        Next
+
+      End If
+      
+      mElement = Nil
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _gameinputdevice.element:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+GameInputDevice.Element
+
+**Element**\(index As :doc:`Integer</api/data_types/integer>`) As :doc:`GameInputElement</api/hardware/gameinputelement>`
+
+  Returns the :doc:`GameInputElement</api/hardware/gameinputelement>` specified by *index*. 
+
+  .. code:: xojo
+      
+      Var i, maxi As Integer
+      Var device As GameInputDevice
+      
+      ElementPop.RemoveAllRows
+      device = mManager.Device(Me.SelectedRowIndex) ' selected device in Device popup
+
+      If device <> Nil Then
+
+        maxi = device.ElementCount - 1
+        
+        For i = 0 To maxi
+          ElementPop.AddRow(device.Element(i).Name)
+        Next
+
+      End If
+      
+      mElement = Nil
+
+
+
+
+Notes
+-----
+A `GameInputDevice` is a specialized input device used for gaming, such as a joystick. You can also read the keyboard and the standard mouse as GameInputDevices. The Device and DeviceCount properties of the :doc:`GameInputManager</api/hardware/gameinputmanager>` class enable you to read the user's GameInputDevices and the Name property of the `GameInputDevice` class gives you the name of each device.
+
+Each of the device's controls is a :doc:`GameInputElement</api/hardware/gameinputelement>`.
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Desktop"
+  "**Operating Systems**", "macOS, Windows"
+
+
+
+.. seealso::
+    
+    :doc:`GameInputElement</api/hardware/gameinputelement>`, :doc:`GameInputManager</api/hardware/gameinputmanager>` classes.

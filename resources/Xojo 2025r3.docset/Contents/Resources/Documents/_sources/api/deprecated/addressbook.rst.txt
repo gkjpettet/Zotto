@@ -1,0 +1,321 @@
+.. meta::
+   :robots: noindex
+
+Class
+
+===========
+AddressBook
+===========
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2019r2. There is no replacement.
+
+
+
+Description
+-----------
+Provides the ability to read from and write to the macOS Address Book.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`CurrentUser<addressbook.currentuser>`, :doc:`AddressBookContact</api/deprecated/addressbookcontact>`,,
+   :ref:`HasUnsavedChanges<addressbook.hasunsavedchanges>`, :doc:`Boolean</api/data_types/boolean>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Add<addressbook.add>`, "Record As :doc:`AddressBookRecord</api/deprecated/addressbookrecord>`", "",
+   :ref:`Contacts<addressbook.contacts>`, "", ":doc:`AddressBookContact()</api/deprecated/addressbookcontact>`",
+   :ref:`Find<addressbook.find>`, "Query As :doc:`String</api/data_types/string>`", ":doc:`AddressBookRecord()</api/deprecated/addressbookrecord>`",
+   :ref:`Groups<addressbook.groups>`, "", ":doc:`AddressBookGroup()</api/deprecated/addressbookgroup>`",
+   :ref:`Remove<addressbook.remove>`, "Record As :doc:`AddressBookRecord</api/deprecated/addressbookrecord>`", "",
+   :ref:`Save<addressbook.save>`, "", ":doc:`Boolean</api/data_types/boolean>`",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _addressbook.currentuser:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+AddressBook.CurrentUser
+
+**CurrentUser** As :doc:`AddressBookContact</api/deprecated/addressbookcontact>`
+
+Gets the current user's "me" entry.
+
+This code accesses the current user's first name.
+
+
+.. code:: xojo
+    
+    Dim book As New AddressBook
+    book = System.AddressBook
+    MsgBox(book.CurrentUser.FirstName.Value)
+
+
+.. _addressbook.hasunsavedchanges:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+AddressBook.HasUnsavedChanges
+
+**HasUnsavedChanges** As :doc:`Boolean</api/data_types/boolean>`
+
+If :doc:`True</api/language/true>`, a Save is needed. Call the Save method to save the changes.
+
+
+
+.. code:: xojo
+    
+    Dim book As New AddressBook
+    book = System.AddressBook
+      
+    If book.HasUnsavedChanges Then
+      If book.Save Then
+        MsgBox("The changes were successful!")
+      End If
+    Else
+      MsgBox("There were no unsaved changes!")
+    End If
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _addressbook.add:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+AddressBook.Add
+
+**Add**\(Record As :doc:`AddressBookRecord</api/deprecated/addressbookrecord>`)
+
+Adds the record to the Address Book.
+
+The following code adds a new contact to the address book.
+
+
+.. code:: xojo
+    
+    Dim book As New AddressBook
+    Dim myContact As AddressBookContact
+    book = System.AddressBook
+    myContact = New AddressBookContact
+      
+    myContact.FirstName = "Xena"
+    myContact.LastName = "Smith"
+    myContact.CompanyName = "Xanadu"
+    myContact.JobTitle = "Free Lance"
+    
+    book.Add(myContact)
+      
+    If book.HasUnsavedChanges Then
+      If book.Save Then
+        MsgBox("The AddressBook was saved!")
+      End If
+    Else
+      MsgBox("There were no unsaved changes!")
+    End If
+
+
+.. _addressbook.contacts:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+AddressBook.Contacts
+
+**Contacts**  As :doc:`AddressBookContact()</api/deprecated/addressbookcontact>`
+
+
+
+Returns an array of all the contacts in the Address Book as an :doc:`AddressBookContact</api/deprecated/addressbookcontact>`.
+
+.. _addressbook.find:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+AddressBook.Find
+
+**Find**\(Query As :doc:`String</api/data_types/string>`) As :doc:`AddressBookRecord()</api/deprecated/addressbookrecord>`
+
+
+
+Find performs a textual search on all Contacts fields for the string passed. It returns an array of all matching Contacts records.
+
+
+.. _addressbook.groups:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+AddressBook.Groups
+
+**Groups**  As :doc:`AddressBookGroup()</api/deprecated/addressbookgroup>`
+
+
+
+Returns an array of all the groups as an :doc:`AddressBookGroup</api/deprecated/addressbookgroup>`.
+
+.. _addressbook.remove:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+AddressBook.Remove
+
+**Remove**\(Record As :doc:`AddressBookRecord</api/deprecated/addressbookrecord>`)
+
+Removes the record from the Address Book.
+
+.. _addressbook.save:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+AddressBook.Save
+
+**Save**  As :doc:`Boolean</api/data_types/boolean>`
+
+
+
+Saves changes to the Address Book. Returns a :doc:`Boolean</api/data_types/boolean>`, :doc:`True</api/language/true>` if the save is successful.
+
+
+
+Sample code
+-----------
+You can create an instance of this class in either of two ways. Use the :doc:`New</api/language/new>` operator in the usual way or call the `AddressBook` property of the :doc:`System</api/os/system>` module.
+
+
+.. code:: xojo
+    
+    Var book As New AddressBook
+    ' or
+    Var book As AddressBook
+    book = System.AddressBook
+
+
+----
+
+You can obtain the contacts using the Contacts method. This code populates an the array of contacts from the user's Address Book.
+
+
+.. code:: xojo
+    
+    Var book As AddressBook
+    book = System.AddressBook
+    
+    Var contacts() As AddressBookContact
+    contacts = book.Contacts
+
+
+----
+
+Once you have the array of contacts, you can get its size with the :ref:`Arrays.LastIndex<arrays.lastindex>` function and use the properties of the :doc:`AddressBookContact</api/deprecated/addressbookcontact>` class to extract any field. The :doc:`AddressBookData</api/deprecated/addressbookdata>` class is able to convert to a :doc:`String</api/data_types/string>` automatically in most cases. If the field does not contain multiple values, it will return the string. 
+
+For example, you can loop through the array of :doc:`AddressBookContacts</api/deprecated/addressbookcontact>` and get the company names. This code puts the company names in a :doc:`ListBox</api/deprecated/listbox>`.
+
+
+.. code:: xojo
+    
+    Var book As AddressBook
+    book = System.AddressBook
+    
+    For Each Contact As AddressBookContact In book.Contacts
+      Listbox1.AddRow(Contact.CompanyName)
+    Next
+
+
+----
+
+You can get the current user's "me" entry from this and extract a field:
+
+
+.. code:: xojo
+    
+    Var book As AddressBook
+    book = System.AddressBook
+    MsgBox(book.CurrentUser.FirstName)
+
+
+----
+
+Here is another way to get a property. It uses the Value method of the :doc:`AddressBookData</api/deprecated/addressbookdata>` method.
+
+
+.. code:: xojo
+    
+    Var book As AddressBook
+    book = System.AddressBook
+    MsgBox(book.CurrentUser.FirstName.Value)
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+:doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`AddressBookAddress</api/deprecated/addressbookaddress>`, :doc:`AddressBookContact</api/deprecated/addressbookcontact>`, :doc:`AddressBookData</api/deprecated/addressbookdata>`, :doc:`AddressBookGroup</api/deprecated/addressbookgroup>`, :doc:`AddressBookRecord</api/deprecated/addressbookrecord>` classes.

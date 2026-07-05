@@ -1,0 +1,315 @@
+Class
+
+==========
+WebRequest
+==========
+
+
+----
+
+
+
+Description
+-----------
+The `WebRequest` object represents an HTTP request.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Body<webrequest.body>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`Method<webrequest.method>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`MIMEType<webrequest.mimetype>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`Path<webrequest.path>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`QueryString<webrequest.querystring>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`RemoteAddress<webrequest.remoteaddress>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`Secure<webrequest.secure>`, :doc:`Boolean</api/data_types/boolean>`, ✓,
+
+
+.. _webrequest.methods:
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Cookie<webrequest.cookie>`, "name As :doc:`String</api/data_types/string>`", ":doc:`String</api/data_types/string>`",
+   :ref:`Header<webrequest.header>`, "name As :doc:`String</api/data_types/string>`", ":doc:`String</api/data_types/string>`",
+   :ref:`HeaderNames<webrequest.headernames>`, "", ":doc:`String()</api/data_types/string>`",
+   :ref:`Parameter<webrequest.parameter>`, "name As :doc:`String</api/data_types/string>`", ":doc:`String</api/data_types/string>`",
+   :ref:`Reset<webrequest.reset>`, "", "",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _webrequest.body:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebRequest.Body
+
+**Body** As :doc:`String</api/data_types/string>`
+
+  The data sent with the request when it's too large to be a parameter such as a file or or large amount of data.
+
+  This property is read-only.
+
+.. _webrequest.method:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebRequest.Method
+
+**Method** As :doc:`String</api/data_types/string>`
+
+  Returns the request type, such as GET, POST, or PUT. 
+
+  This property is read-only.
+
+.. _webrequest.mimetype:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebRequest.MIMEType
+
+**MIMEType** As :doc:`String</api/data_types/string>`
+
+  Gets or sets the HTTP "Content-Type" header. This is merely a convenience feature, setting the header manually using :ref:`Header<webrequest.header>` will perform the exact same task. This value defaults to "text/html". 
+
+  This property is read-only.
+
+.. _webrequest.path:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebRequest.Path
+
+**Path** As :doc:`String</api/data_types/string>`
+
+  Returns the part of the requested url after the path, without the query string. Using the URL http://mydomain.com/folder/file?query as an example, this property would be set to "folder/file". 
+
+  This property is read-only.
+
+  In the :ref:`WebApplication.HandleURL<webapplication.handleurl>` event handler, you can check the URL that was used so that you can perform different actions:
+
+  .. code:: xojo
+      
+      Select Case Request.Path
+      Case "users"
+        ' Return XML containing currently logged in users back to the client
+      Case "status"
+        ' Return XML containing status information back to the client
+      End Select
+
+
+.. _webrequest.querystring:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebRequest.QueryString
+
+**QueryString** As :doc:`String</api/data_types/string>`
+
+  Returns the query part of the requested url. Using the URL http://mydomain.com/folder/file?query as an example, this property would be set to "query". 
+
+  This property is read-only.
+
+  This code in :ref:`WebApplication.HandleURL<webapplication.handleurl>` could fetch information about a user in the database and return it as XML:
+
+  .. code:: xojo
+      
+      Select Case Request.Path
+      Case "user"
+        Var id As String = Request.QueryString
+        If Not id.IsEmpty Then
+          ' Create XML containing data for the user ID
+          Var xml As String
+          xml = CreateUserXML(id)
+          
+          Request.Print(xml)
+          Return True
+        End If
+      End Select
+
+
+.. _webrequest.remoteaddress:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebRequest.RemoteAddress
+
+**RemoteAddress** As :doc:`String</api/data_types/string>`
+
+  Returns the IP Address of the browser making the request. 
+
+  This property is read-only.
+
+  To implement a white list for web requests to your app, you can check the remote address in :ref:`WebApplication.HandleURL<webapplication.handleurl>` and ignore any that you don't approve:
+
+  .. code:: xojo
+      
+      If Request.RemoteAddress = "192.45.34.22" Then
+        ' Do processing
+      
+        Return True
+      Else
+        Return False ' Don't handle the request
+      End If
+
+
+.. _webrequest.secure:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebRequest.Secure
+
+**Secure** As :doc:`Boolean</api/data_types/boolean>`
+
+  Indicates if the request came in over a secure channel. 
+
+  This property is read-only.
+
+.. _webrequest.method_descriptions:
+
+
+
+Method descriptions
+-------------------
+
+
+.. _webrequest.cookie:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebRequest.Cookie
+
+**Cookie**\(name As :doc:`String</api/data_types/string>`) As :doc:`String</api/data_types/string>`
+
+  Returns the cookie using the specified *Name* or an empty string if no such cookie exists.
+
+.. _webrequest.header:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebRequest.Header
+
+**Header**\(name As :doc:`String</api/data_types/string>`) As :doc:`String</api/data_types/string>`
+
+  Gets or sets a request header using the specified *Name*. Setting a header to a blank string removes the header. 
+
+.. _webrequest.headernames:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebRequest.HeaderNames
+
+**HeaderNames** As :doc:`String()</api/data_types/string>`
+
+  Returns and array of all header names. 
+
+.. _webrequest.parameter:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebRequest.Parameter
+
+**Parameter**\(name As :doc:`String</api/data_types/string>`) As :doc:`String</api/data_types/string>`
+
+  Returns the parameter value using the specified *Name* or an empty string if no such parameter exists.
+
+.. _webrequest.reset:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebRequest.Reset
+
+**Reset**
+
+  Resets the request object back to its original state. 
+
+
+
+Notes
+-----
+You are most likely to use this in conjunction with the :ref:`WebApplication.HandleURL<webapplication.handleurl>` event handler. This event handler supplies a parameter (Request As `WebRequest`) that you can use to process the incoming request and send out a reply.
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :ref:`WebApplication.HandleURL<webapplication.handleurl>` event and :doc:`WebResponse</api/web/webresponse>` class.

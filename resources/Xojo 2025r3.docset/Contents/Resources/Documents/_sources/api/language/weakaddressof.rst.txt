@@ -1,0 +1,112 @@
+Operator
+
+=============
+WeakAddressOf
+=============
+
+.. rst-class:: forsearch
+
+Operator
+
+----
+
+
+
+Description
+-----------
+Creates a :doc:`Delegate</api/data_types/additional_types/delegate>`, just like :doc:`AddressOf</api/language/addressof>` does, with the difference that it references the method's object instance using a WeakRef internally.
+
+.. _/api/language/weakaddressof/usage:
+
+Usage
+-----
+
+.. code:: xojo
+   
+   delegate = WeakAddressOf methodName
+   
+
+.. csv-table::
+   :header: "Part", "Description"
+   :widths: auto
+
+   ":doc:`Delegate</api/data_types/additional_types/delegate>`", "A :doc:`delegate</api/data_types/additional_types/delegate>` that references *methodName*. The :doc:`Delegate</api/data_types/additional_types/delegate>` automatically converts to a :doc:`Ptr</api/data_types/additional_types/ptr>`."
+   "methodName", "The method to which you want a pointer."
+
+
+
+
+
+
+Notes
+-----
+It can only be used with instance methods of classes, not with shared methods and global methods from modules (use :doc:`AddressOf</api/language/addressof>` for those).
+
+If the delegate method is invoked after the object has been destroyed, an exception will be raised.
+
+WeakAddressOf and :doc:`AddressOf</api/language/addressof>` are operators, not functions, and cannot be used with parentheses. For example, *WeakAddressOf(someMethod)* leads to an error. Use *WeakAddressOf someMethod* instead.
+
+
+
+Sample code
+-----------
+This example lets you handle the Timer.Action (Desktop & Console projects) event without creating a Timer subclass.
+
+Start by adding a property to the layout:
+
+.. code:: xojo
+    
+    MyTimer As Timer
+
+
+----
+
+Next, add a ProgressBar to the layout. The Timer will update the ProgressBar.
+
+.. note::  This example is using a :doc:`DesktopProgressBar</api/user_interface/desktop/desktopprogressbar>` which has slightly different properties than a :doc:`MobileProgressBar</api/user_interface/mobile/mobileprogressbar>` or :doc:`WebProgressBar</api/user_interface/web/webprogressbar>`.
+
+In the Opening event handler of the layout, instantiate the Timer and indicate that its Action event handler should be handled by a method, TimerAction, that you will add to the layout:
+
+.. code:: xojo
+    
+    MyTimer = New Timer
+    MyTimer.Period = 1000
+    MyTimer.RunMode = Timer.RunModes.Multiple
+    
+    AddHandler MyTimer.Action, WeakAddressOf TimerAction
+
+
+----
+
+Now add the TimerAction method to the layout:
+
+.. code:: xojo
+    
+    Sub TimerAction(sender As Timer)
+      If ProgressBar1.Value < ProgressBar1.MaximumValue Then
+        ProgressBar1.Value = ProgressBar1.Value + 1
+      Else
+        ' Stop Timer and Remove the handler
+        sender.RunMode = Timer.RunModes.Off
+        RemoveHandler MyTimer.Action, WeakAddressOf TimerAction
+      End If
+    End Sub
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`MemoryBlock</api/language/memoryblock>` function; :doc:`AddHandler</api/language/addhandler>`, :doc:`AddressOf</api/language/addressof>`, :doc:`Declare</api/language/declare>` statement; :doc:`Delegate</api/data_types/additional_types/delegate>`, :doc:`Ptr</api/data_types/additional_types/ptr>` data types; :doc:`Operator Precedence</api/language/operators/operator_precedence>`.

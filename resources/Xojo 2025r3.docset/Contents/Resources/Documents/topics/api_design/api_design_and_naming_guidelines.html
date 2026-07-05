@@ -1,0 +1,352 @@
+<html class="writer-html5" lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API design and naming guidelines</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e38b776c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7">
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b">
+      <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=ee278ae5">
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/typesense-docsearch-css@0.3.0">
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.png">
+    <link rel="canonical" href="https://documentation.xojo.com/topics/api_design/api_design_and_naming_guidelines.html">
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=b3ba4146"></script>
+      <script src="../../_static/doctools.js?v=888ff710"></script>
+      <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/js/custom.js?v=66c7f411"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/typesense-docsearch.js@3.0.1"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html">
+    <link rel="search" title="Search" href="../../search.html">
+    <link rel="next" title="Moving To API 2.0" href="moving_to_api_2.0.html">
+    <link rel="prev" title="API design" href="index.html">
+<meta name="docsearch:docusaurus_tag" content="default">
+<meta name="docsearch:language" content="en">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0K88XP34FP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0K88XP34FP');
+</script>
+
+<style>footer {
+    display: none !important;
+}</style></head>
+
+<body class="wy-body-for-nav"> 
+  <!--   <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Xojo
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">GETTING STARTED</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/introduction/index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quickstarts/index.html">QuickStarts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/using_the_ide/index.html">Using the IDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/using_the_xojo_language/index.html">Using the Xojo Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/object-oriented_programming/index.html">Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/example_projects/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/debugging/index.html">Debugging</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">TOPICS</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../advanced_features/index.html">Advanced features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../android/index.html">Android</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API design</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">API design and naming guidelines</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#introduction">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#consistency">Consistency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#case">Case</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#general-naming">General naming</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#boolean-properties">Boolean properties</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#lists">Lists</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#errors">Errors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#enumeration-usage">Enumeration usage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="moving_to_api_2.0.html">Moving to API 2.0</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../application_deployment/index.html">Application deployment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../application_structure/index.html">Application structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build_automation/index.html">Build automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code_management/index.html">Code management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../communication/index.html">Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../custom_controls/index.html">Custom controls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_processing/index.html">Data processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../declares/index.html">Declares</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../file_management/index.html">File management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../graphics/index.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../linux/index.html">Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../localizing_your_apps/index.html">Localizing your apps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migrating_from_other_tools/index.html">Migrating from other development tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../office_automation/index.html">Office Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../os_information/index.html">OS information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../raspberry_pi/index.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../text_handling/index.html">Text handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../threading/index.html">Threading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../xojo_cloud/index.html">Xojo Cloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../xojoscript/index.html">XojoScript</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/compiler_directives/index.html">Compiler directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/console/index.html">Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/cryptography/index.html">Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/data_types/index.html">Data types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/deprecated/index.html">Deprecated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/exceptions/index.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/files/index.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/graphics/index.html"><cite>Graphics</cite></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/hardware/index.html">Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/language/index.html">Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/math/index.html">Math</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/mobile/index.html">Mobile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/os/index.html">OS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/pdf/index.html">PDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/text/index.html">Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/xojocloud/index.html">Xojo Cloud</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">RESOURCES</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/deprecations.html">Deprecations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/learn_object-oriented_programming.html">Learn object-oriented programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/previous_releases/index.html">Previous releases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/programming_the_raspberry_pi_with_xojo.html">Programming the Raspberry Pi with Xojo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/release_notes/2025r3.html">Xojo 2025r3 Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/reporting_bugs_and_making_feature_requests.html">Reporting bugs and making feature requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/system_requirements_for_current_release.html">System requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/extras/index.html">Extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/updating_older_projects.html">Updating older projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/videos/index.html">Videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/xojotalk_podcast.html">XojoTalk podcast</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ESPAÑOL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/guia_rapida/index.html">Guía Rápida</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/iniciacion.html">Iniciación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/tutorial/index.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">FINE PRINT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/copyrights_and_trademarks.html">Copyrights and trademarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/end_user_license_agreement.html">End User License Agreement</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Xojo</a>
+      </nav>
+ -->
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+<!-- 
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">API design</a></li>
+      <li class="breadcrumb-item active">API design and naming guidelines</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+ -->
+<p>             
+  </p><section id="api-design-and-naming-guidelines">
+<a name="//apple_ref/Section/API%20design%20and%20naming%20guidelines" class="dashAnchor"></a><h1 id="APIdesignandnamingguidelines">API design and naming guidelines</h1>
+<p>This is a living document that will be updated periodically when necessary.</p>
+<section id="introduction">
+<span id="topics-api-design-api-design-and-naming-guidelines-introduction"></span><h2>Introduction</h2>
+<p>The purpose of this document is to provide guidelines for creating APIs and naming them such that new APIs are clear, easy to understand and most importantly, consistent with the rest of the Xojo framework.</p>
+<p>The goal of consistency is to make it possible for a user to guess the API of a class with which they have never worked rather than have to learn each one every time. This also makes understanding existing code faster as well. However, consistency should not reduce readability.</p>
+</section>
+<section id="consistency">
+<span id="topics-api-design-api-design-and-naming-guidelines-consistency"></span><h2>Consistency</h2>
+<p>Before creating a new API, review the existing APIs to see if there's one that is similar to what you need for the new functionality.</p>
+</section>
+<section id="case">
+<span id="topics-api-design-api-design-and-naming-guidelines-case"></span><h2>Case</h2>
+<p>Class names are upper camel case.</p>
+<p>Example: <code class="docutils literal notranslate"><span class="pre">TextField</span></code></p>
+<p>Class members are upper camel case.</p>
+<p>Example: <code class="docutils literal notranslate"><span class="pre">TextField.SelectedText</span></code></p>
+<p>Parameters are camel case.</p>
+<p>Example: <code class="docutils literal notranslate"><span class="pre">FolderItem.FromSaveInfo(saveInfo</span> <span class="pre">As</span> <span class="pre">String)</span> <span class="pre">As</span> <span class="pre">FolderItem</span></code></p>
+<p>Namespaces are upper camel case, when used.</p>
+<p>Example: <code class="docutils literal notranslate"><span class="pre">Xojo.Core</span></code></p>
+</section>
+<section id="general-naming">
+<span id="topics-api-design-api-design-and-naming-guidelines-general-naming"></span><h2>General naming</h2>
+<p><strong>Names should provide the most intuitive identification not necessarily the most accurate. They should choose clarity over brevity.</strong> The name should make it immediately obvious what the item is for even if that name is not entirely accurate. For example, previously the name of the event that is called when a button is clicked was called Action rather than Clicked or Pressed because it can be triggered without clicking/pressing the button. That makes Action more accurate but it's also not at all intuitive. In API 2.0, Action has been renamed Pressed which, while less accurate, is far more intuitive. It's obvious what the event is for and the exceptions (such as the fact that a button can be triggered without pressing it - via accessibility features for example) are easy enough to understand. Another example is the Volume class in the context of FolderItems. Most people have to learn what this means. In the API 2.0 we use Drive instead since most volumes are Hard Drives, Flash Drives or Solid State Drives (SSD). Volume is more accurate but not as intuitive since it also has a meaning relating to sound volume.</p>
+<p><strong>Names should not use abbreviations or truncations</strong> unless they are so common that they are spoken that way. For example, Info is acceptable. Sel (for Selection) is not. Abbreviated Min and Max are not acceptable as part of compound framework terms. This does not apply to standard math functions, such as for <code class="docutils literal notranslate"><span class="pre">Min</span></code> and <code class="docutils literal notranslate"><span class="pre">Max</span></code>, which will will not change.</p>
+<p><strong>Class names should be a noun.</strong> For the case when there are two classes, one that can be modified and one that cannot, use the Editable prefix for the one that can be modified and no prefix for the one that cannot be modified. For example, <code class="docutils literal notranslate"><span class="pre">Image</span></code> and <code class="docutils literal notranslate"><span class="pre">EditableImage</span></code>.</p>
+<p><strong>Method names should start with a verb. Follow with a noun for clarification, but do not include a noun if it is redundant.</strong> For example <code class="docutils literal notranslate"><span class="pre">Refresh</span></code> or <code class="docutils literal notranslate"><span class="pre">SetFocus</span></code>.</p>
+<p><strong>Functions (methods that return a value) should be named or prefixed with what they return.</strong> <code class="docutils literal notranslate"><span class="pre">DesktopFolder</span></code> is acceptable. <code class="docutils literal notranslate"><span class="pre">GetDesktopFolder</span></code> is not.</p>
+<p><strong>Event names should be past tense if the event itself has already taken place when the user's code is called.</strong> Example: <code class="docutils literal notranslate"><span class="pre">TextField.TextChanged</span></code> is acceptable because the TextField's value has already been changed.</p>
+<p><strong>Event names should be in the form noun verb.</strong> For example <code class="docutils literal notranslate"><span class="pre">SelectionChanged</span></code>.</p>
+<p><strong>Most controls should have a Pressed event.</strong> Controls whose primary form of user interaction involves the user clicking or tapping the control should have a Pressed event that is passed a parameter when necessary to indicate what was pressed.</p>
+<p><strong>Properties (and Constants) in most cases, should be nouns and named after what they contain.</strong></p>
+<p><strong>Enumeration names should always be plural.</strong> Name of members of type enumeration should always be singular. For example, the Timer class has <code class="docutils literal notranslate"><span class="pre">RunModes</span></code> as an enumeration and <code class="docutils literal notranslate"><span class="pre">RunMode</span></code> as a member of type <code class="docutils literal notranslate"><span class="pre">RunModes</span></code>.</p>
+<p><strong>Omit needless words.</strong> For example, <code class="docutils literal notranslate"><span class="pre">System.GetNetworkInterface</span></code> should just be <code class="docutils literal notranslate"><span class="pre">NetworkInterface</span></code> (and also because functions should be named what they return). TextField has both <code class="docutils literal notranslate"><span class="pre">TextChanged</span></code> and <code class="docutils literal notranslate"><span class="pre">SelectionChanged</span></code>.</p>
+<p><strong>Group associated members.</strong> When possible, if members are associated with each other, use a common prefix so they are listed together alphabetically. For example, <code class="docutils literal notranslate"><span class="pre">DragEntered</span></code> and <code class="docutils literal notranslate"><span class="pre">DragExited</span></code>. However, do this only when other API guidelines can also be satisfied.</p>
+<p><strong>When a class member is specific to a particular platform, it should be prefixed with the name of the platform.</strong> The following are the designated prefixes: Mac, Windows, Linux, iOS, Android, Web and Mobile.</p>
+<section id="boolean-properties">
+<span id="topics-api-design-api-design-and-naming-guidelines-boolean-properties"></span><h3>Boolean properties</h3>
+<p>These prefixes are used with UI-related Boolean properties for situations when it is unclear how the UI may be changed.</p>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Allow</p></td>
+<td><p>Makes a change to the behavior or interface possible but not necessarily immediately.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AllowFocusRing</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Has</p></td>
+<td><p>Makes an immediate visual change to an element of the user interface of the object.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">HasCloseButton</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Is</p></td>
+<td><p>Optionally used for read-only Boolean properties (and functions) when needed for clarity.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IsRectangle</span></code></p></td>
+</tr>
+</tbody>
+</table></div>
+<p>If Allow or Has results in awkward names, use something that is better.</p>
+<p>Otherwise Boolean properties do not have a prefix and are named after what they indicate. For example, <code class="docutils literal notranslate"><span class="pre">Enabled</span></code> or <code class="docutils literal notranslate"><span class="pre">DarkModeIsSupported</span></code>.</p>
+</section>
+</section>
+<section id="lists">
+<span id="topics-api-design-api-design-and-naming-guidelines-lists"></span><h2>Lists</h2>
+<p>List items are accessed via a value from the list or a 0-based index. When an index is used, the preposition “At” is added which differentiates it from a method that looks up by value. Classes that provide access to a list should implement the following standard set of members. For non-generic methods, a noun should be included to help clarify the purpose of the method (as specified using <em>&lt;Item&gt;</em> below). For example, AddRow, AddButton, AddMenu, AddSegment, etc.</p>
+<p>List classes should also always implement the Iterable and Iterator interfaces to allow looping with For Each...Next statements.</p>
+<p>For two dimensional lists (probably only for multi-column listboxes), the <em>&lt;Item&gt;At</em> method should take row and column indexes as parameters and could return the entire item (as an array of the appropriate type) if no column index is passed.</p>
+<p>For list-type containers that have multiple things that are counts (row count, column count, for example) then be specific for all the types of count: RowCount, ColumnCount.</p>
+<p>For user interface controls that are list-oriented (ListBox, PopupMenu, TabPanel, Toolbar, SegmentedControl, etc.) where the user can select an item from the list, the following members should be implemented:</p>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Selected&lt;Item&gt;</strong></p></td>
+<td><p>Returns the item currently selected. If no item is selected, an OutOfBoundsException is raised.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Var</span> <span class="pre">value</span> <span class="pre">As</span> <span class="pre">String</span> <span class="pre">=</span> <span class="pre">Me.SelectedRow</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Selected&lt;Item&gt;Index</strong></p></td>
+<td><p>Allows you to get or set the selected item. If you call this as a function and nothing is selected, an OutOfBoundsException is raised.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Var</span> <span class="pre">index</span> <span class="pre">As</span> <span class="pre">Integer</span> <span class="pre">=</span> <span class="pre">Me.SelectedRowIndex</span></code></p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Me.SelectedIndex</span> <span class="pre">=</span> <span class="pre">5</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Selected&lt;Item&gt;Count</strong></p></td>
+<td><p>Returns the number of items selected.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">If</span> <span class="pre">Me.SelectedSegmentCount</span> <span class="pre">&gt;</span> <span class="pre">0</span> <span class="pre">Then</span></code></p></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Avoid hidden functionality:</strong> Avoid negative indexes for special behaviors. Instead add methods that provide the functionality. For example, <code class="docutils literal notranslate"><span class="pre">Listbox.CellTextAt(-1,</span> <span class="pre">-1)</span></code> is bad as it should really raise an OutOfBoundsException. Instead, a <code class="docutils literal notranslate"><span class="pre">Listbox.Contents</span></code> method that returns a two-dimensional array would be better. With no parameters this is the entire ListBox, with one parameter this is the specific row.</p>
+</section>
+<section id="errors">
+<span id="topics-api-design-api-design-and-naming-guidelines-errors"></span><h2>Errors</h2>
+<p>Errors should raise exceptions rather than return error codes. However, the exceptions raised can have members that provide error codes. Methods should not return booleans to indicate that they succeeded or not as that boolean value is really a simple error code. Instead, the function should throw an exception if it fails.</p>
+</section>
+<section id="enumeration-usage">
+<span id="topics-api-design-api-design-and-naming-guidelines-enumeration-usage"></span><h2>Enumeration usage</h2>
+<p>Use enumerations in place of integer constants when the value is unimportant and they are not used as part of a calculation. For example, bit flags would need to be constants because they are used to calculate actual Integer values.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="API design" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="moving_to_api_2.0.html" class="btn btn-neutral float-right" title="Moving To API 2.0" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p>© Copyright 2025, Xojo, Inc.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   <p>Have a suggestion about the docs? <a href="https://www.xojo.com/newissue">Let us know.</a></p><p>Docs for the Xojo programming language and IDE</p>
+<button onclick="topFunction()" class="btn btn-neutral" id="topbutton" title="Top" accesskey="t" rel="top" style="display: none;">Top <span class="fa fa-arrow-circle-up"></span></button>
+
+
+</footer>
+        
+      
+    
+  
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+
+</body></html>

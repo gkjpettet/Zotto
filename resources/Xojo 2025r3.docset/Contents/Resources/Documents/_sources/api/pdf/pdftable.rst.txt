@@ -1,0 +1,212 @@
+Class
+
+========
+PDFTable
+========
+
+.. rst-class:: forsearch
+
+PDF
+
+----
+
+.. _pdftable.description:
+
+Description
+-----------
+
+A table that can appear in a :doc:`PDFDocument</api/pdf/pdfdocument>`.
+
+.. _pdftable.properties:
+
+Properties
+----------
+
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`BottomMargin<pdftable.bottommargin>`, :doc:`Double</api/data_types/double>`
+   :ref:`ColumnCount<pdftable.columncount>`, :doc:`Integer</api/data_types/integer>`
+   :ref:`ColumnWidths<pdftable.columnwidths>`, :doc:`String</api/data_types/string>`
+   :ref:`DataSource<pdftable.datasource>`, :doc:`PDFTableDataSource</api/pdf/pdftabledatasource>`
+   :ref:`HasRepeatingHeader<pdftable.hasrepeatingheader>`, :doc:`Boolean</api/data_types/boolean>`
+   :ref:`TopMargin<pdftable.topmargin>`, :doc:`Double</api/data_types/double>`
+
+.. _pdftable.property_descriptions:
+
+Property descriptions
+---------------------
+
+.. _pdftable.bottommargin:
+
+----
+
+.. rst-class:: forsearch
+
+PDFTable.BottomMargin
+
+**BottomMargin** As :doc:`Double</api/data_types/double>`
+
+  The size of the bottom margin in points.
+
+.. _pdftable.columncount:
+
+----
+
+.. rst-class:: forsearch
+
+PDFTable.ColumnCount
+
+**ColumnCount** As :doc:`Integer</api/data_types/integer>`
+
+  The number of columns in the table.
+
+.. _pdftable.columnwidths:
+
+----
+
+.. rst-class:: forsearch
+
+PDFTable.ColumnWidths
+
+**ColumnWidths** As :doc:`String</api/data_types/string>`
+
+  The widths of the columns separated by commas.
+
+.. _pdftable.datasource:
+
+----
+
+.. rst-class:: forsearch
+
+PDFTable.DataSource
+
+**DataSource** As :doc:`PDFTableDataSource</api/pdf/pdftabledatasource>`
+
+  The :doc:`PDFTableDataSource</api/pdf/pdftabledatasource>` for the table.
+
+.. _pdftable.hasrepeatingheader:
+
+----
+
+.. rst-class:: forsearch
+
+PDFTable.HasRepeatingHeader
+
+**HasRepeatingHeader** As :doc:`Boolean</api/data_types/boolean>`
+
+  If :doc:`True</api/language/true>`, the header will be drawn again upon on each page the table is present.
+
+.. _pdftable.topmargin:
+
+----
+
+.. rst-class:: forsearch
+
+PDFTable.TopMargin
+
+**TopMargin** As :doc:`Double</api/data_types/double>`
+
+  The size of the top margin in points.
+
+.. _pdftable.sample_code:
+
+
+
+Sample code
+-----------
+
+This example demonstrates adding a table to a new PDF document. *Self* in this case refers a :doc:`DesktopWindow</api/user_interface/desktop/desktopwindow>` implementing the :doc:`PDFTableDataSource</api/pdf/pdftabledatasource>` methods:
+
+.. code:: xojo
+
+    Var d As New PDFDocument
+    Var tTable As New PDFTable
+
+    tTable.ColumnCount = 3
+    tTable.ColumnWidths = "150,150,150"
+    tTable.DataSource = Self
+    tTable.HasRepeatingHeader = True
+
+    d.AddTable(tTable, 20, 20)
+
+The following shows the implementation of the interface in Window1:
+
+.. code:: xojo
+
+    Public Function AddNewRow(rowCount As Integer) As Boolean
+      ' Part of the PDFTableDataSource interface.
+      Return rowCount < 100
+    End Function
+
+    Public Function HeaderHeight() As Double
+      ' Part of the PDFTableDataSource interface.
+      Return 30
+    End Function
+
+    Public Sub PaintHeaderContent(g As Graphics, column As Integer)
+      ' Part of the PDFTableDataSource interface.
+  
+      Var c As Color
+  
+      Select Case Column
+      Case 0
+        c = Color.Red
+      Case 1
+        c = Color.Green
+      Case 2
+        c = Color.Blue
+      End Select
+  
+      g.DrawingColor = c
+      g.FillRectangle(0, 0, g.Width, g.Height)
+  
+      Var s As String = "Column: " + Column.ToString
+  
+      Var x, y As Double
+      x = (g.Width / 2) - (g.TextWidth(s) / 2)
+      y = (g.Height / 2) + (g.TextHeight / 2)
+  
+      g.DrawingColor = Color.Black
+      g.DrawText(s, x, y)
+    End Sub
+
+    Public Sub PaintCell(g As Graphics, row As Integer, column As Integer)
+      ' Part of the PDFTableDataSource interface.
+  
+      g.DrawingColor = Color.Black
+      g.DrawRectangle(0, 0, g.Width, g.Height)
+  
+      Var s As String = "row: " + row.ToString + " column: " + Column.ToString
+      Var h As Double = g.Height / 2 + g.TextHeight / 2
+      g.DrawText(s, 5, h)
+  
+    End Function
+
+    Public Function RowHeight() As Double
+      ' Part of the PDFTableDataSource interface.
+      return 25
+    End Function
+
+.. _pdftable.compatibility:
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+  
+
+.. _pdftable.see_also:
+
+
+.. seealso::
+
+    :doc:`PDFDocument</api/pdf/pdfdocument>` and :doc:`PDFTableDataSource</api/pdf/pdftabledatasource>`

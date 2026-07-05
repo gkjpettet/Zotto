@@ -1,0 +1,254 @@
+.. meta::
+   :robots: noindex
+
+Class
+
+===============
+Xojo.Core.Timer
+===============
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2020r2. Please use :doc:`Timer</api/language/timer>` as a replacement.
+
+
+
+Description
+-----------
+Provides a way to run code at specified intervals.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Mode<xojo.core.timer.mode>`, :ref:`Modes<xojo.core.timer.modes>`,,
+   :ref:`Period<xojo.core.timer.period>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`Tolerance<xojo.core.timer.tolerance>`, :doc:`Integer</api/data_types/integer>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`CallNoParams<xojo.core.timer.callnoparams>`, "", "",
+   :ref:`CallWithArg<xojo.core.timer.callwitharg>`, "argument As :doc:`Variant</api/data_types/variant>`", "",
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`Action<xojo.core.timer.action>`, "", ""
+
+
+
+
+
+
+Enumerations
+------------
+
+
+
+
+.. _xojo.core.timer.modes:
+
+.. rst-class:: forsearch
+
+Xojo.Core.Timer.Modes
+
+Modes
+*****
+
+
+Specifies when the timer gets called. (Off, Single, Multiple)
+
+.. csv-table::
+   :header: "Enum", "Description"
+   :widths: auto
+
+   "Off", "Disables the Timer. The action event handler is no longer called. This is the default."
+   "Single", "Calls the Action event handler once after the Period is reached, then turns the Timer to Off."
+   "Multiple", "Call the Action event handler each time the Period is reached."
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _xojo.core.timer.mode:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.Core.Timer.Mode
+
+**Mode** As :ref:`Modes<xojo.core.timer.modes>`
+
+Specifies if the timer calls the Action event handler once, multiple times or not at all using the Modes enumeration. The default is `Xojo.Core.Timer`.Modes.Off.
+
+Setting Mode to Single or Multiple starts the Timer. 
+
+Set the Mode to Multiple:
+
+
+.. code:: xojo
+    
+    Timer1.Mode = Xojo.Core.Timer.Modes.Multiple
+
+
+.. _xojo.core.timer.period:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.Core.Timer.Period
+
+**Period** As :doc:`Integer</api/data_types/integer>`
+
+Specifies the number of milliseconds between calls to the Action event handler.
+
+A period of 0 means to start the timer immediately on the next event loop and is useful for creating a Timer that runs as soon as possible. The Period is not precise as system events or blocking code can delay the call to the Action event handler.
+
+Set the period to 1 second:
+
+
+.. code:: xojo
+    
+    Timer1.Period = 1000
+
+
+.. _xojo.core.timer.tolerance:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.Core.Timer.Tolerance
+
+**Tolerance** As :doc:`Integer</api/data_types/integer>`
+
+A hint to the system as to how precise (in milliseconds) you need the timer to be, although you may get less tolerance that this depending on what the operating system supports. A value of 0 (the default) means to use the standard for the platform. A value of 100 asks for 100 millisecond tolerance.
+
+
+
+Method descriptions
+-------------------
+
+
+.. _xojo.core.timer.callnoparams:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.Core.Timer.CallNoParams
+
+**CallNoParams**
+
+Any method that does not have a parameter can be used with CallLater and CancelCall.
+
+.. _xojo.core.timer.callwitharg:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.Core.Timer.CallWithArg
+
+**CallWithArg**\(argument As :doc:`Variant</api/data_types/variant>`)
+
+Any method with a single Auto parameter can be used with CallLater or CancelCall.
+
+
+
+Event descriptions
+------------------
+
+
+.. _xojo.core.timer.action:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.Core.Timer.Action
+
+**Action**
+
+Called when the Timer interval is reached, based on the Mode and Period properties.
+
+Timer code always runs in the main thread, shared with UI updates. A long-running process called by a Timer can make the UI unresponsive. In these situations, use a Thread instead.
+
+This code updates an iOSProgressBar:
+
+
+.. code:: xojo
+    
+    ProgressBar1.Value = ProgressBar1.Value + 1
+    
+    ' Stop Timer when ProgressBar reaches maximum
+    If ProgressBar1.Value > ProgressBar1.MaximumValue Then
+      Me.Mode = Xojo.Core.Timer.Modes.Off
+    End If
+
+
+
+
+Notes
+-----
+Timers run on the main thread.
+
+If you instantiate a Timer in code, you'll need to use AddHandler to direct the Action event to a method. Refer to the AddHandler page for an example.
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+:doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`AddHandler</api/language/addhandler>` command

@@ -1,0 +1,416 @@
+Class
+
+=========
+OLEObject
+=========
+
+
+----
+
+
+
+Description
+-----------
+Used to automate COM servers. Use the :doc:`WordApplication</api/windows/wordapplication>`, :doc:`ExcelApplication</api/windows/excelapplication>`, and :doc:`PowerPointApplication</api/windows/powerpointapplication>` classes to automate Microsoft Office applications. OLE is supported on the Windows platform only. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Handle<oleobject.handle>`, :doc:`Ptr</api/data_types/additional_types/ptr>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Constructor<oleobject.constructor0>`, "disp As :doc:`COM.IDispatch</api/windows/idispatch>`"
+   :ref:`Constructor<oleobject.constructor1>`, "objToCopy As OLEObject", "",
+   :ref:`Constructor<oleobject.constructor2>`, "programID As :doc:`String</api/data_types/string>`", "",
+   :ref:`Constructor<oleobject.constructor3>`, "programID As :doc:`String</api/data_types/string>`, newInstance As :doc:`Boolean</api/data_types/boolean>`", "",
+   :ref:`Invoke<oleobject.invoke>`, "name As :doc:`String</api/data_types/string>`"
+   "", "name As :doc:`String</api/data_types/string>`", ":doc:`Variant</api/data_types/variant>`"
+   "", "nameOfFunction As :doc:`String</api/data_types/string>`, parameters() As :doc:`Variant</api/data_types/variant>`"
+   "", "nameOfFunction As :doc:`String</api/data_types/string>`, parameters() As :doc:`Variant</api/data_types/variant>`", ":doc:`Variant</api/data_types/variant>`",
+   :ref:`TypeName<oleobject.typename>`, "", ":doc:`String</api/data_types/string>`",
+   :ref:`Value<oleobject.value>`, "PropertyName As :doc:`String</api/data_types/string>`", ":doc:`Variant</api/data_types/variant>`",
+   :ref:`ValueArray<oleobject.valuearray>`, "name As :doc:`String</api/data_types/string>`, parameters() As :doc:`Variant</api/data_types/variant>`", ":doc:`Variant()</api/data_types/variant>`",
+   :ref:`ValueArray2D<oleobject.valuearray2d>`, "name As :doc:`String</api/data_types/string>`, parameters() As :doc:`Variant</api/data_types/variant>`", ":doc:`Variant()</api/data_types/variant>`",
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`EventTriggered<oleobject.eventtriggered>`, "eventName As :doc:`String</api/data_types/string>`, parameters() As :doc:`Variant</api/data_types/variant>`", ":doc:`Variant</api/data_types/variant>`"
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _oleobject.handle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OLEObject.Handle
+
+**Handle** As :doc:`Ptr</api/data_types/additional_types/ptr>`
+
+  Returns a pointer to the :doc:`IDispatch</api/windows/idispatch>` interface that is being used. 
+
+
+
+Method descriptions
+-------------------
+
+.. _oleobject.constructor0:
+
+----
+
+.. rst-class:: forsearch
+
+OLEObject.Constructor
+
+**Constructor**\(disp As :doc:`COM.IDispatch</api/windows/idispatch>`)
+
+  .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+  Creates an `OLEObject` based upon the :doc:`COM.IDispatch</api/windows/idispatch>` interface passed.
+
+.. _oleobject.constructor1:
+
+----
+
+**Constructor**\(objToCopy as OLEObject)
+
+  Creates a copy of the `OLEObject`. 
+
+.. _oleobject.constructor2:
+
+----
+
+**Constructor**\(programID as :doc:`String</api/data_types/string>`)
+
+  Creates a new `OLEObject` using the passed programID is the COM server's program ID as stored in the registry. It can also be the Class ID (in curly braces). This constructor will try to find a previous instance of the COM server if it is running. Otherwise, it will create a new instance. 
+
+.. _oleobject.constructor3:
+
+----
+
+**Constructor**\(programID as :doc:`String</api/data_types/string>`, newInstance as :doc:`Boolean</api/data_types/boolean>`)
+
+  Creates a new `OLEObject` using the passed ProgramID is the COM server's program ID as stored in the registry. The NewInstance parameter specifies whether to create a new instance of the COM server (:doc:`True</api/language/true>`) or try to use an existing one if it is running (:doc:`False</api/language/false>`). 
+
+  The following example automates Internet Explorer.
+
+  .. code:: xojo
+
+    Try
+      Var obj As OLEObject
+      Var v As Variant
+      Var params(1) As Variant
+      
+      obj = New OLEObject("InternetExplorer.Application", True)
+      obj.Value("Visible") = True
+      params(1) = "https://www.xojo.com"
+      v = obj.Invoke("Navigate", params)
+    Catch err As OLEException
+      MessageBox(err.Message)
+    End Try
+
+
+.. _oleobject.invoke:
+
+----
+
+.. rst-class:: forsearch
+
+OLEObject.Invoke
+
+**Invoke**\(name As :doc:`String</api/data_types/string>`)
+
+  Invokes the method *name* of the COM server.
+
+----
+
+**Invoke**\(name As :doc:`String</api/data_types/string>`) As :doc:`Variant</api/data_types/variant>`
+
+  Invokes the method *name* of the COM server. The value returned is the value returned by the function invoked.
+
+----
+
+**Invoke**\(nameOfFunction As :doc:`String</api/data_types/string>`, parameters() As :doc:`Variant</api/data_types/variant>`)
+
+  Invokes the method *nameOfFunction* of the COM server, and passes the array of parameters to the method. 
+
+----
+
+**Invoke**\(nameOfFunction As :doc:`String</api/data_types/string>`, parameters() As :doc:`Variant</api/data_types/variant>`) As :doc:`Variant</api/data_types/variant>`
+
+  Invokes the method *nameOfFunction* of the COM server, and passes the array of parameters to the method. The value returned is the value returned by the function invoked.
+
+  Make sure to correctly dimension the array, as this will determine the number of parameters that get passed to the method. The first parameter begins at 1.
+
+.. _oleobject.typename:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OLEObject.TypeName
+
+**TypeName** As :doc:`String</api/data_types/string>`
+
+  Returns a :doc:`String</api/data_types/string>` that provides :doc:`Variant</api/data_types/variant>` subtype information about the object. 
+
+.. _oleobject.value:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OLEObject.Value
+
+**Value**\(PropertyName As :doc:`String</api/data_types/string>`) As :doc:`Variant</api/data_types/variant>`
+
+  Used to get or set a value of the object. 
+
+  The parameter *PropertyName* is the name of the property to assign a new value to or to get the value. The value property can optionally take a list of properties when assigning a value, i.e.,
+
+  .. code:: xojo
+      
+    OLEObject.Value(NameOfProperty As String, params() As Variant) = value
+
+
+  If the optional parameter ByValue is :doc:`True</api/language/true>`, property assignment is by value.
+
+.. _oleobject.valuearray:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OLEObject.ValueArray
+
+**ValueArray**\(name As :doc:`String</api/data_types/string>`, parameters() As :doc:`Variant</api/data_types/variant>`) As :doc:`Variant()</api/data_types/variant>`
+
+  Used to get or set a value of the object. 
+
+  The Name parameter is the name of the property to assign a new value to or to get the value. ValueArray can accept a list of parameters to pass to the automation object. The parameters array is assumed to be 1-based.
+
+.. _oleobject.valuearray2d:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OLEObject.ValueArray2D
+
+**ValueArray2D**\(name As :doc:`String</api/data_types/string>`, parameters() As :doc:`Variant</api/data_types/variant>`) As :doc:`Variant()</api/data_types/variant>`
+
+  Used to get or set a value of the object for two-dimensional arrays. 
+
+  The Name parameter is the name of the property to assign a new value to or to get the value. ValueArray2D can accept a list of parameters to pass to the automation object. The *Parameters* array is assumed to be 1-based.
+
+
+
+Event descriptions
+------------------
+
+
+.. _oleobject.eventtriggered:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OLEObject.EventTriggered
+
+**EventTriggered**\(eventName As :doc:`String</api/data_types/string>`, parameters() As :doc:`Variant</api/data_types/variant>`) As :doc:`Variant</api/data_types/variant>`
+
+  Occurs when the `OLEObject` receives an event from the automation server. 
+  The event name is passed as the first parameter and the parameters for the event are passed as an array of :doc:`variants</api/data_types/variant>`. 
+
+
+
+Notes
+-----
+By default, `OLEObject` will make the property assignment by value. If it encounters an error it will try by reference if the property is an object. If the optional ByValue parameter is :doc:`True</api/language/true>`, the property assignment is by value (i.e., a copy); otherwise the assignment is by reference (i.e., a pointer copy). In Visual Basic, an assignment by reference is done using the Set command, but since Xojo doesn't provide that feature, you will need to use the ByValue parameter when you know the assignment should be by reference. 
+
+Currency types are treated as :doc:`String</api/data_types/string>` to preserve precision.
+
+Since `OLEObject` uses :doc:`Operator Lookup</api/language/operators/operator_overloads/operator_lookup>`, you can also use dot notation to access OLEProperties.
+
+
+
+Sample code
+-----------
+The following code automates Internet Explorer.
+
+.. code:: xojo
+
+  Try
+    Var obj As OLEObject
+    Var v As Variant
+    Var params(1) As Variant
+    
+    obj = New OLEObject("InternetExplorer.Application", True)
+    obj.Value("Visible") = True
+    params(1) = "http://www.wikipedia.org/"
+    v = obj.invoke("Navigate", params)
+  Catch err As OLEException
+    MessageBox(err.Message)
+  End Try
+
+
+----
+
+The `OLEObject` class supports setting indexed properties. For example the Word.Document.Compatibility property is an indexed property. Here is an example. 
+
+.. code:: xojo
+    
+  Var word As New OLEObject("Word.Application")
+  Var doc As OLEObject
+    
+  word.Visible = True
+  doc = word.Documents.Add
+    
+  Var params(1) As Variant
+  params(1) = Office.wdNoTabHangIndent
+    
+  doc.Value("Compatibility", params) = True
+  ' or
+  ' doc.Compatibility(Office.wdNoTabHangIndent)=True
+
+
+----
+
+The following code creates a copy of the passed `OLEObject` using the copy constructor and opens a new Word document.
+
+.. code:: xojo
+    
+    Var word As New OLEObject("word.Application")
+    Var wordCopy As OLEObject
+    wordCopy = New OLEObject(word)
+    wordCopy.Visible = True
+    wordCopy.Documents.Add
+
+
+----
+
+This code automates Microsoft Word.
+
+.. code:: xojo
+
+  Try
+    Var obj As OLEObject
+    Var docs As OLEObject
+    Var doc As OLEObject
+    Var range As OLEObject
+    Var v As Variant
+    
+    obj = New OLEObject("Word.Application", True)
+    
+    ' make it visible
+    obj.Value("Visible") = True
+    
+    v = obj.Value("Documents")
+    If v.ObjectValue IsA OLEObject Then
+      docs = OLEObject(v.ObjectValue)
+      v = docs.Invoke("Add")
+      If v.ObjectValue IsA OLEObject Then
+        doc = OLEObject(v.ObjectValue)
+        v = doc.Invoke("Range")
+        If v.ObjectValue IsA OLEObject Then
+          range = OLEObject(v.ObjectValue)
+          range.Value("Text") = "This is a sentence."
+        End If
+      End If
+    End If
+  Catch err As OLEException
+    MessageBox(err.Message)
+  End try
+
+
+----
+
+This code shows how to get the :doc:`MoviePlayer</api/deprecated/movieplayer>` CurrentPosition using both dot notation and function calls:
+
+.. code:: xojo
+    
+  Var o As OLEObject = MoviePlayer1.MovieController
+  Var v As Variant = o.Value("Controls")
+  If v IsA OLEObject Then
+    Var pos As Double = OLEObject(v).Value("CurrentPosition")
+  End If
+
+
+----
+
+And with dot notation:
+
+.. code:: xojo
+    
+  Try
+    Var pos As Double = MoviePlayer1.MovieController.Controls.CurrentPosition
+  Catch e As OLEException
+    MessageBox("OLE access error.")
+  End Try
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "Windows"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`ExcelApplication</api/windows/excelapplication>`, :doc:`Office</api/windows/office>`, :doc:`DesktopXAMLContainer</api/user_interface/desktop/desktopxamlcontainer>`, :doc:`OLEParameter</api/windows/oleparameter>`, :doc:`PowerPointApplication</api/windows/powerpointapplication>`, :doc:`WordApplication</api/windows/wordapplication>` classes; :doc:`OLEException</api/exceptions/oleexception>` error.

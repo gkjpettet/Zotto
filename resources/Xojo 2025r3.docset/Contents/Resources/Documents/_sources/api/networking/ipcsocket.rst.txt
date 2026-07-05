@@ -1,0 +1,686 @@
+Class
+
+=========
+IPCSocket
+=========
+
+
+----
+
+
+
+Description
+-----------
+Used for interprocess communication between two applications on the same computer. Use :doc:`TCPSocket</api/networking/tcpsocket>` for interprocess communication between applications on different computers.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`BytesAvailable<ipcsocket.bytesavailable>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`BytesLeftToSend<ipcsocket.byteslefttosend>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`Handle<ipcsocket.handle>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`IsConnected<ipcsocket.isconnected>`, :doc:`Boolean</api/data_types/boolean>`, ✓,
+   :ref:`Path<ipcsocket.path>`, :doc:`String</api/data_types/string>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Close<ipcsocket.close>`, "", "",
+   :ref:`Connect<ipcsocket.connect>`, "", "",
+   :ref:`EndOfFile<ipcsocket.endoffile>`, "", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`Flush<ipcsocket.flush>`, "", "",
+   :ref:`Listen<ipcsocket.listen>`, "", "",
+   :ref:`Lookahead<ipcsocket.lookahead>`, "encoding As :doc:`TextEncoding</api/text/encoding_text/textencoding>` = :doc:`Nil</api/language/nil>`", "",
+   :ref:`Poll<ipcsocket.poll>`, "", "",
+   :ref:`Read<ipcsocket.read>`, "byteCount As :doc:`Integer</api/data_types/integer>`, encoding As :doc:`TextEncoding</api/text/encoding_text/textencoding>` = :doc:`Nil</api/language/nil>`", ":doc:`String</api/data_types/string>`",
+   :ref:`ReadAll<ipcsocket.readall>`, "encoding As :doc:`TextEncoding</api/text/encoding_text/textencoding>` = :doc:`Nil</api/language/nil>`", ":doc:`String</api/data_types/string>`",
+   :ref:`Write<ipcsocket.write>`, "Text As :doc:`String</api/data_types/string>`", "",
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`Connected<ipcsocket.connected>`, "", ""
+   :ref:`DataAvailable<ipcsocket.dataavailable>`, "", ""
+   :ref:`Error<ipcsocket.error>`, "err As :doc:`RuntimeException</api/exceptions/runtimeexception>`", ""
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _ipcsocket.bytesavailable:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IPCSocket.BytesAvailable
+
+**BytesAvailable** As :doc:`Integer</api/data_types/integer>`
+
+  The number of bytes of data are available in the internal receive buffer. 
+
+  This property is read-only.
+
+  .. code:: xojo
+      
+    TextField1.Text = Me.BytesAvailable.ToString
+
+
+.. _ipcsocket.byteslefttosend:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IPCSocket.BytesLeftToSend
+
+**BytesLeftToSend** As :doc:`Integer</api/data_types/integer>`
+
+  The number of bytes left in the queue remaining to be sent. 
+
+  This enables you to create a synchronous socket without needing to subclass it.
+
+  This property is read-only.
+
+.. _ipcsocket.handle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IPCSocket.Handle
+
+**Handle** As :doc:`Integer</api/data_types/integer>`
+
+  This is the `IPCSocket`'s internal descriptor and it can be used with :doc:`Declare</api/language/declare>` statements. 
+
+  The descriptor is platform-specific. If *Handle* is less than zero, the descriptor is not available.
+
+  This property is read-only.  
+
+.. _ipcsocket.isconnected:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IPCSocket.IsConnected
+
+**IsConnected** As :doc:`Boolean</api/data_types/boolean>`
+
+  Returns :doc:`True</api/language/true>` if connected to another application. 
+
+  This property is read-only.
+
+.. _ipcsocket.path:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IPCSocket.Path
+
+**Path** As :doc:`String</api/data_types/string>`
+
+  Path to a directory that you have write access to, followed by the name chosen for your socket (maximum of 103 characters). 
+
+  Use :ref:`FolderItem<folderitem.nativepath>` to assign the proper path type for all platforms. On Windows, this is an absolute path, e.g. "C:\Temp\mySocketName", while on Linux and macOS it is a POSIX (Unix) path, e.g. "/var/tmp/mySocketName".
+
+  The name and path can be chosen arbitrarily. Ideally, the path should be a private folder you have full control over or, preferably, the system's temporary items folder.
+
+  If you choose a folder you share with other applications, such as the temp folder, you need to ensure that the socket file name is unique to avoid conflicts with other applications that might want to place files into the temp folder as well. Therefore, use a name specific to both you and your application. On macOS, the application bundle identifier, made up from a domain name owned by you, is a good technique.
+  .. warning:: If you use SpecialFolder.Temporary to create the `IPCSocket` file, then the name of the file cannot be the same name as a :doc:`Mutex</api/language/threading/mutex>` (as it also uses that folder).
+
+  Also, if one app invokes the other, the first app could create a random file name and pass its path to the other app. Keep in mind that you may end up with lots of socket files in that folder this way, unless you make sure to delete them after you stop using the IPC socket, as the files don't get deleted automatically (however, macOS and Linux clear up the temp folder upon system restart, so that's one reason why using that folder is recommended).
+
+  Here's an example for a fairly safe generation of the socket path:
+
+  .. code:: xojo
+      
+    ' Replace myEmail and emailDomain.xyz with the parts from your email address,
+    ' and replace myAppName with you app's Name:
+    Var chosenName As String = "myEmail.emailDomain.xyz.myAppName.socket"
+    Var chosenFolder As FolderItem = SpecialFolder.Temporary
+    
+    IPCSocket1.Path = chosenFolder.Child(myAppName).NativePath
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _ipcsocket.close:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IPCSocket.Close
+
+**Close**
+
+  Closes the connection. Call Close when you want to terminate the session. 
+
+.. _ipcsocket.connect:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IPCSocket.Connect
+
+**Connect**
+
+  Attempts to make the connection using the specified *Path*. 
+
+.. _ipcsocket.endoffile:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IPCSocket.EndOfFile
+
+**EndOfFile** As :doc:`Boolean</api/data_types/boolean>`
+
+  Returns :doc:`True</api/language/true>` when there's no more data left to read. 
+
+  This code reads the rows and columns of data from a tab-delimited text file into a :doc:`ListBox</api/user_interface/desktop/desktoplistbox>`:
+
+  .. code:: xojo
+      
+    Var f As FolderItem = FolderItem.ShowOpenFileDialog("text/plain") ' defined as a FileType
+    
+    If f <> Nil Then
+
+      Var textInput As TextInputStream
+      Var rowFromFile, oneCell As String
+    
+      textInput = TextInputStream.Open(f)
+      textInput.Encoding = Encodings.UTF8
+      
+      Do
+    
+        rowFromFile = textInput.ReadLine
+    
+        Var values() As String = rowFromFile.ToArray(String.Chr(9))
+    
+        ListBox1.ColumnCount = values.Count
+        ListBox1.AddRow("")
+    
+        Var col As Integer
+    
+        For Each value As String In values
+    
+          ListBox1.CellTextAt(ListBox1.LastAddedRowIndex, col) = value
+          col = col + 1
+    
+        End For
+    
+      Loop Until textInput.EndOfFile
+    
+      textInput.Close
+    
+    End If
+
+
+  This example reads each pair of bytes from a file and writes them in reverse order to a new file. The user chooses the source file using the Open-file dialog box and saves the new file using the Save as dialog box. The EOF property is used to terminate the :doc:`Do...Loop</api/language/loops/do...loop>`.
+
+  .. code:: xojo
+      
+    Var readFile As FolderItem = FolderItem.ShowOpenFileDialog("text")
+    
+    If readFile <> Nil Then
+    
+      Var ReadStream As BinaryStream = BinaryStream.Open(readFile, False)    
+      Var writeFile As FolderItem = FolderItem.ShowSaveFileDialog("", "")
+    
+      ReadStream.LittleEndian = True
+
+      If writeFile <> Nil Then
+    
+        Var writeStream As BinaryStream = BinaryStream.Create(writeFile, True)
+    
+        writeStream.LittleEndian = True
+    
+        Do Until ReadStream.EndOfFile
+          writeStream.WriteInt8(ReadStream.ReadInt8)
+        Loop
+    
+        writeStream = Nil
+    
+      End If
+    
+      readStream = Nil
+    
+    End If
+
+
+.. _ipcsocket.flush:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IPCSocket.Flush
+
+**Flush**
+
+  Immediately sends the contents of internal write buffers to disk or to the output stream. 
+
+  This function can be useful in point-to-point communication over sockets and similar connections: To optimize for transmission performance, some types of output streams try to collect small pieces of written data into one larger piece for sending instead of sending each piece out individually. By calling Flush, the data collection is stopped and the data is sent without further delay, reducing latency.
+
+  When using this on a stream that ends up as a file on disk, it is useful, too: Any short parts of previously written data are written to disk right away, ensuring the data is actually on disk if the application terminates abruptly, e.g. due to a crash.
+  
+  Avoid calling this method too often. For example, do not call it between successive Write calls because you'll slow down performance without getting much benefit.
+
+  A typical use case would look like this:
+
+  .. code:: xojo
+        
+    mySocket.Write("you typed: ")
+    mySocket.Write(key)
+    mySocket.Write(".")
+    mySocket.Flush
+
+
+.. _ipcsocket.listen:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IPCSocket.Listen
+
+**Listen**
+
+  Listens for a connection. 
+
+.. _ipcsocket.lookahead:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IPCSocket.Lookahead
+
+**Lookahead**\(encoding As :doc:`TextEncoding</api/text/encoding_text/textencoding>` = :doc:`Nil</api/language/nil>`)
+
+  Returns a :doc:`String</api/data_types/string>`, containing the data that is available in the internal queue without removing it.
+
+  The optional *encoding* parameter enables you to specify the text encoding of the data to be returned. The default is :doc:`Nil</api/language/nil>`. Use the :doc:`Encodings</api/text/encoding_text/encodings>` module to specify an encoding.
+
+  This example adds the contents of the internal queue to a :doc:`TextArea</api/user_interface/desktop/desktoptextarea>`. The Listener `IPCSocket` has been added to the window.
+
+  .. code:: xojo
+      
+    TextArea1.AddText(listener.Lookahead)
+
+
+.. _ipcsocket.poll:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IPCSocket.Poll
+
+**Poll**
+
+  Manually polls the socket. 
+
+  The following example polls the `IPCSocket`.
+
+  .. code:: xojo
+      
+    IPCSocket1.Poll
+
+
+.. _ipcsocket.read:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IPCSocket.Read
+
+**Read**\(byteCount As :doc:`Integer</api/data_types/integer>`, encoding As :doc:`TextEncoding</api/text/encoding_text/textencoding>` = :doc:`Nil</api/language/nil>`) As :doc:`String</api/data_types/string>`
+
+  Reads *byteCount* bytes from the input stream and returns a :doc:`String</api/data_types/string>`. 
+
+  If provided, the optional parameter *encoding* specifies the text encoding to be defined for the :doc:`String</api/data_types/string>` to be read.
+
+  If *byteCount* is higher than the amount of bytes currently available in the stream, all available bytes will be returned. Therefore, make sure to always consider the case that you get less than you requested. To see if you received all requested bytes, check the returned string's :ref:`String<string.bytes>` property (avoid using :ref:`Length<binarystream.length>` as it may give a different number if the encoding is not nil).
+
+  If not enough memory is available, you get back an empty string.
+
+  This example reads the first 1000 bytes from a :doc:`BinaryStream</api/files/binarystream>`.
+
+  .. code:: xojo
+      
+    Var readFile As FolderItem = FolderItem.ShowOpenFileDialog("text/plain")
+    
+    If readFile <> Nil Then
+    
+      Var ReadStream As BinaryStream = BinaryStream.Open(readFile, False)
+    
+      ReadStream.LittleEndian = True
+      TextArea1.Text = ReadStream.Read(1000, Encodings.UTF8)
+    
+    End If
+
+
+.. _ipcsocket.readall:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IPCSocket.ReadAll
+
+**ReadAll**\(encoding As :doc:`TextEncoding</api/text/encoding_text/textencoding>` = :doc:`Nil</api/language/nil>`) As :doc:`String</api/data_types/string>`
+
+  Reads all the data from the internal buffer. 
+
+  The optional *encoding* parameter enables you to specify the text encoding of the data to be returned. Use the :doc:`Encodings</api/text/encoding_text/encodings>` module to specify a text encoding.
+
+.. _ipcsocket.write:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IPCSocket.Write
+
+**Write**\(Text As :doc:`String</api/data_types/string>`)
+
+  Writes the passed *Text* to the output stream. 
+
+  Note that in order to make sure that the data actually ends up on disk or gets sent to the socket it is connected to, the stream must either get closed or the :ref:`Flush<writeable.flush>` method be called. Otherwise, the data, if small, may end up temporarily in a write buffer before either a certain time has passed or more data is written. This buffering increases performance when writing lots of small pieces of data, but may be causing unwanted delays when another process, e.g. the other end of a socket connection, is waiting for the data. Consider calling the :ref:`Flush<writeable.flush>` method to reduce latencies that this buffering may cause in such cases.
+
+  If Write fails, an :doc:`IOException</api/exceptions/ioexception>` will be raised.
+
+  This example displays the Save As dialog box and writes the contents of the TextArea1 to a text file.
+
+  .. code:: xojo
+      
+    Var f As FolderItem = FolderItem.ShowSaveFileDialog(FileTypes1.Text, "Untitled.txt")
+    
+    If f <> Nil Then
+    
+      Var stream As BinaryStream
+
+      stream = BinaryStream.Create(f, True)
+      stream.Write(TextArea1.Text)
+      stream.Close
+    
+    End If
+
+
+
+
+Event descriptions
+------------------
+
+
+.. _ipcsocket.connected:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IPCSocket.Connected
+
+**Connected**
+
+  Executes when the connection is established with the server. 
+
+.. _ipcsocket.dataavailable:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IPCSocket.DataAvailable
+
+**DataAvailable**
+
+  Occurs when additional data has come into the internal receive buffer.
+
+  It is your responsibility to read the data from the buffer using Read or ReadAll methods.
+
+.. _ipcsocket.error:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IPCSocket.Error
+
+**Error**\(err As :doc:`RuntimeException</api/exceptions/runtimeexception>`)
+
+  An error occurred. Examine the value of the ErrorNumber and Message properties of the RuntimeException to determine which error occurred.
+
+.. _/api/networking/ipcsocket/interfaces:
+
+
+
+Interfaces
+----------
+
+This class implements the :doc:`Readable</api/files/readable>` and :doc:`Writeable</api/files/writeable>` class interfaces. 
+
+
+
+Notes
+-----
+`IPCSocket` works similarly to a regular :doc:`TCPSocket</api/networking/tcpsocket>`, but instead of using an IP address and Port number, a local file path is used, leading to a so-called socket file. The same path must used on both ends of the connection, and it should preferably be a unique file location inside a temporary folder that's not usually visible to the user. The file might remain in existance even after closing the connection, so you should delete any leftover files from previous connections when you make a new connection.
+
+To connect, first one side must invoke Listen after having set the Path. Then the other can connect to the socket file using the Connect method.
+
+To terminate the connection, call the Close method. This will invoke the Error event on the other end, with its RuntimeException.ErrorNumber set to 102.
+
+----
+
+.. _/api/networking/ipcsocket/performance:
+
+Performance
+***********
+
+
+
+The time between the message being sent and the :ref:`DataAvailable<ipcsocket.dataavailable>` being fired can be as low as 350 microseconds but it varies considerably depending on the type of your application (GUI or Console), what is currently happening on your system, accesses to your hard drive...
+
+For GUI applications, it may take more than 80000 microseconds (80 milliseconds). If your application needs high performance (low latency) exchanging data over a socket, consider these optimizations:
+
+* Call the :ref:`Flush<writeable.flush>` method to push out written data without further delay.
+* Use a :doc:`Timer</api/language/timer>` with a very low :ref:`Period<timer.period>` value, e.g. 1, to call the :ref:`Poll<ipcsocket.poll>` method in order to have the :ref:`DataAvailable<ipcsocket.dataavailable>` event fire as quickly as possible after receiving new data. The Timer can be anywhere in your app, as long as it's active and in continuous mode. Keep in mind that such a fast firing Timer will raise the CPU consumption of your application significantly, though. Fine-tune this adequately.
+
+IPCSockets used in a Console application react faster than in a GUI application, most notably because there is no event loop to take care of the graphical interface and user events. In the following code:
+
+.. code:: xojo
+    
+  'In the Run event of a Console application
+  Do
+    App.DoEvents(n) 'n = 10 or 1
+  Loop
+
+
+When n=10, the maximum latency was 20000 microseconds (20 ms). When n=1, the maximum latency was almost 10 times less (2500 microseconds) but the CPU time consumption raised to 3-4%. Compare the values to those given for a GUI application above. The "App.DoEvents" line does the polling of the `IPCSocket`.
+
+.. note:: The values given will vary on your systems.
+
+
+
+Sample code
+-----------
+The following example establishes communications with another copy of the application. The main window has a :doc:`ListBox</api/user_interface/desktop/desktoplistbox>` for displaying information sent by the other copy of the application, status information, and error messages. There are :doc:`Buttons</api/user_interface/desktop/desktopbutton>` for listening, connecting, and for closing the connection. There is a :doc:`TextArea</api/user_interface/desktop/desktoptextarea>` that you use to enter the messages that you send to the other instance of the application. It sends the contents of the :doc:`TextArea</api/user_interface/desktop/desktoptextarea>` when the :doc:`TextArea</api/user_interface/desktop/desktoptextarea>` has the focus and the Enter key (Return on macOS) is pressed. An `IPCSocket` has been added to the window. 
+
+Before two ends can connect, they both need to set their path to the same location, using a unique name, e.g. like this:
+
+.. code:: xojo
+    
+    MyIPCSocket.Path = SpecialFolder.Temporary.Child("com.mydomain.appname.socket").NativePath
+
+
+----
+
+The Connect button calls the Connect method and disables itself and the Listen button:
+
+.. code:: xojo
+    
+  IPCSocket1.Connect
+    
+  Me.Enabled = False
+  ListenButton.Enabled = False
+
+
+----
+
+The Listen button calls the Listen method and disables itself and the Connect button.
+
+.. code:: xojo
+    
+  IPCSocket1.Listen
+  Me.Enabled = False
+  ConnectButton.Enabled = False
+
+
+----
+
+The Close button calls the Close method to close the connection:
+
+.. code:: xojo
+    
+  IPCSocket1.Close
+
+
+----
+
+The KeyDown event handler for the :doc:`TextArea</api/user_interface/desktop/desktoptextarea>` is:
+
+.. code:: xojo
+    
+  If Key = Chr(13) Or Key = Chr(3) Then ' Return or Enter pressed?
+  
+    IPCSocket1.Write(Me.Text)
+    IPCSocket1.Flush ' makes sure the data gets sent without delay
+    Return True
+  
+  End If
+  
+  Return False
+
+
+----
+
+The event handlers for the `IPCSocket` have code that populate the :doc:`ListBox</api/user_interface/desktop/desktoplistbox>`. Its Connected event handler is:
+
+.. code:: xojo
+    
+  ListBox1.AddRow("Connected")
+
+
+----
+
+Its DataAvailable event handler is:
+
+.. code:: xojo
+    
+  ListBox1.AddRow("DataRecieved: " + Me.ReadAll)
+
+
+----
+
+Its Error event handler is:
+
+.. code:: xojo
+    
+  ListBox1.AddRow("Error: " + e.ErrorNumber.ToString)
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+    
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`SocketCore</api/networking/socketcore>`, :doc:`TCPSocket</api/networking/tcpsocket>` classes.

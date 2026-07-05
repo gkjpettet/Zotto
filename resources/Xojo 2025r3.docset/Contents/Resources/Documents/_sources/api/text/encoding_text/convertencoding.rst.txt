@@ -1,0 +1,91 @@
+Method
+
+===============
+ConvertEncoding
+===============
+
+
+----
+
+
+
+Description
+-----------
+Provides a quick way to convert a string of known encoding to some other encoding, without having to create a :doc:`TextConverter</api/text/encoding_text/textconverter>` object. 
+
+.. _/api/text/encoding_text/convertencoding/usage:
+
+Usage
+-----
+
+.. code:: xojo
+   
+  result = sourceVariable.ConvertEncoding(newEncoding)
+
+
+.. csv-table::
+  :header: "Part", "Type", "Description"
+  :widths: auto
+
+  "result", ":doc:`String</api/data_types/string>`", "The converted string using the *newEncoding* TextEncoding."
+  "sourceVariable", ":doc:`String</api/data_types/string>`", "The string to be converted. It must already have an encoding. Use :doc:`DefineEncoding</api/text/encoding_text/defineencoding>` to set an encoding."
+  "newEncoding", ":doc:`TextEncoding</api/text/encoding_text/textencoding>`", "The encoding to be used in the conversion."
+
+
+
+
+
+
+Notes
+-----
+When you need to write text to a file that will be opened by another app that expects a particular encoding, use `ConvertEncoding` to convert the text to that encoding before you call the Write method.
+
+The string must already have an encoding in order to convert it to something else. Use :doc:`DefineEncoding</api/text/encoding_text/defineencoding>` to set an encoding if it does not have one.
+
+
+
+Sample code
+-----------
+The following code use the :doc:`Encodings</api/text/encoding_text/encodings>` module to convert the text in a :doc:`TextField</api/user_interface/desktop/desktoptextfield>` to the ANSI encoding:
+
+.. code:: xojo
+    
+  Var result As String
+  result = TextField1.Text.ConvertEncoding(Encodings.WindowsANSI)
+
+
+----
+
+Here is an example that converts the text in a :doc:`TextField</api/user_interface/desktop/desktoptextfield>` to the MacRoman encoding.
+
+.. code:: xojo
+    
+  Var f As FolderItem
+  Var fileStream As TextOutputStream
+  
+  file = FolderItem.SaveFileDialog(FileTypes1.Text, "My Info.txt")
+  
+  If f <> Nil Then
+    fileStream = TextOutputStream.Create(f)
+    fileStream.Write(nameField.Text.ConvertEncoding(Encodings.MacRoman))
+    fileStream.Close
+  End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+    
+  :doc:`TextConverter</api/text/encoding_text/textconverter>`, :doc:`TextEncoding</api/text/encoding_text/textencoding>`, :doc:`TextOutputStream</api/files/textoutputstream>` classes; :doc:`DefineEncoding</api/text/encoding_text/defineencoding>`, :doc:`Encoding</api/text/encoding_text/encoding>` functions; :doc:`Encodings</api/text/encoding_text/encodings>` module.

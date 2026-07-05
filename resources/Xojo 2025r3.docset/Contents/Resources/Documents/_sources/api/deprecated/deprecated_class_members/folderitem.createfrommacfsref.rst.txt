@@ -1,0 +1,62 @@
+.. meta::
+   :robots: noindex
+
+SharedMethod
+
+=============================
+FolderItem.CreateFromMacFSRef
+=============================
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2019r2. There is no replacement.
+
+
+
+Description
+-----------
+Creates a :doc:`FolderItem</api/files/folderitem>` from the passed FSRef.
+
+
+
+Notes
+-----
+The method takes a :doc:`MemoryBlock</api/language/memoryblock>` of size 80 containing a Mac OS FSRef structure that can be obtained from various Carbon File Manager functions, usually using the :doc:`Declare</api/language/declare>` statement.
+
+This will only work on macOS. On Windows and Linux it raises a :doc:`PlatformNotSupportedException</api/exceptions/platformnotsupportedexception>`.
+
+
+
+Sample code
+-----------
+For purposes of illustration, this example creates a FolderItem from an internaly-generated :doc:`MemoryBlock</api/language/memoryblock>` that contains a user-selected mp4 file.
+
+
+.. code:: xojo
+    
+    Dim f As New FolderItem
+    Dim g As New FolderItem
+      
+    f = GetOpenFolderItem("video/mp4") ' added using the File Types Editor
+      
+    If f.MacFSRef <> Nil Then
+      g = f.CreateFromMacFSRef(f.MacFSRef)
+      MsgBox(g.NativePath)
+    Else
+      MsgBox("The MacFSRef was not created.")
+    End If
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+:doc:`PlatformNotSupportedException</api/exceptions/platformnotsupportedexception>`.

@@ -1,0 +1,189 @@
+Class
+
+====================
+IllegalCastException
+====================
+
+
+----
+
+
+
+Description
+-----------
+Caused by an attempt to recast an object and then sending it a message that its original type cannot handle. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`ErrorNumber<illegalcastexception.errornumber>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`Message<illegalcastexception.message>`, :doc:`String</api/data_types/string>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Constructor<illegalcastexception.constructor0>`, "message As :doc:`String</api/data_types/string>` = \""\"", errorNumber As :doc:`Integer</api/data_types/integer>` = 0", "",
+   :ref:`Stack<illegalcastexception.stack>`, "", ":doc:`String()</api/data_types/string>`",
+   :ref:`StackFrames<illegalcastexception.stackframes>`, "", ":doc:`StackFrame()</api/exceptions/stackframe>`",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _illegalcastexception.errornumber:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IllegalCastException.ErrorNumber
+
+**ErrorNumber** As :doc:`Integer</api/data_types/integer>`
+
+   Used to contain an error number that describes the runtime error. 
+
+.. _illegalcastexception.message:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IllegalCastException.Message
+
+**Message** As :doc:`String</api/data_types/string>`
+
+   Used to contain descriptive text to display when the runtime exception is encountered. 
+
+
+
+Method descriptions
+-------------------
+
+
+.. _illegalcastexception.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IllegalCastException.Constructor
+
+**Constructor**\(message As :doc:`String</api/data_types/string>` = \"\", errorNumber As :doc:`Integer</api/data_types/integer>` = 0)
+
+   .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+   Used to raise your own :doc:`RuntimeException</api/exceptions/runtimeexception>` with a *message* and optional error number.
+
+.. _illegalcastexception.stack:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IllegalCastException.Stack
+
+**Stack** As :doc:`String()</api/data_types/string>`
+
+   Returns a :doc:`String</api/data_types/string>` array that contains a list of all of the methods in the stack from the main entrypoint to the point at which the exception was invoked. 
+
+   The stack contains all the method names up and including the current method name.
+
+   This feature only works if the **IncludeFunctionNames** property on the App object is selected in the Shared Build Settings.
+
+   In addition to your own method calls, you will also see framework method calls, but these may not always be completely accurate due to insufficient symbols for the OS to resolve.
+
+.. _illegalcastexception.stackframes:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IllegalCastException.StackFrames
+
+**StackFrames** As :doc:`StackFrame()</api/exceptions/stackframe>`
+
+   Returns an array containing the stack when the exception was first raised.
+
+
+
+Notes
+-----
+An `IllegalCastException` error occurs when you attempt to cast an object to a different type and call a method or access a property belonging only to the original type. For example, if you recast a :doc:`DesktopBevelButton</api/user_interface/desktop/desktopbevelbutton>` as a :doc:`DesktopButton</api/user_interface/desktop/desktopbutton>` (see the example below) and then call the DesktopButton's Press method, an `IllegalCastException` will occur because a :doc:`DesktopBevelButton</api/user_interface/desktop/desktopbevelbutton>` isn't a :doc:`DesktopButton</api/user_interface/desktop/desktopbutton>` and happens not to have a Press method.
+
+
+
+Sample code
+-----------
+This example attempts to cast a :doc:`DesktopBevelButton</api/user_interface/desktop/desktopbevelbutton>` as a :doc:`DesktopButton</api/user_interface/desktop/desktopbutton>` then call the Press method of the :doc:`DesktopButton</api/user_interface/desktop/desktopbutton>` class. This example assumes that there is a :doc:`DesktopBevelButton</api/user_interface/desktop/desktopbevelbutton>` called "BevelButton1" in the same window where this code is being called:
+
+.. code:: xojo
+    
+    Var c As DesktopUIControl
+    c = BevelButton1
+    DesktopButton(c).Press
+
+
+----
+
+When you test this code in the IDE, execution will stop at the last line and display an `IllegalCastException` error in your Code editor. If you test the code in a standalone app, the application will display a generic error message and quit when the user clicks OK.
+
+You can handle the error by adding an :doc:`Exception</api/exceptions/exception>` block to your code:
+
+.. code:: xojo
+    
+    Var c As DesktopUIControl
+    c = BevelButton1
+    DesktopButton(c).Press
+    Exception err
+      If err IsA IllegalCastException Then
+        MessageBox("Trying to recast a DesktopBevelButton as DesktopButton!")
+      End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`RuntimeException</api/exceptions/runtimeexception>` parent class; :doc:`Function</api/language/function>`, :doc:`Raise</api/language/raise>` statements; :doc:`Nil</api/language/nil>` datatype; :doc:`Exception</api/exceptions/exception>`, :doc:`Try</api/language/try>` statements.

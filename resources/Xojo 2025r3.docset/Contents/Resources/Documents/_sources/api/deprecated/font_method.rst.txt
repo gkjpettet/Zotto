@@ -1,0 +1,98 @@
+.. meta::
+   :robots: noindex
+
+|beginnosearch|
+
+Method
+
+====
+Font
+====
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2019r2. Please use :ref:`System.FontAt<system.fontat>` as a replacement.
+
+
+
+Description
+-----------
+Used to access the names the installed fonts (0-based). 
+
+.. _/api/deprecated/font_method/usage:
+
+Usage
+-----
+\ *result*\  = \ **Font**\ (\ *index*\ )
+
+.. csv-table::
+   :header: "Part", "Type", "Description"
+   :widths: auto
+
+   "result", ":doc:`String</api/data_types/string>`", "The name of the font whose index number is passed. \ *Result*\  is in the appropriate WorldScript encoding."
+   "index", ":doc:`Integer</api/data_types/integer>`", "The number of the font (0-based)."
+
+
+.. warning::  An :doc:`OutOfBoundsException</api/exceptions/outofboundsexception>` is raised if \ *index*\  is less than 0 or greater than :ref:`System<system.fontcount>` - 1.
+
+
+
+
+
+Notes
+-----
+Fonts are accessed in alphabetical order where `Font` 0 is the first `Font`. Use the :ref:`System<system.fontcount>` function to determine the number of fonts.
+
+Under macOS, `Font` returns `Font` families instead of fonts. This is closer to the older Carbon behavior, but it does not return identical results.
+
+----
+
+.. _/api/deprecated/font_method/using_custom_fonts_in_your_applications:
+
+Using custom fonts in your applications
+***************************************
+
+
+Both macOS and Windows have techniques for loading fonts for a specific application.
+
+On macOS, you can use `ATSApplicationFontsPath <http://developer.apple.com/library/mac/#documentation/general/Reference/InfoPlistKeyReference/Articles/GeneralPurposeKeys.html>`_ key in Info.plist. You add this key, specifying the relative path of the fonts in the Resources folder of your app bundle.
+
+For Windows, the open-source `Windows Functionality Suite <https://github.com/arbp/WFS>`_ provides a method (TemporarilyInstallFont) to do this.
+
+
+
+Sample code
+-----------
+This is a function that determines if the `Font` named passed is installed on the user's computer:
+
+
+.. code:: xojo
+    
+    Function FontAvailable(FontName As String) As Boolean
+      Dim fc As Integer
+      fc = FontCount - 1
+    
+      For i As Integer = 0 To fc
+        If Font(i) = FontName Then
+          Return True
+        End If
+      Next
+      Return False
+    End Function
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+:ref:`System<system.fontcount>` function; :ref:`User Interface Considerations for macOS</topics/user_interface/desktop/macos/user_interface_considerations_for_macos/font_display>` topic
+
+|endnosearch|

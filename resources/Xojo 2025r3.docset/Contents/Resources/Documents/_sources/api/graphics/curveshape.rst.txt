@@ -1,0 +1,499 @@
+Class
+
+==========
+CurveShape
+==========
+
+.. rst-class:: forsearch
+
+Shape
+
+.. rst-class:: forsearch
+
+Curve
+
+----
+
+
+
+Description
+-----------
+Used for drawing lines and curves in a vector graphics environment.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`BorderColor<curveshape.bordercolor>`, :doc:`Color</api/data_types/color>`,,
+   :ref:`BorderOpacity<curveshape.borderopacity>`, :doc:`Double</api/data_types/double>`,,
+   :ref:`BorderWidth<curveshape.borderwidth>`, :doc:`Double</api/data_types/double>`,,
+   :ref:`FillColor<curveshape.fillcolor>`, :doc:`Color</api/data_types/color>`,,
+   :ref:`FillOpacity<curveshape.fillopacity>`, :doc:`Double</api/data_types/double>`,,
+   :ref:`Order<curveshape.order>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`Rotation<curveshape.rotation>`, :doc:`Double</api/data_types/double>`,,
+   :ref:`Scale<curveshape.scale>`, :doc:`Double</api/data_types/double>`,,
+   :ref:`Segments<curveshape.segments>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`X<curveshape.x>`, :doc:`Double</api/data_types/double>`,,
+   :ref:`X2<curveshape.x2>`, :doc:`Double</api/data_types/double>`,,
+   :ref:`Y<curveshape.y>`, :doc:`Double</api/data_types/double>`,,
+   :ref:`Y2<curveshape.y2>`, :doc:`Double</api/data_types/double>`,,
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`ControlX<curveshape.controlx>`, "index As :doc:`Integer</api/data_types/integer>`", ":doc:`Double</api/data_types/double>`",
+   "", "index As :doc:`Integer</api/data_types/integer>`, :doc:`Assigns</api/language/assigns>` value As :doc:`Double</api/data_types/double>`", "",
+   :ref:`ControlY<curveshape.controly>`, "index As :doc:`Integer</api/data_types/integer>`", ":doc:`Double</api/data_types/double>`",
+   "", "index As :doc:`Integer</api/data_types/integer>`, :doc:`Assigns</api/language/assigns>` value As :doc:`Double</api/data_types/double>`", "",
+
+
+Property descriptions
+---------------------
+
+
+.. _curveshape.bordercolor:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+CurveShape.BorderColor
+
+**BorderColor** As :doc:`Color</api/data_types/color>`
+
+    The color of the object's border. In the case of a line (`CurveShape`), it's the color of the line itself.
+
+.. _curveshape.borderopacity:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+CurveShape.BorderOpacity
+
+**BorderOpacity** As :doc:`Double</api/data_types/double>`
+
+    Indicates the level of opacity. 
+
+    Degrees of transparency is currently supported only on macOS and Windows. On other platforms, the border is either visible (100%) or invisible.
+
+    The following code adds a border to a `CurveShape`:
+
+    .. code:: xojo
+        
+        Var a As New CurveShape
+        a.BorderOpacity = 100
+        g.DrawObject(a)
+
+
+.. _curveshape.borderwidth:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+CurveShape.BorderWidth
+
+**BorderWidth** As :doc:`Double</api/data_types/double>`
+
+    The width of the border, in points. The default is 1.0.
+
+.. _curveshape.fillcolor:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+CurveShape.FillColor
+
+**FillColor** As :doc:`Color</api/data_types/color>`
+
+    The color of the interior of the shape.
+
+.. _curveshape.fillopacity:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+CurveShape.FillOpacity
+
+**FillOpacity** As :doc:`Double</api/data_types/double>`
+
+    The opacity of the interior, from 0 (completely transparent) to 100 (opaque).
+
+.. _curveshape.order:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+CurveShape.Order
+
+**Order** As :doc:`Integer</api/data_types/integer>`
+
+    The number of off-curve control points that are used. 
+
+    It is one of the following values:
+
+    .. csv-table::
+        :header: "Value", "Description"
+        :widths: auto
+
+        "0", "A straight line from X, Y to X2,Y2 is used."
+        "1", "A quadratic Bezier curve is drawn using one control point."
+        "2", "A cubic Bezier curve is drawn using two control points."
+
+
+    When following code is in the Paint event of a :doc:`DesktopCanvas</api/user_interface/desktop/desktopcanvas>` it draws a simple curve. The negative value of ControlY(0) places the control point above the imaginary straight line from X,Y to X2,Y2.
+
+    .. code:: xojo
+        
+        Var c As New CurveShape
+        c.ControlX(0) = 120
+        c.ControlY(0) = -40
+        c.Order = 1
+        c.X = 10
+        c.Y = 100
+        c.X2 = 250
+        c.Y2 = 100
+        
+        g.DrawObject(c, c.X, c.Y)
+
+
+.. _curveshape.rotation:
+
+----
+
+.. rst-class:: forsearch
+
+CurveShape.Rotation
+
+**Rotation** As :doc:`Double</api/data_types/double>`
+
+    Clockwise rotation, in radians, around the X, Y point.
+
+    This code rotates the curve 0.9 radians.
+
+    .. code:: xojo
+        
+        Var a As New CurveShape
+        a.Rotation = 0.90
+        a.BorderOpacity = 100
+        a.BorderColor = Color.Black
+        a.BorderWidth = 2.75
+        g.DrawObject(a)
+
+.. _curveshape.scale:
+
+----
+
+.. rst-class:: forsearch
+
+CurveShape.Scale
+
+**Scale** As :doc:`Double</api/data_types/double>`
+
+    The scaling factor relative to the object's original size.
+
+    The following code draws two lines changing the scale of the second to 2:
+
+    .. code:: xojo
+        
+        Var a As New CurveShape
+        a.BorderOpacity = 100
+        a.BorderColor = Color.Black
+        a.BorderWidth = 2.75
+        
+        Var b As New CurveShape
+        b.X = 50
+        b.Scale = 2
+        b.BorderOpacity = 100
+        b.BorderColor = Color.Red
+        b.BorderWidth = 2.75
+        
+        g.DrawObject(a)
+        g.DrawObject(b)
+
+
+.. _curveshape.segments:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+CurveShape.Segments
+
+**Segments** As :doc:`Integer</api/data_types/integer>`
+
+    The number of straight line segments to use to approximate a curve. The default value of zero will cause a "sensible" number of segments to be used.
+
+    When following code is in the Paint event of a :doc:`DesktopCanvas</api/user_interface/desktop/desktopcanvas>` it draws a simple curve. The negative value of ControlY(0) places the control point above the imaginary straight line from X,Y to X2,Y2.
+
+    .. code:: xojo
+        
+        Var c As New CurveShape
+        c.ControlX(0) = 120
+        c.ControlY(0) = -40
+        c.Order = 1
+        c.Segments = 3
+        c.X = 10
+        c.Y = 100
+        c.X2 = 250
+        c.Y2 = 100
+        
+        g.DrawObject(c, c.X, c.Y)
+
+
+.. _curveshape.x:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+CurveShape.X
+
+**X** As :doc:`Double</api/data_types/double>`
+
+    The horizontal position of the start of line or curve. The default value is 0.
+
+    This example sets the horizontal position to 100 pixels from the left of the containing :doc:`Canvas</api/user_interface/desktop/desktopcanvas>`.
+
+    .. code:: xojo
+        
+        Var a As New CurveShape
+        a.X = 100
+        a.BorderOpacity = 100
+        a.BorderColor = Color.Black
+        g.DrawObject(a)
+
+
+.. _curveshape.x2:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+CurveShape.X2
+
+**X2** As :doc:`Double</api/data_types/double>`
+
+    The horizontal position of the end of the line or curve. The default value is X + 100.
+
+    The following method is in the Paint event of a :doc:`Window</api/user_interface/desktop/desktopwindow>`. It draws a simple curve. The negative value of ControlY(0) places the control point above the imaginary straight line from X,Y to X2,Y2.
+
+    .. code:: xojo
+        
+        Var c As New CurveShape
+        c.ControlX(0) = 120
+        c.ControlY(0) = -40
+        c.Order = 1
+        c.X = 10
+        c.Y = 100
+        c.X2 = 250
+        c.Y2 = 100
+        
+        g.DrawObject(c, c.X, c.Y)
+
+
+.. _curveshape.y:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+CurveShape.Y
+
+**Y** As :doc:`Double</api/data_types/double>`
+
+    The vertical position of the start of the line or curve. The default value is 0.
+
+    This example moves the position of the shape down 100 pixels from the top of the containing :doc:`Canvas</api/user_interface/desktop/desktopcanvas>`.
+
+    .. code:: xojo
+        
+        Var a As New CurveShape
+        a.Y = 100
+        a.BorderOpacity = 100
+        a.BorderColor = Color.Black
+        g.DrawObject(a)
+
+
+.. _curveshape.y2:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+CurveShape.Y2
+
+**Y2** As :doc:`Double</api/data_types/double>`
+
+    The vertical position of the end of the line or curve. The default value is Y + 100.
+
+    The following method is in the Paint event of a :doc:`Window</api/user_interface/desktop/desktopwindow>`. It draws a simple curve. The negative value of ControlY(0) places the control point above the imaginary straight line from X,Y to X2,Y2.
+
+    .. code:: xojo
+        
+        Var c As New CurveShape
+        c.ControlX(0) = 120
+        c.ControlY(0) = -40
+        c.Order = 1
+        c.X = 10
+        c.Y = 100
+        c.X2 = 250
+        c.Y2 = 100
+        
+        g.DrawObject(c, c.X, c.Y)
+
+
+
+Method descriptions
+-------------------
+
+.. _curveshape.controlx:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+CurveShape.ControlX
+
+**ControlX**\(index As :doc:`Integer</api/data_types/integer>`) As :doc:`Double</api/data_types/double>`
+
+**ControlX**\(index As :doc:`Integer</api/data_types/integer>`, :doc:`Assigns</api/language/assigns>` value As :doc:`Double</api/data_types/double>`)
+
+    Use the zero-based index to access control points (horizontal position).
+
+    The following method is in the MouseDown event of a :doc:`Window</api/user_interface/desktop/desktopwindow>`. It draws a simple  curve when the user presses the mouse button. The negative value of ControlY(0) places the control point above the imaginary straight line from x, y to x2, y2.
+
+    .. code:: xojo
+        
+        Var c As New CurveShape
+        c.ControlX(0) = 120
+        c.ControlY(0) = -40
+        c.Order = 1
+        c.X = 10
+        c.Y = 100
+        c.X2 = 250
+        c.Y2 = 100
+        
+        g.DrawObject(c, c.X, c.Y)
+
+
+.. _curveshape.controly:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+CurveShape.ControlY
+
+**ControlY**\(index As :doc:`Integer</api/data_types/integer>`) As :doc:`Double</api/data_types/double>`
+
+**ControlY**\(index As :doc:`Integer</api/data_types/integer>`, :doc:`Assigns</api/language/assigns>` value As :doc:`Double</api/data_types/double>`)
+
+    Use the zero-based index to access control points (vertical position).
+
+    The following method is in the Paint event of a :doc:`Window</api/user_interface/desktop/desktopwindow>`. It draws a simple  curve when the user presses the mouse button. The negative value of ControlY(0) places the control point above the imaginary straight line from x, y to x2, y2.
+
+    .. code:: xojo
+        
+        Var c As New CurveShape
+        c.ControlX(0) = 120
+        c.ControlY(0) = -40
+        c.Order = 1
+        c.X = 10
+        c.Y = 100
+        c.X2 = 250
+        c.Y2 = 100
+        
+        g.DrawObject(c, c.X, c.Y)
+
+
+
+
+
+Notes
+-----
+For CurveShapes, the default value for the BorderOpacity property is 100 and the default value for FillColor is 0.
+
+When you set Order to zero, you get a straight line from X,Y to X2,Y2. You use control points when you want to 'bend' the line in a particular way. When you set Order to 1, the line bends towards ControlX(0),ControlY(0) on its way from X,Y to X2,Y2. This is what happens in the example. The further away the control point is, the more the line will deviate in that direction. 
+
+If Order is set to 2, there are two control points. The line will bend first towards ControlX(0),ControlY(0), and then towards ControlX(1),ControlY(1). At the end points, the curve points directly at the associated control point. The curve is guaranteed to always stay within the polygon formed by the endpoints and the control points (if any).
+
+
+
+Sample code
+-----------
+The following method is in the Paint event of a :doc:`Window</api/user_interface/desktop/desktopwindow>`. It draws a simple curve. The negative value of ControlY(0) places the control point above the imaginary straight line from X,Y to X2,Y2.
+
+.. code:: xojo
+    
+    Var c As New CurveShape
+    c.ControlX(0) = 120
+    c.ControlY(0) = -40
+    c.Order = 1
+    c.X = 10
+    c.Y = 100
+    c.X2 = 250
+    c.Y2 = 100
+    
+    g.DrawObject(c, c.X, c.Y)
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object2D</api/graphics/object2d>` parent class; :doc:`FigureShape</api/graphics/figureshape>`, :doc:`FolderItem</api/files/folderitem>`, :doc:`Group2D</api/graphics/group2d>`, :doc:`Graphics</api/graphics/graphics>`, :doc:`Object2D</api/graphics/object2d>`, :doc:`OvalShape</api/graphics/ovalshape>`, :doc:`Picture</api/graphics/picture>`, :doc:`PixmapShape</api/graphics/pixmapshape>`, :doc:`RectShape</api/graphics/rectshape>`, :doc:`RoundRectShape</api/graphics/roundrectshape>`, :doc:`TextShape</api/graphics/textshape>` classes.

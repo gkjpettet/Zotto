@@ -1,0 +1,118 @@
+Concept
+
+===================
+Operator Precedence
+===================
+
+.. rst-class:: forsearch
+
+Operator
+
+----
+
+
+
+Description
+-----------
+This section describes the order in which operators are executed in an expression that has two or more operators.
+
+
+
+Notes
+-----
+Operator Precedence determines the order in which operators execute when there is more than one operator in an expression. For example, the expression:
+
+.. code:: xojo
+    
+    5 + 2 / 3
+
+
+contains both the division and addition operators. It matters whether the division or the addition takes place first. You can force a particular precedence via parentheses. By default, division has precedence over addition, so this expression would evaluate as 5 plus 2/3. You can force it to do the addition first by writing: 
+
+.. code:: xojo
+    
+    (5 + 2) / 3
+
+
+It is easy to be confused (especially if you have a mathematical background).  The following produces what might be an unexpected result:
+
+.. code:: xojo
+    
+    -4 ^ 2 = -16
+
+
+To get the expected result use: 
+
+.. code:: xojo
+    
+    (-4) ^ 2 = 16
+
+
+The order from highest precedence to lowest is shown in the following table: 
+
+.. csv-table::
+   :header: "Operator", "Description"
+   :widths: auto
+
+   ".", "Dot operator"
+   ":doc:`AddressOf</api/language/addressof>`", ":doc:`Delegate</api/data_types/additional_types/delegate>` creation operator"
+   ":doc:`IsA</api/language/operators/comparison/isa>`, :doc:`Is</api/language/operators/comparison/is>`", "Object comparison operators"
+   ":doc:`^</api/language/operators/mathematical/^>`", "Exponentiation operator"
+   ":doc:`-</api/language/operators/mathematical/->`", "Negation or the unary minus operator"
+   ":doc:`Not</api/language/operators/bitwise_logical/not>`", "Logical not operator"
+   ":doc:`*</api/language/operators/mathematical/x>` :doc:`Division</api/language/operators/mathematical/division>` :doc:`Integer Division</api/language/operators/mathematical/integer_division>` :doc:`Mod</api/language/operators/mathematical/mod>`", "Multiplication and division arithmetic operators"
+   ":doc:`-</api/language/operators/mathematical/->` :doc:`+</api/language/operators/mathematical/+>`", "Subtraction and addition arithmetic operators"
+   ":doc:`=</api/language/operators/comparison/less_than_or_equal>` :doc:`\></api/language/operators/comparison/greater_than>` :doc:`<</api/language/operators/comparison/less_than>` :doc:`\>=</api/language/operators/comparison/greater_than_or_equal>` :doc:`\<=</api/language/operators/comparison/less_than_or_equal>` :doc:`<></api/language/operators/comparison/not_equal>`", "Comparison operators"
+   ":doc:`And</api/language/operators/bitwise_logical/and>`", "Bitwise and logical operator"
+   ":doc:`Or</api/language/operators/bitwise_logical/or>` :doc:`Xor</api/language/operators/bitwise_logical/xor>`", "Bitwise and logical operator"
+   ":doc:`:</api/language/operators/pair_operator>`", "Pair creation operator"
+
+
+If there is more than one operator in an expression with the same precedence, they are evaluated in left-to-right order (left associative) in the expression. For example:
+
+.. code:: xojo
+    
+    Var number As Integer
+    number = 5 / 100 * 255
+    ' number = 12
+
+
+All operators are left-associative except for pairs (:doc:`:</api/language/pair>`) and exponentiation (:doc:`^</api/language/operators/mathematical/^>`).
+
+Left associative means that (foo or bar or baz) will evaluate like ((foo or bar) or baz) instead of (foo or (bar or baz)). Conversely, right associative means that (foo : bar : baz) will evaluate like (foo : (bar : baz)) instead of ((foo : bar) : baz).
+
+----
+
+.. _/api/language/operators/operator_precedence/short-circuit_evaluation:
+
+Short-circuit evaluation
+************************
+
+When used within an :doc:`If..Then</api/language/if...then...else>` statement, once the first expression results to :doc:`False</api/language/false>`, none of the subsequent expressions are evaluated. In this example, the IsValid method is not called because the first expression is :doc:`False</api/language/false>`. This is referred to as short-circuit evaluation:
+
+.. code:: xojo
+    
+    Var b As Boolean = False
+
+    If b And IsValid("value") Then ' IsValid does not get called
+      ...
+    End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+    
+    :doc:`-</api/language/operators/mathematical/->`, :doc:`*</api/language/operators/mathematical/x>`, :doc:`+</api/language/operators/mathematical/+>`, :doc:`/</api/language/operators/mathematical/division>`, :doc:`:</api/language/operators/pair_operator>`, :doc:`\></api/language/operators/comparison/greater_than>`, :doc:`\>=</api/language/operators/comparison/greater_than_or_equal>`, :doc:`<</api/language/operators/comparison/less_than>`, :doc:`\<=</api/language/operators/comparison/less_than_or_equal>`, :doc:`=</api/language/operators/comparison/equals_operator>`, :doc:`<></api/language/operators/comparison/not_equal>`, :doc:`\\</api/language/operators/mathematical/integer_division>`, :doc:`^</api/language/operators/mathematical/^>`, :doc:`AddressOf</api/language/addressof>`, :doc:`And</api/language/operators/bitwise_logical/and>`, :doc:`If</api/language/if>`, :doc:`IsA</api/language/operators/comparison/isa>`, :doc:`Mod</api/language/operators/mathematical/mod>`, :doc:`Or</api/language/operators/bitwise_logical/or>`, :doc:`Xor</api/language/operators/bitwise_logical/xor>` operators; :doc:`If...Then...Else</api/language/if...then...else>` command

@@ -1,0 +1,231 @@
+=======================
+Calling native iOS APIs
+=======================
+
+
+You can call into Cocoa Touch APIs to use methods and properties that are not built into the framework by using the :doc:`Declare</api/language/declare>` command. To create a Declare statement you first need to track down the API you want to use using Apple's documentation: `Apple Developer Documentation <https://developer.apple.com/documentation?language=objc>`_. Most of the time you will reference the `Foundation <https://developer.apple.com/documentation/foundation>`_ and `UIKit <https://developer.apple.com/documentation/uikit>`_ libraries, but there are many other libraries as well. Xojo Declares use the Objective-C names so be sure to refer to those in the documentation rather than the Swift naming.
+
+When you call Cocoa methods you supply the method name using the Selector part of the Declare command. The selector name has to end in a ":" if there are any parameters that are passed, an oddity of how Objective-C works. Unlike with Xojo methods, the case of the name also has to match exactly. For the Xojo Declare, the first parameter is always required and must be a reference to the class containing the method you are calling.
+
+
+.. _/topics/declares/calling_native_ios_apis/give_focus_to_a_text_field:
+
+
+
+Give focus to a text field
+--------------------------
+
+To start with a simple example, consider that you may want to set focus to a text control such as an :doc:`MobileTextField</api/user_interface/mobile/mobiletextfield>`. Xojo does not provide a method for this. Looking at the Summary on the MobileTextField page you'll see that the actual UIKit control is called "UITextField". Click the link to open the Apple doc page. On the doc page you'll find information about calling becomeFirstResponder to show the keyboard, which is what happens when a text field gets focus. When you click on `becomeFirstResponder <https://developer.apple.com/documentation/uikit/uiresponder/1621113-becomefirstresponder>`_ you'll get to its doc page with this declaration:
+
+
+.. code:: xojo
+    
+    (BOOL)becomeFirstResponder;
+
+
+The above is Objective-C code that indicates that this is a function that returns a Boolean value. You should also note on the page that this is part of the UIKit library. With this information you can now create a Xojo Declare command to call it:
+
+
+.. code:: xojo
+    
+    Declare Function becomeFirstResponder Lib "UIKit" Selector "becomeFirstResponder" (controlHandle As Ptr) As Boolean
+
+
+The important thing to note here is that you have to always have a parameter (the first parameter) that is a reference to an instance of the class (or control in this case).
+
+You can call this method just as you would any other Xojo method, but remember you have to pass it a reference to the control. Assuming you have a control called TextField1 on the view you can call the method like this:
+
+
+.. code:: xojo
+    
+    Call becomeFirstResponder(TextField1.Handle)
+
+
+The Call command is used to ignore the return value, which is not relevant in this situation.
+
+If you want to use this function often you can wrap it in an Extension method so that it is available everywhere. To do this, create a module and add a global method to it with this declaration:
+
+
+.. code:: xojo
+    
+    SetFocus(Extends c As MobileTextField) As Boolean
+
+
+To the method, add the Declare code as follows:
+
+
+.. code:: xojo
+    
+    Declare Function becomeFirstResponder Lib "UIKit" Selector "becomeFirstResponder" (controlHandle As Ptr) As Boolean
+    Return becomeFirstResponder(c.Handle)
+
+
+Now you can call the method like this:
+
+
+.. code:: xojo
+    
+    Call TextField1.SetFocus
+
+
+
+.. _/topics/declares/calling_native_ios_apis/use_the_clipboard:
+
+
+
+Use the Clipboard
+-----------------
+
+As a more advanced example, this is how you can add some text to the system clipboard. On iOS the clipboard is actually called the pasteboard and is managed by the UIPasteboard class. Looking a Apple's docs for `UIPasteboard <https://developer.apple.com/documentation/uikit/uipasteboard?language=objc>`_ you'll see two methods that are useful. First is the `generalPasteboard <https://developer.apple.com/documentation/uikit/uipasteboard/1622106-generalpasteboard>`_ shared method that gets the instance of the system pasteboard. The other method is `setValue <https://developer.apple.com/documentation/uikit/uipasteboard/1622079-setvalue?language=objc>`_ which is used to put content, such as text, onto the pasteboard.
+
+To get started, in Xojo create a public method on the App object and call it AddTextToPasteboard with this declaration:
+
+
+.. code:: xojo
+    
+    AddTextToPasteboard(value As String)
+
+
+The first bit of code you need has to get a reference to the UIPasteboard class and then call the generalPasteboard method to get an instance of the system UIPasteboard.
+
+In order to do this, you'll need to use a common utility function, NSClassFromString, that gets a reference to an iOS class. So this is the first line of code:
+
+
+.. code:: xojo
+    
+    Declare Function NSClassFromString Lib "Foundation" (className As CFStringRef) As Ptr
+
+
+You can now use this function to get a reference to the UIPasteboard class:
+
+
+.. code:: xojo
+    
+    Var uiPasteboardClass As Ptr = NSClassFromString("UIPasteboard")
+
+
+Now you can call the generalPasteboard method by passing in the reference to the UIPasteboard class (UIPasteboard is part of the UIKit library):
+
+
+.. code:: xojo
+    
+    Declare Function sharedApplication Lib "UIKit" Selector "sharedApplication" (classRef As Ptr) As Ptr
+    Var sharedApp As Ptr = sharedApplication(uiAppClass)
+
+
+For reference, here is the declaration for the setValue method from the Apple docs:
+
+
+.. code:: xojo
+    
+    - (void)setValue:(id)value 
+    forPasteboardType:(NSString *)pasteboardType;
+
+
+This declaration tells you the method is a Sub (the void at the beginning indicates it does not return a value) and that it takes two parameters: a value and the pasteboardType (as Text). Since this example is for putting text in the pasteboard the setValue method can be mapped to a Xojo Declare command like this:
+
+
+.. code:: xojo
+    
+    Declare Sub setValue Lib "UIKit" Selector "setValue:forPasteboardType:" (pasteboardReference As Ptr, _
+      value As CFStringRef, _
+      pasteboardType As CFStringRef)
+
+
+Remember, the first parameter is always a reference to the class, which is the pasteboard in this case. Another thing to note is that the name for the selector is not just the method name of "setValue". Objective-C uses names that include the parameter so the selector is actually called "setValue:forPasteboardType" (the proper case is important). This is the full name you'll see on the Apple doc page for the method. Lastly, when you see NSString as an Objective-C type you can instead substitute the Xojo type of :doc:`CFStringRef</api/data_types/additional_types/cfstringref>` which will automatically convert a Text value to the correct type needed for the Declare.
+
+With this Declare in place you can now call the method to put the text onto the pasteboard:
+
+
+.. code:: xojo
+    
+    setValue(generalPasteboard(NSClassFromString("UIPasteboard")), value, "public.text")
+
+
+The pasteboardType takes a UTI which for text is "public.text".
+
+Combining all this code together results in this method:
+
+
+.. code:: xojo
+    
+    Public Sub AddTextToPasteboard(value As String)
+      ' Get a reference to the system pasteboard
+      Declare Function NSClassFromString Lib "Foundation" (className As CFStringRef) As Ptr
+      Var uiPasteboardClass As Ptr = NSClassFromString("UIPasteboard")
+      Declare Function generalPasteboard Lib "UIKit" Selector "generalPasteboard" (classRef As Ptr) As Ptr
+      Var pasteboard As Ptr = generalPasteboard(uiPasteboardClass)
+      
+      ' Put the value onto the pasteboard
+      Declare Sub setValue Lib "UIKit" Selector "setValue:forPasteboardType:" (pasteboardReference As Ptr, _
+        value As CFStringRef, _
+      pasteboardType As CFStringRef)
+      setValue(generalPasteboard(NSClassFromString("UIPasteboard")), value, "public.text")
+    End Sub
+
+
+You can now use your new method to put text into the pasteboard with this code:
+
+
+.. code:: xojo
+    
+    App.AddTextToPasteboard(TextField1.Text)
+
+
+
+.. _/topics/declares/calling_native_ios_apis/other_tips:
+
+
+
+Other tips
+----------
+
+
+
+.. _/topics/declares/calling_native_ios_apis/utility_functions:
+
+
+
+Utility functions
+*****************
+
+For reference, these two utility functions are commonly used with Declares. You've already seen how to use NSClassFromString. The alloc method can be used to create a new instance of a class when there is otherwise no factory method that returns an instance. It is equivalent to using "New" with a Xojo class.
+
+
+.. code:: xojo
+    
+    ' Gets a reference to an iOS class
+    Declare Function NSClassFromString Lib "Foundation" (classname As CFStringRef) As Ptr
+    ' Usage: Var NSClass As Ptr = NSClassFromString("NSClassName")
+      
+    ' Gets an instance of an iOS class
+    Declare Function alloc Lib "Foundation" Selector "alloc" (classRef As Ptr) As Ptr
+    ' Usage: Var instance As Ptr = alloc(NSClass)
+
+
+
+.. _/topics/declares/calling_native_ios_apis/properties:
+
+
+
+Properties
+**********
+
+When dealing with properties in the Apple frameworks you have to alter the property name to include "set" at the beginning (for the setter). Apparently this is because the computed property is really a method behind the scenes. So for a property called "borderStyle", the actual name would be "setBorderStyle" (note the slight change to the case as well because it matters).
+
+All properties are accessed with just the property name as the selector unless they have a special getter (generally this is only for boolean properties and the name of the getter will be provided in the docs).
+
+
+.. _/topics/declares/calling_native_ios_apis/see_also:
+
+
+
+.. seealso::
+  
+    * `Hiding the Border in iOS Text Fields <https://blog.xojo.com/2017/09/11/quick-tip-hiding-the-border-in-ios-text-fields/>`_
+    * `Set iOS App Badge Icon Number <https://blog.xojo.com/2016/06/17/set-ios-app-icon-badge-number/>`_
+    * `iOSKit <https://github.com/kingj5/iOSKit>`_ open-source library
+    * `iOS Design Extensions <https://github.com/jkleroy/iOSDesignExtensions>`_ open-source library
+    * `Xojo-AppleLib <https://github.com/UBogun/Xojo-AppleLib/>`_ open-source library
+    * :doc:`iOS Declare Examples</topics/declares/examples_for_ios>`
+    * `Video: iOS Declares <https://youtu.be/prfRW0mSvaA>`_

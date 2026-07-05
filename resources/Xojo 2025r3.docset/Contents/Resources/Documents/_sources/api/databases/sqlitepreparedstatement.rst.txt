@@ -1,0 +1,391 @@
+Class
+
+=======================
+SQLitePreparedStatement
+=======================
+
+.. rst-class:: forsearch
+
+Database
+
+.. rst-class:: forsearch
+
+SQLite
+
+----
+
+
+
+Description
+-----------
+Used to create a PreparedSQLStatement for a SQLiteDatabase. 
+
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Bind<sqlitepreparedstatement.bind>`, "index As :doc:`Integer</api/data_types/integer>`, value As :doc:`Variant</api/data_types/variant>`", "",
+   "", "index As :doc:`Integer</api/data_types/integer>`, value As :doc:`Variant</api/data_types/variant>`, type As :doc:`Integer</api/data_types/integer>`"
+   "", "values() As :doc:`Variant</api/data_types/variant>`"
+   :ref:`BindType<sqlitepreparedstatement.bindtype>`, "index As :doc:`Integer</api/data_types/integer>`, type As :doc:`Integer</api/data_types/integer>`", "",
+   :ref:`ExecuteSQL<sqlitepreparedstatement.executesql>`, ":doc:`ParamArray</api/language/paramarray>` bindValues() As :doc:`Variant</api/data_types/variant>`", "",
+   :ref:`SelectSQL<sqlitepreparedstatement.selectsql>`, ":doc:`ParamArray</api/language/paramarray>` bindValues() As :doc:`Variant</api/data_types/variant>`", ":doc:`RowSet</api/databases/rowset>`",
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _sqlitepreparedstatement.bind:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SQLitePreparedStatement.Bind
+
+**Bind**\(index As :doc:`Integer</api/data_types/integer>`, value As :doc:`Variant</api/data_types/variant>`)
+
+  Binds a *value* at the parameter *index* for the prepared statement. 
+
+  Use :ref:`Database.Prepare<database.prepare>` to set up the bind.
+
+  This example creates a SQLite prepared statement to retrieve data from a *Customers* table. It then displays the data in a Listbox:
+
+  .. code:: xojo
+      
+        Var stmt As SQLitePreparedStatement
+        
+        ' note in a prepared statement you DO NOT put in the quotes
+        stmt = SQLitePreparedStatement(db.Prepare("SELECT * FROM Customers WHERE FirstName like ? "))
+        
+        ' have to tell sqlite what types the items being bound are so it does the right thing
+        stmt.BindType(0, SQLitePreparedStatement.SQLITE_TEXT)
+        stmt.Bind(0, TextField1.Text)
+        
+        ' perform the search
+        Var rs As RowSet = stmt.SelectSQL
+        
+        ListBox1.RemoveAllRows
+        ListBox1.ColumnCount = rs.ColumnCount
+        ListBox1.HasHeader = True
+        
+        Var hasHeadings As Boolean
+        
+        While Not rs.AfterLastRow
+          ListBox1.AddRow("")
+          
+          For i As Integer = 0 To rs.ColumnCount-1
+            If Not hasHeadings Then ListBox1.HeaderAt(i) = rs.ColumnAt(i+1).Name
+            ListBox1.CellTextAt(ListBox1.LastAddedRowIndex, i) = rs.ColumnAt(i+1).StringValue
+          Next
+          
+          rs.MoveToNextRow
+          hasHeadings = True
+        Wend
+
+
+**Bind**\(index As :doc:`Integer</api/data_types/integer>`, value As :doc:`Variant</api/data_types/variant>`, type As :doc:`Integer</api/data_types/integer>`)
+
+  Binds a *value* and its *type* at the parameter *index* for the prepared statement. 
+
+----
+
+**Bind**\(values() As :doc:`Variant</api/data_types/variant>`)
+
+  Binds multiple *values* for the prepared statement. 
+
+.. _sqlitepreparedstatement.bindtype:
+
+----
+
+.. rst-class:: forsearch
+
+SQLitePreparedStatement.BindType
+
+**BindType**\(index As :doc:`Integer</api/data_types/integer>`, type As :doc:`Integer</api/data_types/integer>`)
+
+  Use this to specify an exact *type* for the parameter *index*. Each Database plug-in will have its own values.
+
+.. _sqlitepreparedstatement.executesql:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SQLitePreparedStatement.ExecuteSQL
+
+**ExecuteSQL**\(:doc:`ParamArray</api/language/paramarray>` bindValues() As :doc:`Variant</api/data_types/variant>`)
+
+  Same as SelectSQL but does not return a result set.
+
+  The *bindValues* parameter is optional and is intended for convenience only. If *bindValues* is not empty, ExecuteSQL will use the passed in values instead of the ones specified by calling Bind.
+
+.. _sqlitepreparedstatement.selectsql:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SQLitePreparedStatement.SelectSQL
+
+**SelectSQL**\(:doc:`ParamArray</api/language/paramarray>` bindValues() As :doc:`Variant</api/data_types/variant>`) As :doc:`RowSet</api/databases/rowset>`
+
+  Executes and returns the result set of the prepared statement. 
+
+  The *bindValues* parameter is optional and is intended for convenience only. If bindValues is not empty SelectSQL will use the passed in values instead of the ones specified by calling Bind.
+
+.. _/api/databases/sqlitepreparedstatement/interfaces:
+
+Interfaces
+----------
+
+This class implements the :doc:`PreparedSQLStatement</api/databases/preparedsqlstatement>` interface.
+
+
+
+Notes
+-----
+
+.. note::  The use of the prepared statement classes is rare because :ref:`Database.SelectSQL<database.selectsql>` and :ref:`Database.ExecuteSQL<database.executesql>` utilize them automatically. See :doc:`PreparedSQLStatement</api/databases/preparedsqlstatement>` for information on cases where using prepared statement classes is appropriate.
+
+If you add a SQLiteDatabase directly to your project, then you need to upcast the result of the call to Database.Prepare to the SQLiteDatabase class.  If you do not cast you will get a NilObjectException when you try to use it (refer to the example below).
+
+These are the constants to use with the BindType method:
+
+.. csv-table::
+   :header: "Constants"
+   :widths: auto
+
+   "SQLITE_BLOB"
+   "SQLITE_BOOLEAN"
+   "SQLITE_DOUBLE"
+   "SQLITE_INT64"
+   "SQLITE_INTEGER"
+   "SQLITE_NULL"
+   "SQLITE_TEXT"
+
+
+SQLite can use 5 markers.
+
+.. csv-table::
+   :header: "Markers"
+   :widths: auto
+
+   "?"
+   "?NNN"
+   ":VVV"
+   "@VVV"
+   "$VVV"
+
+
+In the markers above, NNN represents an integer literal, and VVV represents an alphanumeric identifier.  For more information about these markers see `SQLite binding <http://www.sqlite.org/c3ref/bind_blob.html>`_.
+
+Parameter binding does not do text substitution! Parameter binding substitutes each maker with your values at the database level for better security and performance.
+
+.. note::  When specifying parameters, do not wrap the value in single quotes like you might do with text substitution. The value you are substituting should contain the entire value. For example, if using '%' in a ``LIKE`` clause, the '%' is part of the value you supply, not part of the prepared SQL statement.
+
+This is an invalid prepared statement because of the single quotes:
+
+.. code:: xojo
+    
+    ps = App.DB.Prepare("SELECT * FROM Customers WHERE Country = '?'") ' Invalid!
+
+
+This is valid:
+
+.. code:: xojo
+    
+    ps = App.DB.Prepare("SELECT * FROM Customers WHERE Country = ?") ' Valid!
+
+
+----
+
+.. _/api/databases/sqlitepreparedstatement/multiple_sql_commands:
+
+Multiple SQL commands
+*********************
+
+
+If you prepare an SQL string that contains more than one SQL command then only the first command is executed .
+
+For example a command such as this:
+
+.. code:: SQL
+  
+  UPDATE foo SET bar = 1; UPDATE foo SET baz = 2;
+
+will only execute ``"UPDATE foo SET bar = 1"``.
+
+This is a specific `security feature of SQLite <https://sqlite.org/c3ref/prepare.html>`_.
+
+
+
+Sample code
+-----------
+The following sample creates an in-memory SQLiteDatabase, adds a table and populates it. It then uses a Prepared Statement to query the table and get a :doc:`RowSet</api/databases/rowset>`.
+
+.. code:: xojo
+    
+    Var db As New SQLiteDatabase
+
+    Try
+      db.Connect
+      
+      db.ExecuteSQL("CREATE TABLE Persons(Name, Age)")
+      db.ExecuteSQL("INSERT INTO Persons (Name, Age) VALUES ('john', 20)")
+      db.ExecuteSQL("INSERT INTO Persons (Name, Age) VALUES ('john', 21)")
+      db.ExecuteSQL("INSERT INTO Persons (Name, Age) VALUES ('john', 22)")
+      db.ExecuteSQL("INSERT INTO Persons (Name, Age) VALUES ('john', 20)")
+      db.ExecuteSQL("INSERT INTO Persons (Name, Age) VALUES ('john', 21)")
+      db.ExecuteSQL("INSERT INTO Persons (Name, Age) VALUES ('john', 22)")
+      db.ExecuteSQL("COMMIT")
+      
+      Var ps As SQLitePreparedStatement = db.Prepare("SELECT * FROM Persons WHERE Name = ? AND Age >= ?")
+      
+      ps.BindType(0, SQLitePreparedStatement.SQLITE_TEXT)
+      ps.BindType(1, SQLitePreparedStatement.SQLITE_INTEGER)
+      ps.Bind(0, "john")
+      ps.Bind(1, 20)
+      
+      Var rs As RowSet = ps.SelectSQL
+
+      For Each row As DatabaseRow In rs
+        MessageBox("Name: " + row.Column("Name").StringValue + _
+        " Age: " + row.Column("Age").StringValue)
+      Next
+      rs.Close
+      
+    Catch error As DatabaseException
+      MessageBox("Database Error: " + error.Message)
+    End Try
+
+
+----
+
+This sample passes the values to bind using the SelectSQL method rather than calling the Bind method:
+
+.. code:: xojo
+    
+    Var db As New SQLiteDatabase
+
+    Try
+      db.Connect
+      
+      db.ExecuteSQL("CREATE TABLE Persons(Name, Age)")
+      db.ExecuteSQL("INSERT INTO Persons (Name, Age) VALUES ('john', 20)")
+      db.ExecuteSQL("INSERT INTO Persons (Name, Age) VALUES ('john', 21)")
+      db.ExecuteSQL("INSERT INTO Persons (Name, Age) VALUES ('john', 22)")
+      db.ExecuteSQL("INSERT INTO Persons (Name, Age) VALUES ('john', 20)")
+      db.ExecuteSQL("INSERT INTO Persons (Name, Age) VALUES ('john', 21)")
+      db.ExecuteSQL("INSERT INTO Persons (Name, Age) VALUES ('john', 22)")
+      db.ExecuteSQL("COMMIT")
+      
+      Var ps As SQLitePreparedStatement = db.Prepare("SELECT * FROM Persons WHERE Name = ? AND Age >= ?")
+      
+      ps.BindType(0, SQLitePreparedStatement.SQLITE_TEXT)
+      ps.BindType(1, SQLitePreparedStatement.SQLITE_INTEGER)
+      
+      Var rs As RowSet = ps.SelectSQL("john", 20) ' Values are passed here
+
+      For Each Row As DatabaseRow In rs
+        MessageBox("Name: " + row.Column("Name").StringValue + _
+          " Age: " + row.Column("Age").StringValue)
+      Next
+      rs.Close
+    Catch error As DatabaseException
+      MessageBox("Database Error: " + error.Message)
+    End Try
+
+
+----
+
+This sample uses and reuses a Prepared Statement for the Insert:
+
+.. code:: xojo
+    
+    Var db As New SQLiteDatabase
+
+    Try
+      db.Connect
+      
+      db.ExecuteSQL("CREATE TABLE Persons(Name, Age)")
+      
+      Var ps As SQLitePreparedStatement = _
+      db.Prepare("INSERT INTO Persons (Name, Age) VALUES (?, ?)")
+      
+      ps.BindType(0, SQLitePreparedStatement.SQLITE_TEXT)
+      ps.BindType(1, SQLitePreparedStatement.SQLITE_INTEGER)
+      
+      ps.ExecuteSQL("john", 20)
+      ps.ExecuteSQL("john", 21)
+      ps.ExecuteSQL("john", 22)
+      ps.ExecuteSQL("john", 20)
+      ps.ExecuteSQL("john", 21)
+      ps.ExecuteSQL("john", 22)
+      db.ExecuteSQL("COMMIT")
+      
+      ps = db.Prepare("SELECT * FROM Persons WHERE Name = ? AND Age >= ?")
+      ps.BindType(0, SQLitePreparedStatement.SQLITE_TEXT)
+      ps.BindType(1, SQLitePreparedStatement.SQLITE_INTEGER)
+      
+      Var rs As RowSet = ps.SelectSQL("john", 20)
+
+      For Each row As DatabaseRow In rs
+        MessageBox("Name: " + row.Column("Name").StringValue + _
+          " Age: " + row.Column("Age").StringValue)
+      Next
+      rs.Close
+    Catch error As DatabaseException
+      MessageBox("Database Error: " + error.Message)
+    End Try
+
+
+----
+
+This sample uses a SQLite Database that was added to the project, so it has to cast the result from db.Prepare. TextField1 is used to enter the search string:
+
+.. code:: xojo
+    
+    Var ps As SQLitePreparedStatement
+    ps = SQLitePreparedStatement(CustomerDB.Prepare("SELECT * FROM Customers WHERE FirstName LIKE ?"))
+      
+    ps.BindType(0, SQLitePreparedStatement.SQLITE_TEXT)
+    ps.Bind(0, TextField1.Text)
+    
+    Var rs As RowSet = ps.SelectSQL
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Mobile, Web"
+  "**Operating Systems**", "iOS, Linux, macOS, Windows"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`Database</api/databases/database>`, :doc:`PreparedSQLStatement</api/databases/preparedsqlstatement>`, :doc:`SQLiteDatabase</api/databases/sqlitedatabase>` classes.

@@ -1,0 +1,153 @@
+Class
+
+=======
+Network
+=======
+
+
+----
+
+
+
+Description
+-----------
+Enables you to access certain properties of the networking environment. You access the `Network` module from the :doc:`System</api/os/system>` module. 
+
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`IsConnected<network.isconnected>`, "", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`LookupIPAddress<network.lookupipaddress>`, "DNSAddress As :doc:`String</api/data_types/string>`", ":doc:`String</api/data_types/string>`",
+   :ref:`WakeOnLAN<network.wakeonlan>`, "Address As :doc:`String</api/data_types/string>`, MACAddress As :doc:`String</api/data_types/string>`", "",
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _network.isconnected:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Network.IsConnected
+
+**IsConnected** As :doc:`Boolean</api/data_types/boolean>`
+
+  Returns :doc:`True</api/language/true>` if connected to a `Network`. 
+
+  This example tests whether the user is connected to the `Network`.
+
+  .. code:: xojo
+      
+      If System.Network.IsConnected Then
+        MessageBox("You're connected to the network.")
+      Else
+        MessageBox("You're not connected to the network.")
+      End If
+
+
+.. _network.lookupipaddress:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Network.LookupIPAddress
+
+**LookupIPAddress**\(DNSAddress As :doc:`String</api/data_types/string>`) As :doc:`String</api/data_types/string>`
+
+  Looks up the passed DNS address and returns its IP address as a :doc:`String</api/data_types/string>`. 
+
+  The following call returns the IP address for the wikipedia.org domain name.
+
+  .. code:: xojo
+      
+      Var s As String
+      s = System.Network.LookupIPAddress("wikipedia.org")
+      If Not s.IsEmpty Then
+        MessageBox(s)
+      Else
+        MessageBox("An error occurred")
+      End If
+
+
+.. _network.wakeonlan:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Network.WakeOnLAN
+
+**WakeOnLAN**\(Address As :doc:`String</api/data_types/string>`, MACAddress As :doc:`String</api/data_types/string>`)
+
+  Wakes up a remote computer on the LAN, assuming the computer supports this feature. 
+
+  You can pass a broadcast address, an IP address, or a MAC address of the machine you want to wake up.
+
+  This example wakes up a local computer on the `Network`.
+
+  .. code:: xojo
+      
+      System.Network.WakeOnLAN("10.0.1.10", "d4:9a:20:c5:76:10")
+
+
+
+
+Notes
+-----
+The LookupDNSAddress and LookupIPAddress methods return empty strings on errors but return the string that was passed to the function if the address could not be resolved.
+
+
+
+Sample code
+-----------
+The following call returns the IP address for Wikipedia.
+
+.. code:: xojo
+    
+    Var IPAddress As String = System.Network.LookupIPAddress("wikipedia.org")
+    
+    If Not IPAddress.IsEmpty Then
+      MessageBox(IPAddress)
+    Else
+      MessageBox("An error occurred")
+    End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+    
+    :doc:`System</api/os/system>` module.

@@ -1,0 +1,396 @@
+.. meta::
+   :robots: noindex
+
+Class
+
+========
+RBScript
+========
+
+
+.. warning:: This item was deprecated.. Please use :doc:`XojoScript</api/language/xojo_script/xojoscript>` as a replacement.
+
+----
+
+
+
+Description
+-----------
+Used to dynamically execute code within a running (compiled) application.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Context<rbscript.context>`, :doc:`Object</api/data_types/additional_types/object>`,,
+   :ref:`Source<rbscript.source>`, :doc:`String</api/data_types/string>`,,
+   :ref:`State<rbscript.state>`, :doc:`Integer</api/data_types/integer>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Precompile<rbscript.precompile>`, "optimizationLevel As :doc:`Integer</api/data_types/integer>`", "",
+   :ref:`Reset<rbscript.reset>`, "", "",
+   :ref:`Run<rbscript.run>`, "", "",
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`CompilerError<rbscript.compilererror>`, "line As :doc:`Integer</api/data_types/integer>`, errorNumber As :doc:`Integer</api/data_types/integer>`,  errorMsg As :doc:`String</api/data_types/string>`", ""
+   :ref:`Input<rbscript.input>`, "prompt As :doc:`String</api/data_types/string>`", ":doc:`String</api/data_types/string>`"
+   :ref:`Print<rbscript.print>`, "msg As :doc:`String</api/data_types/string>`", ""
+   :ref:`RuntimeError<rbscript.runtimeerror>`, "line As :doc:`Integer</api/data_types/integer>`, error As :doc:`RuntimeException</api/exceptions/runtimeexception>`", ""
+
+
+.. _/api/deprecated/rbscript/constants:
+
+Constants
+---------
+
+The following class constants can be used to specify the value of the State property.
+
+
+.. csv-table::
+   :header: "Class Constant", "Description"
+   :widths: auto
+
+   "kStateReady", "The script compiler is ready."
+   "kStateRunning", "The script compiler is running."
+   "kStateCompleted", "The script compiler has completed running the script."
+   "kStateAborted", "The script compiler has aborted."
+
+
+The following class constants can optionally be passed into Compile(). The default is kOptimizationLevelHigh. Run() does not take a level and defaults to kOptimizationLevelNone unless the script has already been compiled.
+
+
+.. csv-table::
+   :header: "Class Constant", "Description"
+   :widths: auto
+
+   "kOptimizationLevelNone", "No optimizations will be performed and the script will be compiled lazily (a JIT)."
+   "kOptimizationLevelLow", "The script will be compiled up front, but few optimizations will be applied."
+   "kOptimizationLevelHigh", "The script will be compiled up front and all possible optimizations should be ran."
+
+
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _rbscript.context:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RBScript.Context
+
+**Context** As :doc:`Object</api/data_types/additional_types/object>`
+
+The object (e.g., window or class) that is made available to the `RBScript`. 
+
+
+You cannot pass any objects between the context and the script. This includes, for example, variants and arrays. Any methods or properties that use objects will not be allowed within the script.
+
+For example, you can create a custom class and assign it to the Context property. The script would then have access to the methods and properties of this class. The methods become global methods and the properties become global properties.
+
+.. _rbscript.source:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RBScript.Source
+
+**Source** As :doc:`String</api/data_types/string>`
+
+The source code the compiler will run. 
+
+.. _rbscript.state:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RBScript.State
+
+**State** As :doc:`Integer</api/data_types/integer>`
+
+The state of the script compiler. 
+
+
+State can take on the following class constants:
+
+
+.. csv-table::
+   :header: "Description"
+   :widths: auto
+
+   "kStateReady"
+   "kStateRunning"
+   "kStateCompleted"
+   "kStateAborted"
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _rbscript.precompile:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RBScript.Precompile
+
+**Precompile**\(optimizationLevel As :doc:`Integer</api/data_types/integer>`)
+
+Runs the parser immediately instead of waiting until the next call to Run. Specify the optimizationLevel using the class constants. 
+
+.. _rbscript.reset:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RBScript.Reset
+
+**Reset**
+
+Rewinds the compiler to start over from the beginning. 
+
+In this example, script is the `RBScript` that executes.
+
+
+
+.. code:: xojo
+    
+    script.Reset
+
+
+.. _rbscript.run:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RBScript.Run
+
+**Run**
+
+Runs the code *Source* until it is done. 
+
+
+
+Event descriptions
+------------------
+
+
+.. _rbscript.compilererror:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RBScript.CompilerError
+
+**CompilerError**\(line As :doc:`Integer</api/data_types/integer>`, errorNumber As :doc:`Integer</api/data_types/integer>`,  errorMsg As :doc:`String</api/data_types/string>`)
+
+This event gets called if the script could not be compiled due to a syntax error in the code. 
+
+
+*line* is a one-based line number at which the error *may* be found. Do not rely on this, though - the error sometimes is found in the succeeding line.
+
+You can look up the meaning of *errorNumber* in the `RBScript`.
+
+The *errorMsg* parameter always returns "Error found while compiling" regardless of the error number.
+
+.. _rbscript.input:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RBScript.Input
+
+**Input**\(prompt As :doc:`String</api/data_types/string>`) As :doc:`String</api/data_types/string>`
+
+
+
+The script requests input from the end user.
+Returns a :doc:`String</api/data_types/string>`. Used to get input from the user. 
+
+.. _rbscript.print:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RBScript.Print
+
+**Print**\(msg As :doc:`String</api/data_types/string>`)
+
+The compiler is returning the results of the script in *msg*. 
+Used to display the passed string via a :doc:`MessageDialog</api/user_interface/desktop/messagedialog>` box. 
+
+.. _rbscript.runtimeerror:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RBScript.RuntimeError
+
+**RuntimeError**\(line As :doc:`Integer</api/data_types/integer>`, error As :doc:`RuntimeException</api/exceptions/runtimeexception>`)
+
+A runtime error, *error* has occurred. 
+
+
+
+Notes
+-----
+The `RBScript` language is an implementation of the Xojo programming language that allows end users to write and execute their own code within a compiled application. Scripts are compiled into machine language, rather then being interpreted. 
+
+Since `RBScript` is a class, you use it by creating an instance of this class either via code or by adding an `RBScript` control to a window. The easiest way to use `RBScript` is to assign the code to the Source property of the `RBScript` object and call the Run method.
+
+To provide information to an `RBScript` while it's running, use the Input function. This function calls the Input event of the `RBScript` object where you can return the information you wish returned by the Input function in your `RBScript` code. In the following example, the results of the Input function are assigned to a variable:
+
+
+
+.. code:: xojo
+    
+    Dim years, days As Integer
+    years = Val(Input("")) ' Prompt the user to enter a value
+    days = years * 365
+
+
+The Input function takes a :doc:`String</api/data_types/string>` that can be used to provide a prompt in case you are going to provide a dialog box in which the user enters the information. Since the Input function returns a :doc:`String</api/data_types/string>` and we want to store the value as an integer, the :doc:`Val</api/text/val>` function is used to convert the string to an integer. In this case, if the number of years is going to be entered into a :doc:`TextField</api/deprecated/textfield>` called TextField1, then the Input event of the `RBScript` object would look like this:
+
+
+
+.. code:: xojo
+    
+    Function Input(prompt As String) As String
+      Return TextField1.Text
+    End Sub
+
+
+When the Run method of the `RBScript` object is called, the code will be compiled and then executed. Since the Input function is called, the Input event of the `RBScript` object is executed and the contents of the Text property of the :doc:`TextField</api/deprecated/textfield>` is returned and assigned to the Years variable. Then the Days value is calculated.
+
+----
+
+.. _/api/deprecated/rbscript/output_information:
+
+Output information
+******************
+
+
+The Print method is used to output data. This method takes a :doc:`String</api/data_types/string>` and passes it to the Print event of the `RBScript` object. Here is the example modified to use the Print function:
+
+
+
+.. code:: xojo
+    
+    Dim years, days As Integer
+    years = Val(Input(""))
+    days = years * 365
+    Print(Str(days))
+
+
+You access the value passed to the Print method through the Print event handler. For example, if you want to assign the value to the Text property of a :doc:`Label</api/deprecated/label>` object, the code for the Print event of the `RBScript` object would look like this:
+
+
+
+.. code:: xojo
+    
+    Sub Print(msg As String)
+    Label1.Text = msg
+
+
+----
+
+.. _/api/deprecated/rbscript/handling_errors_in_your_code:
+
+Handling errors in your code
+****************************
+
+
+If an error occurs while `RBScript` is compiling your code, the CompilerError event of the `RBScript` object will be called and will be passed appropriate error information so you can then decide how to handle the error. If the error occurs while the code is running, the RuntimeError event of the `RBScript` object is called and is passed appropriate error information. You can then decide how to respond to the error.
+
+----
+
+.. _/api/deprecated/rbscript/more_information:
+
+More information
+****************
+
+
+View these topics for more information about the scripting language, functions and errors:
+
+* Scripting Language
+* Scripting Functions
+* Scripting Errors
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+:doc:`Object</api/data_types/additional_types/object>` parent class; 

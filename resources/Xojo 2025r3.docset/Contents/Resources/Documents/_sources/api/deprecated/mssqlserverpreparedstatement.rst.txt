@@ -1,0 +1,235 @@
+.. meta::
+   :robots: noindex
+
+Class
+
+============================
+MSSQLServerPreparedStatement
+============================
+
+----
+
+.. warning:: This item was deprecated in version 2023r2. Please use :doc:`ODBCPreparedStatement</api/databases/odbcpreparedstatement>` as a replacement.
+
+
+Description
+-----------
+Used to create a PreparedSQLStatement for a Microsoft SQL Server Database. 
+
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Bind<mssqlserverpreparedstatement.bind>`, "index As :doc:`Integer</api/data_types/integer>`, value As :doc:`Variant</api/data_types/variant>`", "",
+   :ref:`BindType<mssqlserverpreparedstatement.bindtype>`, "index As :doc:`Integer</api/data_types/integer>`, type As :doc:`Integer</api/data_types/integer>`", "",
+   :ref:`ExecuteSQL<mssqlserverpreparedstatement.executesql>`, ":doc:`ParamArray</api/language/paramarray>` bindValues() As :doc:`Variant</api/data_types/variant>`", "",
+   :ref:`SelectSQL<mssqlserverpreparedstatement.selectsql>`, ":doc:`ParamArray</api/language/paramarray>` bindValues() As :doc:`Variant</api/data_types/variant>`", ":doc:`RowSet</api/databases/rowset>`",
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _mssqlserverpreparedstatement.bind:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MSSQLServerPreparedStatement.Bind
+
+**Bind**\(index As :doc:`Integer</api/data_types/integer>`, value As :doc:`Variant</api/data_types/variant>`)
+
+Binds a value and its type for the prepared statement. 
+
+Use :ref:`Database.Prepare<database.prepare>` to set up the bind.
+
+This example creates a SQLite prepared statement to retrieve data from a *Customers* table. It then displays the data in a Listbox:
+
+
+
+.. code:: xojo
+    
+      Var stmt As SQLitePreparedStatement
+      
+      ' note in a prepared statement you DO NOT put in the quotes
+      stmt = SQLitePreparedStatement(db.Prepare("SELECT * FROM Customers WHERE FirstName like ? "))
+      
+      ' have to tell sqlite what types the items being bound are so it does the right thing
+      stmt.BindType(0, SQLitePreparedStatement.SQLITE_TEXT)
+      stmt.Bind(0, TextField1.Text)
+      
+      ' perform the search
+      Var rs As RowSet = stmt.SQLSelect
+      
+      ListBox1.RemoveAllRows
+      ListBox1.ColumnCount = rs.ColumnCount
+      ListBox1.HasHeader = True
+      
+      Var hasHeadings As Boolean
+      
+      While rs.AfterLastRow <> True
+        ListBox1.AddRow("")
+        
+        For i As Integer = 0 To rs.ColumnCount-1
+          If Not hasHeadings Then ListBox1.HeaderAt(i) = rs.ColumnAt(i+1).Name
+          ListBox1.CellTextAt(ListBox1.LastAddedRowIndex, i) = rs.ColumnAt(i+1).StringValue
+        Next
+        
+        rs.MoveToNextRow
+        hasHeadings = True
+      Wend
+
+
+.. _mssqlserverpreparedstatement.bindtype:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MSSQLServerPreparedStatement.BindType
+
+**BindType**\(index As :doc:`Integer</api/data_types/integer>`, type As :doc:`Integer</api/data_types/integer>`)
+
+Specify types for multiple bind values. Each Database plug-in will have its own values.
+
+.. _mssqlserverpreparedstatement.executesql:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MSSQLServerPreparedStatement.ExecuteSQL
+
+**ExecuteSQL**\(:doc:`ParamArray</api/language/paramarray>` bindValues() As :doc:`Variant</api/data_types/variant>`)
+
+Same as SelectSQL but does not return a result set. Executes and returns the result set of the prepared statement. 
+
+
+BindValues is optional and is intended for convenience only. If bindValues is not empty, ExecuteSQL will use the passed in values instead of the ones specified by calling Bind.
+
+.. _mssqlserverpreparedstatement.selectsql:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MSSQLServerPreparedStatement.SelectSQL
+
+**SelectSQL**\(:doc:`ParamArray</api/language/paramarray>` bindValues() As :doc:`Variant</api/data_types/variant>`) As :doc:`RowSet</api/databases/rowset>`
+
+
+
+Executes and returns the result set of the prepared statement. 
+
+The bindValues parameter is optional and is intended for convenience only. If bindValues is not empty SelectSQL will use the passed in values instead of the ones specified by calling Bind.
+
+.. _/api/databases/mssqlserverpreparedstatement/interfaces:
+
+Interfaces
+----------
+**MSSQLServerPreparedStatement** implements the :doc:`PreparedSQLStatement</api/databases/preparedsqlstatement>` interface.
+
+
+
+Notes
+-----
+.. note::  The use of the prepared statement classes is rare because :ref:`Database.SelectSQL<database.selectsql>` and :ref:`Database.ExecuteSQL<database.executesql>` utilize them automatically. See :doc:`PreparedSQLStatement</api/databases/preparedsqlstatement>` for information on cases where using prepared statement classes is appropriate.
+
+Use the "?" character as the parameter indicator in the prepared statement (``"SELECT * FROM Persons WHERE Name = ?"``).
+
+These are the available bind types constants:
+`
+
+.. csv-table::
+   :header: "Constants"
+   :widths: auto
+
+   "MSSQLSERVER_TYPE_BIGINT"
+   "MSSQLSERVER_TYPE_BINARY"
+   "MSSQLSERVER_TYPE_DATE"
+   "MSSQLSERVER_TYPE_DOUBLE"
+   "MSSQLSERVER_TYPE_FLOAT"
+   "MSSQLSERVER_TYPE_INT"
+   "MSSQLSERVER_TYPE_MONEY"
+   "MSSQLSERVER_TYPE_NULL"
+   "MSSQLSERVER_TYPE_SMALLINT"
+   "MSSQLSERVER_TYPE_STRING"
+   "MSSQLSERVER_TYPE_TIME"
+   "MSSQLSERVER_TYPE_TIMESTAMP"
+   "MSSQLSERVER_TYPE_TINYINT"
+
+
+
+
+Sample code
+-----------
+This code shows how to create a prepared statement:
+
+
+.. code:: xojo
+    
+    ' db is an previously connected MSSQLServerDatabase object
+    Var ps As MSSQLServerPreparedStatement
+    ps = db.Prepare("SELECT * FROM Persons WHERE Name = ? AND Age >= ?")
+    
+    ps.BindType(0, MSSQLServerPreparedStatement.MSSQLSERVER_TYPE_STRING)
+    ps.BindType(1, MSSQLServerPreparedStatement.MSSQLSERVER_TYPE_INT)
+    ps.Bind(0, "John")
+    ps.Bind(1, 20)
+    
+    Try
+      Var rs As RowSet = ps.SQLSelect
+    Catch error As DatabaseException
+      MessageBox(error.Message)
+    End Try
+
+
+----
+
+Alternatively, you can avoid binding the types manually with the Bind method by supplying the values as part of the SQLSelect call. In this case the binding types are inferred from the types of the parameters:
+
+
+.. code:: xojo
+    
+    ' db is a previously connected MSSQLServerDatabase object
+    
+    Var ps As MSSQLServerPreparedStatement
+    ps = db.Prepare("SELECT * FROM Persons WHERE Name = ? AND Age >= ?")
+    Try
+      rs = ps.SQLSelect("John", 20)
+    Catch error As DatabaseException
+      MessageBox(error.Message)
+    End Try
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+:doc:`Object</api/data_types/additional_types/object>` parent class; 
+:doc:`Database</api/databases/database>`, :doc:`MSSQLServerDatabase</api/deprecated/mssqlserverdatabase>`, :doc:`PreparedSQLStatement</api/databases/preparedsqlstatement>`  classes.

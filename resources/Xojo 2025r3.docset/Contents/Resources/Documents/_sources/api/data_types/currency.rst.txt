@@ -1,0 +1,162 @@
+DataType
+
+========
+Currency
+========
+
+.. rst-class:: forsearch
+
+DataType
+
+----
+
+
+
+Description
+-----------
+A a decimal number that holds 15 digits to the left of the decimal point and 4 digits to the right. The default value of a `Currency` is 0.0.
+
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`FromString<currency.fromstring>`, "value As :doc:`String</api/data_types/string>`, locale As :doc:`Locale</api/os/locale>` = :doc:`Nil</api/language/nil>`", "Currency", ✓
+   :ref:`ToString<currency.tostring>`, "locale As :doc:`Locale</api/os/locale>` = :doc:`Nil</api/language/nil>`", ":doc:`String</api/data_types/string>`",
+
+
+
+Method descriptions
+-------------------
+
+
+.. _currency.fromstring:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Currency.FromString
+
+**FromString**\(value As :doc:`String</api/data_types/string>`, locale As :doc:`Locale</api/os/locale>` = :doc:`Nil</api/language/nil>`) As Currency
+
+    Converts a String value containing a number that can be represented as a `Currency` to a `Currency` value. 
+
+    This method is :doc:`shared</api/language/shared>`.
+
+    If no locale is specified, then Locale.Raw is used.
+
+    If *value* cannot be converted to a `Currency` (because it contains non-numeric characters, for example), then a :doc:`RuntimeException</api/exceptions/runtimeexception>` is raised.
+
+    Convert values to the `Currency` type:
+
+    .. code:: xojo
+        
+        Var userValue As String
+        userValue = "123.45"
+        
+        Var c As Currency
+        c = Currency.FromString(userValue)
+        
+        Var locale As New Locale("en-US")
+        Var value As Currency
+        
+        userValue = "$123.45"
+        value = Currency.FromString(userValue, locale) ' value = 123.45
+
+
+.. _currency.tostring:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Currency.ToString
+
+**ToString**\(locale As :doc:`Locale</api/os/locale>` = :doc:`Nil</api/language/nil>`) As :doc:`String</api/data_types/string>`
+
+    Converts a `Currency` value to a String value using the specified locale. 
+
+    To display the `Currency` symbol, you need to pass in a locale. The `Currency` symbol is displayed before or after the number as specified by the locale settings.
+
+    If no locale is specified, then Locale.Raw is used.
+
+    Convert `Currency` to Text:
+
+    .. code:: xojo
+        
+        Var c As Currency = 123.45
+        
+        Var s As String
+        s = c.ToString ' s = "123.45"
+
+    In order to display the `Currency` symbol you need to provide a locale:
+
+    .. code:: xojo
+        
+        Var c As Currency = 123.45
+        
+        Var s As String
+        Var locale As New Locale("en-US")
+        s = c.ToString(locale) ' s = $123.45
+
+    This code displays a value using French Canadian locale with the `Currency` symbol after the number:
+
+    .. code:: xojo
+        
+        Var c As Currency = 123.45
+        
+        Var s As String
+        Var locale As New Locale("fr-CA")
+        s = c.ToString(locale) ' s = 123,45 $
+
+
+
+Notes
+-----
+`Currency` can contain values from -922337203685477.5808 to 922337203685477.5807. It uses 8 bytes.
+
+`Currency` is a 64-bit fixed-point decimal. This means that `Currency` does not have some of the rounding issues that are inherent in floating-point numbers stored in Double.
+
+Use `Currency` instead of Double when storing monetary values. Since Double is a standard double-precision floating-point number, it is unable to store some specific decimal values. The `Currency` type avoids these issues, which can be particularly important with rounding and when dealing with money.
+
+
+
+Sample code
+-----------
+Assign a value to a `Currency` variable:
+
+.. code:: xojo
+    
+    Var c As Currency
+    c = 42.56
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+   :widths: auto
+   :header-rows: 0
+
+   "**Project Types**", "All"
+   "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Double</api/data_types/double>` data type

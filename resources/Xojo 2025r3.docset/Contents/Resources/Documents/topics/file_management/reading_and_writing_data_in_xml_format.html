@@ -1,0 +1,616 @@
+<html class="writer-html5" lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reading and writing data in XML format</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e38b776c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7">
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b">
+      <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=ee278ae5">
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/typesense-docsearch-css@0.3.0">
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.png">
+    <link rel="canonical" href="https://documentation.xojo.com/topics/file_management/reading_and_writing_data_in_xml_format.html">
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=b3ba4146"></script>
+      <script src="../../_static/doctools.js?v=888ff710"></script>
+      <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/js/custom.js?v=66c7f411"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/typesense-docsearch.js@3.0.1"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html">
+    <link rel="search" title="Search" href="../../search.html">
+    <link rel="next" title="Understanding file types" href="understanding_file_types.html">
+    <link rel="prev" title="Reading and writing data in JSON Format" href="reading_and_writing_data_in_json_format.html">
+<meta name="docsearch:docusaurus_tag" content="default">
+<meta name="docsearch:language" content="en">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0K88XP34FP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0K88XP34FP');
+</script>
+
+<style>footer {
+    display: none !important;
+}</style></head>
+
+<body class="wy-body-for-nav"> 
+  <!--   <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Xojo
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">GETTING STARTED</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/introduction/index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quickstarts/index.html">QuickStarts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/using_the_ide/index.html">Using the IDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/using_the_xojo_language/index.html">Using the Xojo Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/object-oriented_programming/index.html">Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/example_projects/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/debugging/index.html">Debugging</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">TOPICS</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../advanced_features/index.html">Advanced features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api_design/index.html">API design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../application_deployment/index.html">Application deployment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../application_structure/index.html">Application structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build_automation/index.html">Build automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code_management/index.html">Code management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../communication/index.html">Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../custom_controls/index.html">Custom controls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_processing/index.html">Data processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../declares/index.html">Declares</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">File management</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="accessing_files.html">Accessing files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="accessing_binary_files.html">Accessing binary files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="accessing_files_in_a_web_application.html">Accessing files in a web application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="accessing_the_file_system_via_the_folderitem_class.html">Accessing the file system via the FolderItem class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="accessing_text_files.html">Accessing text files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reading_and_writing_data_in_json_format.html">Reading and writing data in JSON format</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Reading and writing data in XML format</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#creating-an-xml-document">Creating an XML document</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#loading-an-xml-document">Loading an XML document</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#processing-large-xml-files">Processing large XML files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#extending-an-xml-file-format">Extending an XML file format</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#searching-the-xml">Searching the XML</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="understanding_file_types.html">Understanding File Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="understanding_uniform_type_identifiers.html">Understanding Uniform Type Identifiers</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../graphics/index.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../linux/index.html">Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../localizing_your_apps/index.html">Localizing your apps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migrating_from_other_tools/index.html">Migrating from other development tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../office_automation/index.html">Office Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../os_information/index.html">OS information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../raspberry_pi/index.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../text_handling/index.html">Text handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../threading/index.html">Threading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../xojo_cloud/index.html">Xojo Cloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../xojoscript/index.html">XojoScript</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/compiler_directives/index.html">Compiler directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/console/index.html">Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/cryptography/index.html">Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/data_types/index.html">Data types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/deprecated/index.html">Deprecated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/exceptions/index.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/files/index.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/graphics/index.html"><cite>Graphics</cite></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/hardware/index.html">Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/language/index.html">Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/math/index.html">Math</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/mobile/index.html">Mobile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/os/index.html">OS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/pdf/index.html">PDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/text/index.html">Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/xojocloud/index.html">Xojo Cloud</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">RESOURCES</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/deprecations.html">Deprecations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/learn_object-oriented_programming.html">Learn object-oriented programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/previous_releases/index.html">Previous releases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/programming_the_raspberry_pi_with_xojo.html">Programming the Raspberry Pi with Xojo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/release_notes/2025r3.html">Xojo 2025r3 Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/reporting_bugs_and_making_feature_requests.html">Reporting bugs and making feature requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/system_requirements_for_current_release.html">System requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/extras/index.html">Extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/updating_older_projects.html">Updating older projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/videos/index.html">Videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/xojotalk_podcast.html">XojoTalk podcast</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ESPAÑOL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/guia_rapida/index.html">Guía Rápida</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/iniciacion.html">Iniciación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/tutorial/index.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">FINE PRINT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/copyrights_and_trademarks.html">Copyrights and trademarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/end_user_license_agreement.html">End User License Agreement</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Xojo</a>
+      </nav>
+ -->
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+<!-- 
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">File management</a></li>
+      <li class="breadcrumb-item active">Reading and writing data in XML format</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+ -->
+<p>             
+  </p><section id="reading-and-writing-data-in-xml-format">
+<a name="//apple_ref/Section/Reading%20and%20writing%20data%20in%20XML%20format" class="dashAnchor"></a><h1 id="ReadingandwritingdatainXMLformat">Reading and writing data in XML format</h1>
+<p>XML (Extensible Markup Language) is a human-readable common text format that can be used for many purposes. Along with JSON, it can be used as a file format for your apps and is also often used to return data from web services.</p>
+<p>You can create, open, modify and manage XML using <a class="reference internal" href="../../api/text/xml/xmldocument.html"><span class="doc">XMLDocument</span></a> and related classes. The XML document format uses tags similar to what you may see in HTML. These tags create XML nodes that contain your data. The tags are case-sensitive.</p>
+<p>Here is example XML that describes three teams in a fictional baseball league:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre id="codecell0"><span></span><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="nt">&lt;League&gt;</span>
+<span class="w">    </span><span class="nt">&lt;Team</span><span class="w"> </span><span class="na">name=</span><span class="s">"Seagulls"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;Player</span><span class="w"> </span><span class="na">name=</span><span class="s">"Bob"</span><span class="w"> </span><span class="na">position=</span><span class="s">"1B"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;Player</span><span class="w"> </span><span class="na">name=</span><span class="s">"Tom"</span><span class="w"> </span><span class="na">position=</span><span class="s">"2B"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/Team&gt;</span>
+<span class="w">    </span><span class="nt">&lt;Team</span><span class="w"> </span><span class="na">name=</span><span class="s">"Pigeons"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;Player</span><span class="w"> </span><span class="na">name=</span><span class="s">"Bill"</span><span class="w"> </span><span class="na">position=</span><span class="s">"1B"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;Player</span><span class="w"> </span><span class="na">name=</span><span class="s">"Tim"</span><span class="w"> </span><span class="na">position=</span><span class="s">"2B"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/Team&gt;</span>
+<span class="w">    </span><span class="nt">&lt;Team</span><span class="w"> </span><span class="na">name=</span><span class="s">"Crows"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;Player</span><span class="w"> </span><span class="na">name=</span><span class="s">"Ben"</span><span class="w"> </span><span class="na">position=</span><span class="s">"1B"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;Player</span><span class="w"> </span><span class="na">name=</span><span class="s">"Ty"</span><span class="w"> </span><span class="na">position=</span><span class="s">"2B"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/Team&gt;</span>
+<span class="nt">&lt;/League&gt;</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>A tag is anything that is between the brackets, such as &lt;Team&gt;. Within a tag you may have attributes, which is what name is within the Team tag. So in this snippet of XML:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre id="codecell1"><span></span><span class="nt">&lt;Team</span><span class="w"> </span><span class="na">name=</span><span class="s">"Seagulls"</span><span class="nt">&gt;</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Team is a tag and name is an attribute.</p>
+<p>The XML structure is very specific. Every tag must have a closing tag, which is the tag name prefixed with a slash. The closing tag for &lt;Team&gt; is &lt;/Team&gt;. It is possible to have a single line tag that has its closing tag embedded in it. You can see this here:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre id="codecell2"><span></span><span class="nt">&lt;Player</span><span class="w"> </span><span class="na">name=</span><span class="s">"Bob"</span><span class="w"> </span><span class="na">position=</span><span class="s">"1B"</span><span class="w"> </span><span class="nt">/&gt;</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Because this tag ends in “/&gt;” it is considered to close itself.</p>
+<p>Tag names can be anything you want. Because this is your file format, you define the tags and other specifics of its format.</p>
+<p>There are many classes available to help you read, process and create XML files, including: <a class="reference internal" href="../../api/text/xml/xmldocument.html"><span class="doc">XMLDocument</span></a>, <a class="reference internal" href="../../api/text/xml/xmlnode.html"><span class="doc">XMLNode</span></a>, <a class="reference internal" href="../../api/text/xml/xmlelement.html"><span class="doc">XMLElement</span></a> and <a class="reference internal" href="../../api/text/xml/xmlnodelist.html"><span class="doc">XMLNodeList</span></a>. XMLDocument is the primary class you use to work with XML documents. XMLDocument is used to create new XML documents, modify XML documents and load XML documents.</p>
+<p>To create XML documents, you create a new instance of XMLDocument and then add the Nodes for the tags you have defined.</p>
+<section id="creating-an-xml-document">
+<span id="topics-file-management-reading-and-writing-data-in-xml-format-creating-an-xml-document"></span><h2>Creating an XML document</h2>
+<p>To create the XML shown at the beginning of this topic, you first create your XMLDocument instance:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell3"><span></span><span class="kd">Var</span> <span class="nv">xml</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">XMLDocument</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Now you can add the topmost node (called the root) to the XML document:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell4"><span></span><span class="kd">Var</span> <span class="nv">root</span> <span class="kr">As</span> <span class="n n-XojoType">XMLNode</span>
+<span class="nv">root</span> <span class="o">=</span> <span class="nv">xml</span><span class="p">.</span><span class="nv">AppendChild</span><span class="p">(</span><span class="nv">xml</span><span class="p">.</span><span class="nv">CreateElement</span><span class="p">(</span><span class="s">"League"</span><span class="p">))</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>And now you can add the first team to the root:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell5"><span></span><span class="kd">Var</span> <span class="nv">team</span> <span class="kr">As</span> <span class="n n-XojoType">XMLNode</span>
+<span class="nv">team</span> <span class="o">=</span> <span class="nv">root</span><span class="p">.</span><span class="nv">AppendChild</span><span class="p">(</span><span class="nv">xml</span><span class="p">.</span><span class="nv">CreateElement</span><span class="p">(</span><span class="s">"Team"</span><span class="p">))</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell5">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The team has an attribute containing its name:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell6"><span></span><span class="nv">team</span><span class="p">.</span><span class="nv">SetAttribute</span><span class="p">(</span><span class="s">"name"</span><span class="p">,</span> <span class="s">"Seagulls"</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell6">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Now you can add the players to the team:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell7"><span></span><span class="kd">Var</span> <span class="nv">player</span> <span class="kr">As</span> <span class="n n-XojoType">XMLNode</span>
+<span class="nv">player</span> <span class="o">=</span> <span class="nv">team</span><span class="p">.</span><span class="nv">AppendChild</span><span class="p">(</span><span class="nv">xml</span><span class="p">.</span><span class="nv">CreateElement</span><span class="p">(</span><span class="s">"Player"</span><span class="p">))</span>
+<span class="nv">player</span><span class="p">.</span><span class="nv">SetAttribute</span><span class="p">(</span><span class="s">"name"</span><span class="p">,</span> <span class="s">"Bob"</span><span class="p">)</span>
+<span class="nv">player</span><span class="p">.</span><span class="nv">SetAttribute</span><span class="p">(</span><span class="s">"position"</span><span class="p">,</span> <span class="s">"1B"</span><span class="p">)</span>
+
+<span class="nv">player</span> <span class="o">=</span> <span class="nv">team</span><span class="p">.</span><span class="nv">AppendChild</span><span class="p">(</span><span class="nv">xml</span><span class="p">.</span><span class="nv">CreateElement</span><span class="p">(</span><span class="s">"Player"</span><span class="p">))</span>
+<span class="nv">player</span><span class="p">.</span><span class="nv">SetAttribute</span><span class="p">(</span><span class="s">"name"</span><span class="p">,</span> <span class="s">"Tom"</span><span class="p">)</span>
+<span class="nv">player</span><span class="p">.</span><span class="nv">SetAttribute</span><span class="p">(</span><span class="s">"position"</span><span class="p">,</span> <span class="s">"2B"</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell7">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Now you are done with the first team and its players. Repeat the code to do the next two teams:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell8"><span></span><span class="nv">team</span> <span class="o">=</span> <span class="nv">root</span><span class="p">.</span><span class="nv">AppendChild</span><span class="p">(</span><span class="nv">xml</span><span class="p">.</span><span class="nv">CreateElement</span><span class="p">(</span><span class="s">"Team"</span><span class="p">))</span>
+<span class="nv">team</span><span class="p">.</span><span class="nv">SetAttribute</span><span class="p">(</span><span class="s">"name"</span><span class="p">,</span> <span class="s">"Pigeons"</span><span class="p">)</span>
+<span class="nv">player</span> <span class="o">=</span> <span class="nv">team</span><span class="p">.</span><span class="nv">AppendChild</span><span class="p">(</span><span class="nv">xml</span><span class="p">.</span><span class="nv">CreateElement</span><span class="p">(</span><span class="s">"Player"</span><span class="p">))</span>
+<span class="nv">player</span><span class="p">.</span><span class="nv">SetAttribute</span><span class="p">(</span><span class="s">"name"</span><span class="p">,</span> <span class="s">"Bill"</span><span class="p">)</span>
+<span class="nv">player</span><span class="p">.</span><span class="nv">SetAttribute</span><span class="p">(</span><span class="s">"position"</span><span class="p">,</span> <span class="s">"1B"</span><span class="p">)</span>
+
+<span class="nv">player</span> <span class="o">=</span> <span class="nv">team</span><span class="p">.</span><span class="nv">AppendChild</span><span class="p">(</span><span class="nv">xml</span><span class="p">.</span><span class="nv">CreateElement</span><span class="p">(</span><span class="s">"Player"</span><span class="p">))</span>
+<span class="nv">player</span><span class="p">.</span><span class="nv">SetAttribute</span><span class="p">(</span><span class="s">"name"</span><span class="p">,</span> <span class="s">"Tim"</span><span class="p">)</span>
+<span class="nv">player</span><span class="p">.</span><span class="nv">SetAttribute</span><span class="p">(</span><span class="s">"position"</span><span class="p">,</span> <span class="s">"2B"</span><span class="p">)</span>
+<span class="nv">team</span> <span class="o">=</span> <span class="nv">root</span><span class="p">.</span><span class="nv">AppendChild</span><span class="p">(</span><span class="nv">xml</span><span class="p">.</span><span class="nv">CreateElement</span><span class="p">(</span><span class="s">"Team"</span><span class="p">))</span>
+<span class="nv">team</span><span class="p">.</span><span class="nv">SetAttribute</span><span class="p">(</span><span class="s">"name"</span><span class="p">,</span> <span class="s">"Crows"</span><span class="p">)</span>
+
+<span class="nv">player</span> <span class="o">=</span> <span class="nv">team</span><span class="p">.</span><span class="nv">AppendChild</span><span class="p">(</span><span class="nv">xml</span><span class="p">.</span><span class="nv">CreateElement</span><span class="p">(</span><span class="s">"Player"</span><span class="p">))</span>
+<span class="nv">player</span><span class="p">.</span><span class="nv">SetAttribute</span><span class="p">(</span><span class="s">"name"</span><span class="p">,</span> <span class="s">"Ben"</span><span class="p">)</span>
+<span class="nv">player</span><span class="p">.</span><span class="nv">SetAttribute</span><span class="p">(</span><span class="s">"position"</span><span class="p">,</span> <span class="s">"1B"</span><span class="p">)</span>
+
+<span class="nv">player</span> <span class="o">=</span> <span class="nv">team</span><span class="p">.</span><span class="nv">AppendChild</span><span class="p">(</span><span class="nv">xml</span><span class="p">.</span><span class="nv">CreateElement</span><span class="p">(</span><span class="s">"Player"</span><span class="p">))</span>
+<span class="nv">player</span><span class="p">.</span><span class="nv">SetAttribute</span><span class="p">(</span><span class="s">"name"</span><span class="p">,</span> <span class="s">"Ty"</span><span class="p">)</span>
+<span class="nv">player</span><span class="p">.</span><span class="nv">SetAttribute</span><span class="p">(</span><span class="s">"position"</span><span class="p">,</span> <span class="s">"2B"</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell8">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Lastly, add the code to save the file:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell9"><span></span><span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span>
+<span class="nv">f</span> <span class="o">=</span> <span class="nv">FolderItem</span><span class="p">.</span><span class="nv">ShowSaveFileDialog</span><span class="p">(</span><span class="s">""</span><span class="p">,</span> <span class="s">"league.xml"</span><span class="p">)</span>
+<span class="kr">If</span> <span class="nv">f</span> <span class="o">&lt;&gt;</span> <span class="kc">Nil</span> <span class="kr">Then</span>
+  <span class="nv">xml</span><span class="p">.</span><span class="nv">SaveXml</span><span class="p">(</span><span class="nv">f</span><span class="p">)</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell9">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>This prompts you to save the file (with a default name of league.xml). After the file is saved, you can open it using a text editor or a web browser (Firefox displays XML nicely).</p>
+</section>
+<section id="loading-an-xml-document">
+<span id="topics-file-management-reading-and-writing-data-in-xml-format-loading-an-xml-document"></span><h2>Loading an XML document</h2>
+<p>Speaking of loading an XML file, here is how you would load the contents of this XML file into a Text Area. First, you prompt to select the XML file:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell10"><span></span><span class="kd">Var</span> <span class="nv">f</span> <span class="kr">As</span> <span class="n n-XojoType">FolderItem</span>
+<span class="nv">f</span> <span class="o">=</span> <span class="nv">FolderItem</span><span class="p">.</span><span class="nv">ShowOpenFileDialog</span><span class="p">(</span><span class="s">""</span><span class="p">)</span>
+<span class="kr">If</span> <span class="nv">f</span> <span class="o">=</span> <span class="kc">Nil</span> <span class="kr">Then</span> <span class="kr">Return</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell10">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Now you have a valid file, so try to open it as an XML file:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell11"><span></span><span class="kd">Var</span> <span class="nv">xml</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">XMLDocument</span>
+<span class="kr">Try</span>
+  <span class="nv">xml</span><span class="p">.</span><span class="nv">LoadXML</span><span class="p">(</span><span class="nv">f</span><span class="p">)</span>
+<span class="kr">Catch</span> <span class="nv">e</span> <span class="kr">As</span> <span class="n n-XojoType">XMLException</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="s">"XML Error."</span><span class="p">)</span>
+  <span class="kr">Return</span>
+<span class="kr">End</span> <span class="kr">Try</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell11">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>If the selected file is not an XML file, this raises an XMLException. The exception is caught and an error message is displayed.</p>
+<p>Now you have a valid XML file which you can process using the methods and properties of the XMLDocument and XMLNode classes.</p>
+<p>This code has three parts to it. Part one verifies that the XML file has a root node called “League”. Part two is a loop that processes each team. And part three is an inner loop that processes each player on each team. The XML data is output to a Text Area.</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell12"><span></span><span class="kd">Var</span> <span class="nv">root</span> <span class="kr">As</span> <span class="n n-XojoType">XmlNode</span>
+<span class="nv">root</span> <span class="o">=</span> <span class="nv">xml</span><span class="p">.</span><span class="nv">FirstChild</span>
+
+<span class="kr">If</span> <span class="nv">root</span><span class="p">.</span><span class="nv">Name</span> <span class="o">=</span> <span class="s">"League"</span> <span class="kr">Then</span>
+  <span class="kd">Var</span> <span class="nv">team</span><span class="p">,</span> <span class="nv">player</span> <span class="kr">As</span> <span class="n n-XojoType">XmlNode</span>
+  <span class="nv">team</span> <span class="o">=</span> <span class="nv">root</span><span class="p">.</span><span class="nv">FirstChild</span>
+
+  <span class="kr">While</span> <span class="nv">team</span> <span class="o">&lt;&gt;</span> <span class="kc">Nil</span>
+    <span class="nv">XMLArea</span><span class="p">.</span><span class="nv">AddText</span><span class="p">(</span><span class="nv">team</span><span class="p">.</span><span class="nv">GetAttribute</span><span class="p">(</span><span class="s">"name"</span><span class="p">)</span> <span class="o">+</span> <span class="nv">EndOfLine</span><span class="p">)</span>
+    <span class="nv">player</span> <span class="o">=</span> <span class="nv">team</span><span class="p">.</span><span class="nv">FirstChild</span>
+    <span class="kr">While</span> <span class="nv">player</span> <span class="o">&lt;&gt;</span> <span class="kc">Nil</span>
+      <span class="nv">XMLArea</span><span class="p">.</span><span class="nv">AddText</span><span class="p">(</span><span class="s">"---&gt;"</span> <span class="o">+</span> <span class="nv">player</span><span class="p">.</span><span class="nv">GetAttribute</span><span class="p">(</span><span class="s">"name"</span><span class="p">)</span> <span class="o">+</span> <span class="s">" "</span> <span class="o">+</span> <span class="nv">player</span><span class="p">.</span><span class="nv">GetAttribute</span><span class="p">(</span><span class="s">"position"</span><span class="p">)</span> <span class="o">+</span> <span class="nv">EndOfLine</span><span class="p">)</span>
+      <span class="nv">player</span> <span class="o">=</span> <span class="nv">player</span><span class="p">.</span><span class="nv">NextSibling</span>
+    <span class="kr">Wend</span>
+    <span class="nv">team</span> <span class="o">=</span> <span class="nv">team</span><span class="p">.</span><span class="nv">NextSibling</span>
+  <span class="kr">Wend</span>
+<span class="kr">Else</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="s">"Not a League XML file."</span><span class="p">)</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell12">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="processing-large-xml-files">
+<span id="topics-file-management-reading-and-writing-data-in-xml-format-processing-large-xml-files"></span><h2>Processing large XML files</h2>
+<p>When you use XMLDocument to load XML files, the entire XML gets loaded into memory at once. This can become a problem for extremely large XML files. In these situations, you can use the XMLReader class to process the XML file in smaller pieces.</p>
+<p>XMLReader has a large set of event handlers that are called as parts of the XML file are loaded. You can use these event handlers to look at the data and process it yourself, perhaps only saving the parts you need.</p>
+<p>Refer to the Reference Guide for information about the various event handlers available with XMLReader.</p>
+</section>
+<section id="extending-an-xml-file-format">
+<span id="topics-file-management-reading-and-writing-data-in-xml-format-extending-an-xml-file-format"></span><h2>Extending an XML file format</h2>
+<p>XML is a great file format that you should consider using instead of plain text files with a custom format. A major advantage of using an XML file over a plain text file is that XML makes it much easier to update your file format.</p>
+<p>For example, if you wanted to update the format to add a “coach” attribute to the Team tag, you can easily do so when the file is saved and you can modify any loading code to only process this “coach” attribute if it exists.</p>
+<p>In the saving code, add a new attribute after each Team node is created, such as this:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell13"><span></span><span class="nv">team</span><span class="p">.</span><span class="nv">SetAttribute</span><span class="p">(</span><span class="s">"coach"</span><span class="p">,</span> <span class="s">"Coach Mark"</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell13">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>With this change, create a new XML file and load it using the existing loading code. The XML file loads properly, but the new coach attribute is ignored. You have just extended your XML file format without breaking its ability to be loaded.</p>
+<p>Of course, you 'll want to update the loading code so that it can display the coach. To do that, simply add another line to get the coach attribute after getting the team name attribute:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell14"><span></span><span class="nv">XMLArea</span><span class="p">.</span><span class="nv">AddText</span><span class="p">(</span><span class="nv">team</span><span class="p">.</span><span class="nv">GetAttribute</span><span class="p">(</span><span class="s">"name"</span><span class="p">)</span> <span class="o">+</span> <span class="nv">EndOfLine</span><span class="p">)</span>
+<span class="nv">XMLArea</span><span class="p">.</span><span class="nv">AddText</span><span class="p">(</span><span class="nv">team</span><span class="p">.</span><span class="nv">GetAttribute</span><span class="p">(</span><span class="s">"coach"</span><span class="p">)</span> <span class="o">+</span> <span class="nv">EndOfLine</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell14">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="searching-the-xml">
+<span id="topics-file-management-reading-and-writing-data-in-xml-format-searching-the-xml"></span><h2>Searching the XML</h2>
+<p>To find things in the XML, you have these options:</p>
+<ul class="simple">
+<li><p>Directly navigate to the tags to get the node you want.</p></li>
+<li><p>Iterate through the tags and their values until you find what you want.</p></li>
+<li><p>Search using XQL to find what you want.</p></li>
+</ul>
+<p>Using the Team XML shown at the beginning of this topic, suppose you want to get the first player on the Crows. You can directly access that by relying on the structure of the XML like this:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell15"><span></span><span class="kd">Var</span> <span class="nv">teamXML</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">XMLDocument</span>
+<span class="nv">teamXML</span><span class="p">.</span><span class="nv">LoadXml</span><span class="p">(</span><span class="nv">kTeamXML</span><span class="p">)</span> <span class="c">' kTeamXML is the Team XML from the top of this topic</span>
+
+<span class="kd">Var</span> <span class="nv">crowTeam</span> <span class="kr">As</span> <span class="n n-XojoType">XMLNode</span>
+
+<span class="c">' First child is "League" and we want its 3rd child to get the Crows team</span>
+<span class="nv">crowTeam</span> <span class="o">=</span> <span class="nv">teamXML</span><span class="p">.</span><span class="nv">FirstChild</span><span class="p">.</span><span class="nv">Child</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="c">' The first child of the Crow team is the player "Ben"</span>
+<span class="kd">Var</span> <span class="nv">player</span> <span class="kr">As</span> <span class="n n-XojoType">XMLNode</span> <span class="o">=</span> <span class="nv">crowTeam</span><span class="p">.</span><span class="nv">FirstChild</span>
+
+<span class="kd">Var</span> <span class="nv">playerName</span> <span class="kr">As</span> <span class="n n-XojoType">String</span> <span class="o">=</span> <span class="nv">player</span><span class="p">.</span><span class="nv">GetAttribute</span><span class="p">(</span><span class="s">"name"</span><span class="p">)</span> <span class="c">' = "Ben"</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell15">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>If you wanted to then change that player's position to shortstop, you can do so like this:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell16"><span></span><span class="nv">player</span><span class="p">.</span><span class="nv">SetAttribute</span><span class="p">(</span><span class="s">"position"</span><span class="p">,</span> <span class="s">"SS"</span><span class="p">)</span>
+<span class="kd">Var</span> <span class="nv">newXML</span> <span class="kr">As</span> <span class="n n-XojoType">String</span> <span class="o">=</span> <span class="nv">teamXML</span><span class="p">.</span><span class="nv">ToString</span> <span class="c">' view the new XML</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell16">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Or suppose you want to get all the plates on the Crows. In this case you can directly go to the Crows node, but then iterate through all its children like this:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell17"><span></span><span class="kd">Var</span> <span class="nv">teamXML</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">XMLDocument</span>
+<span class="nv">teamXML</span><span class="p">.</span><span class="nv">LoadXml</span><span class="p">(</span><span class="nv">kTeamXML</span><span class="p">)</span>
+
+<span class="kd">Var</span> <span class="nv">crowTeam</span> <span class="kr">As</span> <span class="n n-XojoType">XMLNode</span>
+
+<span class="c">' First child is "League" and we want its 3rd child to get the Crows team</span>
+<span class="nv">crowTeam</span> <span class="o">=</span> <span class="nv">teamXML</span><span class="p">.</span><span class="nv">FirstChild</span><span class="p">.</span><span class="nv">Child</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="c">' Now iterate through all the children of the Crows team to get all its players</span>
+<span class="kd">Var</span> <span class="nv">playerNames</span><span class="p">()</span> <span class="kr">As</span> <span class="n n-XojoType">String</span>
+<span class="kr">For</span> <span class="nv">i</span> <span class="kr">As</span> <span class="n n-XojoType">Integer</span> <span class="o">=</span> <span class="mi">0</span> <span class="kr">To</span> <span class="nv">crowTeam</span><span class="p">.</span><span class="nv">ChildCount</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="nv">playerNames</span><span class="p">.</span><span class="nv">Add</span><span class="p">(</span><span class="nv">crowTeam</span><span class="p">.</span><span class="nv">Child</span><span class="p">(</span><span class="nv">i</span><span class="p">).</span><span class="nv">GetAttribute</span><span class="p">(</span><span class="s">"name"</span><span class="p">))</span>
+<span class="kr">Next</span>
+
+<span class="c">' playerNames = "Ben", "Ty"</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell17">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Lastly, what if you want to find all the first basemen? There are first basemen on each team so you could iterate through everything to find what you want. Or you can use XQL (XML Query Language) to do this by searching for all nodes with "!B" as the value for the position attribute. XQL has its own syntax which looks like this to find all Players with a position attribute = "1B":</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell18"><span></span><span class="c">//Player[@position=""1B""]</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell18">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>You can use this with the XMLDocument.XQL method to get back a list of nodes that match the query:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell19"><span></span><span class="kd">Var</span> <span class="nv">teamXML</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">XMLDocument</span>
+<span class="nv">teamXML</span><span class="p">.</span><span class="nv">LoadXml</span><span class="p">(</span><span class="nv">kTeamXML</span><span class="p">)</span>
+
+<span class="c">' Use XQL (XML Query Language) to find all players with "1B" as the position attribute</span>
+<span class="kd">Var</span> <span class="nv">firstBasemen</span> <span class="kr">As</span> <span class="n n-XojoType">XmlNodeList</span>
+<span class="nv">firstBasemen</span> <span class="o">=</span> <span class="nv">teamXML</span><span class="p">.</span><span class="nv">Xql</span><span class="p">(</span><span class="s">"//Player[@position=""1B""]"</span><span class="p">)</span>
+
+<span class="kd">Var</span> <span class="nv">firstBasemenNames</span><span class="p">()</span> <span class="kr">As</span> <span class="n n-XojoType">String</span>
+<span class="kr">For</span> <span class="nv">i</span> <span class="kr">As</span> <span class="n n-XojoType">Integer</span> <span class="o">=</span> <span class="mi">0</span> <span class="kr">To</span> <span class="nv">firstBasemen</span><span class="p">.</span><span class="nv">Length</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="nv">firstBasemenNames</span><span class="p">.</span><span class="nv">Add</span><span class="p">(</span><span class="nv">firstBasemen</span><span class="p">.</span><span class="nv">Item</span><span class="p">(</span><span class="nv">i</span><span class="p">).</span><span class="nv">GetAttribute</span><span class="p">(</span><span class="s">"name"</span><span class="p">))</span>
+<span class="kr">Next</span>
+<span class="c">' firstBasemenNames = "Bob", "Bill", "Ben"</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell19">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<div class="admonition seealso" id="topics-file-management-reading-and-writing-data-in-xml-format-see-also">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="../../api/text/xml/xmldocument.html"><span class="doc">XMLDocument</span></a>, <a class="reference internal" href="../../api/text/xml/xmlnode.html"><span class="doc">XMLNode</span></a> classes;</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="reading_and_writing_data_in_json_format.html" class="btn btn-neutral float-left" title="Reading and writing data in JSON Format" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="understanding_file_types.html" class="btn btn-neutral float-right" title="Understanding file types" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p>© Copyright 2025, Xojo, Inc.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   <p>Have a suggestion about the docs? <a href="https://www.xojo.com/newissue">Let us know.</a></p><p>Docs for the Xojo programming language and IDE</p>
+<button onclick="topFunction()" class="btn btn-neutral" id="topbutton" title="Top" accesskey="t" rel="top" style="display: none;">Top <span class="fa fa-arrow-circle-up"></span></button>
+
+
+</footer>
+        
+      
+    
+  
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+
+</body></html>

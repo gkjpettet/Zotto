@@ -1,0 +1,244 @@
+Class
+
+======
+Random
+======
+
+
+----
+
+
+
+Description
+-----------
+Used to generate `Random` numbers. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Seed<random.seed>`, :doc:`Double</api/data_types/double>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Gaussian<random.gaussian>`, "", ":doc:`Double</api/data_types/double>`",
+   :ref:`InRange<random.inrange>`, "minR As :doc:`Integer</api/data_types/integer>`, maxR As :doc:`Integer</api/data_types/integer>`", ":doc:`Integer</api/data_types/integer>`",
+   :ref:`LessThan<random.lessthan>`, "Range As :doc:`Integer</api/data_types/integer>`", ":doc:`Integer</api/data_types/integer>`",
+   :ref:`Number<random.number>`, "", ":doc:`Double</api/data_types/double>`",
+   :ref:`RandomizeSeed<random.randomizeseed>`, "", "",
+   :ref:`UUID<random.uuid>`, "useHyphens As :doc:`Boolean</api/data_types/boolean>` = :doc:`True</api/language/true>`", ":doc:`String</api/data_types/string>`",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _random.seed:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Random.Seed
+
+**Seed** As :doc:`Double</api/data_types/double>`
+
+    Gets or sets the seed used by the `Random` number generator.
+
+    Use the Seed to initialize the pseudo-`Random` number generator's algorithm so that you can always get the same stream of numbers from the same seed. However, this is not an endian-independent operation. If you set the seed on a big-endian machine to the same value that you used on a little-endian machine, you will get two different streams of pseudo-`Random` numbers.
+
+    This example initializes the seed for to global `Random` to a new value:
+
+    .. code:: xojo
+        
+        System.Random.Seed = 17327
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _random.gaussian:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Random.Gaussian
+
+**Gaussian** As :doc:`Double</api/data_types/double>`
+
+    Returns a `Random` number drawn from a Gaussian (a.k.a. Normal) distribution rather than from a uniform distribution.
+
+    The Gaussian distribution has a mean of zero and a standard deviation of 1.
+
+    This example generates a `Random` number from a Normal distribution.
+
+    .. code:: xojo
+        
+        Var d As Double = System.Random.Gaussian
+
+
+.. _random.inrange:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Random.InRange
+
+**InRange**\(minRange As :doc:`Integer</api/data_types/integer>`, maxRange As :doc:`Integer</api/data_types/integer>`) As :doc:`Integer</api/data_types/integer>`
+
+    Returns a `Random` number as an :doc:`Integer</api/data_types/integer>` in the range from *minRange* to *maxRange*, inclusive. 
+
+    The following example generates a `Random` integer in the range from 0 to 1,000.
+
+    .. code:: xojo
+        
+        Label1.Text = System.Random.InRange(0, 1000).ToString
+
+
+.. _random.lessthan:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Random.LessThan
+
+**LessThan**\(range As :doc:`Integer</api/data_types/integer>`) As :doc:`Integer</api/data_types/integer>`
+
+    Returns a `Random` number as an :doc:`Integer</api/data_types/integer>` in the range greater than or equal to 0 and less than *range* (value >= 0 And value < *range*).
+
+    This example generates a `Random` integer from 0 to 99:
+
+    .. code:: xojo
+        
+        Label1.Text = System.Random.LessThan(100).ToString
+
+
+.. _random.number:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Random.Number
+
+**Number** As :doc:`Double</api/data_types/double>`
+
+    Returns a `Random` number as a :doc:`Double</api/data_types/double>` in the range greater than or equal to 0 and less than 1. 
+
+    This example generates a `Random` number in the interval >= 0 and < 1.
+
+    .. code:: xojo
+        
+        Var d As Double
+        d = System.Random.Number
+        Label1.Text = d.ToString
+
+
+.. _random.randomizeseed:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Random.RandomizeSeed
+
+**RandomizeSeed**
+
+    Changes the `Random` object's seed value to start a new sequence of pseudo `Random` numbers.
+
+    You might use this when you want to re-initialize a `Random` object but don't want to create an entirely new one. If you are creating multiple sequences, this helps to make the sequences unrelated to one another.
+
+    This example assumes that the method created a sequence from an earlier seed.
+
+    .. code:: xojo
+        
+        ' create other sequences from another seed here..
+        System.Random.RandomizeSeed
+        Label1.Text = System.Random.Gaussian.ToString
+
+.. _random.uuid:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Random.UUID
+
+**UUID**\(useHyphens As :doc:`Boolean</api/data_types/boolean>` = :doc:`True</api/language/true>`) As :doc:`String</api/data_types/string>`
+
+    Returns a `random` version 4 UUID as a :doc:`String</api/data_types/string>`.
+
+    .. code:: xojo
+
+        Var result, result2 As String
+
+        result = System.Random.UUID ' e.g. C9DBB257-5D6A-46D6-B57C-0C18AF2FDF48
+        result2 = System.Random.UUID(False) ' e.g. C9DBB2575D6A46D6B57C0C18AF2FDF48
+
+
+Notes
+-----
+Use :ref:`System.Random<system.random>` to create an instance of this class.
+
+The `Random` class supersedes the :doc:`Rnd</api/math/rnd>` function. It performs the same functions and more.
+
+A custom `Random` number generator is used. For best results, you should only create a single instance of `Random` per app.
+
+The `Random` class's seed is used to initialize the pseudo-`Random` number generator's algorithm so that you can always get the same stream of numbers from the same seed. However, this is not an endian-independent operation. If you set the seed on a big-endian machine to the same value that you used on a little-endian machine, you will get two different streams of pseudo-`Random` numbers.
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+    
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`Rnd</api/math/rnd>`, :ref:`System.Random<system.random>` functions

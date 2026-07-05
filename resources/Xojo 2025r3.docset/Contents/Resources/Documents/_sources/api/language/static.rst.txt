@@ -1,0 +1,141 @@
+Keyword
+
+======
+Static
+======
+
+
+----
+
+
+
+Description
+-----------
+Creates a local variable or local array with the name and size (in the case of an array) and data type specified. A variable declared with the `Static` statement and assigned a value retains its value from one invocation of the method to the next. In contrast, variables declared with the :doc:`Var</api/language/var>` statement are completely local to the method and are destroyed when each invocation of the method goes out of scope. 
+
+.. _/api/language/static/usage:
+
+Usage
+-----
+The `Static` statement has two syntaxes:
+
+.. code:: xojo
+   
+   Static variableName [ , variableNameN ] As [ New ] DataType [ = InitialValue ]
+
+
+.. csv-table::
+   :header: "Part", "Type", "Description"
+   :widths: auto
+
+   "variableName", "Variable name", "The name of the new variable."
+   "variableNameN", "Variable name", "Optional. The names of other variables you wish to create with the same data type."
+   "DataType", "Data type name", "The data type of the variable."
+   "InitialValue", "Same type as *DataType*", "Initial value for *variableName*. If the datatype is an object that requires instantiation via the :doc:`New</api/language/new>` operator, you can do that instead of assigning an initial value."
+
+
+**or**
+
+.. code:: xojo
+   
+   Static arrayName(size [ , sizeN ]) As DataType
+   
+
+.. csv-table::
+   :header: "Part", "Type", "Description"
+   :widths: auto
+
+   "arrayName", "Variable name", "The name of the new array."
+   "size", ":doc:`Integer</api/data_types/integer>`", "The size (number of elements) for the array. Arrays are zero-based."
+   "sizeN", ":doc:`Integer</api/data_types/integer>`", "Optional. The size of the next dimension of the array if you are creating a multi-dimensional array."
+   "DataType", "Data type name", "The data type of the array."
+
+
+
+
+
+
+Notes
+-----
+
+A `Static` variable is equivalent to a local variable declared by the :doc:`Var</api/language/var>` statement but its value is retained between several calls of the method it is declared in. Also, all the instances of a given class share the same `Static` values.
+
+.. note::  Whenever you assign an initial value to a `Static` variable using the equal sign, the assignment will occur only once when the method is called for the very first time.
+
+For example, if you want a serial number to be generated, i.e. a method with always returns a new increasing value, the simplest is to use a `Static` value as:
+
+.. code:: xojo
+    
+    Function SerialNumber() As Integer
+      Static currentSerialNumber As Integer = 0
+    
+      currentSerialNumber = currentSerialNumber + 1 ' Increment the value
+      Return currentSerialNumber ' Return the value
+    End Function
+
+
+You can also use `Static` to cache a value which takes time to get so you can improve the performance of your code:
+
+.. code:: xojo
+    
+    Computed Property MyCachedProperty
+    Get
+      ' Inside the Get part
+      Static theProperty As String = AMethodWhichTakesSomeTime ' This will be executed only the first time
+    
+      Return theProperty
+    End Get
+
+
+Sample code
+-----------
+This example uses the `Static` statement to create an :doc:`Integer</api/data_types/integer>` variable called "age" and assigns it the value 33.
+
+.. code:: xojo
+    
+    Static age As Integer = 33
+
+----
+
+This example uses the `Static` statement to create two :doc:`string</api/data_types/string>` variables.
+ 
+.. code:: xojo
+    
+    Static FirstName, LastName As String
+
+
+----
+
+This example uses the `Static` statement to create an array called aNames with 11 elements (remember, arrays have a zero element).
+
+.. code:: xojo
+    
+    Static aNames(10) As String
+
+
+----
+
+This example uses the `Static` statement to create an array called aNames with one element.
+
+.. code:: xojo
+    
+    Static aNames(0) As String
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Arrays</api/language/arrays>` concept; :doc:`Collection</api/language/collection>`, :doc:`Dictionary</api/language/dictionary>` classes; :doc:`Var</api/language/var>` statement.

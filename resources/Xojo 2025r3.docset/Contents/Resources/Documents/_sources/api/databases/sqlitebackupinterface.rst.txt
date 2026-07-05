@@ -1,0 +1,208 @@
+Interface
+
+=====================
+SQLiteBackupInterface
+=====================
+
+.. rst-class:: forsearch
+
+Database
+
+.. rst-class:: forsearch
+
+SQLite
+
+----
+
+
+
+Description
+-----------
+Used to get progress and status of :doc:`SQLiteDatabase</api/databases/sqlitedatabase>` backups. 
+
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Complete<sqlitebackupinterface.complete>`, "", "",
+   :ref:`Error<sqlitebackupinterface.error>`, "errorCode As :doc:`Integer</api/data_types/integer>`", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`Progress<sqlitebackupinterface.progress>`, "percent As :doc:`Double</api/data_types/double>`, :doc:`ByRef</api/language/byref>` cancel As :doc:`Boolean</api/data_types/boolean>`", "",
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _sqlitebackupinterface.complete:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SQLiteBackupInterface.Complete
+
+**Complete**
+
+    This method is called for you when the :ref:`SQLiteDatabase.Backup<sqlitedatabase.backup>` finishes. 
+
+    You can display a simple message in this method to indicate the back up complete:
+
+    .. code:: xojo
+        
+        MessageBox("Backup is complete.")
+
+
+.. _sqlitebackupinterface.error:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SQLiteBackupInterface.Error
+
+**Error**\(errorCode As :doc:`Integer</api/data_types/integer>`) As :doc:`Boolean</api/data_types/boolean>`
+
+    This method is called for you when there was an error in the :ref:`SQLiteDatabase.Backup<sqlitedatabase.backup>`. The error is return in *errorCode*.
+
+    These are the possible error codes:
+
+    .. csv-table::
+        :header: "Error code", "Description"
+        :widths: auto
+
+        "0", "No error"
+        "1", "Source database disconnected"
+        "2", "Destination database disconnected"
+
+
+    If an error occurs, display it:
+
+    .. code:: xojo
+        
+        MessageBox("Backup error: " + errorCode.ToString)
+
+
+.. _sqlitebackupinterface.progress:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SQLiteBackupInterface.Progress
+
+**Progress**\(percent As :doc:`Double</api/data_types/double>`, :doc:`ByRef</api/language/byref>` cancel As :doc:`Boolean</api/data_types/boolean>`)
+
+    This method is called for you as the :ref:`SQLiteDatabase.Backup<sqlitedatabase.backup>` progresses, supplying the percent complete in *percent*. To cancel the backup, set *cancel* to :doc:`True</api/language/true>`. 
+
+    If your implementing class has a reference to a :doc:`ProgressBar</api/user_interface/desktop/desktopprogressbar>`, you can update it using the *percent* value:
+
+    .. code:: xojo
+        
+        If BackupProgressBar <> Nil Then
+        BackupProgressBar.MaximumValue = 100
+        BackupProgressBar.Value = percent * 100
+        End If
+
+
+
+
+Notes
+-----
+This interface is used when you want to track the progress of an asynchronous backup of a :doc:`SQLiteDatabase</api/databases/sqlitedatabase>` using :ref:`SQLiteDatabase.Backup<sqlitedatabase.backup>`.
+
+You create a class that implements this interface and then add code to the methods. The methods are called as the backup progresses.
+
+The class must remain in scope while the backup is running.
+
+
+
+Sample code
+-----------
+Backing up the database asynchronously requires the use of a separate class that implements `SQLiteBackupInterface`.
+
+.. code:: xojo
+    
+    Var backupFile As Folderitem
+    backupFile = FolderItem.ShowSaveFileDialog("", "backup.sqlite")
+      
+    If backupFile Is Nil Then Return
+      
+    ' This is a property on the Window so that it stays in scope when the method exits
+    mBackupDB = New SQLiteDatabase 
+    mBackupDB.DatabaseFile = backupFile
+    If mBackupDB.CreateDatabase Then
+     ' This is a property on the Window so that it stays in scope when the method exits
+      mBackupHandler = New BackupHandler
+    
+     ' The window has a progress bar that is updated as the backup progresses
+      mBackupHandler.BackupProgressBar = BackupProgress
+      mDB.BackUp(mBackupDB, mBackupHandler)
+    End If
+
+
+----
+
+A class called BackupHandler implements `SQLiteBackupInterface` and has code in these methods:
+
+Complete:
+
+.. code:: xojo
+    
+    MessageBox("Backup Complete.")
+
+
+----
+
+Error:
+
+.. code:: xojo
+    
+    MessageBox("There was an error during the backup: " + errorCode.ToString)
+
+
+----
+
+Progress:
+
+.. code:: xojo
+    
+    If BackupProgressBar <> Nil Then
+      BackupProgressBar.MaximumValue = 100
+      BackupProgressBar.Visible = True
+      BackupProgressBar.Value = percent * 100
+    End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Mobile, Web"
+  "**Operating Systems**", "iOS, Linux, macOS, Windows"
+
+
+
+.. seealso::
+
+    :ref:`SQLiteDatabase.Backup<sqlitedatabase.backup>`

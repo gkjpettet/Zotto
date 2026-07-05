@@ -1,0 +1,265 @@
+Class
+
+==============
+DesktopControl
+==============
+
+
+----
+
+
+
+Description
+-----------
+The base class for all controls. The :doc:`DesktopUIControl</api/user_interface/desktop/desktopuicontrol>` class is subclassed from the `DesktopControl` class.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Handle<desktopcontrol.handle>`, :doc:`Ptr</api/data_types/additional_types/ptr>`, ✓,
+   :ref:`Index<desktopcontrol.index>`, :doc:`Integer</api/data_types/integer>`, ,
+   :ref:`Name<desktopcontrol.name>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`Scope<desktopcontrol.scope>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`Window<desktopcontrol.window>`, :doc:`DesktopWindow</api/user_interface/desktop/desktopwindow>`, ✓,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Close<desktopcontrol.close>`, "", "",
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`Closing<desktopcontrol.closing>`, "", ""
+   :ref:`Opening<desktopcontrol.opening>`, "", ""
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _desktopcontrol.handle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopControl.Handle
+
+**Handle** As :doc:`Ptr</api/data_types/additional_types/ptr>`
+
+    Returns a handle to the control.
+
+    This property is read-only.
+
+    For interfacing with Mac APIs using :doc:`Declares</api/language/declare>`, **DesktopControl.Handle** returns NSViews (except for :doc:`DesktopToolbar</api/user_interface/desktop/desktoptoolbar>`).
+
+    On Windows returns the HWND of the control.
+
+    On Linux it returns a GtkWidget.
+
+    The following gets a handle to the control.
+
+    .. code:: xojo
+        
+        Var p As Ptr = Me.Handle
+
+
+.. _desktopcontrol.index:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopControl.Index
+
+**Index** As :doc:`Integer</api/data_types/integer>`
+
+    If the control is used in a control set, this specifies the control's index in the set. 
+
+.. _desktopcontrol.name:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopControl.Name
+
+**Name** As :doc:`String</api/data_types/string>`
+
+    The name of the control. Set the name of the control in the Inspector. 
+
+    This property is read-only.
+
+.. _desktopcontrol.scope:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopControl.Scope
+
+**Scope** As :doc:`Integer</api/data_types/integer>`
+
+    Used to determine whether access to the control is Public (0) or Private (2). The default is Public. 
+
+    This property is read-only.
+
+    .. note:: This is a designtime-only property and thus can only be set in the Inspector and is not accessible via code.
+
+    If the Scope of a control is set to Private, it cannot be accessed from outside its parent window.
+
+.. _desktopcontrol.window:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopControl.Window
+
+**Window** As :doc:`DesktopWindow</api/user_interface/desktop/desktopwindow>`
+
+    The control's parent window. 
+
+    This property is read-only.
+
+    This code gets the parent window's Title property.
+
+    .. code:: xojo
+        
+        MessageBox(Me.Window.Title)
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _desktopcontrol.close:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopControl.Close
+
+**Close**
+
+    Closes a control. 
+
+    Closing a control permanently removes the control from memory, making it impossible to access. You can close both non-indexed controls and indexed controls. When you close an indexed control, the indexes for the remaining controls will shift downward so that the indexes start with zero and are consecutive.
+
+    The following code closes the control. When this is executed from a visible control, the control disappears from the window.
+
+    .. code:: xojo
+        
+        Me.Close
+
+
+
+
+Event descriptions
+------------------
+
+
+.. _desktopcontrol.closing:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopControl.Closing
+
+**Closing**
+
+    The control is closing.
+
+.. _desktopcontrol.opening:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopControl.Opening
+
+**Opening**
+
+    The control is about to be displayed. Use this event to initialize a control.
+
+    The Opening event is called after the Constructor. 
+
+    Be warned that initializing control property values using the Constructor instead of the Opening event may result in those property values being overwritten by what is set in the Inspector. For best results, use the Opening event for control initialization rather than the control Constructor.
+
+    If the control is supposed to handle drag and drop, you need to tell it which type of item it needs to be able to handle. The following example informs the control that pictures and files can be dropped on it. The type of the file it needs to support is specified via the File Types Editor. 
+
+    .. code:: xojo
+        
+        Sub Opening()
+          Me.AcceptPictureDrop
+          Me.AcceptFileDrop("JPEG")
+        End Sub
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Desktop"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`DesktopNotePlayer</api/user_interface/desktop/desktopnoteplayer>` control; :doc:`DesktopUIControl</api/user_interface/desktop/desktopuicontrol>`, :doc:`DesktopContainer</api/user_interface/desktop/desktopcontainer>` classes.

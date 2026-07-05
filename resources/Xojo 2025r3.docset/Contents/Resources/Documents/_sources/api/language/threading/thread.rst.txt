@@ -1,0 +1,734 @@
+Class
+
+======
+Thread
+======
+
+.. rst-class:: forsearch
+
+Multicore
+
+.. rst-class:: forsearch
+
+Preemptive 
+
+----
+
+Description
+-----------
+Threads execute code in the background. 
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Current<thread.current>`, Thread, ✓, ✓
+   :ref:`DebugIdentifier<thread.debugidentifier>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Priority<thread.priority>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`StackSize<thread.stacksize>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`Tag<thread.tag>`, :doc:`Variant</api/data_types/variant>`,,
+   :ref:`ThreadID<thread.threadid>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`ThreadState<thread.threadstate>`, :ref:`ThreadStates<thread.threadstates>`, ✓,
+   :ref:`Type<thread.type>`, :ref:`Types<thread.types>`
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`AddUserInterfaceUpdate<thread.adduserinterfaceupdate>`, "data As :doc:`Dictionary</api/language/dictionary>`", "",
+   , ":doc:`ParamArray</api/language/paramarray>` data As :doc:`Pair</api/language/pair>`", "",
+   :ref:`Pause<thread.pause>`, "", "",
+   :ref:`Resume<thread.resume>`, "", "",
+   :ref:`Sleep<thread.sleep>`, "milliseconds As :doc:`Integer</api/data_types/integer>`, wakeEarly As :doc:`Boolean</api/data_types/boolean>` = :doc:`False</api/language/false>`", "",
+   :ref:`SleepCurrent<thread.sleepcurrent>`, "milliseconds As :doc:`Integer</api/data_types/integer>`", "", ✓
+   :ref:`Start<thread.start>`
+   :ref:`StartMethod<thread.startmethod>`, "start As StartMethod, type As :ref:`Thread.Types<thread.types>` = :ref:`Thread.Types<thread.types>`.Cooperative, completion As Thread.StartMethodCompleted = :doc:`Nil</api/language/nil>`"
+   "", "method As StartMethodWithValue, value as :doc:`Variant</api/data_types/variant>`, type As :ref:`Thread.Types<thread.types>` = :ref:`Thread.Types<thread.types>`.Cooperative, completion As Thread.StartMethodCompleted = :doc:`Nil</api/language/nil>`"
+   :ref:`Stop<thread.stop>`, "", "",
+   :ref:`YieldToNext<thread.yieldtonext>`, "", "", ✓
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`Run<thread.run>`, "", ""
+   :ref:`UserInterfaceUpdate<thread.userinterfaceupdate>`, "data() As :doc:`Dictionary</api/language/dictionary>`", ""
+
+
+.. _/api/language/thread/constants:
+
+Constants
+---------
+
+Priority
+********
+
+  The following class constants can be used to set the priority of the `Thread` with the Priority property.
+
+  .. csv-table::
+    :header: "Class Constant", "Value", "Description"
+    :widths: auto
+
+    "LowestPriority", "1", "Lowest priority"
+    "NormalPriority", "5", "Normal priority (same as Main thread)"
+    "HighPriority", "10", "High priority"
+
+  These values are totalled, then divided by the main `Thread` and divvied out by proportion, but the main `Thread` always has a priority of five, so using very large numbers for other Threads will potentially starve the main `Thread`. For example, if you give a second `Thread` a priority of 500, there will be a total 505 slots in the scheduler and five of those belong to the main `Thread`. Read more about priority below.
+
+
+Enumerations
+------------
+
+.. _thread.types:
+
+.. rst-class:: forsearch
+
+Thread.Types
+
+Types
+*****
+
+  The different types a `Thread` can be.
+
+  .. csv-table::
+    :header: "Enum", "Description"
+    :widths: auto
+
+    "Cooperative", "The `Thread` shares time with all other cooperative Threads as well the app itself, all of which run on a single core of the CPU."
+    "Preemptive", "The `Thread` can run on a core separate from other preemptive Threads and the app itself."
+
+.. _thread.threadstates:
+
+.. rst-class:: forsearch
+
+Thread.ThreadStates
+
+ThreadStates
+************
+
+  Specifies all possible states a `Thread` can be in.
+
+  .. csv-table::
+    :header: "Enum", "Description"
+    :widths: auto
+
+    "Running", "The code is executing."
+    "Waiting", "The `Thread` has been blocked by a call to Signal or Enter from one of the locking mechanisms, :doc:`CriticalSection</api/language/threading/criticalsection>`, :doc:`Mutex</api/language/threading/mutex>`, or :doc:`Semaphore</api/language/threading/semaphore>`."
+    "Paused", "The code has halted because the :ref:`Pause<thread.pause>` method was called."
+    "Sleeping", "The code has halted because the :ref:`Sleep<thread.sleep>` method was called."
+    "NotRunning", "The code is not running the :ref:`Start<thread.start>` method has not yet been called or the code has already finished running."
+
+Property descriptions
+---------------------
+
+
+.. _thread.current:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Thread.Current
+
+**Current** As  **Thread**
+
+  Returns the `Thread` that was executing at the moment this property was read. 
+
+  This property is read-only.
+
+  This property is :doc:`shared</api/language/shared>`.
+
+  This property is :doc:`Nil</api/language/nil>` when accessed from the main `Thread`.
+
+  .. important:: This property is not supported for Android.
+
+.. _thread.debugidentifier:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Thread.DebugIdentifier
+
+**DebugIdentifier** As :doc:`String</api/data_types/string>`
+
+  Identifier which will show up in the debugger's `Thread` popup.
+
+.. _thread.priority:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Thread.Priority
+
+**Priority** As :doc:`Integer</api/data_types/integer>`
+
+  Gets and sets the relative priority of the `Thread`. 
+
+  .. note:: On Android this property is only supported for preemptive threads.
+
+  The Priority can be changed while a `Thread` is running.
+
+  The application's main `Thread` has a priority of 5 and this is also the default value of any programmatically created Threads. If you don't modify this value, your application will behave normally, in the sense that all the threads will share the CPU's resources equally. 
+
+  Increasing the value of *Priority* above 5 gives that `Thread` more processing cycles than other Threads. Doubling the value of *Priority* will double the number of processing cycles the `Thread` gets. A `Thread` with a *Priority* of 1 will get one-fifth the processing cycles as the main `Thread`. The range is 1 to 2^31-1, but very high values of *Priority* will make it difficult for other Threads to run at all. The value of *Priority* changes the way in which Threads get processing cycles only if their values are not all equal. You can use the following class constants to assign to *Priority* or to compare its value:
+
+  .. csv-table::
+    :header: "Value", "Description"
+    :widths: auto
+
+    "1", "LowestPriority"
+    "5", "NormalPriority"
+    "10", "HighPriority"
+
+
+  You do not need to use these constants; you can use any legal integer value instead.
+
+  This example lowers the priority of the `Thread` prior to calling its :ref:`Start<thread.start>` method.
+
+  .. code:: xojo
+      
+    Thread1.Priority = Thread.LowestPriority
+    Thread1.Start
+
+
+.. _thread.stacksize:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Thread.StackSize
+
+**StackSize** As :doc:`Integer</api/data_types/integer>`
+
+  The size of the stack, in bytes. 
+
+  .. important:: This property is not supported for Android.
+
+  The StackSize can only be set when the `Thread` is not running. The default stack size is 512KB on macOS and Linux and 1MB on Windows. A StackSize of zero indicates the default is used.
+
+  There is generally little reason to change this. Each stack frame only need to contain information about the parameters, local variables and return address for a method call. This does not include memory needed for objects. It would take a significant amount of local variables or parameters with method calls that are 100s of levels deep in order to exhaust the stack space.
+
+  .. code:: xojo
+      
+    Thread1.StackSize = 96000
+
+
+.. _thread.tag:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Thread.Tag
+
+**Tag** As :doc:`Variant</api/data_types/variant>`
+
+  A "hidden" value associated with the `Thread`. 
+
+  This example is in the Opening event of the main window.
+
+  .. code:: xojo
+      
+    MyThread.Tag = "Additional information"
+
+
+.. _thread.threadid:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Thread.ThreadID
+
+**ThreadID** As :doc:`Integer</api/data_types/integer>`
+
+  ID of the `Thread`, assigned at runtime. 
+
+  This property is read-only.
+
+  .. Note:: :ref:`ThreadID<thread.threadid>` will be non-zero only when the `Thread` is running.
+
+  This example reports the ThreadID only if the `Thread` is running.
+
+  .. code:: xojo
+      
+    If LongProcessThread1.State <> Thread.NotRunning Then
+      MessageBox(LongProcessThread1.ThreadID.ToString)
+    Else
+      MessageBox("The thread is not running!")
+    End If
+
+.. _thread.threadstate:
+
+----
+
+.. rst-class:: forsearch
+
+Thread.ThreadState
+
+**ThreadState** As :ref:`ThreadStates<thread.threadstates>`
+
+  Indicates the state of the `Thread`. 
+
+  This property is read-only.
+
+  A `Thread` can be in one of five states. See :ref:`ThreadStates<thread.threadstates>` for details.
+
+  This window method checks the State of the `Thread` and displays a message in a :doc:`TextField</api/user_interface/desktop/desktoptextfield>` on the form. The parameter is:
+
+  .. code:: xojo
+      
+    State As Thread.ThreadStates
+
+  .. code:: xojo
+      
+    Select Case State
+    Case Thread.ThreadStates.Running
+      TextField1.Text = "Running"
+    Case Thread.ThreadStates.Waiting
+      TextField1.Text = "Waiting"
+    Case Thread.ThreadStates.Sleeping
+      TextField1.Text = "Sleeping"
+    Case Thread.ThreadStates.Paused
+      TextField1.Text = "Paused"
+    Case Thread.ThreadStates.NotRunning
+      TextField1.Text = "Not Running"
+    End Select
+
+.. _thread.type:
+
+----
+
+.. rst-class:: forsearch
+
+Thread.Type
+
+**Type** As :ref:`Types<thread.types>`
+
+  Indicates the type of the `Thread`, Cooperative or Preemptive. Cooperative is the default.
+
+  Carefully read the :ref:`Preemptive Threads<thread.preemptive_threads>` notes before using them.
+
+  .. important:: On Android, this property cannot be changed while the `Thread` is running. Doing so will raise an :doc:`UnsupportedOperationException</api/exceptions/unsupportedoperationexception>`.
+
+
+
+Method descriptions
+-------------------
+
+
+.. _thread.adduserinterfaceupdate:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Thread.AddUserInterfaceUpdate
+
+**AddUserInterfaceUpdate**\(data As :doc:`Dictionary</api/language/dictionary>`)
+
+**AddUserInterfaceUpdate**\(:doc:`ParamArray</api/language/paramarray>` data As :doc:`Pair</api/language/pair>`)
+
+  Triggers the :ref:`UserInterfaceUpdate<thread.userinterfaceupdate>` event so you can update your user interface from the `Thread`. 
+
+.. _thread.pause:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Thread.Pause
+
+**Pause**
+
+  Puts the `Thread` in a paused state. Every call to Pause must be matched by a call to Resume. 
+
+  The `Thread` will not be allocated any processing cycles, regardless of its assigned *Priority*. It is “asleep.” To wake it up, call the Resume method. If the `Thread` is executing when you call Pause, it will immediately cause a context switch.
+
+  This example calls Pause, followed by a call to Resume after other code has executed.
+
+  .. code:: xojo
+      
+    LongProcessThread1.Pause
+    ' do something else here...
+    LongProcessThread1.Resume
+
+  .. important:: `Pause` is not supported for cooperative threads on Android. Calling it will raise an :doc:`UnsupportedOperationException</api/exceptions/unsupportedoperationexception>`.
+
+.. _thread.resume:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Thread.Resume
+
+**Resume**
+
+  Wakes up a `Thread` that was paused because of a call to :ref:`Thread.Pause<thread.pause>` or is sleeping because of a call to :ref:`Thread.Sleep<thread.sleep>`. Every call to Pause must be matched by a call to Resume. 
+
+  When you call Resume, the `Thread` reacquires its ability to receive processing cycles according to its value of *Priority*. Calling Resume will not cause a context switch to take place, that is, a switch to the next `Thread` in the queue.
+
+  .. important:: `Resume` is not supported for cooperative threads on Android. Calling it will raise an :doc:`UnsupportedOperationException</api/exceptions/unsupportedoperationexception>`.
+
+  .. code:: xojo
+      
+    LongProcessThread1.Resume
+
+
+.. _thread.sleep:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Thread.Sleep
+
+**Sleep**\(milliseconds As :doc:`Integer</api/data_types/integer>`, WakeEarly As :doc:`Boolean</api/data_types/boolean>` = :doc:`False</api/language/false>`)
+
+  Puts the `Thread` to sleep for the specified amount of time. 
+
+  By default, *wakeEarly* is :doc:`False</api/language/false>`. In this state, the `Thread` will be put to sleep for the full amount of time specified by *milliseconds*. If you set *wakeEarly* to :doc:`True</api/language/true>`, the `Thread` can be resumed early. It will wake up early if there are no other Threads able to execute.
+
+  Calling this method when the `Thread` is already sleeping will result in the `Thread` instead sleeping for the *milliseconds* specified by the most recent call.
+
+  .. code:: xojo
+      
+    LongProcessThread1.Sleep(300, True)
+
+
+.. _thread.sleepcurrent:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Thread.SleepCurrent
+
+**SleepCurrent**\(milliseconds As :doc:`Integer</api/data_types/integer>`)
+
+  Sleeps the currently executing `Thread` for the specified number of *milliseconds*.
+
+  This method is :doc:`shared</api/language/shared>`.
+
+  If the currently executing `Thread` is the main `Thread`, it will sleep like any other `Thread` would.
+
+.. _thread.start:
+
+----
+
+.. rst-class:: forsearch
+
+Thread.Start
+
+**Start**
+
+  Starts the `Thread`'s Run event handler. 
+
+.. _thread.startmethod:
+
+----
+
+.. rst-class:: forsearch
+
+Thread.StartMethod
+
+**StartMethod**\(start As StartMethod, type As :ref:`Thread.Types<thread.types>` = :ref:`Thread.Types<thread.types>`.Cooperative, completion As Thread.StartMethodCompleted = :doc:`Nil</api/language/nil>`)
+
+  A convenient way of running a method in a `Thread` without the need for a `Thread` subclass.
+
+  Starts *start* as the *type* of thread specified. If a *completion* method is provided, it will be called with the thread ends.
+
+  The *start* and *completion* methods are :doc:`delegates</api/data_types/additional_types/delegate>`. This means the parameter must use :doc:`AddressOf</api/language/addressof>` or be a function that returns a :doc:`delegate</api/data_types/additional_types/delegate>`.
+
+  .. important:: This method is not supported for Android.
+
+**StartMethod**\(start As StartMethodWithValue, value as :doc:`Variant</api/data_types/variant>`, type As :ref:`Thread.Types<thread.types>` = :ref:`Thread.Types<thread.types>`.Cooperative, completion As Thread.StartMethodCompleted = :doc:`Nil</api/language/nil>`)
+
+  Starts *start*, passing the *value*, as the *type* of thread specified. If a *completion* method is provided, it will be called with the thread ends.
+
+  The *start* and *completion* methods are :doc:`delegates</api/data_types/additional_types/delegate>`. This means the parameter must use :doc:`AddressOf</api/language/addressof>` or be a function that returns a :doc:`delegate</api/data_types/additional_types/delegate>`.
+
+  This example passes the LoadPictures method as the method that will run in the thread, passes a picFolder (a :doc:`FolderItem</api/files/folderitem>` as the value parameter, indicates it will be a preemptive thread and passes LoadPicturesCompleted as the *completion* method):
+
+  .. code:: xojo
+
+    Thread.StartMethod(AddressOf LoadPictures, picFolder, Thread.Types.Preemptive, AddressOf LoadPicturesCompleted)
+
+  .. note:: The *completion* method, if provided, executes in the main thread.
+
+  .. important:: This method is not supported for Android.
+
+.. _thread.stop:
+
+----
+
+.. rst-class:: forsearch
+
+Thread.Stop
+
+**Stop**
+
+  Stops the specified `Thread`. 
+
+  Internally, this method will cause your `Thread`'s stack to unwind, destructors for local objects to be called, and so forth. It's a graceful exit which can cause code to execute. It may also cause context switches.
+
+  .. note::  A `Thread` should not stop itself. Instead, just return from the Run event handler to allow the `Thread` to end.
+
+  This example, which is in the Pressed event of a button, stops the `Thread`.
+
+  .. code:: xojo
+      
+    LongProcessThread1.Stop
+
+
+.. _thread.yieldtonext:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Thread.YieldToNext
+
+**YieldToNext**
+
+  Causes the current `Thread` to yield its time to the next `Thread`.
+
+  This method is :doc:`shared</api/language/shared>`.
+
+  This causes the `Thread` Scheduler to yield the currently executing `Thread`'s processing time to the next `Thread` in the queue that is awaiting processing cycles. It is possible for the next `Thread` to be the currently executing `Thread`.
+
+
+
+Event descriptions
+------------------
+
+
+.. _thread.run:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Thread.Run
+
+**Run**
+
+  The Start method has been called. The threaded code is placed in this event handler. Methods called from here also run in the `Thread`. 
+
+  MacOS apps cannot access the user interface from within a `Thread`. Doing so raises a :doc:`ThreadAccessingUIException</api/exceptions/threadaccessinguiexception>`. Instead, use the :ref:`AddUserInterfaceUpdate<thread.adduserinterfaceupdate>` method in conjunction with the :ref:`UserInterfaceUpdate<thread.userinterfaceupdate>` event. See the :ref:`UserInterfaceUpdate<thread.userinterfaceupdate>` event for an example.
+
+.. _thread.userinterfaceupdate:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Thread.UserInterfaceUpdate
+
+**UserInterfaceUpdate**\(data() As :doc:`Dictionary</api/language/dictionary>`)
+
+  Used to update your app's user interface.
+
+  Apps cannot access the user interface from within the :ref:`Run<thread.run>` event of a `Thread`. Doing so raises a :doc:`ThreadAccessingUIException</api/exceptions/threadaccessinguiexception>`. Instead, use the UserInterfaceUpdate event to update your user interface. It can be triggered by calling the :ref:`AddUserInterfaceUpdate<thread.adduserinterfaceupdate>` method from within the :ref:`Run<thread.run>` event.
+
+  Each call to :ref:`AddUserInterfaceUpdate<thread.adduserinterfaceupdate>` in the :ref:`Run<thread.run>` event, adds the values passed to an array that is then passed to the UserInterfaceUpdate event (the data() parameter above). This allows you to process all of the calls to :ref:`AddUserInterfaceUpdate<thread.adduserinterfaceupdate>` or just the most recent one. For example, if your `Thread` was reading a series of files and you wished to add the name of each file read to a :doc:`ListBox</api/user_interface/desktop/desktoplistbox>`, you'd want to read each row of the data() array passed to this event. However, if you instead were only displaying a :doc:`ProgressBar</api/user_interface/desktop/desktopprogressbar>` and wanted to show how far you'd gotten through reading all the files, it would be more efficient to read the last item of the data() array passed to this event and then update your :doc:`ProgressBar</api/user_interface/desktop/desktopprogressbar>` control rather than iterate through all of the items in the data() array.
+
+  This code (in the UserInterfaceUpdate event) updates a ProgressBar (called UIProgress) on a Window:
+
+  .. code:: xojo
+      
+    For Each update As Dictionary In data
+      If update.HasKey("UIProgress") Then
+        UIProgress.Value = update.Value("UIProgress").IntegerValue
+      End If
+    Next
+
+
+  The Data parameter is an array of Dictionaries containing information supplied by the :ref:`AddUserInterfaceUpdate<thread.adduserinterfaceupdate>` method that can be used to update the UI.
+
+  The :ref:`Run<thread.run>` event contains the code that runs in the `Thread` and calls :ref:`AddUserInterfaceUpdate<thread.adduserinterfaceupdate>` with any necessary information:
+
+  .. code:: xojo
+      
+    Var progressValue As Integer
+        
+    While progressValue < 100
+      progressValue = progressValue + 1
+          
+      //Your processing code goes here. For the sake of this example
+      //we've added a dummy loop below so you can see the progress bar update.
+      
+      ' Do nothing for 1/4 second
+      Var waitUntil As Integer = System.Ticks + 15
+      While System.Ticks < waitUntil
+      Wend
+          
+      ' Call AddUserInterfaceUpdate with any parameters you need. This calls the UserInterfaceUpdate event handler
+      ' where you can directly access any UI controls on the Window.
+          
+      ' This specifies simple parameters using a Pair
+      ' You can also pass values using a Dictionary
+      Me.AddUserInterfaceUpdate("UIProgress" : progressValue)
+        
+    Wend
+
+
+.. _thread.notes:
+
+Notes
+-----
+Threads stay in scope as long as they are active, even if the variable or property referring to the `Thread` goes out of scope.
+
+.. warning:: :ref:`Runtime.IterateObjects<runtime.iterateobjects>` method is not safe to use in a `Thread`.
+
+----
+
+.. _thread.notes.updating_the_user_interface_from_a_thread:
+
+Updating the user interface from a `Thread`
+*******************************************
+
+
+.. warning:: Do not access any built-in property or method of a user interface control or Window from a `Thread`'s :ref:`Run<thread.run>` event or any methods called from it as platform UI frameworks (macOS, Windows and Linux) are not `Thread`-safe. Doing so raises a :doc:`ThreadAccessingUIException</api/exceptions/threadaccessinguiexception>`. See below for additional information.
+
+Your application code normally runs in the so-called main `Thread` which is the `Thread` responsible for managing events in the user interface. If you have a long-running process that runs in the main `Thread`, the user interface will not update and will be unresponsive to the user.
+
+Typically, you use the `Thread` class to run code that will not affect the state of the user interface. This also means that code that runs in these Threads cannot access the user interface. Doing so raises a :doc:`ThreadAccessingUIException</api/exceptions/threadaccessinguiexception>`.
+
+Essentially, a `Thread` is used to allow a very time-consuming process to run in the background. There may be times where you want to update the user interface with something that has been processed in the `Thread`. The way to do this is by putting the code that updates your user interface in the :ref:`UserInterfaceUpdate<thread.userinterfaceupdate>` event and triggering it from the :ref:`Run<thread.run>` event by calling the :ref:`AddUserInterfaceUpdate<thread.adduserinterfaceupdate>` method inside the loop you likely have running in your :ref:`Run<thread.run>` event handler.
+
+Keep in mind that a `Thread` can access your own properties and methods that are part of UI controls or Windows as long as they do not in turn access your app's user interface controls.
+
+----
+
+.. _thread.notes.safely_sharing_resources_between_threads:
+
+
+
+Safely sharing resources between Threads
+****************************************
+
+Sometimes you may have a resource (data or a file, for example) that needs to be used by multiple Threads that are all currently running. An example would be that a `Thread` tries to open a file for writing that another `Thread` has already opened for writing. This can cause issues and unwanted exceptions.
+
+You can manage this by using a :doc:`CriticalSection</api/language/threading/criticalsection>`, :doc:`Semaphore</api/language/threading/semaphore>` or :doc:`Mutex</api/language/threading/mutex>` to prevent multiple Threads from trying to access the same shared resource.
+
+----
+
+.. _thread.notes.how_cpu_time_is_shared_between_threads:
+
+How cpu time is shared between Threads
+**************************************
+
+
+Threads are managed by the built-in `Thread` Scheduler. Its task is to allocate the CPU's processing cycles among all of the application's Threads. Note that because Threads are cooperative, they all share the CPU cycles of a single CPU core. Threads cannot access other CPU cores. The :ref:`Priority<thread.priority>` property determines how many or how few processing cycles the `Thread` gets, relative to the main `Thread` (which always has a priority of 5) and any other Threads that you have created. Use a higher value for Priority to give a `Thread` more CPU cycles and a lower value to give it less CPU cycles.
+
+Threads run in the background, but are temporarily blocked by certain user actions:
+
+* While the mouse button is held down,
+* While a window is being dragged,
+* While a menu in the menu bar is pulled down,
+* While the mouse button is pressed on a control in a window (not true of Windows)
+
+When the `Thread` Scheduler decides to stop execution of the current `Thread` and allow another `Thread` to run, it is called a *context switch*. The amount of time a `Thread` runs is called the *time slice* for the `Thread`. 
+
+Threads can yield time to other Threads and other applications each time they execute a looping construct such as :doc:`For</api/language/loops/for...next>`, :doc:`While</api/language/loops/while...wend>`, and :doc:`Do...Loop</api/language/loops/do...loop>`. However, a `Thread` does not necessarily yield time at every loop boundary even though it has an opportunity to do so. A `Thread` actually yields to another `Thread` when the `Thread` Scheduler decides that its timeslice has expired. Context switches are expensive, so the `Thread` Scheduler always tries to avoid them.
+
+You can also force context switches by calling :ref:`YieldToNext<thread.yieldtonext>` or by calling :ref:`SleepCurrent<thread.sleepcurrent>`.
+
+.. note:: Code that runs in Threads does not run faster (in fact such code typically runs more slowly because the CPU time is shared as described above). Putting code in a `Thread` is a way to provide a better user experience by allowing tasks to be perceived as running in the background.
+
+.. _thread.preemptive_threads:
+
+Preemptive Threads
+******************
+
+Threads, by default, are cooperative. This means that they all run on the same core of the CPU along with the app itself. Therefore they share that resource which means the more processing that core is doing, the longer a cooperative `thread` will take to complete. Preemptive Threads can run on a core of the CPU separate from other preemptive Threads and separate from the app itself. If a core is available, a preemptive `Thread` will run on it. Otherwise, it will be run on a core that is also handling other tasks. Thus the advantage of a preemptive `Thread` is that it can execute potentially far faster than a cooperative `Thread`.
+
+To create a preemptive `Thread`, set the :ref:`Type<thread.type>` property to Preemptive. You can change the type of a `Thread` at runtime but only from within the `Thread` itself.
+
+A lot of the ways in which Xojo protects you (for example, from writing code that will crash your app) are not available to preemptive Threads. Thus extra care must be taken when using them.
+
+Be aware that stack overflow checks are not performed on preemptive Threads. If the `Thread`'s stack overflows, your app will crash.
+
+Do not switch `Thread` types within a :doc:`Semaphore</api/language/threading/semaphore>` lock or :doc:`CriticalSection</api/language/threading/criticalsection>`. Doing so will result in the app crashing or becoming locked up.
+
+When adding or removing items from :doc:`Arrays</api/language/array>` or :doc:`Dictionaries</api/language/dictionary>`, use a :doc:`Semaphore</api/language/threading/semaphore>` and/or :doc:`CriticalSection</api/language/threading/criticalsection>` to ensure that a preemptive `Thread` is not modifying the object at the same moment as another `Thread`.
+
+When used with a preemptive `Thread`, the :ref:`Type<semaphore.type>` property of a :doc:`Semaphore</api/language/threading/semaphore>` must also be set to Preemptive. Failing to do this will result in an :doc:`IllegalLockingException</api/exceptions/illegallockingexception>`.
+
+A :doc:`CriticalSection</api/language/threading/criticalsection>` whose :ref:`Type<criticalsection.type>` is set to Cooperative may only be used with a cooperative `Thread`. If set to Preemptive, it may be used with either a preemptive or cooperative `Thread`, or both simultaneously.
+
+.. warning:: :doc:`XojoScript</api/language/xojo_script/xojoscript>` is not safe to use in a preemptive `Thread`.
+----
+
+.. _thread.notes.android:
+
+`Android` Limitations
+*********************
+
+* You cannot :ref:`Pause<thread.pause>` and :ref:`Resume<thread.resume>` Threads. 
+* You can only set the :ref:`Priority<thread.priority>` for preemptive Threads.
+* :ref:`StackSize<thread.stacksize>` is not supported.
+* :ref:`Thread.Current<thread.current>` is not currently supported.
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`DesktopApplication</api/user_interface/desktop/desktopapplication>`, :doc:`CriticalSection</api/language/threading/criticalsection>`, :doc:`Mutex</api/language/threading/mutex>`, :doc:`Semaphore</api/language/threading/semaphore>`, :doc:`Timer</api/language/timer>`, :doc:`WebThread</api/web/webthread>`, :doc:`WebTimer</api/web/webtimer>` classes; :doc:`Pragma</api/language/pragma_directives>` directives; :doc:`ThreadAlreadyRunningException</api/exceptions/threadalreadyrunningexception>`, :doc:`ThreadEndException</api/exceptions/threadendexception>`, :doc:`ThreadAccessingUIException</api/exceptions/threadaccessinguiexception>`.

@@ -1,0 +1,366 @@
+.. meta::
+   :robots: noindex
+
+Class
+
+=======
+Control
+=======
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2021r3. Please use :doc:`DesktopControl</api/user_interface/desktop/desktopcontrol>` as a replacement.
+
+
+
+Description
+-----------
+The base class for all controls. The :doc:`RectControl</api/deprecated/rectcontrol>` class is subclassed from the `Control` class.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Handle<control.handle>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`Index<control.index>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`MouseX<control.mousex>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`MouseY<control.mousey>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`Name<control.name>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`PanelIndex<control.panelindex>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`Scope<control.scope>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`Window<control.window>`, :doc:`Window</api/deprecated/window>`, ✓,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Close<control.close_method>`, "", "",
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`Close<control.close_event>`, "", ""
+   :ref:`Open<control.open>`, "", ""
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _control.handle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Control.Handle
+
+**Handle** As :doc:`Integer</api/data_types/integer>`
+
+Returns a handle to the `Control`.
+
+This property is read-only.
+
+For interfacing with Mac APIs using :doc:`Declare</api/language/declare>`s, RectControl.Handle returns NSViews (except for :doc:`Toolbar</api/deprecated/toolbar>`).
+
+On Windows returns the HWND of the `Control`.
+
+On Linux it returns a GtkWidget.
+
+The following gets a handle to the `Control`.
+
+
+.. code:: xojo
+    
+    Var i As Integer = Me.Handle
+
+
+.. _control.index:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Control.Index
+
+**Index** As :doc:`Integer</api/data_types/integer>`
+
+If the `Control` is used in a `Control` set, this specifies the `Control`'s index in the set. 
+
+This property is read-only.
+
+The *control set* is often used to manage a group of RadioButtons since a single RadioButton in a window doesn't make much sense. Most typically, you create an instance of the RadioButton, assign 0 to its Index property, and then duplicate it. This increments the value of Index for each new instance but retain the original `Control`'s name.
+
+To determine which RadioButton the user clicked, use the Action event handler of the `Control` set. The parameter *Index* contains the value of Index for the RadioButton that was clicked. The event handler is this:
+
+
+.. code:: xojo
+    
+    Sub Action(Index As Integer)
+      Label1.Text = "You chose radio button " + index.ToString + "."
+    End Sub
+
+
+To set a RadioButton in a `Control` set, you use its *Index* property to refer to the RadioButton whose value you want to set. For example, the following line selects the second RadioButton from code:
+
+
+.. code:: xojo
+    
+    RadioButton1(1).Value = True ' 0-based
+
+
+.. _control.mousex:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Control.MouseX
+
+**MouseX** As :doc:`Integer</api/data_types/integer>`
+
+The X coordinate of the mouse (points). Measured from the top-left corner of the `Control`. 
+
+This property is read-only.
+
+This code is in the MouseDown event of a :doc:`TextField</api/deprecated/textfield>` and displays the X-coordinate at the point of the MouseDown event.
+
+
+.. code:: xojo
+    
+    Me.Value = Str(Me.MouseX)
+
+
+.. _control.mousey:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Control.MouseY
+
+**MouseY** As :doc:`Integer</api/data_types/integer>`
+
+The Y coordinate of the mouse (points). Measured from the top-left corner of the `Control`. 
+
+This property is read-only.
+
+This code is in the MouseDown event of a :doc:`TextField</api/deprecated/textfield>` and displays the Y-coordinate at the point of the MouseDown event.
+
+
+.. code:: xojo
+    
+    Me.Value = Str(Me.MouseY)
+
+
+.. _control.name:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Control.Name
+
+**Name** As :doc:`String</api/data_types/string>`
+
+The name of the `Control`. Set the name of the `Control` in the Inspector. 
+
+This property is read-only.
+
+.. _control.panelindex:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Control.PanelIndex
+
+**PanelIndex** As :doc:`Integer</api/data_types/integer>`
+
+If the `Control` has been placed on a :doc:`TabPanel</api/deprecated/tabpanel>` or :doc:`PagePanel</api/deprecated/pagepanel>` `Control`, this is the panel (page/tab) that the `Control` is on. If the `Control` is not on a panel, it returns -1. 
+
+The first panel is numbered zero. If the `Control` has been placed on a panel of a :doc:`TabPanel</api/deprecated/tabpanel>` or :doc:`PagePanel</api/deprecated/pagepanel>` `Control`, it returns the panel number. If the `Control` is not on a :doc:`PagePanel</api/deprecated/pagepanel>` or :doc:`TabPanel</api/deprecated/tabpanel>`, it returns -1. If you change the PanelIndex to a nonexistent panel, the `Control` will disappear until you give it a PanelIndex value that corresponds to a panel that exists.
+
+If you are looking to change the currently selected panel (page/tab), use :ref:`PagePanel.SelectedPanelIndex<pagepanel.selectedpanelindex>`.
+
+This code displays the panel index of the `Control` that is on the page.
+
+
+.. code:: xojo
+    
+    Label3.Value = Str(Me.PanelIndex)
+
+
+.. _control.scope:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Control.Scope
+
+**Scope** As :doc:`Integer</api/data_types/integer>`
+
+Used to determine whether access to the `Control` is Public (0) or Private (2). The default is Public. 
+
+This property is read-only.
+
+If the Scope of a `Control` is set to Private, it cannot be accessed from outside its parent window.
+
+.. _control.window:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Control.Window
+
+**Window** As :doc:`Window</api/deprecated/window>`
+
+The `Control`'s parent window. 
+
+This property is read-only.
+
+This code gets the parent window's Title property.
+
+
+.. code:: xojo
+    
+    TextField1.Text = Me.Window.Title
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _control.close_method:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Control.Close
+
+**Close**
+
+Closes a `Control`. 
+
+Closing a `Control` permanently removes the `Control` from memory, making it impossible to access. You can close both non-indexed controls and indexed controls. When you close an indexed `Control`, the indexes for the remaining controls will shift downward so that the indexes start with zero and are consecutive.
+
+The following code closes the `Control`. When this is executed from a visible `Control`, the `Control` disappears from the window.
+
+
+.. code:: xojo
+    
+    Me.Close
+
+
+
+
+Event descriptions
+------------------
+
+
+.. _control.close_event:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Control.Close
+
+**Close**
+
+The `Control` is about to close.
+
+.. _control.open:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Control.Open
+
+**Open**
+
+The `Control` is about to be displayed. Use this event to initialize a `Control`.
+
+The Open event is called after the Constructor. 
+
+Be warned that initializing `Control` property values using the Constructor instead of the Open event may result in those property values being overwritten by what is set in the Inspector. For best results, use the Open event for `Control` initialization rather than the `Control` Constructor.
+
+If the `Control` is supposed to handle drag and drop, you need to tell it which type of item it needs to be able to handle. The following example informs the `Control` that pictures and files can be dropped on it. The type of the file it needs to support is specified via the File Types Editor. 
+
+
+.. code:: xojo
+    
+    Sub Open()
+      Me.AcceptPictureDrop
+      Me.AcceptFileDrop("JPEG")
+    End Sub
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+:doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`NotePlayer</api/deprecated/noteplayer>` control; :doc:`Object</api/data_types/additional_types/object>`, :doc:`RectControl</api/deprecated/rectcontrol>`, :doc:`DesktopContainer</api/user_interface/desktop/desktopcontainer>` classes.

@@ -1,0 +1,93 @@
+Method
+
+========
+Encoding
+========
+
+
+----
+
+
+
+Description
+-----------
+Returns the text `Encoding` of the passed :doc:`String</api/data_types/string>`. 
+
+.. _/api/text/encoding_text/encoding/usage:
+
+Usage
+-----
+
+.. code:: xojo
+   
+  result = sourceVariable.Encoding
+
+
+.. csv-table::
+  :header: "Part", "Type", "Description"
+  :widths: auto
+
+  "result", ":doc:`TextEncoding</api/text/encoding_text/textencoding>`", "The text encoding of *sourceVariable*."
+  "sourceVariable", ":doc:`String</api/data_types/string>`", "The :doc:`string</api/data_types/string>` whose :doc:`TextEncoding</api/text/encoding_text/textencoding>` will be returned."
+
+
+
+
+
+
+Notes
+-----
+This method does not attempt to "guess" the `Encoding` of a String. It only returns the `Encoding` of a String as it is known. Strings have a UTF-8 `Encoding` by default. If you load data of another `Encoding` into a String (from a file, perhaps), you will need to specify the `Encoding` using :doc:`DefineEncoding</api/text/encoding_text/defineencoding>`.
+
+If the string's `Encoding` is unknown, `Encoding` returns :doc:`Nil</api/language/nil>`. Test whether the :doc:`TextEncoding</api/text/encoding_text/textencoding>` object is :doc:`Nil</api/language/nil>` or include an :doc:`Exception</api/exceptions/exception>` block if there is a chance the string's `Encoding` would not be known at runtime.
+
+
+
+Sample code
+-----------
+
+.. code:: xojo
+    
+  Var f As FolderItem
+  Var t As TextInputStream
+  Var source As String
+  Var enc As TextEncoding
+
+  f = FolderItem.ShowOpenFileDialog("text") ' file type defined via the FileType class
+
+  If f <> Nil Then
+    t = TextInputStream.Open(f)
+    source = t.ReadAll
+    t.Close
+  End If
+    
+  Try
+    enc = source.Encoding ' This will be Encodings.UTF8
+    
+    ' If the file actually has text in a different encoding, then specify the
+    ' encoding using DefineEncoding
+    source = source.DefineEncoding(Encodings.UTF16LE)
+    
+    enc = source.Encoding ' This is now Encodings.UTF16LE
+  Catch error As NilObjectException
+    MessageBox(error.Message)
+  End Try
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+  :doc:`TextConverter</api/text/encoding_text/textconverter>`, :doc:`TextEncoding</api/text/encoding_text/textencoding>`, :doc:`TextInputStream</api/files/textinputstream>` classes; :doc:`String</api/data_types/string>`, :doc:`String</api/data_types/string>`, :doc:`GetTextEncoding</api/text/encoding_text/gettextencoding>` functions; :doc:`Encodings</api/text/encoding_text/encodings>` module.

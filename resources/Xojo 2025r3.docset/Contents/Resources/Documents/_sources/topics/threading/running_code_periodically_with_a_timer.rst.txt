@@ -1,0 +1,227 @@
+======================================
+Running code periodically with a Timer
+======================================
+
+
+A Timer is a class that runs code periodically on some sort of interval (or period). They provide a great way to your application to be doing some processing while it might otherwise be idle, which can sometimes be a simple way to give the illusion of concurrency.
+
+Timers are often used in conjunction with threads to provide UI updates for background processing.
+
+
+.. _/topics/threading/running_code_periodically_with_a_timer/types_of_timers:
+
+
+
+Types of Timers
+---------------
+
+Desktop and iOS projects can use the Timer class to create timers.
+
+Web projects can use the WebTimer or Timer class to create timers. In most case you will want to use the WebTimer class which creates a Timer that runs in the browser. Timers created using Timerr run on the server.
+
+Timers on the Desktop have an Action event handler (on Mobile and Web it's called Run) where you can put the code you want to run along with Period and Mode properties that let you specify how often the Action/Run event handler is called. In all cases, **code run from a Timer runs in the main (UI) thread** so it is best to not have long-running code called by a timer as it will block the rest of your app from being able to do anything. This also means that if your app is busy doing processing it will be unable to call the Timer when its period is reached. If you need more precise control of your processing you will want to use Threading.
+
+Avoid having long-running code called by a Timer as it will block the rest of your app.
+
+
+.. _/topics/threading/running_code_periodically_with_a_timer/using_a_timer_in_a_desktop_project:
+
+
+
+Using a Timer in a desktop project
+----------------------------------
+
+For desktop projects, you use the Timer class to create a Timer.
+
+The code that you want to run periodically goes in the Action event. You specify the period in milliseconds using the Period property. It tells the Timer how frequently the Action event is called. The RunMode property is used in conjunction with this to specify if the Timer is set to run multiple times, just a single time or is off completely.
+
+You can drag a Timer from the Library onto your layout to create a Timer subclass that you can use. When you do this you get the classic Timer class. You put the code you want to run when the timer period is reached in its Action event handler. For a Timer that is set to run multiple times (``RunMode = Timer.RunModes.Multiple``) and with a Period of 500 (1/2 second).
+
+The following code in a Timer will increase a counter displayed in a Label about every 1/2 second:
+
+
+.. code:: xojo
+    
+  Var value As Integer
+  
+  value = CounterLabel.Text.ToInteger
+  value = value + 1
+  CounterLabel.Text = value.ToString
+
+
+You can set a Tolerance to tell the OS how precise you need the Timer to be. A less precise Timer makes better use of system resources and will not impact the battery on portable devices as much. Timer also has CallLater methods that are handy for when you need a one-time timer (for example to update the UI after a short period of time) and don't want to create a subclass.
+
+For example, suppose you want to display some help text for a few seconds and then hide it. You can do this by creating a method to clear a Label (ClearLabel):
+
+
+.. code:: xojo
+    
+  Sub ClearLabel
+    MyLabel.Text = ""
+  End Sub
+
+
+In another method, you set the Label help text and then use CallLater to tell the Timer to call the Clear method after 2 seconds:
+MyLabel.Text = "Help text goes here"
+
+
+.. code:: xojo
+    
+  Timer.CallLater(2000, AddressOf ClearLabel)
+
+
+
+.. _/topics/threading/running_code_periodically_with_a_timer/using_a_timer_in_a_web_project:
+
+
+
+Using a Timer in a web project
+------------------------------
+
+Web projects can use the WebTimer class to create a Timer that runs in the web browser. This is useful for creating a session-specific Timer that updates the UI. The simplest way to do this is to drag a Timer from the Library onto your layout, set the Period and RunMode properties and add the Action event.
+
+The same code from above also works with a web project increase a counter displayed in a Label every 1/2 second:
+
+
+.. code:: xojo
+    
+  Var value As Integer
+  
+  value = CounterLabel.Text.ToInteger
+  value = value + 1
+  CounterLabel.Text = value.ToString
+
+
+You can also use Timer in a web app but these will run on the server and will not be session-specific so they are far less useful.
+
+
+.. _/topics/threading/running_code_periodically_with_a_timer/using_a_timer_in_an_ios_project:
+
+
+
+Using a Timer in Mobile projects
+-------------------------------_
+
+Mobile projects also use the Timer class to create a Timer. You can drag the Timer from the Library onto your layout to add a Timer. Set its RunMode and Period properties and add the Run event for your code.
+
+With a Period of 500 (milliseconds) and a RunMode of Multiple, this code will increment a counter in a Label:
+
+
+.. code:: xojo
+    
+  Var value As Integer
+  
+  value = Integer.FromString(CounterLabel.Text)
+  value = value + 1
+  CounterLabel.Text = value.ToString
+
+
+
+.. _/topics/threading/running_code_periodically_with_a_timer/using_addhandler_with_a_timer:
+
+
+
+Using AddHandler with a Timer
+-----------------------------
+
+You can also use a Timer without adding it to the layout, at least in desktop and Mobile projects. In this case you would create a Timer instance in a property, create a method to serve as its Action/Run event and then use the AddHandler command to tell the Timer that the method will be called in place of the Action/Run event.
+
+Below is how you would do it for an Mobile project.
+
+Start by adding a property to the layout:
+
+
+.. code:: xojo
+    
+  MyTimer As Timer
+
+
+Next, add a ProgressBar to the layout (this example code uses MobileProgressBar). The Timer will simply update the ProgressBar.
+In the Opening event handler of the layout, instantiate the Timer and indicate that its RUn event handler should be handled by a method, TimerRun, that you will add to the layout:
+
+
+.. code:: xojo
+    
+  MyTimer = New Timer
+  MyTimer.Period = 1000
+  MyTimer.RunMode = Timer.RunModes.Multiple
+  AddHandler MyTimer.Run, AddressOf TimerRun
+
+
+Now add the TimerRun method to the layout:
+
+
+.. code:: xojo
+    
+  Sub TimerRun(sender As Timer)
+    ' This code works on mobile projects and uses MobileProgressBar.
+    ' Change the properties as appropriate for desktop apps.
+    If ProgressBar1.Value < ProgressBar1.MaximumValue Then
+      ProgressBar1.Value = ProgressBar1.Value + 1
+    Else
+      ' Stop Timer and Remove the handler
+      sender.RunMode = Timer.RunModes.Off
+      RemoveHandler MyTimer.Run, AddressOf TimerRun
+    End If
+  End Sub
+
+
+It is important that the first parameter to TimerRun must be of the type of the original object, in this case Timer.
+When you run the project, the ProgressBar is updated once per second.
+
+
+.. _/topics/threading/running_code_periodically_with_a_timer/using_timer_in_a_console_project:
+
+
+
+Using Timer in a console project
+--------------------------------
+
+To use Timer in a Console project you have to either subclass the Timer or use AddHandler to map the Action event to a method as shown above. In addition you have to add an event loop to your Console project using DoEvents.
+
+As an example, the following code uses a Timer with AddHandler to display output to the terminal about once a second.
+
+Create a new Console project and add a property to the App object:
+
+
+.. code:: xojo
+    
+  MyTimer As Timer
+
+
+Add the Action event to the App object and put this code to initialize the Timer and map its Action event to the TimerAction method:
+
+
+.. code:: xojo
+    
+  MyTimer = New Timer
+  MyTimer.Period = 1000
+  MyTimer.RunMode = Timer.RunModes.Multiple
+  AddHandler MyTimer.Action, AddressOf TimerAction
+    
+  While True
+    App.DoEvents
+  Wend
+
+
+Now add the TimerAction method:
+
+
+.. code:: xojo
+    
+  Public Sub TimerAction(sender As Timer)
+    Print("Timer called.")
+  End Sub
+
+
+Run the project and you'll see "Timer called." output to the Terminal (or Command shell) about once a second. Press Control-C to quit the console app.
+
+
+
+.. _/topics/threading/running_code_periodically_with_a_timer/see_also:
+
+
+
+.. seealso::
+  
+  :doc:`Timer</api/language/timer>`, :doc:`WebTimer</api/web/webtimer>` classes

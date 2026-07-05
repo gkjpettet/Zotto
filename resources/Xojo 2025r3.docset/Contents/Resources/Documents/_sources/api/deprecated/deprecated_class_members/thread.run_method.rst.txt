@@ -1,0 +1,86 @@
+.. meta::
+   :robots: noindex
+
+Method
+
+==========
+Thread.Run
+==========
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2019r2. Please use :ref:`Thread.Start<thread.start>` as a replacement.
+
+
+
+Description
+-----------
+Executes the thread's `Run` event handler. 
+
+
+
+Sample code
+-----------
+The following example illustrates how to update an interface using a :doc:`Timer</api/language/timer>` and a Thread. The computation is done in the Thread but the interface is updated via the :doc:`Timer</api/language/timer>` in the main thread.
+
+The user interface has a :doc:`PushButton</api/deprecated/pushbutton>`, :doc:`ProgressBar</api/deprecated/progressbar>`, :doc:`Timer</api/language/timer>` and Thread object on the Window.
+
+The Action event of the :doc:`PushButton</api/deprecated/pushbutton>` gives the :doc:`ProgressBar</api/deprecated/progressbar>` an ititial value and sets the mode of the :doc:`Timer</api/language/timer>` to Multiple. The :doc:`Timer</api/language/timer>` periodically checks on the status of the :doc:`ProgressBar</api/deprecated/progressbar>`.
+
+This is the code in the PushButton Action event hander:
+
+
+
+.. code:: xojo
+    
+    ProgressBar1.Value = 0
+    Timer1.Mode = Timer.ModeMultiple ' periodically check ProgressBar and update the interface
+    Thread1.Run
+
+
+----
+
+The :ref:`Run<thread.run>` event handler of the Thread is what calculates the value for the :doc:`ProgressBar</api/deprecated/progressbar>`. *ProgressValue* is a property (:doc:`Double</api/data_types/double>`) of the window.
+
+
+
+.. code:: xojo
+    
+    progressValue = 0
+      
+    While progressValue < 100 ' if not the Maximum...
+      ' recompute progressValue, a property of the Window
+      progressValue = progressValue + 1 
+    
+      ' do nothing for 1/4 second or so so folks can see the actual progress
+      Dim waitUntil As Integer = Ticks + 15
+      While ticks < waitUntil
+      Wend
+        
+    Wend
+
+
+----
+
+The :doc:`Timer</api/language/timer>` periodically checks the state of the :doc:`ProgressBar</api/deprecated/progressbar>`. If it has not reached its maximum value, it updates it with the computed value.
+
+
+
+.. code:: xojo
+    
+    If ProgressBar1.Value >= ProgressBar1.Maximum then ' tests the ProgressBar value
+      ProgressBar1.Value = ProgressBar1.Maximum
+      Me.Mode = Timer.ModeOff ' turns off the checking/updating
+    Else ' if not maximum
+      ' updates the interface with the current value that was updated by the thread
+      ProgressBar1.Value = progressValue 
+    End If
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.

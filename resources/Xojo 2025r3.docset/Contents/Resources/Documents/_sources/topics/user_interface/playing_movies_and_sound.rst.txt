@@ -1,0 +1,190 @@
+========================
+Playing movies and sound
+========================
+
+
+Your apps can play movies using several available controls: :doc:`DesktopMoviePlayer</api/user_interface/desktop/desktopmovieplayer>`, :doc:`WebMoviePlayer</api/user_interface/web/webmovieplayer>` and :doc:`MobileMoviePlayer</api/user_interface/mobile/mobilemovieplayer>`.
+
+
+.. _/topics/user_interface/playing_movies_and_sound/playing_movies_in_desktop_apps:
+
+
+
+Playing movies in desktop apps
+------------------------------
+
+To play a movie in your desktop app, drag a MoviePlayer control onto a window. You can then set the Movie property to the movie that you want to play. This can be done in the Inspector for movies that have been added to the project or it can be done at runtime by assigning a Movie to the Movie property.
+
+On macOS, MoviePlayer uses AVFoundation to play the movie. On Windows, Windows Media Player is used to play the movie. MoviePlayer is not supported on Linux.
+
+This code prompts the user to select a movie and then plays it in a MoviePlayer:
+
+
+.. code:: xojo
+    
+    Var f As FolderItem
+    f = FolderItem.ShowOpenFileDialog("")
+    
+    If f <> Nil Then
+      MoviePlayer1.Movie = Movie.Open(f)
+      MoviePlayer1.Play
+    End If
+
+
+
+.. _/topics/user_interface/playing_movies_and_sound/webmovieplayer:
+
+
+
+WebMoviePlayer
+**************
+
+WebMoviePlayer can play movies from a variety of sources using the browser's built-in HTML5 video capabilities.
+
+To play a movie, you assign a URL to the MovieURL property.
+
+
+.. _/topics/user_interface/playing_movies_and_sound/playing_movies_in_mobile_apps:
+
+
+
+Playing movies in mobile apps
+----------------------------
+
+To play movies in iOS apps, you can use the :doc:`MobileMoviePlayer</api/user_interface/mobile/mobilemovieplayer>` control. To do this, add a Copy Files Build Step to your project to add the movie file. Refer to the :doc:`Copy Files to iOS Device</topics/application_structure/ios/copy_files_to_ios_device>` topic for information on how to set up a Copy Files Step.
+
+In your app you point a FolderItem to the movie file and then tell the MobileMoviePlayer to display it like this:
+
+
+.. code:: xojo
+    
+    Var f As FolderItem = SpecialFolder.Resource("MyMovie.mp4")
+    
+    If f.Exists Then
+      MoviePlayer1.LoadFile(f.URLPath)
+    End If
+
+
+
+.. _/topics/user_interface/playing_movies_and_sound/playing_sounds_and_audio_in_desktop_apps:
+
+
+
+Playing sounds and audio in desktop apps
+----------------------------------------
+
+With desktop apps, you have a several options for playing sounds.
+
+
+.. _/topics/user_interface/playing_movies_and_sound/sound_class:
+
+
+
+Sound class
+***********
+
+Sound files that have been added to your project can be played simply by referencing their name and calling the Play method:
+
+
+.. code:: xojo
+    
+    SoundName.Play
+
+
+This works for most sound files such as WAV, AIFF, MP3, AAC, etc. You can also load sounds at runtime using the FolderItem.ShowOpenFileDialog method and the Sound class:
+
+
+.. code:: xojo
+    
+    Var f As FolderItem
+    f = FolderItem.ShowOpenFileDialog("")
+    If f <> Nil Then
+      Var s As Sound = Sound.Open(f)
+      If s <> Nil Then
+        s.Play
+      End If
+    End If
+
+
+The Sound class has properties to adjust the volume and left/right panning of the sound. It also has methods to play, loop, stop, clone and check if a sound is playing.
+
+
+.. _/topics/user_interface/playing_movies_and_sound/note_player:
+
+
+
+Note Player
+***********
+
+The NotePlayer class is used to play musical notes.
+
+NotePlayer is not supported on Linux.
+
+This code plays “do-re-mi-fa-so-la-ti-do”:
+
+
+.. code:: xojo
+    
+    NotePlayer1.Instrument = 1
+    ' Notes for Do Re Mi Fa So La Ti Do
+    ' (C, D, E, F, G, A, B, C)
+    Var DoReMi(7) As Integer
+    DoReMi = Array(60, 62, 64, 65, 67, 69, 71, 60)
+    
+    For Each note As Integer In DoReMi
+      NotePlayer1.PlayNote(note, 100)
+      ' Pause to let note play
+      Thread.SleepCurrentThread(500)
+    Next
+
+
+
+.. _/topics/user_interface/playing_movies_and_sound/movieplayer:
+
+
+
+MoviePlayer
+***********
+
+You can also use a MoviePlayer to play sounds. Open your sound file as if it were a Movie and assign it to the Movie Property. Using the MoviePlayer to play sounds allows you to use the Movie controller to play and stop the sound or you can make the MoviePlayer invisible if necessary.
+
+
+.. _/topics/user_interface/playing_movies_and_sound/playing_sounds_in_web_apps:
+
+
+
+Playing sounds in web apps
+--------------------------
+
+To play sounds in web apps, use the :doc:`WebAudioPlayer</api/user_interface/web/webaudioplayer>` control. Just assign a URL that points to an MP3 file to the URL property then call the Play method to play it.
+
+
+.. _/topics/user_interface/playing_movies_and_sound/loading_sounds_at_runtime_in_mobile_apps:
+
+
+
+Loading sounds at runtime in mobile apps
+----------------------------------------
+
+Use a Copy Files Build Step to copy the sound files to your resources and then you can load a sound file like this:
+
+
+.. code:: xojo
+    
+    Var soundFile As FolderItem
+    soundFile = SpecialFolder.Resource("MySound.mp3")
+    Var mySound As Sound = Sound.Open(soundFile)
+    mySound.Play
+
+
+
+.. _/topics/user_interface/playing_movies_and_sound/see_also:
+
+
+
+.. seealso::
+  
+  :doc:`Movie</api/user_interface/movie>`, :doc:`DesktopMoviePlayer</api/user_interface/desktop/desktopmovieplayer>`, :doc:`DesktopNotePlayer</api/user_interface/desktop/desktopnoteplayer>`, :doc:`Sound</api/os/sound>`, :doc:`WebMoviePlayer</api/user_interface/web/webmovieplayer>`, :doc:`MobileMoviePlayer</api/user_interface/mobile/mobilemovieplayer>` classes
+
+
+

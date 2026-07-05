@@ -1,0 +1,190 @@
+Interface
+
+===============================
+iOSMobileTableDataSourceEditing
+===============================
+
+
+----
+
+
+
+Description
+-----------
+A data source to use to enable editing of iOSTable data. When a table is put into "edit mode", the user can use the insertion and deletion editing controls to add or remove rows from the table and its data source. Aggregates :doc:`iOSMobileTableDataSource</api/ios/iosmobiletabledatasource>`.
+
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`AllowRowEditing<iosmobiletabledatasourceediting.allowrowediting>`, "table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`, section As :doc:`Integer</api/data_types/integer>`, row As :doc:`Integer</api/data_types/integer>`", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`RowCount<iosmobiletabledatasourceediting.rowcount>`, "table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`, section As :doc:`Integer</api/data_types/integer>`", ":doc:`Integer</api/data_types/integer>`",
+   :ref:`RowData<iosmobiletabledatasourceediting.rowdata>`, "table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`, section As :doc:`Integer</api/data_types/integer>`, row As :doc:`Integer</api/data_types/integer>`", ":doc:`MobileTableCellData</api/user_interface/mobile/mobiletablecelldata>`",
+   :ref:`RowEditingCompleted<iosmobiletabledatasourceediting.roweditingcompleted>`, "table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`, section As :doc:`Integer</api/data_types/integer>`, row As :doc:`Integer</api/data_types/integer>`, action As :ref:`iOSMobileTable.RowEditingStyles<iosmobiletable.roweditingstyles>`", "",
+   :ref:`SectionCount<iosmobiletabledatasourceediting.sectioncount>`, "table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`", ":doc:`Integer</api/data_types/integer>`",
+   :ref:`SectionTitle<iosmobiletabledatasourceediting.sectiontitle>`, "table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`, section As :doc:`Integer</api/data_types/integer>`", ":doc:`String</api/data_types/string>`",
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _iosmobiletabledatasourceediting.allowrowediting:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSMobileTableDataSourceEditing.AllowRowEditing
+
+**AllowRowEditing**\(table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`, section As :doc:`Integer</api/data_types/integer>`, row As :doc:`Integer</api/data_types/integer>`) As :doc:`Boolean</api/data_types/boolean>`
+
+  Asks the data source if the specified *row* can be edited. Most data sources that implement this interface will unconditionally return :doc:`True</api/language/true>`.
+
+  The specific type of edit that is allowed (None, Insert or Delete) is specified in the :ref:`iOSMobileTable.RowEditingStyles<iosmobiletable.roweditingstyles>` event.
+
+  To allow row actions to work you must return :doc:`True</api/language/true>` from this method.
+
+  In most cases, you will return :doc:`True</api/language/true>` for this method to allow the row to be edited:
+
+  .. code:: xojo
+      
+      Return True
+
+
+.. _iosmobiletabledatasourceediting.rowcount:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSMobileTableDataSourceEditing.RowCount
+
+**RowCount**\(table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`, section As :doc:`Integer</api/data_types/integer>`) As :doc:`Integer</api/data_types/integer>`
+
+  Return the number of rows for the *section*.
+
+  Your class should return the number of rows in your data source for this *section*. For example, if you are showing a list of names in sections for the first letter of the last name, then this method would return the number of names in the specified section.
+
+.. _iosmobiletabledatasourceediting.rowdata:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSMobileTableDataSourceEditing.RowData
+
+**RowData**\(table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`, section As :doc:`Integer</api/data_types/integer>`, row As :doc:`Integer</api/data_types/integer>`) As :doc:`MobileTableCellData</api/user_interface/mobile/mobiletablecelldata>`
+
+  The actual cell data for the *section* and *row*.
+
+  You will need to create an :doc:`MobileTableCellData</api/user_interface/mobile/mobiletablecelldata>` instance and populate it with the values from your data source to return it from this method.
+
+.. _iosmobiletabledatasourceediting.roweditingcompleted:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSMobileTableDataSourceEditing.RowEditingCompleted
+
+**RowEditingCompleted**\(table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`, section As :doc:`Integer</api/data_types/integer>`, row As :doc:`Integer</api/data_types/integer>`, action As :ref:`iOSMobileTable.RowEditingStyles<iosmobiletable.roweditingstyles>`)
+
+  Tells the data source that the user wants a row inserted or removed. The data source should update its internal state and inform the table of its changes. Data sources must not alter the table's editing state from within this method.
+
+  The specific type of edit that is allowed (None, Insert or Delete) is specified in the :ref:`iOSMobileTable.ApplyRowEditingStyle<iosmobiletable.applyroweditingstyle>` event.
+
+  If the user deleted a row, then remove it from the mSections Dictionary property used by the data source and remove it from the table:
+
+  .. code:: xojo
+      
+      If action = iOSMobileTable.RowEditingStyles.Delete Then
+        Var sectionRows() As Integer = mSections.Value(section) 
+        sectionRows.Remove(row)
+        table.RemoveRow(section, row)
+      End If
+
+
+.. _iosmobiletabledatasourceediting.sectioncount:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSMobileTableDataSourceEditing.SectionCount
+
+**SectionCount**\(table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`) As :doc:`Integer</api/data_types/integer>`
+
+  Return the number of sections.
+
+  You should return the total number of sections in your data source. For example, if you are displaying names with sections for each letter of the alphabet, then you might return 26 here.
+
+  If you are not using sections, you can return 1 since there always needs to be at least one section.
+
+.. _iosmobiletabledatasourceediting.sectiontitle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSMobileTableDataSourceEditing.SectionTitle
+
+**SectionTitle**\(table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`, section As :doc:`Integer</api/data_types/integer>`) As :doc:`String</api/data_types/string>`
+
+  Return the title for the section.
+
+  If you are not using sections, you can return empty text ("") here.
+
+  When using sections, return the name for the specified section. For example, if you are displaying names with sections for each letter of the alphabet, you might return "A" when section of 0 is passed in as a parameter.
+
+
+
+Notes
+-----
+Any data source that supports deletion and insertion of rows or that uses row actions must implement this interface.
+
+When the iOSMobileTable is made editable (by setting iOSMobileTable.IsEditing = True):
+
+* The data source's AllowRowEditing method is called for the visible rows and the editable rows get reordering controls.
+* The user taps on a row's delete or insert button.
+* The data source's RowEditingCompleted method is called so the data source can update its internal state.
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Mobile"
+  "**Operating Systems**", "iOS"
+
+
+
+.. seealso::
+    
+    :doc:`iOSMobileTable</api/ios/iosmobiletable>` control; :doc:`iOSMobileTableDataSource</api/ios/iosmobiletabledatasource>`, :doc:`iOSMobileTableDataSourceReordering</api/ios/iosmobiletabledatasourcereordering>`, :doc:`iOSMobileTableDataSourceIndex</api/ios/iosmobiletabledatasourceindex>` interfaces

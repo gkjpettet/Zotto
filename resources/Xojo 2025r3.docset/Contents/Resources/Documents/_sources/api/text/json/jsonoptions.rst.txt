@@ -1,0 +1,132 @@
+Class
+
+===========
+JSONOptions
+===========
+
+.. rst-class:: forsearch
+
+JSO
+
+----
+
+Description
+-----------
+
+Contains properties to set up the Compact, DecimalPlaces, and IndentSpacing options for use with :ref:`JSONItem.ToString<jsonitem.tostring>` and :doc:`GenerateJSON</api/text/json/generatejson>`.
+
+
+Properties
+----------
+
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Compact<jsonoptions.compact>`, :doc:`Boolean</api/data_types/boolean>`
+   :ref:`DecimalPlaces<jsonoptions.decimalplaces>`, :doc:`Integer</api/data_types/integer>`
+   :ref:`IndentSpacing<jsonoptions.indentspacing>`, :doc:`Integer</api/data_types/integer>`
+
+
+Property descriptions
+---------------------
+
+.. _jsonoptions.compact:
+
+----
+
+.. rst-class:: forsearch
+
+JSONOptions.Compact
+
+**Compact** As :doc:`Boolean</api/data_types/boolean>`
+
+    When getting the :doc:`String</api/data_types/string>` representation of a `JSONItem` using the :ref:`ToString<jsonitem.tostring>` method, setting this property to :doc:`True</api/language/true>` (the default) will remove unnecessary whitespace from the resulting string. A value of :doc:`False</api/language/false>` will result in a string with SPACEs and EndOfLines embedded to make the string more readable. 
+
+    This example sets Compact to :doc:`True</api/language/true>` before calling  :ref:`ToString<jsonitem.tostring>`.
+
+    .. code:: xojo
+        
+        Var person As New JSONItem
+        ' This object is manipulated like a dictionary
+        person.Value("Name") = "John Doe"
+        person.Value("Age") = 32
+        person.Value("Married") = True
+        person.Value("Spouse") = "Jane Doe"
+        
+        Var kids As New JSONItem
+        ' This object is manipulated like an array
+        kids.Add("John Jr")
+        kids.Add("Jamie")
+        kids.Add("Jack")
+        kids.Add("Josie")
+        kids.AddAt(0,"Jonah")
+        kids.RemoveAt(2)
+        person.Value("Kids") = kids
+        
+        Var options As New JSONOptions
+        options.Compact = True
+
+        Var s As String = person.ToString(options)
+
+.. _jsonoptions.decimalplaces:
+
+----
+
+.. rst-class:: forsearch
+
+JSONOptions.DecimalPlaces
+
+**DecimalPlaces** As :doc:`Integer</api/data_types/integer>`
+
+    Controls the amount of decimal places for numbers when you call the :ref:`ToString<jsonitem.tostring>` function.
+
+.. _jsonoptions.indentspacing:
+
+----
+
+.. rst-class:: forsearch
+
+JSONOptions.IndentSpacing
+
+**IndentSpacing** As :doc:`Integer</api/data_types/integer>`
+
+    Controls the amount of spaces used for intending when you call the :ref:`ToString<jsonitem.tostring>` function. The default is 4.
+
+
+Sample code
+-----------
+
+In this example, a :doc:`JSONItem</api/text/json/jsonitem>` with the name “product” is created and displayed in a MessageBox. The JSON string is formatted according to the set options:
+
+.. code:: xojo
+        
+        Var product As New JSONItem
+        product.Value("Name") = "Chewing gum"
+        product.Value("Price") = 1.50
+        product.Value("Weight") = 0.5725
+        
+        Var options As New JSONOptions
+        options.Compact = True
+        options.DecimalPlaces = 2
+        options.IndentSpacing = 8
+
+        MessageBox(product.ToString(options))
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+  
+
+.. seealso::
+
+   Object parent class; :doc:`JSONItem</api/text/json/jsonitem>`, :doc:`GenerateJSON</api/text/json/generatejson>`, :doc:`ParseJSON</api/text/json/parsejson>` methods; :doc:`JSONException</api/exceptions/jsonexception>`.

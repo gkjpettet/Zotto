@@ -1,0 +1,112 @@
+.. meta::
+   :robots: noindex
+
+Method
+
+===========
+CountFields
+===========
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2019r2. Please use :ref:`String.CountFields<string.countfields>` as a replacement.
+
+
+
+Description
+-----------
+Returns the number of values (fields) in the string passed that are separated by the separator string passed. If the source string is binary data or you require case-sensitivity, use :doc:`MemoryBlock</api/language/memoryblock>` instead. 
+
+.. _/api/deprecated/countfields/usage:
+
+Usage
+-----
+\ *result*\  = \ **CountFields**\ (\ *stringVariable*\ , \ *separator*\ )
+
+or
+
+\ *result*\  = \ *stringVariable*\ .\ **CountFields**\ (\ *separator*\ )
+
+
+.. csv-table::
+   :header: "Part", "Type", "Description"
+   :widths: auto
+
+   "result", ":doc:`Integer</api/data_types/integer>`", "The number of values in \ *source*\  that are separated by \ *separator*\ ."
+   "stringVariable", ":doc:`String</api/data_types/string>`", "The original string."
+   "separator", ":doc:`String</api/data_types/string>`", "The character or characters that separate the values in \ *source*\ ."
+
+
+
+
+
+
+Notes
+-----
+The `CountFields` function is useful for reading columns of data from a text file where the columns (fields) are delimited with a specific character or characters.
+
+If the separator is not found within *source*, `CountFields` returns 1. If *source* is null, `CountFields` returns zero.
+
+.. note:: Using `CountFields` in a loop to extract fields from a string is inefficient.  You should use :ref:`String.Split<string.split>` and :ref:`Arrays.LastIndex<arrays.lastindex>` for this purpose.
+
+
+
+Sample code
+-----------
+The code below returns 5.
+
+
+.. code:: xojo
+    
+    Dim count As Integer
+    Dim s As String
+    s = "Dan*Smith*11/22/69*5125554323*Male"
+    count = CountFields(s, "*")
+    count = s.CountFields("*")
+
+
+----
+
+The following code returns three because it counts the null "field" after the (unnecessary) final field delimiter.
+
+
+.. code:: xojo
+    
+    Dim count As Integer
+    Dim s As String
+    s = "Dan*Smith*"
+    count = CountFields(s, "*")
+
+
+----
+
+This code in the :ref:`Open<control.open>` event handler populates a :doc:`PopupMenu</api/deprecated/popupmenu>` and sets the initial value to the current month:
+
+
+.. code:: xojo
+    
+    Dim s As String
+    Dim i, last As Integer
+    Dim d As New Date
+    s = "January,February,March,April,May,June,July," _
+      + "August,September,October,November,December"
+    last = CountFields(s,",")
+    For i = 1 To last
+      Me.AddRow(NthField(s, ",", i))
+    Next
+    Me.ListIndex = d.Month - 1
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+:doc:`MemoryBlock</api/language/memoryblock>`, :ref:`String.NthField<string.nthfield>`, :ref:`String.Split<string.split>`, :ref:`Text.Split<text.split>` functions; :doc:`TextInputStream</api/files/textinputstream>` class

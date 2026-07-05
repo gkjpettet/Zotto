@@ -1,0 +1,377 @@
+<html class="writer-html5" lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Running Code in a Thread</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e38b776c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7">
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b">
+      <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=ee278ae5">
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/typesense-docsearch-css@0.3.0">
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.png">
+    <link rel="canonical" href="https://documentation.xojo.com/topics/threading/running_code_in_a_thread.html">
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=b3ba4146"></script>
+      <script src="../../_static/doctools.js?v=888ff710"></script>
+      <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/js/custom.js?v=66c7f411"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/typesense-docsearch.js@3.0.1"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html">
+    <link rel="search" title="Search" href="../../search.html">
+    <link rel="next" title="Running code periodically with a Timer" href="running_code_periodically_with_a_timer.html">
+    <link rel="prev" title="Creating Helper Apps" href="creating_helper_apps.html">
+<meta name="docsearch:docusaurus_tag" content="default">
+<meta name="docsearch:language" content="en">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0K88XP34FP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0K88XP34FP');
+</script>
+
+<style>footer {
+    display: none !important;
+}</style></head>
+
+<body class="wy-body-for-nav"> 
+  <!--   <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Xojo
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">GETTING STARTED</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/introduction/index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quickstarts/index.html">QuickStarts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/using_the_ide/index.html">Using the IDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/using_the_xojo_language/index.html">Using the Xojo Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/object-oriented_programming/index.html">Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/example_projects/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/debugging/index.html">Debugging</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">TOPICS</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../advanced_features/index.html">Advanced features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api_design/index.html">API design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../application_deployment/index.html">Application deployment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../application_structure/index.html">Application structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../build_automation/index.html">Build automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code_management/index.html">Code management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../communication/index.html">Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../custom_controls/index.html">Custom controls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data_processing/index.html">Data processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../declares/index.html">Declares</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../file_management/index.html">File management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../graphics/index.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../linux/index.html">Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../localizing_your_apps/index.html">Localizing your apps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migrating_from_other_tools/index.html">Migrating from other development tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../office_automation/index.html">Office Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../os_information/index.html">OS information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../raspberry_pi/index.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../text_handling/index.html">Text handling</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Threading</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="creating_helper_apps.html">Creating Helper Apps</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Running Code in a Thread</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#creating-a-thread">Creating a Thread</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#how-cpu-time-is-shared">How CPU time is shared</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cooperative-thread-priority">Cooperative thread priority</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#thread-control">Thread control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#overflowing-the-stack">Overflowing the stack</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sharing-resources">Sharing resources</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#communicating-with-the-user-interface">Communicating with the user interface</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="running_code_periodically_with_a_timer.html">Running Code periodically with a Timer</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../xojo_cloud/index.html">Xojo Cloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../xojoscript/index.html">XojoScript</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/compiler_directives/index.html">Compiler directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/console/index.html">Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/cryptography/index.html">Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/data_types/index.html">Data types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/deprecated/index.html">Deprecated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/exceptions/index.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/files/index.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/graphics/index.html"><cite>Graphics</cite></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/hardware/index.html">Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/language/index.html">Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/math/index.html">Math</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/mobile/index.html">Mobile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/os/index.html">OS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/pdf/index.html">PDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/text/index.html">Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/xojocloud/index.html">Xojo Cloud</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">RESOURCES</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/deprecations.html">Deprecations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/learn_object-oriented_programming.html">Learn object-oriented programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/previous_releases/index.html">Previous releases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/programming_the_raspberry_pi_with_xojo.html">Programming the Raspberry Pi with Xojo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/release_notes/2025r3.html">Xojo 2025r3 Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/reporting_bugs_and_making_feature_requests.html">Reporting bugs and making feature requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/system_requirements_for_current_release.html">System requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/extras/index.html">Extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/updating_older_projects.html">Updating older projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/videos/index.html">Videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/xojotalk_podcast.html">XojoTalk podcast</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ESPAÑOL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/guia_rapida/index.html">Guía Rápida</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/iniciacion.html">Iniciación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/tutorial/index.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">FINE PRINT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/copyrights_and_trademarks.html">Copyrights and trademarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/end_user_license_agreement.html">End User License Agreement</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Xojo</a>
+      </nav>
+ -->
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+<!-- 
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Threading</a></li>
+      <li class="breadcrumb-item active">Running Code in a Thread</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+ -->
+<p>             
+  </p><section id="running-code-in-a-thread">
+<a name="//apple_ref/Section/Running%20Code%20in%20a%20Thread" class="dashAnchor"></a><h1 id="RunningCodeinaThread">Running Code in a Thread</h1>
+<p>Threads provide a way for you to run code separately from the main thread that is also used by the user interface. They are particularly useful for long-running tasks that might otherwise make your application appear as if it is frozen because no user interface updates can occur.</p>
+<p>Threads can be cooperative or preemptive:</p>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Cooperative</p></td>
+<td><p>The default type. A cooperative thread shares time with your app (the main thread) and any other cooperative threads you have running. It can access the entire Xojo framework.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Preemptive</p></td>
+<td><p>A preemptive thread runs on its own CPU core independently of your app. Only parts of the Xojo framework that are not user interface can be safely accessed. Accessing an unsafe framework object (such as a <a class="reference internal" href="../../api/user_interface/desktop/desktopwindow.html"><span class="doc">Window</span></a>) will cause the app to crash.</p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Pre-emptive threading can be complex. If you need to run processes on multiple cores, another consideration is using separate helper console applications and communicate with them. One technique is shown in the <a class="reference internal" href="creating_helper_apps.html"><span class="doc">Creating Helper Apps</span></a> topic.</p>
+</div>
+<section id="creating-a-thread">
+<span id="topics-threading-running-code-in-a-thread-creating-a-thread"></span><h2>Creating a Thread</h2>
+<p>To create a thread, first you need to add a <a class="reference internal" href="../../api/language/threading/thread.html"><span class="doc">Thread</span></a> object to your project (iOS projects use <a class="reference internal" href="../../api/language/threading/thread.html"><span class="doc">Thread</span></a>). You can do this by dragging a Thread from the Library onto a window, web page or to the Navigator.</p>
+<p>The code that you want to run in the thread is placed in the Run event handler. Anything you call from the thread is considered part of the thread and also runs in the background.</p>
+<p>To start a thread you call its <a class="reference internal" href="../../api/language/threading/thread.html#thread-run"><span class="std std-ref">Run</span></a> method, which calls the code in the Run event handler.</p>
+<p>If you want the thread to be preemptive, make sure you set the <a class="reference internal" href="../../api/language/threading/thread.html#thread-type"><span class="std std-ref">Type</span></a> property before you call the <a class="reference internal" href="../../api/language/threading/thread.html#thread-run"><span class="std std-ref">Run</span></a> method. Once the thread is running, the <a class="reference internal" href="../../api/language/threading/thread.html#thread-type"><span class="std std-ref">Type</span></a> of the thread can only be changed from within the thread itself.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If you want to know how many <a class="reference external" href="https://techgearoid.com/articles/difference-between-physical-cores-and-logical-processors/">logical cores</a> there are on the device upon which your app is running you can call the <a class="reference internal" href="../../api/os/system.html#system-corecount"><span class="std std-ref">System.CoreCount</span></a> function.</p>
+</div>
+<section id="how-cpu-time-is-shared">
+<span id="topics-threading-running-code-in-a-thread-how-cpu-time-is-shared"></span><h3>How CPU time is shared</h3>
+<p>Cooperative threads can yield time to other threads each time they execute a looping construct such as For, While, and Do. However, a thread does not necessarily yield time at every loop boundary even though it has an opportunity to do so. A thread actually yields to another thread when the Thread Scheduler decides that its timeslice has expired. Context switches are expensive, so the Thread Scheduler always tries to avoid them.</p>
+<p>You can also force context switches by calling Application.YieldToNextThread or by calling Application.SleepCurrentThread.</p>
+<p>Each preemptive thread is like a separate application in that they share time with other processes running on the logical core.</p>
+</section>
+<section id="cooperative-thread-priority">
+<span id="topics-threading-running-code-in-a-thread-cooperative-thread-priority"></span><h3>Cooperative thread priority</h3>
+<p>As the name suggests, the Priority property of the Thread class dictates how much priority that thread should have in terms of time allocated to it to execute. This applies to cooperative threads only.</p>
+<p>By default a thread has a priority of 5. This is the same priority as the main application thread, so if you leave your thread at 5 it will have the same amount of time allocated to it as the main thread.</p>
+<p>For example, presume there are 100 "units" of thread time available. If both the main thread and your thread have a priority of 5 then the time unit split is calculated like this:</p>
+<p>Total Priority = 5 (main) + 5 (your thread) = 10</p>
+<p>Time Units (your thread) = (5/10) * 100 = 50</p>
+<p>Time Units (main thread) = (5/10) * 100 = 50</p>
+<p>This means that the main thread runs 50 times and your thread runs 50 times. But what if you want your thread to run more often because it is doing some heavy processing? In this case you would increase its priority. If you change your thread's priority to 15 then the time unit split is calculated the same, but results in more time units for your thread:</p>
+<p>Total Priority = 5 (main) + 15 (your thread) = 20</p>
+<p>Time Units (your thread) = (15/20) * 100 = 75</p>
+<p>Time Units (main thread) = (5/20) * 100 = 25</p>
+<p>This means your thread will get 75 of the 100 time units and the main thread will get only 25. So your thread is running 3 times more often than the main thread.</p>
+<div class="absolute_wrapper" style="height: 100%; margin-bottom: 25px; max-height: 100%; max-width: 100%; width: 100%">
+<div class="aspect_wrapper" style="height: 0; overflow: hidden; padding-bottom: 56.25%; padding-top: 0; position: relative">
+<iframe allowfullscreen="true" src="https://www.youtube.com/embed/IeMrEK__wGo" style="height: 100%; left: 0; position: absolute; top: 0; width: 100%">
+</iframe></div></div></section>
+<section id="thread-control">
+<span id="topics-threading-running-code-in-a-thread-thread-control"></span><h3>Thread control</h3>
+<p>Threads can be slept, suspended, resumed and killed. When you sleep a thread, you specify the amount of time (in milliseconds) for the thread to sleep. It will automatically wake itself when the time has elapsed. If you suspend a thread, it stays suspended until you specifically resume it. Finally you can kill a thread, which terminates it.</p>
+<p>Each of these actions changes the state of the thread. You can check the thread state any time using the State property. A thread can be Running (0), Waiting (1), Suspended (2), Sleeping (3) or NotRunning (4).</p>
+</section>
+<section id="overflowing-the-stack">
+<h3>Overflowing the stack</h3>
+<p>No stack overflow checking is done on preemptive threads. If your stack gets too deep, your app will crash.</p>
+</section>
+<section id="sharing-resources">
+<span id="topics-threading-running-code-in-a-thread-sharing-resources"></span><h3>Sharing resources</h3>
+<p>Sometimes you may have a resource (data or a file, for example) that needs to be used by multiple threads that are all currently running. An example would be that a thread tries to open a file for writing that another thread has already opened for writing. This can cause issues and unwanted exceptions.</p>
+<p>You can manage this by using a <a class="reference internal" href="../../api/language/threading/criticalsection.html"><span class="doc">CriticalSection</span></a>, <a class="reference internal" href="../../api/language/threading/semaphore.html"><span class="doc">Semaphore</span></a> or <a class="reference internal" href="../../api/language/threading/mutex.html"><span class="doc">Mutex</span></a> to prevent multiple threads from trying to access the same shared resource.</p>
+<p>This is even more important for a preemptive thread as it can be interrupted at any time. When used in a preemptive thread, both <a class="reference internal" href="../../api/language/threading/criticalsection.html"><span class="doc">CriticalSection</span></a> and <a class="reference internal" href="../../api/language/threading/semaphore.html"><span class="doc">Semaphore</span></a> have a Type property that must be set to <em>preemptive</em> to work properly.</p>
+</section>
+</section>
+<section id="communicating-with-the-user-interface">
+<span id="topics-threading-running-code-in-a-thread-communicating-with-the-user-interface"></span><h2>Communicating with the user interface</h2>
+<p>Because of operating system restrictions, threads can not directly access or manipulate any user interface element. Should a thread access a UI element your app will raise a <a class="reference internal" href="../../api/exceptions/threadaccessinguiexception.html"><span class="doc">ThreadAccessingUIException</span></a>.</p>
+<p>If you have a thread that needs to update user interface in some way, such as updating a Progress Bar, you should instead use a Timer as an intermediary. Rather than having your thread update a Progress Bar directly, a Timer periodically get the progress value from the thread and then the Timer (which runs on the main application UI thread) updates the Progress Bar.</p>
+<p>Here is an example of the Run event handler of a thread that was added to a window. The thread loops through an array (with a pause in the middle). The position in the array is stored as a property of the window (ArrayPosition) as is the maximum value of the array (ArraySize):</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell0"><span></span><span class="kd">Var</span> <span class="nv">arrayValues</span><span class="p">()</span> <span class="kr">As</span> <span class="n n-XojoType">Integer</span>
+
+<span class="nv">arrayValues</span> <span class="o">=</span> <span class="ow">Array</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="nv">ArraySize</span> <span class="o">=</span> <span class="nv">arrayValues</span><span class="p">.</span><span class="nv">LastIndex</span>
+
+<span class="kr">For</span> <span class="nv">i</span> <span class="kr">As</span> <span class="n n-XojoType">Integer</span> <span class="o">=</span> <span class="mi">0</span> <span class="kr">To</span> <span class="nv">ArraySize</span>
+  <span class="nv">ArrayPosition</span> <span class="o">=</span> <span class="nv">i</span>
+  <span class="nv">Thread</span><span class="p">.</span><span class="nv">SleepCurrent</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span> <span class="c">' Pause for 1 second</span>
+<span class="kr">Next</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>A separate timer can check the value for ArrayPosition and ArraySize and use them to update the Progress Bar. This code is in the Action event handler of a Timer on the window:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell1"><span></span><span class="kr">If</span> <span class="nv">CountThread</span><span class="p">.</span><span class="nv">ThreadState</span> <span class="o">=</span> <span class="nv">Thread</span><span class="p">.</span><span class="nv">ThreadStates</span><span class="p">.</span><span class="nv">NotRunning</span> <span class="kr">Then</span>
+  <span class="bp">Me</span><span class="p">.</span><span class="nv">Enabled</span> <span class="o">=</span> <span class="kc">False</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="s">"Finished!"</span><span class="p">)</span>
+<span class="kr">Else</span>
+  <span class="nv">ThreadProgress</span><span class="p">.</span><span class="nv">Value</span> <span class="o">=</span> <span class="nv">ArrayPosition</span>
+  <span class="nv">ThreadProgress</span><span class="p">.</span><span class="nv">Maximum</span> <span class="o">=</span> <span class="nv">ArraySize</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>In the Pressed event handler of a button on the window, this code starts the thread and the timer:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell2"><span></span><span class="kr">If</span> <span class="nv">CountThread</span><span class="p">.</span><span class="nv">ThreadState</span> <span class="o">=</span> <span class="nv">Thread</span><span class="p">.</span><span class="nv">ThreadStates</span><span class="p">.</span><span class="nv">NotRunning</span> <span class="kr">Then</span>
+  <span class="nv">CountThread</span><span class="p">.</span><span class="nv">Run</span>
+  <span class="nv">CountTimer</span><span class="p">.</span><span class="nv">Period</span> <span class="o">=</span> <span class="mi">500</span>
+  <span class="nv">CountTimer</span><span class="p">.</span><span class="nv">RunMode</span> <span class="o">=</span> <span class="nv">Timer</span><span class="p">.</span><span class="nv">RunModes</span><span class="p">.</span><span class="nv">Multiple</span>
+  <span class="nv">CountTimer</span><span class="p">.</span><span class="nv">Enabled</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>As the Thread runs, it updates the <em>ArrayPosition</em> property on the window. The Timer periodically updates (about every 1/2 a second) the Progress Bar on the window with the value of the property.</p>
+<p>This two-step process prevents the thread from directly updating the user interface.</p>
+<div class="admonition seealso" id="topics-threading-running-code-in-a-thread-see-also">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="../../api/language/threading/thread.html"><span class="doc">Thread</span></a>, <a class="reference internal" href="../../api/language/threading/criticalsection.html"><span class="doc">CriticalSection</span></a>, <a class="reference internal" href="../../api/language/threading/semaphore.html"><span class="doc">Semaphore</span></a>, <a class="reference internal" href="../../api/language/threading/mutex.html"><span class="doc">Mutex</span></a>, <a class="reference internal" href="../../api/exceptions/threadaccessinguiexception.html"><span class="doc">ThreadAccessingUIException</span></a> classes; <a class="reference internal" href="running_code_periodically_with_a_timer.html"><span class="doc">Running code periodically with a Timer</span></a> topic</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="creating_helper_apps.html" class="btn btn-neutral float-left" title="Creating Helper Apps" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="running_code_periodically_with_a_timer.html" class="btn btn-neutral float-right" title="Running code periodically with a Timer" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p>© Copyright 2025, Xojo, Inc.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   <p>Have a suggestion about the docs? <a href="https://www.xojo.com/newissue">Let us know.</a></p><p>Docs for the Xojo programming language and IDE</p>
+<button onclick="topFunction()" class="btn btn-neutral" id="topbutton" title="Top" accesskey="t" rel="top" style="display: none;">Top <span class="fa fa-arrow-circle-up"></span></button>
+
+
+</footer>
+        
+      
+    
+  
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+
+</body></html>

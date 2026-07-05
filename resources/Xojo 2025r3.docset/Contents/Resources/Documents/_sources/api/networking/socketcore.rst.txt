@@ -1,0 +1,406 @@
+Class
+
+==========
+SocketCore
+==========
+
+
+----
+
+
+
+Description
+-----------
+The base class for :doc:`TCPSocket</api/networking/tcpsocket>` and :doc:`UDPSocket</api/networking/udpsocket>`. The :doc:`SSLSocket</api/networking/sslsocket>` class is derived from :doc:`TCPSocket</api/networking/tcpsocket>`. `SocketCore` is an abstract class and cannot be instantiated directly.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Handle<socketcore.handle>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`IsConnected<socketcore.isconnected>`, :doc:`Boolean</api/data_types/boolean>`, ✓,
+   :ref:`LocalAddress<socketcore.localaddress>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`NetworkInterface<socketcore.networkinterface>`, :doc:`NetworkInterface</api/networking/networkinterface>`,,
+   :ref:`Port<socketcore.port>`, :doc:`Integer</api/data_types/integer>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Close<socketcore.close>`, "", "",
+   :ref:`Connect<socketcore.connect>`, "", "",
+   :ref:`Poll<socketcore.poll>`, "", "",
+   :ref:`Purge<socketcore.purge>`, "", "",
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`DataAvailable<socketcore.dataavailable>`, "", ""
+   :ref:`Error<socketcore.error>`, "e As :doc:`RuntimeException</api/exceptions/runtimeexception>`", ""
+   :ref:`SendComplete<socketcore.sendcomplete>`, "userAborted As :doc:`Boolean</api/data_types/boolean>`", ""
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _socketcore.handle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SocketCore.Handle
+
+**Handle** As :doc:`Integer</api/data_types/integer>`
+
+    This is the socket's internal descriptor and it can be used with :doc:`Declare</api/language/declare>` statements. 
+
+    This property is read-only.
+
+    .. important:: This property is not supported for Android.
+
+    * On Windows, Handle is a Socket, suitable for use in :doc:`Declares</api/language/declare>` on Windows.
+    * On macOS and Linux, Handle is a UNIX socket descriptor.
+
+    The descriptor is platform-specific. If *Handle* is less than zero, the descriptor is not available.
+
+.. _socketcore.isconnected:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SocketCore.IsConnected
+
+**IsConnected** As :doc:`Boolean</api/data_types/boolean>`
+
+    Indicates whether the socket is currently connected. 
+
+    This property is read-only.
+
+    For :doc:`TCPSockets</api/networking/tcpsocket>`, a connection means you can send and receive data and are connected to a remote machine. For :doc:`UDPSockets</api/networking/udpsocket>`, this means that you are bound to the port and are able to send, receive, join or leave multicast groups, or set socket options.
+
+    .. code:: xojo
+        
+        If Socket1.IsConnected Then
+          ' proceed using the connection
+        Else
+          MessageBox("Connection failed!")
+        End If
+
+
+.. _socketcore.localaddress:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SocketCore.LocalAddress
+
+**LocalAddress** As :doc:`String</api/data_types/string>`
+
+    The local IP address of the computer. 
+
+    This property is read-only.
+
+    .. code:: xojo
+        
+        Var localIP As String = Socket1.LocalAddress
+
+
+.. _socketcore.networkinterface:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SocketCore.NetworkInterface
+
+**NetworkInterface** As :doc:`NetworkInterface</api/networking/networkinterface>`
+
+    Specifies which network interface the socket should use when binding. 
+
+    You can get the network interface(s) of the user's computer by calling the :ref:`GetNetworkInterface<system.networkinterface>` method of the :doc:`System</api/os/system>` module.
+
+    Leaving this property set to :doc:`Nil</api/language/nil>` will use the currently selected interface. In the case of :doc:`UDPSockets</api/networking/udpsocket>`, if you assign a non-:doc:`Nil</api/language/nil>` value, the socket may not be able to receive broadcast messages. The behavior is OS-dependent; it appears to work on Windows but not on other supported operating systems. If you wish to send broadcast packets out, then you should not bind to a specific interface because the behavior is undefined.
+
+    .. important:: This property is not supported for Android.
+
+    This example specifies that the :doc:`TCPSocket</api/networking/tcpsocket>` will use the first Network Interface on the user's computer.
+
+    .. code:: xojo
+        
+        Socket1.NetworkInterface = System.NetworkInterface(0)
+
+
+.. _socketcore.port:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SocketCore.Port
+
+**Port** As :doc:`Integer</api/data_types/integer>`
+
+    The port to bind on or connect to. 
+
+    On most operating systems, attempting to bind to a port less than 1024 causes a :ref:`Error<socketcore.error>` event to fire with an error number 107 unless the application is running with administrative permissions. This is due to security features built into the underlying OS. 
+
+    You need to set the port property explicitly before any call to Listen or Connect as the Port property will be modified to reflect what the actual bound port is during the various stages of operation.
+
+    For instance, if you listen on port 8080 and a connection comes in, you can check the Port property to ensure that you're still listening on port 8080 (that the port hasn't been hijacked). Or, if you connect to a socket on port 8080, once the connection occurs, you can check to see what port the OS has bound you to. This will be a random-seeming port number.
+
+    This trick can be very useful when you do things like Listen on port 0. In that case, the OS will pick a port for you and listen on it. Then you can check the Port property to see which port the OS picked. This functionality is used for various protocols, such as FTP.
+
+    This example sets the Port to 8080.
+
+    .. code:: xojo
+        
+        Socket1.Port = 8080
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _socketcore.close:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SocketCore.Close
+
+**Close**
+
+    Closes the socket's connection, closes any connections the socket may have, and resets the socket. 
+
+    The only information that is retained after calling Close is the socket's port, address (in the case of :doc:`TCPSockets</api/networking/tcpsocket>`), and data left in the socket's receive buffer. All other information is discarded.
+
+    This example closes the :doc:`EasyTCPSockets</api/networking/easytcpsocket>` that were open. The sockets were added to the main window.
+
+    .. code:: xojo
+        
+        Connector.Close
+        Listener.Close
+
+
+.. _socketcore.connect:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SocketCore.Connect
+
+**Connect**
+
+    Attempts to connect. 
+
+    For :doc:`TCPSockets</api/networking/tcpsocket>`, the address and port properties must be set. For :doc:`UDPSockets</api/networking/udpsocket>`, the port property must be set. The Connect method binds a socket to a port. After calling Connect, the Port property will report the actual port you are bound to.
+
+.. _socketcore.poll:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SocketCore.Poll
+
+**Poll**
+
+    Polls the socket manually, which allows a socket to be used synchronously. 
+
+    The following example polls the `SocketCore`.
+
+    .. code:: xojo
+        
+        Listener.Poll
+
+
+.. _socketcore.purge:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SocketCore.Purge
+
+**Purge**
+
+    Removes all data from the socket's internal receive buffer. It does not affect the socket's internal send buffer. 
+
+    .. code:: xojo
+        
+        Listener.Purge
+
+
+
+
+Event descriptions
+------------------
+
+
+.. _socketcore.dataavailable:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SocketCore.DataAvailable
+
+**DataAvailable**
+
+    Occurs when additional data has come into the internal receive buffer.
+
+.. _socketcore.error:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SocketCore.Error
+
+**Error**\(e As :doc:`RuntimeException</api/exceptions/runtimeexception>`)
+
+    Occurs when an error occurs with the socket.
+
+    These error codes provide you with key information about your socket, and it is not advisable to ignore them.
+
+    When an error occurs, the :ref:`RuntimeException<runtimeexception.errornumber>` property will likely contain one of the following error codes:
+
+    .. csv-table::
+        :header: "Error Code", "Description"
+        :widths: auto
+
+        "0", "No error occurred."
+        "100", "There was an error opening and initializing the drivers."
+        "101", "This error code is no longer used."
+        "102", "This code means that you lost your connection."
+        "103", "The socket was unable to resolve the address that was specified."
+        "104", "This error code is no longer used."
+        "105", "The address is currently in use."
+        "106", "This is an invalid state error, which means that the socket is not in the proper state to be doing a certain operation."
+        "107", "This error means that the port you specified is invalid."
+        "108", "This error indicates that your application has run out of memory."
+
+
+    These are not the only errors that are returned. For Windows, additional error codes are usually positive numbers in the range [10004, 11004]. For Windows error codes, see WinSock.h. MacOS and Linux use POSIX error codes. For a description of macOS and Linux error codes, see http://www.ioplex.com/~miallen/errcmp.html.
+
+    e.g. error 64 is for "host is down".
+
+    The following example in the Error event handler displays the error code.
+
+    .. code:: xojo
+        
+        MessageBox(Me.e.ErrorNumber.ToString)
+
+
+.. _socketcore.sendcomplete:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+SocketCore.SendComplete
+
+**SendComplete**\(userAborted As :doc:`Boolean</api/data_types/boolean>`)
+
+    Occurs when a send has completed. 
+
+    Use this to determine when all your data has been sent. *userAborted* will be :doc:`True</api/language/true>` if the user aborted the send by returning :doc:`True</api/language/true>` from the SendProgress event. You can use this information to update different status variables or to inform user about the success or failure of the transfer. If the send was completed, this value is :doc:`False</api/language/false>`. UserAborted will always be :doc:`False</api/language/false>` for UDP sockets.
+
+
+
+Notes
+-----
+There are some instances where you would like the system to pick a port for you. These needs can range from needing a port for passive FTP file transfers, or perhaps you wrote a class to auto-discover other applications on the network and you would like to negotiate a port to connect over using TCP/IP. If you specify a Port of 0 and then call :ref:`TCPSocket<tcpsocket.listen>` or :ref:`UDPSocket.Connect<socketcore.connect>`, a random port will be picked for you. Most often, these ports will be in the range of 49512 to 65535 (inclusive).
+
+If you use this method to obtain an open port, then you probably need to use the following procedure to determine which port was chosen. After calling the :ref:`Connect<socketcore.connect>` method or the :ref:`Listen<tcpsocket.listen>` method of the :doc:`TCPSocket</api/networking/tcpsocket>` class, you can check the :ref:`Port<socketcore.port>` property to see which port was assigned. This means that the port number will change from 0 to the port number that you are bound to.
+
+There's another benefit checking the Port property. There is a hacking technique called port hijacking where the hacker steals a port out from under you. If this happens, checking the Port property will tell you if someone has hijacked the port. It can be a good idea (though paranoid) to periodically check to make sure the Port property returns a port that you expect to see. For instance, if you were listening on port 80 for HTTP connections, but the Port property says you're listening on port 2113, then something may be wrong.
+
+The :ref:`SendComplete<socketcore.sendcomplete>` event's parameter lets you know whether the transfer has completed or has been cancelled by returning :doc:`True</api/language/true>` from the SendProgress event of the :doc:`TCPSocket</api/networking/tcpsocket>` class. You can use this information to update different status variables, or alert the user of transfer success or failure. If the user aborted, this parameter is :doc:`True</api/language/true>`, and if the send was completed, this value is :doc:`False</api/language/false>`. The :ref:`SendComplete<socketcore.sendcomplete>` event's parameter is always :doc:`False</api/language/false>` for UDPSockets since there is not a SendProgress event for that class.
+
+----
+
+.. _/api/networking/socketcore/endianness:
+
+Endianness
+**********
+
+
+There are two different endian standards. Intel, Apple and ARM CPUs use "little" `endianness <http://en.wikipedia.org/wiki/Endianness>`_. Sockets work with streams of data and do not change the endianness of the data you are transferring. This is fine in most cases, but if you are transferring binary data, such as from a :doc:`BinaryStream</api/files/binarystream>` or a :doc:`MemoryBlock</api/language/memoryblock>`, you will want to ensure that the endianness matches from server to client regardless of what platform you are on. You can do this by setting the LittleEndian property on :doc:`MemoryBlocks</api/language/memoryblock>` or :doc:`BinaryStreams</api/files/binarystream>` to the same value for your client and your server. Failure to ensure that the endianness is consistent will result in a possible byte-order conflict in your application. You can use the :doc:`TargetBigEndian</api/compiler_directives/targetbigendian>` and :doc:`TargetLittleEndian</api/compiler_directives/targetlittleendian>` constants to determine the endian standard for the platform on which your app is running.
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`Datagram</api/networking/datagram>`, :doc:`AutoDiscovery</api/networking/autodiscovery>`, :doc:`ServerSocket</api/networking/serversocket>`, :doc:`TCPSocket</api/networking/tcpsocket>`, :doc:`UDPSocket</api/networking/udpsocket>`, :doc:`EasyUDPSocket</api/networking/easyudpsocket>` classes.

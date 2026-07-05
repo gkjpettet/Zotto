@@ -1,0 +1,181 @@
+Interface
+
+==================================
+iOSMobileTableDataSourceReordering
+==================================
+
+
+----
+
+
+
+Description
+-----------
+The class interface that any data source supporting row reordering must implement.
+
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`AllowRowMove<iosmobiletabledatasourcereordering.allowrowmove>`, "table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`, section As :doc:`Integer</api/data_types/integer>`, row As :doc:`Integer</api/data_types/integer>`", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`RowCount<iosmobiletabledatasourcereordering.rowcount>`, "table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`, section As :doc:`Integer</api/data_types/integer>`", ":doc:`Integer</api/data_types/integer>`",
+   :ref:`RowData<iosmobiletabledatasourcereordering.rowdata>`, "table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`, section As :doc:`Integer</api/data_types/integer>`, row As :doc:`Integer</api/data_types/integer>`", ":doc:`MobileTableCellData</api/user_interface/mobile/mobiletablecelldata>`",
+   :ref:`RowMoved<iosmobiletabledatasourcereordering.rowmoved>`, "table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`, sourceSection As :doc:`Integer</api/data_types/integer>`, sourceRow As :doc:`Integer</api/data_types/integer>`, destSection As :doc:`Integer</api/data_types/integer>`, destRow As :doc:`Integer</api/data_types/integer>`", "",
+   :ref:`SectionCount<iosmobiletabledatasourcereordering.sectioncount>`, "table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`", ":doc:`Integer</api/data_types/integer>`",
+   :ref:`SectionTitle<iosmobiletabledatasourcereordering.sectiontitle>`, "table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`, section As :doc:`Integer</api/data_types/integer>`", ":doc:`String</api/data_types/string>`",
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _iosmobiletabledatasourcereordering.allowrowmove:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSMobileTableDataSourceReordering.AllowRowMove
+
+**AllowRowMove**\(table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`, section As :doc:`Integer</api/data_types/integer>`, row As :doc:`Integer</api/data_types/integer>`) As :doc:`Boolean</api/data_types/boolean>`
+
+    Asks the data source if the specified *row* can be moved. Most data sources will unconditionally return :doc:`True</api/language/true>`.
+
+    .. code:: xojo
+        
+        Return True
+
+
+.. _iosmobiletabledatasourcereordering.rowcount:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSMobileTableDataSourceReordering.RowCount
+
+**RowCount**\(table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`, section As :doc:`Integer</api/data_types/integer>`) As :doc:`Integer</api/data_types/integer>`
+
+    Return the number of rows for the *section*.
+
+    Your class should return the number of rows in your data source for this *section*. For example, if you are showing a list of names in sections for the first letter of the last name, then this method would return the number of names in the specified section.
+
+.. _iosmobiletabledatasourcereordering.rowdata:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSMobileTableDataSourceReordering.RowData
+
+**RowData**\(table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`, section As :doc:`Integer</api/data_types/integer>`, row As :doc:`Integer</api/data_types/integer>`) As :doc:`MobileTableCellData</api/user_interface/mobile/mobiletablecelldata>`
+
+    The actual cell data for the *section* and *row*.
+
+    You will need to create an :doc:`MobileTableCellData</api/user_interface/mobile/mobiletablecelldata>` instance and populate it with the values from your data source to return it from this method.
+
+.. _iosmobiletabledatasourcereordering.rowmoved:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSMobileTableDataSourceReordering.RowMoved
+
+**RowMoved**\(table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`, sourceSection As :doc:`Integer</api/data_types/integer>`, sourceRow As :doc:`Integer</api/data_types/integer>`, destSection As :doc:`Integer</api/data_types/integer>`, destRow As :doc:`Integer</api/data_types/integer>`)
+
+    Informs the data source that a row has been moved and that it needs to update its internal state to match this new order.
+
+    .. code:: xojo
+        
+        ' Remove row from its original location
+        Var origValue As String = Data(sourceRow)
+        Data.RemoveRowAt(sourceRow)
+        
+        ' Add it to its new location
+        Data.AddRowAt(destRow, origValue)
+
+
+.. _iosmobiletabledatasourcereordering.sectioncount:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSMobileTableDataSourceReordering.SectionCount
+
+**SectionCount**\(table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`) As :doc:`Integer</api/data_types/integer>`
+
+    Return the number of sections.
+
+    You should return the total number of sections in your data source. For example, if you are displaying names with sections for each letter of the alphabet, then you might return 26 here.
+
+    If you are not using sections, you can return 1 since there always needs to be at least one section.
+
+.. _iosmobiletabledatasourcereordering.sectiontitle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSMobileTableDataSourceReordering.SectionTitle
+
+**SectionTitle**\(table As :doc:`iOSMobileTable</api/ios/iosmobiletable>`, section As :doc:`Integer</api/data_types/integer>`) As :doc:`String</api/data_types/string>`
+
+    Return the title for the *section*.
+
+    If you are not using sections, you can return empty text ("") here.
+
+    When using sections, return the name for the specified section. For example, if you are displaying names with sections for each letter of the alphabet, you might return "A" when section of 0 is passed in as a parameter.
+
+
+
+Notes
+-----
+Any data source that supports reordering of rows must implement this interface.
+
+When the table is made editable:
+
+* The data source's :ref:`AllowRowMove<iosmobiletabledatasourcereordering.allowrowmove>` method is called for the visible rows and the movable rows get reordering controls.
+* The user drags the row around the table, which can lead to more :ref:`AllowRowMove<iosmobiletabledatasourcereordering.allowrowmove>` invocations. While the user is moving the row, the table's visual state is updated to show where the row will go but the data source is not modified.
+* The reorder finishes and the data source's :ref:`RowMoved<iosmobiletabledatasourcereordering.rowmoved>` method is called so the data source can update its internal state.
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Mobile"
+  "**Operating Systems**", "iOS"
+
+
+
+.. seealso::
+
+    :doc:`iOSMobileTable</api/ios/iosmobiletable>` control; :doc:`iOSMobileTableDataSource</api/ios/iosmobiletabledatasource>`, :doc:`iOSMobileTableDataSourceEditing</api/ios/iosmobiletabledatasourceediting>`, :doc:`iOSMobileTableDataSourceIndex</api/ios/iosmobiletabledatasourceindex>` interfaces

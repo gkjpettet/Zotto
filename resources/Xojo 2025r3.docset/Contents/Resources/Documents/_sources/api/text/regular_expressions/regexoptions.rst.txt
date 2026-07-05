@@ -1,0 +1,252 @@
+Class
+
+============
+RegExOptions
+============
+
+
+----
+
+
+
+Description
+-----------
+Used to specify options when doing a search using regular expressions. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`CaseSensitive<regexoptions.casesensitive>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`DotMatchAll<regexoptions.dotmatchall>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`Greedy<regexoptions.greedy>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`LineEndType<regexoptions.lineendtype>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`MatchEmpty<regexoptions.matchempty>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`ReplaceAllMatches<regexoptions.replaceallmatches>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`StringBeginIsLineBegin<regexoptions.stringbeginislinebegin>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`StringEndIsLineEnd<regexoptions.stringendislineend>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`TreatTargetAsOneLine<regexoptions.treattargetasoneline>`, :doc:`Boolean</api/data_types/boolean>`,,
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _regexoptions.casesensitive:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RegExOptions.CaseSensitive
+
+**CaseSensitive** As :doc:`Boolean</api/data_types/boolean>`
+
+  Specifies if case is to be considered when matching a string. The default is :doc:`False</api/language/false>`.
+
+.. _regexoptions.dotmatchall:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RegExOptions.DotMatchAll
+
+**DotMatchAll** As :doc:`Boolean</api/data_types/boolean>`
+
+  Normally the period matches everything except a new line, this option allows it to match new lines. The default is :doc:`False</api/language/false>`. 
+
+.. _regexoptions.greedy:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RegExOptions.Greedy
+
+**Greedy** As :doc:`Boolean</api/data_types/boolean>`
+
+  Greedy means the search finds everything from the beginning of the first delimiter to end of the last delimiter and everything in-between. The default is :doc:`True</api/language/true>`.
+
+  For example, say you want to match the following bold-tagged text in HTML:
+
+  .. code:: html
+
+    The <b>quick</b> brown <b>fox</b> jumped
+
+  If you use this pattern:
+
+  .. code:: html
+
+    <b>.+</b>
+
+  You end up matching ``<b>quick</b> brown <b>fox</b>`` which isn't what you wanted.
+
+  So, you can turn *Greedy* off or use this syntax:
+
+  .. code:: html
+
+    <b>.+?</b>
+
+  and you will match ``<b>quick</b>``, which is exactly what you wanted.
+
+.. _regexoptions.lineendtype:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RegExOptions.LineEndType
+
+**LineEndType** As :doc:`Integer</api/data_types/integer>`
+
+  Changes the way \n is expanded for ReplacementPatterns. It is in effect for the current Regular Expression "session." 
+
+  This property has no effect on SearchPatterns if *TreatTargetAsOneLine* is :doc:`True</api/language/true>`.
+
+  LineEndType can take on the following values:
+
+  .. csv-table::
+    :header: "Value", "Description"
+    :widths: auto
+
+    "0", "Any line ending (Windows, macOS, or Unix). This is the default."
+    "1", "The default for the current platform. If running on macOS, the same as 2; if running on Windows, the same as 3, if running on Linux, the same as 4."
+    "2", "Mac ASCII 13 or \r"
+    "3", "Win32 ASCII 10 or \n"
+    "4", "Unix ASCII 10 or \n"
+
+
+.. _regexoptions.matchempty:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RegExOptions.MatchEmpty
+
+**MatchEmpty** As :doc:`Boolean</api/data_types/boolean>`
+
+  Indicates whether patterns are allowed to match the empty string. The default is :doc:`True</api/language/true>`. 
+
+.. _regexoptions.replaceallmatches:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RegExOptions.ReplaceAllMatches
+
+**ReplaceAllMatches** As :doc:`Boolean</api/data_types/boolean>`
+
+  Indicates whether all occurrences of the pattern are to be replaced. The default is :doc:`False</api/language/false>`. 
+
+.. _regexoptions.stringbeginislinebegin:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RegExOptions.StringBeginIsLineBegin
+
+**StringBeginIsLineBegin** As :doc:`Boolean</api/data_types/boolean>`
+
+  Indicates whether a string's beginning should be counted as the beginning of a line. The default is :doc:`True</api/language/true>`. 
+
+.. _regexoptions.stringendislineend:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RegExOptions.StringEndIsLineEnd
+
+**StringEndIsLineEnd** As :doc:`Boolean</api/data_types/boolean>`
+
+  Indicates whether a string's end should be counted as the end of a line. The default is :doc:`True</api/language/true>`.
+
+.. _regexoptions.treattargetasoneline:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RegExOptions.TreatTargetAsOneLine
+
+**TreatTargetAsOneLine** As :doc:`Boolean</api/data_types/boolean>`
+
+  Ignores internal newlines for purposes of matching against '^' and '$'. The default is :doc:`False</api/language/false>`. 
+
+
+
+Sample code
+-----------
+Normally, RegEx searches are case insensitive. This example does a case-sensitive search using by supplying the a `RegExOptions` instance with CaseSensitive = True:
+
+.. code:: xojo
+    
+      Var re As New RegEx
+      Var match As RegExMatch
+      
+      Var ro As New RegExOptions
+      re.CaseSensitive = True
+      re.Options = ro
+      re.SearchPattern = "software"
+
+      match = re.Search("How much software can a Software Developer make?")
+      
+      Var result As String
+
+      Do
+        If match <> Nil Then
+          result = match.SubExpressionString(0)
+          MessageBox(result)
+        End If
+        
+        match = re.Search
+      Loop Until match Is Nil
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+    
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`RegEx</api/text/regular_expressions/regex>`, :doc:`RegExMatch</api/text/regular_expressions/regexmatch>` classes.

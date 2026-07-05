@@ -1,0 +1,134 @@
+Class
+
+===============
+CriticalSection
+===============
+
+
+----
+
+
+
+Description
+-----------
+Used to protect a resource in a multithreaded environment.
+
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Enter<criticalsection.enter>`, "", "",
+   :ref:`Leave<criticalsection.leave>`, "", "",
+   :ref:`TryEnter<criticalsection.tryenter>`, "", ":doc:`Boolean</api/data_types/boolean>`"
+   :ref:`Type<criticalsection.type>`, :ref:`Types<thread.types>`
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _criticalsection.enter:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+CriticalSection.Enter
+
+**Enter**
+
+   Attempts to get a lock on the resource managed by the `CriticalSection`. 
+
+   When the call to Enter succeeds, the function returns and your code has exclusive access to the protected resource. If the lock cannot be obtained immediately, Enter will block the current thread from continuing to run. It will wait for the resource to become available.
+
+   Enter differs from the :ref:`Signal<semaphore.signal>` method of the :doc:`Semaphore</api/language/threading/semaphore>` class in that it can be called multiple times from the currently executing thread. If the calling thread already owns the lock, the method returns immediately. This makes CriticalSections very useful for calling a method recursively.
+
+.. _criticalsection.leave:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+CriticalSection.Leave
+
+**Leave**
+
+   Call Leave when you are finished using the protected resource and you want to give it back to the `CriticalSection`. 
+
+   Every time you call :ref:`Enter<criticalsection.enter>` or :ref:`TryEnter<criticalsection.tryenter>` and succeed, you must call Leave. This includes calling it recursively. Otherwise the resource will be protected indefinitely.
+
+.. _criticalsection.tryenter:
+
+----
+
+.. rst-class:: forsearch
+
+CriticalSection.TryEnter
+
+**TryEnter** As :doc:`Boolean</api/data_types/boolean>`
+
+   Attempts to get a lock on the resource managed by the `CriticalSection`. 
+
+   TryEnter is similar to :ref:`Enter<criticalsection.enter>` but returns a :doc:`Boolean</api/data_types/boolean>`. If it succeeds, it returns :doc:`True</api/language/true>` and the thread has exclusive use of the resource. If it fails, it returns :doc:`False</api/language/false>` but does not block execution of the thread.
+
+.. _criticalsection.type:
+
+----
+
+.. rst-class:: forsearch
+
+CriticalSection.Type
+
+**Type** As :ref:`Types<thread.types>`
+
+   Indicates the type of the `CriticalSection`, Cooperative or Preemptive. Cooperative is the default.
+
+   Carefully read the :ref:`Preemptive Threads<thread.preemptive_threads>` notes before using them.
+
+
+
+Notes
+-----
+A `CriticalSection` is similar to a :doc:`Semaphore</api/language/threading/semaphore>`, except a `CriticalSection` protects only one resource. The :doc:`Semaphore</api/language/threading/semaphore>` class, on the other hand, can protect more than one resource. The :doc:`Mutex</api/language/threading/mutex>` class is similar to a `CriticalSection`, but its scope is all the applications that are running on the user's computer, not just the current application. You can use a :doc:`Mutex</api/language/threading/mutex>`, for example, check whether another copy of the application is running and is using a needed resource.
+
+You use critical sections in conjunction with :doc:`Threads</api/language/threading/thread>`. In a situation in which two or more of the threads might try to access the same item, then you should enclose the code with calls to the :ref:`Enter<criticalsection.enter>` (or :ref:`TryEnter<criticalsection.tryenter>`) and :ref:`Leave<criticalsection.leave>` methods. 
+
+One strategy is this:
+
+* Create a subclass of :doc:`Thread</api/language/threading/thread>` which does the operations that might compete for access to a resource.
+* Create a `CriticalSection` property of Public scope in, for example, the window that contains the control that calls the threads.
+* In the Run event handler of the :doc:`Thread</api/language/threading/thread>`, call :ref:`Enter<criticalsection.enter>` (to get ownership and lock the resource) and :ref:`Leave<criticalsection.leave>` (to release ownership and the lock) before and after the code that tries to access the shared resource.
+
+If a thread that has an ownership lock crashes, the lock is not released.
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`Mutex</api/language/threading/mutex>`, :doc:`Semaphore</api/language/threading/semaphore>`, :doc:`Thread</api/language/threading/thread>` classes

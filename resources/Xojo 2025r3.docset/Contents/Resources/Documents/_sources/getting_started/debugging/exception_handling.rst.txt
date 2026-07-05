@@ -1,0 +1,241 @@
+==================
+Exception handling
+==================
+
+
+The debugger can help you verify that your code is working as you expect and it can help you find errors. Once you've found the source of errors, you want to make sure you handle them properly.
+
+Exceptions are a type of error that occur when something unexpected happens. These errors will crash your application if you do not handle them in some way. The act of causing an exception to occur is called raising an exception.
+
+All exception are subclasses of the :doc:`RuntimeException</api/exceptions/runtimeexception>` class.
+
+When an exception is encountered in your code, you can choose to have the Debugger displayed at the line causing the exception. To do this, select Project > Break On Exceptions in the menu so that it has a checkmark next to it.
+
+Since exceptions are for unexpected behavior, if you are able to avoid an error by preventing the exception from occurring then it is more efficient to do so. One reason is that when testing, the :doc:`Debugger</getting_started/debugging/debugger_usage>` is displayed for any event that is raised if you have "Break On Exceptions" enabled in the Project menu. For example, with a :doc:`Dictionary</api/language/dictionary>` you use the :ref:`Value<dictionary.value>` method to fetch a value based on a key. If the key is not found you'll get a :doc:`KeyNotFoundException</api/exceptions/keynotfoundexception>`. But you can avoid that by using either the :ref:`Dictionary<dictionary.lookup>` (to apply a default if the key is not found) or the :ref:`Dictionary<dictionary.haskey>` methods. So if you do expect situations where a key may not be found then you can account for it with these methods. And since that is not something unexpected, relying on the KeyNotFoundException is unnecessary.
+
+
+.. _/getting_started/debugging/exception_handling/nilobject_exceptions:
+
+
+
+NilObject exceptions
+--------------------
+
+The most common type of exception that occurs is a :doc:`NilObjectException</api/exceptions/nilobjectexception>`. This exception occurs when you attempt to use an object but don't have an instance of it. If a NilObjectException occurs in your built app, then a dialog appears:
+
+If you are running your app in debug mode from within the Xojo IDE, then first the Debugger appears showing you the line of code that caused the exception and you can see the exception in the Variables pane of the Debugger. When you Resume, the above dialog will be displayed if your app does not handle the exception. If your app handles the exception then the exception handler runs and your code continues.
+
+The simplest example of how you can get a NilObjectException is forgetting to use New to get an instance before you try to use a property or call a method on it:
+
+
+.. code:: xojo
+    
+  Var d As Dictionary
+  
+  d.Value("ID") = "Test" ' NilObjectException
+
+
+The above code raises a NilObjectException because you did not use New to create a Dictionary instance (or an object). The correct way to write this code is with the New command:
+
+
+.. code:: xojo
+    
+  Var d As New Dictionary
+  
+  d.Value("ID") = "Test" ' NilObjectException
+
+
+Another place to check for this is in the return value of methods that return an instance. Some methods return Nil in certain situations, such as FolderItem.ShowOpenFileDialog which returns Nil if the user clicks Cancel:
+
+
+.. code:: xojo
+    
+  Var f As FolderItem = FolderItem.ShowOpenFileDialog("")
+  
+  If f.Exists Then ' NilObjectException
+    ' Do something
+  End If
+
+
+To prevent these types of errors, which is preferred, you should always check if the value is Nil before you attempt to access it:
+
+
+.. code:: xojo
+    
+  Var f As FolderItem = FolderItem.ShowOpenFileDialog("")
+  
+  If f <> Nil Then
+    If f.Exists Then
+      ' Do something
+    End If
+  End If<
+
+
+
+.. _/getting_started/debugging/exception_handling/try_catch:
+
+
+
+Try Catch
+---------
+
+Sometimes you may find that an exception is a normal part of processing. What you want to do in these situations is catch the exception so that you can deal with it appropriately rather than letting your app crash. The :doc:`Try</api/language/try>` command is used for this purpose.
+
+For example, loading an XML file can raise an XMLException if the file is not valid XML. You can check for this exception by using a Try..Catch block:
+
+
+.. code:: xojo
+    
+  Var xmlFile As FolderItem = FolderItem.ShowOpenFileDialog("")
+  
+  If xmlFile <> Nil Then
+    Try
+      Var xml As New XmlDocument
+      xml.LoadXml(xmlFile)
+    Catch e As XmlException
+      MessageBox("Not an XML file!")
+      Return
+    End Try
+  End If
+  ' Process the XML
+
+
+If no XMLException is raised then the code in after the End Try section runs. If an XMLException is raised, then the code in the Try block stops running and the code in the Catch block is run, which in this case displays a message and allows the app to continue running.
+
+When you are running in debug mode, the Debugger appears when the exception is raised, even if you have code to handle the exception (when Project > Break On Exceptions is turned on). Choose Resume to have your app continue running.
+
+If you'd like to avoid the Debugger from appearing in specific situations you can temporarily turn this behavior off by using a Pragma:
+
+
+.. code:: xojo
+    
+  #Pragma BreakOnExceptions Off
+  
+  Try
+    ' your code
+  Catch e As NilObjectException
+    ' handle exception
+  End Try
+  
+  #Pragma BreakOnExceptions Default ' Restore setting from Project menu
+
+
+
+.. _/getting_started/debugging/exception_handling/exception:
+
+
+
+Exception
+---------
+
+The :doc:`Exception</api/exceptions/exception>` command is a simplified version of :doc:`Try</api/language/try>`. Rather than focusing on a specific block of code, Exception catches errors for the entire method.
+
+The Exception command goes at the end of the method and is called if an exception is generated anywhere in the method. The preceding example could be written like this using the Exception command:
+
+
+.. code:: xojo
+    
+  Var xmlFile As FolderItem = FolderItem.ShowOpenFileDialog("")
+  
+  If xmlFile <> Nil Then
+    Var xml As New XmlDocument
+    xml.LoadXml(xmlFile)
+  End If
+  ' Process the XML
+    
+  Exception e As XmlException
+    MessageBox("Not an XML file!")
+    Return
+
+
+Although this is simpler, it is not as obvious what is occurring (especially if there is even more code in the method) and it is also far less flexible since it only works on the entire method. In most cases you should use Try...Catch.
+
+
+.. _/getting_started/debugging/exception_handling/app.unhandledexception:
+
+
+
+App.UnhandledException
+----------------------
+
+There is a special event handler in the App object of your project that is called if an unhandled exception is not caught using Try...Catch or Exception.
+
+The event has one parameter, error, which is the exception itself. You can put code in this event handler to display a message to the user, capture log information or anything else you want. Return :doc:`True</api/language/true>` to hide the default unhandled exception error dialog and attempt to allow you application to continue, but this is not recommended because your app may no longer be stable depending on what caused the exception.
+
+.. _/getting_started/debugging/exception_handling/android_apps:
+
+Android apps
+************
+
+Android apps cannot continue after the :ref:`UnhandledException<mobileapplication.unhandledexception>` event occurs. The app will always quit. Returning :doc:`True</api/language/true>` or :doc:`False</api/language/false>` from this event has no effect.
+
+.. _/getting_started/debugging/exception_handling/desktop_apps:
+
+Desktop apps
+************
+
+This code in :ref:`App.UnhandledException<application.unhandledexception>` displays a friendlier message to the user and then quits the application:
+
+.. code:: xojo
+    
+  Var msg As String = "An error occurred. Please notify the author."
+  MessageBox(msg)
+    
+  Quit
+  Return True
+
+You can also display the runtime stack so it can be used to help pinpoint the location of the problem so you can fix it:
+
+.. code:: xojo
+    
+  Var msg As String = "An error occurred. Please notify the author.  Stack: "
+  MessageBox(msg + error.Stack.FromArray(EndOfLine))
+    
+  Quit
+  Return True
+
+
+.. _/getting_started/debugging/exception_handling/ios_apps:
+
+iOS apps
+********
+
+iOS apps do not display an error dialog for unhandled exceptions; the app just terminates. You'll need to add your own code to :ref:`App.UnhandledException<iosapplication.unhandledexception>` to display unhandled exceptions.
+
+.. _/getting_started/debugging/exception_handling/web_apps:
+
+Web apps
+********
+
+The default error dialog displays information about the error and provides a field for users to add additional information if :ref:`App.UnhandledException<webapplication.unhandledexception>` is not implemented or returns :doc:`False</api/language/false>`. This information is written to an errors.log file alongside the web app. If the dialog that is displayed, if the user clicked "Send" you can also get the information in the WebSession.JavaScriptError event handler so that you can log it yourself.
+
+Remember, if this event handler has been called and you return :doc:`False</api/language/false>` (the default) it means your entire web app is going to stop running. Return :doc:`True</api/language/true>` to hide the default error dialog and prevent the web app from quitting.
+
+
+.. _/getting_started/debugging/exception_handling/creating_your_own_exceptions:
+
+
+
+Creating your own exceptions
+----------------------------
+
+Since RuntimeException is a class like any other, you can subclass it to create your own exceptions. This allows you to raise your own exceptions that you have defined.
+
+If you create a RuntimeException subclass called InvalidXMLFileFormatException then you can raise it using this syntax:
+
+
+.. code:: xojo
+    
+  If incorrectXmlFileFormat Then
+    Raise New InvalidXMLFileFormatException
+  End If
+
+
+
+.. _/getting_started/debugging/exception_handling/see_also:
+
+
+
+.. seealso::
+  
+  :doc:`Try...Catch</api/language/try>`, :doc:`Exception</api/exceptions/exception>` commands; :doc:`RuntimeException</api/exceptions/runtimeexception>` class; :doc:`Debugger Usage</getting_started/debugging/debugger_usage>` topic

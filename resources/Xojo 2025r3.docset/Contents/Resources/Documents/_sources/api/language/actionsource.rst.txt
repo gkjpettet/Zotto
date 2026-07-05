@@ -1,0 +1,103 @@
+Interface
+
+============
+ActionSource
+============
+
+
+----
+
+
+
+Description
+-----------
+The `ActionSource` interface is implemented by :doc:`Timer</api/language/timer>`, :doc:`DesktopBevelButton</api/user_interface/desktop/desktopbevelbutton>` and :doc:`DesktopButton</api/user_interface/desktop/desktopbutton>`. An `ActionSource` object calls the PerformAction method of each :doc:`ActionNotificationReceiver</api/language/actionnotificationreceiver>` registered with it. 
+
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`AddActionNotificationReceiver<actionsource.addactionnotificationreceiver>`, "receiver As :doc:`ActionNotificationReceiver</api/language/actionnotificationreceiver>`", "",
+   :ref:`RemoveActionNotificationReceiver<actionsource.removeactionnotificationreceiver>`, "receiver As :doc:`ActionNotificationReceiver</api/language/actionnotificationreceiver>`", "",
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _actionsource.addactionnotificationreceiver:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ActionSource.AddActionNotificationReceiver
+
+**AddActionNotificationReceiver**\(receiver As :doc:`ActionNotificationReceiver</api/language/actionnotificationreceiver>`)
+
+    Registers an :doc:`ActionNotificationReceiver</api/language/actionnotificationreceiver>`. 
+
+.. _actionsource.removeactionnotificationreceiver:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ActionSource.RemoveActionNotificationReceiver
+
+**RemoveActionNotificationReceiver**\(receiver As :doc:`ActionNotificationReceiver</api/language/actionnotificationreceiver>`)
+
+    Unregisters an ActionNotificationReceiver. 
+
+
+
+Notes
+-----
+If you implement this interface in your application, you must implement the methods with the parameters as shown here. 
+
+
+
+Sample code
+-----------
+If you want to have a Button call PerformAction on an :doc:`ActionNotificationReceiver</api/language/actionnotificationreceiver>` then you would create a new class (perhaps ActionNotificationTest) that implements :doc:`ActionNotificationReceiver</api/language/actionnotificationreceiver>`. In the PerformAction method, you add the code you want to run when the button is pressed (and before :ref:`DesktopButton.Pressed<desktopbutton.pressed>` event is called). For example:
+
+.. code:: xojo
+    
+    MessageBox("PerformAction called.")
+
+
+----
+
+Now in the :ref:`Opening<desktopcontrol.opening>` event handler for a DesktopButton, you can add your receiver:
+
+.. code:: xojo
+    
+    Var action As New ActionNotificationTest
+    Me.AddActionNotificationReceiver(action)
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "All"

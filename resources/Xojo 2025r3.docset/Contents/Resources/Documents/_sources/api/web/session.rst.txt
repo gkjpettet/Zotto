@@ -1,0 +1,128 @@
+Method
+
+=======
+Session
+=======
+
+
+----
+
+
+
+Description
+-----------
+`Session` refers to two things in your web projects. The `Session` class in the project is a subclass of :doc:`WebSession</api/web/websession>` that you can use to add your own properties, methods and constants. Each user that connects to the web app gets their own instance of the `Session` class, which can be conveniently accessed using the `Session` method.  To learn about the `Session` class, refer to the :doc:`WebSession</api/web/websession>` class.
+This topic discusses the `Session` method that provides you with a reference to WebSession for the active user.
+
+.. _/api/web/session/usage:
+
+Usage
+-----
+
+.. code:: xojo
+
+  Session.Property = Value
+
+or
+
+.. code:: xojo
+
+  Session.Method
+
+
+.. csv-table::
+   :header: "Part", "Description"
+   :widths: auto
+
+   "Property", "Any valid property of the :doc:`WebSession</api/web/websession>` class or the `Session` subclass in the project."
+   "Value", "A value of the proper datatype for the Property."
+   "Method", "Any valid method of the :doc:`WebSession</api/web/websession>` class or the `Session` subclass in the project."
+
+
+
+
+
+
+Notes
+-----
+.. note::  To refer to the current `Session` from within the `Session` object, use :doc:`Self</api/language/self_keyword>` instead of `Session` as the prefix, especially in the Opening event because it may return :doc:`Nil</api/language/nil>`.
+
+In order to see WebSession properties in the debugger, you can create a temporary variable:
+
+.. code:: xojo
+    
+    #If DebugBuild Then
+       Var currentSession As Session = Session
+    #Endif
+
+
+The reason for the pragma is that the call can be very expensive when there are lots of sessions running. This way it'll only affect performance when you're debugging.
+
+----
+
+.. _/api/web/session/session_context:
+
+`Session` context
+*****************
+
+`Session` may return :doc:`Nil</api/language/nil>` if the code is running on the main thread. This includes code that is run in the :doc:`App</api/web/webapplication>` object and code that is not part of the user interface, such as code in a :doc:`Thread</api/language/threading/thread>`.
+
+As long as a `Session` is not :doc:`Nil</api/language/nil>`, it is available for use:
+
+.. code:: xojo
+    
+    If Not (Session = Nil) Then
+      Var user As String
+      user = Session.UserName ' your own property added to Session
+    End If
+
+
+----
+
+.. _/api/web/session/multiple_browser_windows:
+
+Multiple browser windows
+************************
+
+
+If the user opens two browser windows/tabs to an app, the new window gets its own `Session` instance. Use cookies to determine if two sessions belong to the same user.
+
+
+
+Sample code
+-----------
+This code saves the User Name and Password from a login page to properties added to the `Session` class:
+
+.. code:: xojo
+    
+    Session.UserName = UserNameField.Text
+    Session.Password = PasswordField.Text
+
+
+----
+
+This code gets the current `Session` associated with a web page:
+
+.. code:: xojo
+    
+    Var sc As WebSessionContext
+    sc = New WebSessionContext(App.SessionForControl(Self))
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`WebSession</api/web/websession>`, :doc:`WebSessionContext</api/web/websessioncontext>`, :doc:`WebApplication</api/web/webapplication>` classes

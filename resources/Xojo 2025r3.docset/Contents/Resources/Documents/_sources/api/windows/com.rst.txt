@@ -1,0 +1,249 @@
+Module
+
+====
+COM
+====
+
+
+----
+
+
+
+Description
+-----------
+Classes and functions to deal with `COM` components (i.e. ActiveX Controls and Automation). 
+
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`FreeVARIANT<com.freevariant>`, "oleVariant As :doc:`MemoryBlock</api/language/memoryblock>`", "",
+   :ref:`IIDFromString<com.iidfromstring>`, "iidString As :doc:`String</api/data_types/string>`", ":doc:`MemoryBlock</api/language/memoryblock>`",
+   :ref:`RBVariantToVARIANT<com.rbvarianttovariant>`, "v As :doc:`Variant</api/data_types/variant>`, addByref As :doc:`Boolean</api/data_types/boolean>` = :doc:`False</api/language/false>`", ":doc:`MemoryBlock</api/language/memoryblock>`",
+   :ref:`StringFromIID<com.stringfromiid>`, "iid As :doc:`Ptr</api/data_types/additional_types/ptr>`", ":doc:`String</api/data_types/string>`",
+   :ref:`VARIANTToRBVariant<com.varianttorbvariant>`, "oleVar As :doc:`Ptr</api/data_types/additional_types/ptr>`", ":doc:`Variant</api/data_types/variant>`",
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _com.freevariant:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+COM.FreeVARIANT
+
+**FreeVARIANT**\(oleVariant As :doc:`MemoryBlock</api/language/memoryblock>`)
+
+   Frees an OLE VARIANT. 
+
+   .. code:: xojo
+      
+      ' oleVar holds an OLE VARIANT which contains a BSTR that needs to be freed
+      Var oleVar As MemoryBlock = COM.RBVariantToVARIANT("test")
+      
+      ' ... use oleVar
+      
+      COM.FreeVARIANT( oleVar )
+      
+      ' Note: it is ok to free any type of OLE VARIANT, for example,
+      '       if the OLE VARIANT contains an Integer, calling FreeVARIANT is harmless
+
+
+.. _com.iidfromstring:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+COM.IIDFromString
+
+**IIDFromString**\(iidString As :doc:`String</api/data_types/string>`) As :doc:`MemoryBlock</api/language/memoryblock>`
+
+   Converts an IID string representation of the form {B1EFC382-9355-11D0-835C-00AA003CCABD} to an actual IID. 
+
+   .. code:: xojo
+      
+      Var iid As MemoryBlock
+      iid = COM.IIDFromString( "{B1EFC382-9355-11D0-835C-00AA003CCABD}" )
+
+
+.. _com.rbvarianttovariant:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+COM.RBVariantToVARIANT
+
+**RBVariantToVARIANT**\(v As :doc:`Variant</api/data_types/variant>`, addByref As :doc:`Boolean</api/data_types/boolean>` = :doc:`False</api/language/false>`) As :doc:`MemoryBlock</api/language/memoryblock>`
+
+   Converts an RB Variant to an OLE VARIANT.  If addByref is True then the VARIANT type will include VT_BYREF. 
+
+   .. code:: xojo
+      
+      ' oleVar holds an OLE VARIANT which contains a BSTR that needs to be freed
+      Var oleVar As MemoryBlock = COM.RBVariantToVARIANT("test")
+      
+      ' ... use oleVar
+      
+      COM.FreeVARIANT( oleVar )
+
+
+.. _com.stringfromiid:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+COM.StringFromIID
+
+**StringFromIID**\(iid As :doc:`Ptr</api/data_types/additional_types/ptr>`) As :doc:`String</api/data_types/string>`
+
+   Converts an IID to a string representation of the form {B1EFC382-9355-11D0-835C-00AA003CCABD}. 
+
+   .. code:: xojo
+      
+      Var iid As MemoryBlock
+      iid = COM.IIDFromString( "{21D6D48E-A88B-11D0-83DD-00AA003CCABD}" )
+      
+      MessageBox COM.StringFromIID( iid )
+
+
+.. _com.varianttorbvariant:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+COM.VARIANTToRBVariant
+
+**VARIANTToRBVariant**\(oleVar As :doc:`Ptr</api/data_types/additional_types/ptr>`) As :doc:`Variant</api/data_types/variant>`
+
+   Converts an OLE VARIANT to an RB Variant. 
+
+   .. code:: xojo
+      
+      Var oleVar As MemoryBlock = COM.RBVariantToVARIANT( 2012 )
+      Var v As Variant = COM.VARIANTToRBVariant( oleVar )
+
+
+
+.. _com.notes:
+
+Notes
+-----
+Refer to the `Microsoft COM documentation <https://msdn.microsoft.com/en-us/library/windows/apps/mt592905.aspx>`_ for full details on all classes, constants, structures, etc. used by `COM`.
+
+----
+
+.. _com.notes.classes:
+
+Classes
+*******
+
+
+
+Each class is described in its own section:
+
+.. csv-table::
+   :header: "Name", "Super Class", "Description"
+   :widths: auto
+
+   ":doc:`IUnknown</api/windows/iunknown>`", "", "The common interface supported by all `COM` objects"
+   ":doc:`IDispatch</api/windows/idispatch>`", ":doc:`IUnknown</api/windows/iunknown>`", "The common interface exposed by Automation servers"
+   ":doc:`IEnumVARIANT</api/windows/ienumvariant>`", ":doc:`IUnknown</api/windows/iunknown>`", "This interface provides a way to enumerate a collection of variants"
+   ":doc:`IPicture</api/windows/ipicture>`", ":doc:`IUnknown</api/windows/iunknown>`", "This interface manages a picture object and its properties. Get the details `here. <https://msdn.microsoft.com/en-us/library/windows/desktop/ms680761(v=vs.85).aspx>`_"
+   ":doc:`COMException</api/exceptions/comexception>`", ":doc:`RuntimeException</api/exceptions/runtimeexception>`", "Raised when a `COM` exception is encountered"
+
+
+----
+
+.. _com.notes.result:
+
+Result
+******
+
+.. csv-table::
+   :header: "Class Constant", "Description"
+   :widths: auto
+
+   "S_OK", "Result returned without error."
+   "S_FALSE", "Result returned with an error."
+
+
+----
+
+.. _com.notes.invoke:
+
+Invoke
+******
+
+
+These constants can be passed as flags to the IDispatch.Invoke method:
+
+.. csv-table::
+   :header: "Class Constant", "Description"
+   :widths: auto
+
+   "DISPATCH_METHOD", "The member is invoked as a method. If a property has the same name, both this and the DISPATCH_PROPERTYGET flag may be set."
+   "DISPATCH_PROPERTYGET", "The member is retrieved as a property or data member."
+   "DISPATCH_PROPERTYPUT", "The member is changed as a property or data member."
+   "DISPATCH_PROPERTYPUTREF", "The member is changed by a reference assignment, rather than a value assignment. This flag is valid only when the property accepts a reference to an object."
+
+
+----
+
+.. _com.notes.structures:
+
+Structures
+**********
+
+
+Used for a variety of `COM` calls. Refer to `Microsoft's documentation <https://docs.microsoft.com/en-us/windows/win32/api/oaidl/>`_ for details.
+
+.. csv-table::
+   :header
+   :widths: auto
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "Windows"
+
+
+
+.. seealso::
+
+    :doc:`COMException</api/exceptions/comexception>` exception

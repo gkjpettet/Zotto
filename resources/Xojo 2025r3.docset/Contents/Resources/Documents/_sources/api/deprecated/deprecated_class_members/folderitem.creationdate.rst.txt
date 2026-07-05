@@ -1,0 +1,68 @@
+.. meta::
+   :robots: noindex
+
+Property
+
+=======================
+FolderItem.CreationDate
+=======================
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2019r2. Please use :ref:`FolderItem.CreationDateTime<folderitem.creationdatetime>` as a replacement.
+
+
+
+Description
+-----------
+The creation date of the **FolderItem**. 
+
+
+
+Notes
+-----
+Do not modify the `CreationDate` directly. Instead always assign a new :doc:`DateTime</api/data_types/datetime>` instance to it. Refer to the example below.
+
+On Windows, the `CreationDate` cannot be changed if the file is open. This includes if it is open using a :doc:`BinaryStream</api/files/binarystream>`, :doc:`TextInputStream</api/files/textinputstream>` or :doc:`TextOutputStream</api/files/textoutputstream>`. Close the file before changing the `CreationDate`.
+
+On Linux, the `CreationDate` cannot be modified. Attempting to change it raises an :doc:`UnsupportedOperationException</api/exceptions/unsupportedoperationexception>`.
+Also, the `CreationDate` may not be accurate as many Linux file systems do NOT actually track the creation date.
+
+
+
+Sample code
+-----------
+This example displays the creation date in the ShortDate format.
+
+
+
+.. code:: xojo
+    
+    Dim f As New FolderItem
+    MsgBox(f.CreationDate.ShortDate)
+
+
+----
+
+Changing `CreationDate` is slightly more complex.  You cannot just change the `CreationDate` property directly because you will be changing a date that is not persistent. Instead you need to create a new date instance with the date you want and then assign that to `CreationDate`. Here is an example that sets a file's creation date to the current date and time:
+
+
+
+.. code:: xojo
+    
+    Dim f As New FolderItem
+    f = GetOpenFolderItem("")
+    
+    If f <> Nil Then
+      Dim newDate As New Date
+      f.CreationDate = newDate
+    End If
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.

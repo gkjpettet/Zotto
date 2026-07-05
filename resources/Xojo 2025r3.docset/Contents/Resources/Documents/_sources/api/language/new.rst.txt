@@ -1,0 +1,191 @@
+Operator
+
+====
+New
+====
+
+.. rst-class:: forsearch
+
+Operator
+
+----
+
+
+
+Description
+-----------
+Used to create `New` instances of objects at runtime. 
+
+.. _/api/language/new/usage:
+
+Usage
+-----
+
+.. code:: xojo
+   
+   objectReference = New ClassName [ (param1, param2,...) ]
+   
+   Var objectReference As New ClassName [ (param1, param2,...) ]
+    
+
+.. csv-table::
+   :header: "Part", "Type", "Description"
+   :widths: auto
+
+   "objectReference", "Must be a type of ClassName", "Required. Variable/Property of type *ClassName*, its superclasses or implemented interfaces."
+   "ClassName", "A class name", "Required. Any available class with a non-private constructor."
+
+
+
+
+
+
+Notes
+-----
+The :doc:`constructor</api/language/constructor>` for a class is called whenever you create a `New` instance of it with the `New` statement.
+
+The `New` operator can appear as a modifier on a :doc:`Var</api/language/var>` statement that creates a `New` object. This usage takes the place of two lines of code: The :doc:`Var</api/language/var>` statement that creates the object and a separate `New` statement that instantiates the object.
+
+----
+
+.. _/api/language/new/creating_new_instances_of_all_other_types_of_objects:
+
+Creating `new` instances of all other types of objects
+******************************************************
+
+The `New` operator can be used to create a `New` instance of any type of class. The object reference must be defined as the class type, one of its superclasses or an interface that it implements.
+
+----
+
+.. _/api/language/new/constructors:
+
+Constructors
+************
+
+When you create a `New` object, you will sometimes want to perform some sort of initialization on the object. The :doc:`constructor</api/language/constructor>` is a mechanism for doing this. A class's constructor is the method that will be executed automatically when an instance of the class is created.
+
+You write a constructor for a custom class by creating a `New` method for the class and naming it "Constructor". The drop-down list for the Method name field suggests this name and the names of all other methods that can be overridden. There can be multiple overloaded constructors. 
+
+When you create a constructor for any subclass, the Code Editor automatically inserts code that calls the constructor for its super class using the :doc:`Super</api/language/super>` keyword. If there is more than one constructor, it inserts calls to all of them. This is because the subclass's constructor overrides its super class's constructor but the `New` subclass may not initialize itself correctly without a call to the super class's constructor. You can edit the inserted calls in the event that this assumption is incorrect.
+
+For example, this constructor creates a :doc:`DateTime</api/data_types/datetime>` instance and sets it to the passed date. The parameters are year, month, and day.
+
+.. code:: xojo
+    
+    Var d As New DateTime(2025, 4, 15)
+
+
+If the parameters were omitted, the `New` date would be set to the current date.
+
+
+
+Sample code
+-----------
+This code creates and then displays a `New` instance of a :doc:`Window</api/user_interface/desktop/desktopwindow>` called "AboutBox":
+
+.. code:: xojo
+    
+    Var w As AboutBox
+    w = New AboutBox
+
+
+----
+
+This code creates a `New` instance of a :doc:`DesktopMenuItem</api/user_interface/desktop/desktopmenuitem>` called "WindowItem1":
+
+.. code:: xojo
+    
+    Var m As DesktopMenuItem
+    m = New WindowItem1
+
+
+----
+
+This code creates a `New` instance of a :doc:`MessageDialog</api/user_interface/desktop/messagedialog>` box:
+
+.. code:: xojo
+    
+    Var d As New MessageDialog
+
+
+----
+
+It is equivalent to the following two lines:
+
+.. code:: xojo
+    
+    Var d As MessageDialog
+    d = New MessageDialog
+
+
+----
+
+This code uses the :doc:`DesktopMenuItem</api/user_interface/desktop/desktopmenuitem>` constructor to create a `New` menuitem in the Edit menu and assign it its Name property:
+
+.. code:: xojo
+    
+    Var EditPasteSpecial As New DesktopMenuItem("Paste Special...")
+    EditMenu.AddMenuAt(5, EditPasteSpecial)
+
+
+----
+
+This code creates a :doc:`DateTime</api/data_types/datetime>` instance and sets it to 22 September, 2025, 9:15AM.
+
+.. code:: xojo
+    
+    Var d As New DateTime(2025, 9, 22, 9, 15, 0)
+
+
+----
+
+The following code is from the example project "Drag and Drop Text" in the Examples folder. The main window consists of a :doc:`DesktopLabel</api/user_interface/desktop/desktoplabel>` control and a :doc:`DesktopTextArea</api/user_interface/desktop/desktoptextarea>`. The user can drag the text in the :doc:`DesktopLabel</api/user_interface/desktop/desktoplabel>` into the :doc:`DesktopTextArea</api/user_interface/desktop/desktoptextarea>`. This is not possible by default but the ability to drag the text is enabled by the code in the MouseDown event of the :doc:`DesktopLabel</api/user_interface/desktop/desktoplabel>`. It is:
+
+.. code:: xojo
+    
+    Var d As DragItem
+    d = New DragItem(Self, Me.Left, Me.Top, Me.Width, Me.Height)
+    d.Text = Me.Value
+    d.Drag
+
+
+----
+
+The following code creates a `New` :doc:`FolderItem</api/files/folderitem>`. You can create a copy of a :doc:`FolderItem</api/files/folderitem>` by passing the :doc:`FolderItem</api/files/folderitem>` to be copied to the constructor. The result is a copy of the passed :doc:`FolderItem</api/files/folderitem>` rather than a reference to it.
+
+The following code creates a `New` :doc:`Picture</api/graphics/picture>` instance that has an alpha channel (i.e., a transparency parameter).
+
+.. code:: xojo
+    
+    Var width As Integer = 2000
+    Var height As Integer = 2000
+      
+    ' Creates new picture
+    Var pic As New Picture(width, height)
+
+
+----
+
+This constructor creates a :doc:`Picture</api/graphics/picture>` object that will mirror the content that is drawn into a :doc:`DesktopCanvas</api/user_interface/desktop/desktopcanvas>` in its Paint event.
+
+.. code:: xojo
+    
+    p = New Picture(Canvas1.Width, Canvas1.Height)
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+.. seealso::
+
+    :doc:`Var</api/language/var>` command; :doc:`Nil</api/language/nil>` datatype; :doc:`Constructor</api/language/constructor>` concept

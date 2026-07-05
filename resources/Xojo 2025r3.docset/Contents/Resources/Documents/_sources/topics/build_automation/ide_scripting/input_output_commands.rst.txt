@@ -1,0 +1,157 @@
+=====================
+Input output commands
+=====================
+
+
+
+----
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`DoShellCommand<ide_scripting_input_output_commands.doshellcommand>`, "command As :doc:`String</api/data_types/string>`, timeout As :doc:`Integer</api/data_types/integer>` = 3000, :doc:`ByRef</api/language/byref>` resultCode As :doc:`Integer</api/data_types/integer>`", ":doc:`String</api/data_types/string>`", ""
+   :ref:`EnvironmentVariable<ide_scripting_input_output_commands.environmentvariable>`, "variable As :doc:`String</api/data_types/string>`", ":doc:`String</api/data_types/string>`", ""
+   "", "variable As :doc:`String</api/data_types/string>`, :doc:`Assigns</api/language/assigns>` value As :doc:`String</api/data_types/string>`", "", ""
+   :ref:`ExportLocalizableValues<ide_scripting_input_output_commands.exportlocalizablevalues>`, "lang As :doc:`String</api/data_types/string>`, savePath As :doc:`String</api/data_types/string>`", ":doc:`Boolean</api/data_types/boolean>`", ""
+   :ref:`LoadText<ide_scripting_input_output_commands.loadtext>`, "nativePath As :doc:`String</api/data_types/string>`", ":doc:`String</api/data_types/string>`", ""
+   :ref:`OpenFile<ide_scripting_input_output_commands.openfile>`, "filePath As :doc:`String</api/data_types/string>`", "", ""
+   :ref:`RunScript<ide_scripting_input_output_commands.runscript>`, "scriptName As :doc:`String</api/data_types/string>`", "", ""
+   :ref:`SaveText<ide_scripting_input_output_commands.savetext>`, "nativePath As :doc:`String</api/data_types/string>`, aString As :doc:`String</api/data_types/string>`", ":doc:`Boolean</api/data_types/boolean>`", ""
+
+
+
+
+Method descriptions
+-------------------
+
+.. _ide_scripting_input_output_commands.doshellcommand:
+
+----
+
+**DoShellCommand**\(command As :doc:`String</api/data_types/string>`, timeout As :doc:`Integer</api/data_types/integer>` = 3000, :doc:`ByRef</api/language/byref>` resultCode As :doc:`Integer</api/data_types/integer>`) As :doc:`String</api/data_types/string>`
+
+    Runs a shell *command* or shell script.
+
+    The Shell environment is configured with these variables:
+
+    * IDE_PATH: Path to the folder containing the IDE
+    * PROJECT_PATH: Path to the folder containing the current project
+    * PROJECT_FILE: Path to the actual project file
+
+    The *command* is run synchronously and returns the output as the result. The *timeout* is in milliseconds.
+
+    Run the macOS code sign shell command:
+
+    .. code:: xojo
+        
+        Var command As String
+        command = "codesign -f --deep -s ""Developer ID Application: YourName"" ""YourXojoApp.app"""
+        
+        Var result As String
+        result = DoShellCommand(command)
+
+
+.. _ide_scripting_input_output_commands.environmentvariable:
+
+----
+
+**EnvironmentVariable**\(variable As :doc:`String</api/data_types/string>`) As :doc:`String</api/data_types/string>`
+
+    Gets the value of the environment *variable* passed.
+
+    On macOS, displays the HOME environment variable:
+
+    .. code:: xojo
+        
+        Print(EnvironmentVariable("HOME"))
+
+
+**EnvironmentVariable**\(variable As :doc:`String</api/data_types/string>`, :doc:`Assigns</api/language/assigns>` value As :doc:`String</api/data_types/string>`)
+
+    Sets the *value* of an environment *variable*.
+
+
+.. _ide_scripting_input_output_commands.exportlocalizablevalues:
+
+----
+
+**ExportLocalizableValues**\(lang As :doc:`String</api/data_types/string>`, savePath As :doc:`String</api/data_types/string>`) As :doc:`Boolean</api/data_types/boolean>`
+
+    Exports the specified language *lang* as a locale file to the specified location at *savePath*.
+
+    The *lang* names can be a name in the languages that are as presented in the popup menus in the IDE for exporting.
+
+    The *savePath* to the destination is a native path and so is platform specific. The destination file will be created or overwritten if it already exists.
+
+    The save can fail if the path to the destination does not exist or the language is not in the list of known languages the IDE supports.
+
+    .. code:: xojo
+        
+        If ExportLocalizableValues("english", "/Users/username/Desktop/english.xojo_locale") Then
+          Print "success"
+        Else
+          Print "fail"
+        End If
+
+
+.. _ide_scripting_input_output_commands.loadtext:
+
+----
+
+**LoadText**\(nativePath As :doc:`String</api/data_types/string>`) As :doc:`String</api/data_types/string>`
+
+    Loads the contents of the file at *nativePath* into a String.
+
+    .. code:: xojo
+        
+        Var data As String = LoadText("C:\\Test.txt")
+
+
+.. _ide_scripting_input_output_commands.openfile:
+
+----
+
+**OpenFile**\(filePath As :doc:`String</api/data_types/string>`)
+
+    Attempts to open a project file using the specified path, which can be either a native or shell path.
+
+    Open the file at the path:
+
+    .. code:: xojo
+        
+        OpenFile("c:\\projects\\IDEScriptTest.xojo_binary_project")
+
+
+.. _ide_scripting_input_output_commands.runscript:
+
+----
+
+**RunScript**\(scriptName As :doc:`String</api/data_types/string>`)
+
+    Runs the passed script, found in the Scripts folder, either next to the IDE or next to the frontmost project file.
+
+    Run "CommentScript":
+
+    .. code:: xojo
+        
+        RunScript("CommentScript")
+
+
+.. _ide_scripting_input_output_commands.savetext:
+
+----
+
+**SaveText**\(nativePath As :doc:`String</api/data_types/string>`, aString As :doc:`String</api/data_types/string>`) As :doc:`Boolean</api/data_types/boolean>`
+
+    Writes the contents of *aString* to the file at *nativePath*.
+
+    .. code:: xojo
+        
+        Call SaveText("C:\\Test.txt", "Hello, World!")

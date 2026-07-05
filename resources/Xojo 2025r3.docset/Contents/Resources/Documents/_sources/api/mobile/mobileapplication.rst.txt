@@ -1,0 +1,775 @@
+Class
+
+=================
+MobileApplication
+=================
+
+
+----
+
+
+
+Description
+-----------
+The base class for mobile applications.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`AndroidContextHandle<mobileapplication.androidcontexthandle>`, :doc:`Ptr</api/data_types/additional_types/ptr>`, ✓
+   :ref:`BugVersion<mobileapplication.bugversion>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`BuildDateTime<mobileapplication.builddatetime>`, :doc:`DateTime</api/data_types/datetime>`, ✓,
+   :ref:`CurrentLayout<mobileapplication.currentlayout>`, :doc:`iOSLayout</api/ios/ioslayout>`, ✓
+   :ref:`CurrentScreen<mobileapplication.currentscreen>`, :doc:`MobileScreen</api/user_interface/mobile/mobilescreen>`
+   :ref:`DefaultiPadScreen<mobileapplication.defaultipadscreen>`, :doc:`iOSLayout</api/ios/ioslayout>`, ✓,
+   :ref:`DefaultiPhoneScreen<mobileapplication.defaultiphonescreen>`, :doc:`iOSLayout</api/ios/ioslayout>`, ✓,
+   :ref:`DefaultPhoneScreen<mobileapplication.defaultphonescreen>`, :doc:`MobileScreen</api/user_interface/mobile/mobilescreen>`
+   :ref:`DefaultTabletScreen<mobileapplication.defaulttabletscreen>`, :doc:`MobileScreen</api/user_interface/mobile/mobilescreen>`
+   :ref:`GoogleMapsAPIKey<mobileapplication.googlemapsapikey>`, :doc:`String</api/data_types/string>`,,
+   :ref:`IconBadgeNumber<mobileapplication.iconbadgenumber>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`MajorVersion<mobileapplication.majorversion>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`MinorVersion<mobileapplication.minorversion>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`NonReleaseVersion<mobileapplication.nonreleaseversion>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`StageCode<mobileapplication.stagecode>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`TintColor<mobileapplication.tintcolor>`, :doc:`ColorGroup</api/graphics/colorgroup>`
+   :ref:`Version<mobileapplication.version>`, :doc:`String</api/data_types/string>`, ✓
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`AddShortcut<mobileapplication.addshortcut>`, "identifier As :doc:`String</api/data_types/string>`, title As :doc:`String</api/data_types/string>`, subtitle As :doc:`String</api/data_types/string>` = \"""", iconName As :doc:`String</api/data_types/string>`, userInfo As :doc:`Dictionary</api/language/dictionary>`", "",
+   :ref:`RemoveAllShortcuts<mobileapplication.removeallshortcuts>`, "", "",
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`Activated<mobileapplication.activated>`, "", ""
+   :ref:`Closing<mobileapplication.closing>`, "", ""
+   :ref:`Deactivating<mobileapplication.deactivating>`, "", ""
+   :ref:`HandleBackgroundURL<mobileapplication.handlebackgroundurl>`, "identifier As :doc:`String</api/data_types/string>`", ""
+   :ref:`HandleShortcut<mobileapplication.handleshortcut>`, "identifier As :doc:`String</api/data_types/string>`, userInfo As :doc:`String</api/language/dictionary>`", ":doc:`Boolean</api/data_types/boolean>`"
+   :ref:`HandleURL<mobileapplication.handleurl>`, "url As :doc:`String</api/data_types/string>`, identifier As :doc:`String</api/data_types/string>`, annotation As :doc:`String</api/data_types/string>`, openInPlace As :doc:`Boolean</api/data_types/boolean>`", ":doc:`Boolean</api/data_types/boolean>`"
+   :ref:`LaunchOptions<mobileapplication.launchoptions>`, "launchOptions As :doc:`Ptr</api/data_types/additional_types/ptr>`", :doc:`Boolean</api/data_types/boolean>`
+   :ref:`LowMemoryWarning<mobileapplication.lowmemorywarning>`, "", ""
+   :ref:`Opening<mobileapplication.opening>`, "", ""
+   :ref:`SignificantTimeChange<mobileapplication.significanttimechange>`, "", ""
+   :ref:`UnhandledException<mobileapplication.unhandledexception>`, "exc As :doc:`RuntimeException</api/exceptions/runtimeexception>`", ":doc:`Boolean</api/data_types/boolean>`"
+
+Property descriptions
+---------------------
+
+.. _mobileapplication.androidcontexthandle:
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.AndroidContextHandle
+
+**AndroidContextHandle** As :doc:`Ptr</api/data_types/additional_types/ptr>`
+
+    Returns a :doc:`Ptr</api/data_types/additional_types/ptr>` that can be passed to libraries that require it.
+
+    This property is read-only.
+
+    .. important:: This property is supported for Android only.
+
+.. _mobileapplication.bugversion:
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.BugVersion
+
+**BugVersion** As :doc:`Integer</api/data_types/integer>`
+
+    The version you increment when the release of your application is only to fix critical and unexpected bugs in the previous release.
+
+    This property is read-only.
+
+    This can only be set in the IDE, but you can read the value in your code.
+
+    Typically version numbers are written as 1.2.3.4 (MajorVersion.MinorVersion.BugVersion.NonReleaseVersion).
+
+    Puts all the individual versions together to create the full version:
+
+    .. code:: xojo
+        
+        Var fullVersion As String
+        fullVersion = app.MajorVersion.ToString + "." + app.MinorVersion.ToString + "." _
+        + app.BugVersion.ToString + "." + app.NonReleaseVersion.ToString
+
+.. _mobileapplication.builddatetime:
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.BuildDateTime
+
+**BuildDateTime** As :doc:`DateTime</api/data_types/datetime>`
+
+    Contains the date and time when the application was built. 
+
+    This property is read-only.
+
+    The following code gets the build date/time and displays it in a :doc:`Label</api/user_interface/mobile/mobilelabel>`.
+
+    .. code:: xojo
+        
+        Var d As DateTime
+        d = App.BuildDateTime
+        
+        Label1.Text = d.ToString
+
+.. _mobileapplication.currentlayout:
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.CurrentLayout
+
+**CurrentLayout** As :doc:`iOSLayout</api/ios/ioslayout>`
+
+    The currently displayed layout. You can use this property to access the current layout so that you can change its content.
+
+    This property is read-only.
+
+    The layout is typically the base (first) screen that was displayed in a phone app. It may also refer to a Split screen or a Tab screen.
+
+    In most cases you will want to use the :ref:`MobileScreen<mobilescreen.show>` method to display a new screen over the initial screen. This retains the screen hierarchy and allows the back button to go back to the previous screen.
+
+    There may be times when you need to replace the entire screen/layout and do not want the screen hierarchy. For example, you may have an initial login screen that is displayed but after the user successfully logs in and you want to replace that screen with another screen so that the back button does not return the user to the login screen.
+
+    .. important:: This property is supported for iOS only.
+        
+    You can directly change the layout content like this to swap in a new screen:
+
+    .. code:: xojo
+        
+        Var myNewScreen As New MyScreen
+        App.CurrentLayout.Content = myNewScreen
+
+    Use the same technique to swap in a new :doc:`MobileScreen</api/user_interface/mobile/mobilescreen>`, :doc:`iOSLayout</api/ios/ioslayout>`, :doc:`iOSSplitView</api/ios/iossplitview>` or :doc:`iOSTabBar</api/ios/iostabbar>`. For example, this swaps in a new screen:
+
+    .. code:: xojo
+        
+        Var s As New MySpecialScreen
+        App.CurrentLayout.Content = s.Content
+
+.. _mobileapplication.currentscreen:
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.CurrentScreen
+
+**CurrentScreen** As :doc:`MobileScreen</api/user_interface/mobile/mobilescreen>`
+
+    The currently displayed screen. You can use this property to access the current screen so that you can change its content.
+
+    The screen is typically the base (first) screen that was displayed in a phone app. It may also refer to a Split screen or a Tab screen.
+
+    In most cases you will want to use the :ref:`MobileScreen<mobilescreen.show>` method to display a new screen over the initial screen. This retains the screen hierarchy and allows the back button to go back to the previous screen.
+
+    There may be times when you need to replace the entire screen and do not want the screen hierarchy. For example, you may have an initial login screen that is displayed but after the user successfully logs in and you want to replace that screen with another screen so that the back button does not return the user to the login screen.
+
+    .. important:: This property is supported for Android only.
+
+    You can directly change the current screen to swap in a new screen:
+
+    .. code:: xojo
+        
+        Var myNewScreen As New MyScreen
+        App.CurrentScreen = myNewScreen
+        
+.. _mobileapplication.defaultipadscreen:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.DefaultiPadScreen
+
+**DefaultiPadScreen** As :doc:`iOSLayout</api/ios/ioslayout>`
+
+    Set to the default screen to use when the app is launched on an iPad-sized device.
+
+    This property is read-only.
+
+    .. important:: This property is supported for iOS only.
+
+    If no DefaultiPadScreen is specified, the app will still run on an iPad but will use the DefaultiPhoneScreen, running it in "scaled" mode.
+
+    One or both of DefaultiPhoneScreen and DefaultiPadScreen must be specified.
+
+    By specifying separate screens for DefaultiPhoneScreen and DefaultiPadScreen, you can have completely different layouts for each type of device.
+
+.. _mobileapplication.defaultiphonescreen:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.DefaultiPhoneScreen
+
+**DefaultiPhoneScreen** As :doc:`iOSLayout</api/ios/ioslayout>`
+
+    Set to the default screen to use when the app is launched on an iPhone-sized device.
+
+    This property is read-only.
+
+    .. important:: This property is supported for iOS only.
+
+    If you do not specify a DefaultiPhoneScreen, then the app will not run on iPhone-sized devices.
+
+    One or both of DefaultiPhoneScreen and DefaultiPadScreen must be specified.
+
+    By specifying separate screens for DefaultiPhoneScreen and DefaultiPadScreen, you can have completely different layouts for each type of device.
+
+.. _mobileapplication.defaultphonescreen:
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.DefaultPhoneScreen
+
+**DefaultPhoneScreen** As :doc:`MobileScreen</api/user_interface/mobile/mobilescreen>`
+
+    Set to the default screen to use when the app is launched on a phone-sized device.
+
+    This property is read-only.
+
+    .. important:: This property is supported for Android only.
+
+    By specifying separate screens for DefaultPhoneScreen and DefaultTabletScreen, you can have completely different layouts for each type of device.
+
+.. _mobileapplication.defaulttabletscreen:
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.DefaultTabletScreen
+
+**DefaultTabletScreen** As :doc:`MobileScreen</api/user_interface/mobile/mobilescreen>`
+
+    Set to the default screen to use when the app is launched on an tablet-sized device.
+
+    This property is read-only.
+
+    .. important:: This property is supported for Android only.
+
+    By specifying separate screens for DefaultPhoneScreen and DefaultTabletScreen, you can have completely different layouts for each type of device.
+
+.. _mobileapplication.googlemapsapikey:
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.GoogleMapsAPIKey
+
+**GoogleMapsAPIKey** As :doc:`String</api/data_types/string>`
+
+    The Google Maps API key from your Google Developer Account is required to display Google Maps in Android apps.
+
+    For testing purposes during development, the key ``demo_map_id`` can be used.
+
+    This is a **design-time-only** property.
+
+    .. important:: This property is supported for Android only.
+
+    .. note:: The ``demo_map_id`` is not intended for use in production applications and cannot be used for features which require cloud configuration (such as Cloud-based maps styling).
+
+.. _mobileapplication.iconbadgenumber:
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.IconBadgeNumber
+
+**IconBadgeNumber** As :doc:`Integer</api/data_types/integer>`
+
+    The number that appears in the badge on the application's icon.
+
+    A badge will only appear if the value is greater than 0.
+
+    .. important:: This property is supported for iOS only.
+
+    When building with Xojo 2021r3 and later versions, your app will be required to get permission to update the badge from the Notification Center.
+
+    .. code:: xojo
+        
+        App.IconBadgeNumber = App.IconBadgeNumber + 1
+
+
+.. _mobileapplication.majorversion:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.MajorVersion
+
+**MajorVersion** As :doc:`Integer</api/data_types/integer>`
+
+    The version to be incremented when the release includes many large new features.
+
+    This property is read-only.
+
+    This can only be set in the IDE, but you can read the value in your code.
+
+    Typically version numbers are written as 1.2.3.4 (MajorVersion.MinorVersion.BugVersion.NonReleaseVersion).
+    
+    Puts all the individual versions together to create the full version:
+
+    .. code:: xojo
+        
+        Var fullVersion As String
+        fullVersion = App.MajorVersion.ToString + "." + App.MinorVersion.ToString + "." _
+        + App.BugVersion.ToString + "." + App.NonReleaseVersion.ToString
+
+
+.. _mobileapplication.minorversion:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.MinorVersion
+
+**MinorVersion** As :doc:`Integer</api/data_types/integer>`
+
+    The version you increment when the release is does not add any major features.
+
+    This property is read-only.
+
+    This can only be set in the IDE, but you can read the value in your code.
+
+    Typically version numbers are written as 1.2.3.4 (MajorVersion.MinorVersion.BugVersion.NonReleaseVersion).
+    
+    Puts all the individual versions together to create the full version:
+
+    .. code:: xojo
+        
+        Var fullVersion As String
+        fullVersion = app.MajorVersion.ToString + "." + app.MinorVersion.ToString + "." _
+        + app.BugVersion.ToString + "." + app.NonReleaseVersion.ToString.
+
+
+.. _mobileapplication.nonreleaseversion:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.NonReleaseVersion
+
+**NonReleaseVersion** As :doc:`Integer</api/data_types/integer>`
+
+    The version you increment each time you build your project.
+
+    This property is read-only.
+
+    This can only be set in the IDE, but you can read the value in your code.
+
+    Some platforms also refer to this as the build or revision number. 
+
+    Typically version numbers are written as 1.2.3.4 (MajorVersion.MinorVersion.BugVersion.NonReleaseVersion).
+
+    If AutoIncrementVersionInformation is checked, the IDE increases NonReleaseVersion by one each time you build your project, but not when you run it.
+
+    If your app is rejected by the Apple App Store for something minor, you can resolve it then increment this number to sufficiently distinguish it from the version you previously submitted.
+
+    Puts all the individual versions together to create the full version:
+
+    .. code:: xojo
+        
+        Var fullVersion As String
+        fullVersion = app.MajorVersion.ToString + "." + app.MinorVersion.ToString + "." _
+        + app.BugVersion.ToString + "." + app.NonReleaseVersion.ToString.
+
+    .. note:: For Android applications submitted to the Google Play Store, the NonReleaseVersion must always be a higher value than it was the last time the application was submitted.
+    
+.. _mobileapplication.stagecode:
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.StageCode
+
+**StageCode** As :doc:`Integer</api/data_types/integer>`
+
+    Stage Code of the application, corresponding to the version information.
+
+    This property is read-only.
+
+    Use the four Application class constants to set/get the Stage. Stage can be set only in the IDE.
+
+    .. csv-table::
+        :header: "Value", "Description"
+        :widths: auto
+
+        "0", "Development"
+        "1", "Alpha"
+        "2", "Beta"
+        "3", "Final"
+
+.. _mobileapplication.tintcolor:
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.TintColor
+
+**TintColor** As :doc:`ColorGroup</api/graphics/colorgroup>`
+
+    The default tint color for the controls in the application.
+
+    .. important:: This property is supported for iOS only.
+
+.. _mobileapplication.version:
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.Version
+
+**Version** As :doc:`String</api/data_types/string>`
+
+    The version of the application.
+
+    This property is read-only.
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _mobileapplication.addshortcut:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.AddShortcut
+
+**AddShortcut**\(identifier As :doc:`String</api/data_types/string>`, title As :doc:`String</api/data_types/string>`, subtitle As :doc:`String</api/data_types/string>` = "", iconName As :doc:`String</api/data_types/string>`, userInfo As :doc:`Dictionary</api/language/dictionary>` = :doc:`Nil</api/language/nil>`)
+
+    Adds a shortcut to the app's shortcut menu.
+
+    .. important:: This method is supported for iOS only.
+
+    The shortcut menu is accessed by the user performing a long-press on the application's icon.
+
+    If you're going to add shortcuts via code, you should add all of your shortcuts in the :ref:`Opening<mobileapplication.opening>` event.
+
+    Shortcuts can also be added using the Xojo IDE's visual editor. Click on iOS under Build Settings in the Navigator, choose the Advanced tab and then click on the Options button next to Shortcut Items in the Inspector.
+
+    .. code:: xojo
+        
+        Var credentials As New Dictionary
+        d.Value("username") = user.Name
+        d.Value("passwordHash") = user.PasswordHash
+        App.AddShortcut("userlogin", "Login", "Connect to your account", "person-badge", credentials)
+
+.. _mobileapplication.removeallshortcuts:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.RemoveAllShortcuts
+
+**RemoveAllShortcuts**
+
+    Removes all shortcuts from the application's shortcut menu. 
+
+    .. important:: This method is supported for iOS only.
+
+    .. code:: xojo
+        
+        app.RemoveAllShortcuts
+
+
+
+
+Event descriptions
+------------------
+
+
+.. _mobileapplication.activated:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.Activated
+
+**Activated**
+
+    The app is now frontmost.
+
+.. _mobileapplication.closing:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.Closing
+
+**Closing**
+
+    The app is being closed by the OS.
+
+    The OS will close an app if the device is running low on memory. If can also occur if the user force quits the application.
+
+    The idea that an app quits on a mobile device is not one the user should be aware of. This means that in the Closing event, your app should store in a file any information about its current state so that when the app is relaunched, in the :ref:`Opening<mobileapplication.opening>` event, you can restore the app to its previous state. Keep in mind that the amount of time the OS will give you to store your current state in the Closing event will be very limited.
+
+.. _mobileapplication.deactivating:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.Deactivating
+
+**Deactivating**
+
+    The app is being sent to the background.
+    
+.. _mobileapplication.handlebackgroundurl:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.HandleBackgroundURL
+
+**HandleBackgroundURL**\(identifier As :doc:`String</api/data_types/string>`)
+
+    Called when the app is passed a URL and is not in the foreground.
+
+    .. important:: This event is supported for iOS only.
+
+.. _mobileapplication.handleshortcut:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.HandleShortcut
+
+**HandleShortcut**\(identifier As :doc:`String</api/data_types/string>`, userInfo As :doc:`String</api/language/dictionary>`) As :doc:`Boolean</api/data_types/boolean>`
+
+    Called when the user has chosen an item from the app's shortcut menu.
+
+    The shortcut menu is displayed when the user performs a long-press on the application's icon.
+
+    .. important:: This event is supported for iOS only.
+
+.. _mobileapplication.handleurl:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.HandleURL
+
+**HandleURL**\(url As :doc:`String</api/data_types/string>`, identifier As :doc:`String</api/data_types/string>`, annotation As :doc:`String</api/data_types/string>`, openInPlace As :doc:`Boolean</api/data_types/boolean>`) As :doc:`Boolean</api/data_types/boolean>`
+
+    Called when your app is passed a URL.
+
+    To add a URL scheme to your app, click on iOS under Build Settings in the Navigator then click on the Advanced tab in the Inspector. Enable Custom URL Schemes then click the Options button to add one. The scheme is the portion of the URL before the colon. For example, to add a scheme called *feedback* using with *createcase* as the path, enter *feedback://createcase*.
+
+    .. important:: This event is supported for iOS only.
+
+.. _mobileapplication.launchoptions:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.LaunchOptions
+
+**LaunchOptions**\(launchOptions As :doc:`Ptr</api/data_types/additional_types/ptr>`) As :doc:`Boolean</api/data_types/boolean>`
+
+    Called when the app is launched.
+
+    The *launchOptions* parameter points to a NSDictionary provided by iOS. Use Declares to read this information. More information on this NSDictionary can be found in Apple's `documentation <https://developer.apple.com/documentation/uikit/uiapplicationlaunchoptionskey?language=objc>`_.
+
+    If your app is being called to handle a :ref:`URL<mobileapplication.handleurl>`, a :ref:`background URL<mobileapplication.handlebackgroundurl>` or a :ref:`shortcut<mobileapplication.handleshortcut>`, implement those events instead.
+
+    If you are implementing this event to handle something else, return :doc:`True</api/language/true>` if your app will handle the request and :doc:`False</api/language/false>` if it will not.
+
+    .. important:: This event is supported for iOS only.
+
+.. _mobileapplication.lowmemorywarning:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.LowMemoryWarning
+
+**LowMemoryWarning**
+
+    Called when the OS reports a low-memory situation. Apps should attempt to free up objects and other resources when this event is raised. If the low-memory situation persists, the OS may kill your app.
+
+    Your implementation of this method should free up as much memory as possible by purging cached data objects that can be recreated (or reloaded from disk) later. It is strongly recommended that you implement this method. If your app does not release enough memory during low-memory conditions, the system may terminate it outright.
+
+.. _mobileapplication.opening:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.Opening
+
+**Opening**
+
+    Called when the app is first launched.
+
+.. _mobileapplication.significanttimechange:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.SignificantTimeChange
+
+**SignificantTimeChange**
+
+    Called when the device's clock has made a significant time change.
+
+    Significant time changes include each night at midnight, the change to/from Daylight Savings Time (in areas that recognize it), carrier updates and when the device moves from one time zone to another.
+
+.. _mobileapplication.unhandledexception:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MobileApplication.UnhandledException
+
+**UnhandledException**\(exc As :doc:`RuntimeException</api/exceptions/runtimeexception>`) As :doc:`Boolean</api/data_types/boolean>`
+
+    Called if the app had an exception and did not handle it. If the event is not implemented or the event handler returns :doc:`False</api/language/false>`, the application will terminate.
+
+    .. note:: On Android, nothing that displays user interface (such as :doc:`MessageBox</api/user_interface/messagebox>`) is supported for this event.
+
+    .. important:: Android apps cannot continue after the UnhandledException event occurs. The app will always quit. Returning :doc:`True</api/language/true>` or :doc:`False</api/language/false>` from this event has no effect.
+
+
+
+Notes
+-----
+
+.. _/api/mobile/mobileapplication/changing_your_app_name_via_code_at_build_time:
+
+
+
+Changing your app name via code at build time
+*********************************************
+
+You can change the iOS App Name using an IDE Script like this:
+
+.. code:: xojo
+    
+    PropertyValue("App.iOSAppName") = "MyApp"
+
+
+----
+
+.. _/api/mobile/mobileapplication/accepting_files_shared_via_other_apps:
+
+Accepting files shared via other apps
+*************************************
+
+To accept files shared with your app from other iOS apps, make sure you have defined a file type you wish to be able to receive. When the user shares a file with your app (via the Files app or the Sharing Panel), the :ref:`HandleURL<mobileapplication.handleurl>` event will fire with the file will be passed as a file URL.
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Mobile"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+    
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`iOSLayout</api/ios/ioslayout>`, :doc:`iOSSplitView</api/ios/iossplitview>`, :doc:`iOSTabBar</api/ios/iostabbar>`

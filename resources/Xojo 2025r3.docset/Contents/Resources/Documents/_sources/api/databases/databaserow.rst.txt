@@ -1,0 +1,195 @@
+Class
+
+===========
+DatabaseRow
+===========
+
+.. rst-class:: forsearch
+
+Database
+
+----
+
+Description
+-----------
+Used to create new :doc:`Database</api/databases/database>` rows (records). The methods are used to populate the columns in a row (record).
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Column<databaserow.column>`, "name As :doc:`String</api/data_types/string>`", ":doc:`DatabaseColumn</api/databases/databasecolumn>`"
+   "", "name As :doc:`String</api/data_types/string>`, :doc:`Assigns</api/language/assigns>` value as :doc:`Variant</api/data_types/variant>`"
+   :ref:`ColumnAt<databaserow.columnat>`, "index As :doc:`Integer</api/data_types/integer>`", ":doc:`DatabaseColumn</api/databases/databasecolumn>`",
+   :ref:`ColumnCount<databaserow.columncount>`, "", ":doc:`Integer</api/data_types/integer>`",
+   :ref:`Constructor<databaserow.constructor>`, "row As :doc:`RowSet</api/databases/rowset>`"
+   :ref:`Iterator<databaserow.iterator>`, "", ":doc:`Iterator</api/language/iterator>`"
+   :ref:`LastColumnIndex<databaserow.lastcolumnindex>`, "", :doc:`Integer</api/data_types/integer>`
+
+Method descriptions
+-------------------
+
+.. _databaserow.column:
+
+----
+
+.. rst-class:: forsearch
+
+DatabaseRow.Column
+
+**Column**\(name As :doc:`String</api/data_types/string>`) As :doc:`DatabaseColumn</api/databases/databasecolumn>`
+
+  Gets the DatabaseColumn for column name.
+
+**Column**\(name As :doc:`String</api/data_types/string>`, :doc:`Assigns</api/language/assigns>` value as :doc:`Variant</api/data_types/variant>`)
+
+  Sets a *value* for column *name*. This is more optimized than using DatabaseColumn. 
+
+  Creates a new row in the team table:
+
+  .. code:: xojo
+      
+      Var row As New DatabaseRow
+        
+      row.Column("Name").StringValue = "Penguins"
+      row.Column("Coach").StringValue = "Bob Roberts"
+      row.Column("City").StringValue = "Boston"
+      Try
+        myDB.AddRow("Team", row)
+      Catch error As DatabaseException 
+        MessageBox("DB Error: " + error.Message)
+      End Try
+
+  Creates a new row in the team table:
+
+  .. code:: xojo
+      
+      Var row As New DatabaseRow
+      
+      row.Column("Name") = "Penguins"
+      row.Column("Coach") = "Bob Roberts"
+      row.Column("City") = "Boston"
+      Try
+        myDB.AddRow("Team", row)
+      Catch error As DatabaseException 
+        MessageBox("DB Error: " + error.Message)
+      End Try
+
+.. _databaserow.columnat:
+
+----
+
+.. rst-class:: forsearch
+
+DatabaseRow.ColumnAt
+
+**ColumnAt**\(index As :doc:`Integer</api/data_types/integer>`) As :doc:`DatabaseColumn</api/databases/databasecolumn>`
+
+  Returns the DatabaseColumn for the column at position *index*.
+
+  Get the string value of a column in a `DatabaseRow`:
+
+  .. code:: xojo
+      
+      ' row is a DatabaseRow
+      Var productName As String
+      productName = row.ColumnAt(0).StringValue
+
+.. _databaserow.columncount:
+
+----
+
+.. rst-class:: forsearch
+
+DatabaseRow.ColumnCount
+
+**ColumnCount** As :doc:`Integer</api/data_types/integer>`
+
+  Returns the number of columns in the `DatabaseRow`. 
+
+  Sets the number of columns in a listbox (CustomersList) to the number of columns in a database row (row):
+
+  .. code:: xojo
+      
+      CustomersList.ColumnCount = row.ColumnCount
+
+.. _databaserow.constructor:
+
+----
+
+.. rst-class:: forsearch
+
+DatabaseRow.Constructor
+
+**Constructor**\(row As :doc:`RowSet</api/databases/rowset>`)
+
+  Creates a new `DatabaseRow` that will be a copy of the first row of the *row* passed.
+
+.. _databaserow.iterator:
+
+----
+
+.. rst-class:: forsearch
+
+DatabaseRow.Iterator
+
+**Iterator** As :doc:`Iterator</api/language/iterator>`
+
+  Allows iterating through all the columns in the `DatabaseRow` with :doc:`For...Each</api/language/loops/for_each...next>`.
+
+
+  Sample code
+  -----------
+  Creates a new row in the team table:
+
+  .. code:: xojo
+      
+      Var row As New DatabaseRow
+        
+      row.Column("Name").StringValue = "Penguins"
+      row.Column("Coach").StringValue = "Bob Roberts"
+      row.Column("City").StringValue = "Boston"
+      row.Column("StartTime").DateTimeValue = New DateTime(1, 1, 1, 6, 0, 0) ' 6AM - no specific date
+      
+      Try  
+        myDB.AddRow("Team", row)
+      Catch error As DatabaseException
+        MessageBox("DB Error: " + error.Message)
+      End Try
+
+.. _databaserow.lastcolumnindex:
+
+----
+
+.. rst-class:: forsearch
+
+DatabaseRow.LastColumnIndex
+
+**LastColumnIndex** As :doc:`Integer</api/data_types/integer>`
+
+  The index of the last column in the `DatabaseRow`.
+
+
+
+Interfaces
+----------
+
+This class implements the :doc:`Iterable</api/language/iterable>` class interface.
+
+Compatibility
+-------------
+
+.. csv-table::
+   :widths: auto
+   :header-rows: 0
+
+   "**Project Types**", "All"
+   "**Operating Systems**", "All"
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`Database</api/databases/database>`, :doc:`DatabaseColumn</api/databases/databasecolumn>`, :doc:`MySQLCommunityServer</api/databases/mysqlcommunityserver>`,  :doc:`ODBCDatabase</api/databases/odbcdatabase>`, :doc:`PostgreSQLDatabase</api/databases/postgresqldatabase>`, :doc:`RowSet</api/databases/rowset>` classes.

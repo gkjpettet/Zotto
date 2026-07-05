@@ -1,0 +1,202 @@
+Class
+
+=========
+Paragraph
+=========
+
+
+----
+
+
+
+Description
+-----------
+A `Paragraph` of :doc:`StyledText</api/text/styledtext>`. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`EndPosition<paragraph.endposition>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`Length<paragraph.length>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`StartPosition<paragraph.startposition>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`TextAlignment<paragraph.textalignment>`, :doc:`TextAlignments</api/text/textalignments>`,,
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _paragraph.endposition:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Paragraph.EndPosition
+
+**EndPosition** As :doc:`Integer</api/data_types/integer>`
+
+    End position of the `Paragraph` (1-based). 
+
+    This property is read-only.
+
+    Bold the last character of the text:
+
+    .. code:: xojo
+        
+        TextArea1.StyledText.Text = "Hello, World!"
+        
+        ' Bold the "!"
+        Var theEnd As Integer = TextArea1.StyledText.Paragraph(1).EndPosition
+        TextArea1.StyledText.Bold(theEnd - 1, 1) = True
+
+
+.. _paragraph.length:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Paragraph.Length
+
+**Length** As :doc:`Integer</api/data_types/integer>`
+
+    Length (in characters) of the `Paragraph`. 
+
+    .. code:: xojo
+        
+        TextArea1.StyledText.Text = "Hello, World!"
+        
+        ' Bold the text
+        Var len As Integer = TextArea1.StyledText.Paragraph(1).Length
+        TextArea1.StyledText.Bold(0, len) = True
+
+
+.. _paragraph.startposition:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Paragraph.StartPosition
+
+**StartPosition** As :doc:`Integer</api/data_types/integer>`
+
+    The starting position of the `Paragraph`. 
+
+    Bold the first character of the `Paragraph`:
+
+    .. code:: xojo
+        
+        TextArea1.StyledText.Text = "Hello, World!"
+        
+        ' Bold the first character
+        Var first As Integer = TextArea1.StyledText.Paragraph(1).StartPosition
+        TextArea1.StyledText.Bold(first, 1) = True
+
+
+.. _paragraph.textalignment:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Paragraph.TextAlignment
+
+**TextAlignment** As :doc:`TextAlignment</api/text/textalignments>`
+
+    Gets the text alignment of the `Paragraph`. 
+
+    The values of this property are set using the :doc:`TextAlignments</api/text/textalignments>` enumeration.
+
+    To set the alignment of a `Paragraph`, call the ParagraphAlignment method of the :doc:`StyledText</api/text/styledtext>` class. You can use the `Paragraph` or the :doc:`TextField</api/user_interface/desktop/desktoptextfield>` alignment constants to set a `Paragraph` alignment using the ParagraphAlignment method.
+
+    This is an example of a right-aligned first `Paragraph`.
+
+    .. code:: xojo
+        
+        Var st As New StyledText
+        st = TextArea1.StyledText
+        TextArea1.AddText("This is the added text.")
+        st.Bold(0, 4) = True
+        st.Paragraph(0).TextAlignment = TextAlignments.Right
+
+
+
+
+Notes
+-----
+Use the `Paragraph` class to refer to a `Paragraph` of text within a block of :doc:`StyledText</api/text/styledtext>`. A `Paragraph` is defined as all the text between two `Paragraph` separators. A separator can be the :doc:`EndOfLine</api/text/endofline>` function or the correct separator character for the platform on which the application is running. Completely empty paragraphs (e.g., blank lines) do not count as paragraphs.
+
+You use the :ref:`ParagraphCount<styledtext.paragraphcount>` method of the :doc:`StyledText</api/text/styledtext>` class to get the number of paragraphs in the :doc:`StyledText</api/text/styledtext>` object and the :ref:`Paragraph<styledtext.paragraph>` method of the :doc:`StyledText</api/text/styledtext>` class to refer to a particular `Paragraph`. 
+
+The `Paragraph` has one style attribute, :ref:`TextAlignment<paragraph.textalignment>`. It gets the current alignment for the `Paragraph`. The alignment is set by calling the :ref:`StyledText.ParagraphTextAlignment<styledtext.paragraphtextalignment>` method of the :doc:`StyledText</api/text/styledtext>` class.
+
+
+
+Sample code
+-----------
+The following example sets a `Paragraph`'s alignment to Centered. It then gets the starting position and length of the `Paragraph` via the `Paragraph` class and applies several style attributes to the whole `Paragraph`. The :doc:`TextArea</api/user_interface/desktop/desktoptextarea>` that displays the styled text must have the MultiLine and Styled properties set to :doc:`True</api/language/true>`.
+
+.. code:: xojo
+    
+    Var Text As String
+    Var st, ln As Integer
+    
+    ' define four paragraphs in Text
+    Text = "This is the text that we are going to save " _
+      + "into our file from the TextArea." + EndOfLine _
+      + "Isn't that interesting?" + EndOfLine _
+      + "Man, I sure do love using Xojo to take care of my projects." + EndOfLine _
+      + "That's because the Xojo staff is just so awesome!"
+    TextArea1.StyledText.Text = text  ' four paragraphs in Text
+    
+    ' center the second paragraph
+    TextArea1.StyledText.Paragraph(1).TextAlignment = TextAlignments.Center
+    
+    ' set the second paragraph in Helvetica, 18 pt bold, red
+    ' first get its character positions...
+    st = TextArea1.StyledText.Paragraph(1).StartPosition
+    ln = TextArea1.StyledText.Paragraph(1).Length
+    
+    ' next apply attributes...
+    TextArea1.StyledText.Bold(st, ln) = True
+    TextArea1.StyledText.Font(st, ln) = "Helvetica"
+    TextArea1.StyledText.Size(st, ln) = 18
+    TextArea1.StyledText.TextColor(st, ln) = &cFF0000 ' red
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+     
+     :doc:`Range</api/text/range>` parent class; :doc:`DesktopTextArea</api/user_interface/desktop/desktoptextarea>`, :doc:`Range</api/text/range>`, :doc:`StyledText</api/text/styledtext>`, :doc:`StyleRun</api/text/stylerun>` classes.

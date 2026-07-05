@@ -1,0 +1,220 @@
+.. meta::
+   :robots: noindex
+
+Method
+
+=============
+GetFolderItem
+=============
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2019r2. Please use :ref:`Constructor(path As String, pathMode As pathmodes, followAlias As Boolean = True)<folderitem.constructor1>` as a replacement.
+
+
+
+Description
+-----------
+Used to access an item in a folder (directory).
+
+.. _/api/deprecated/getfolderitem/usage:
+
+Usage
+-----
+\ *result*\  = \ **GetFolderItem**\ (\ *path*\  [,\ *pathMode*\ ])
+
+.. csv-table::
+   :header: "Part", "Type", "Description"
+   :widths: auto
+
+   "result", ":doc:`FolderItem</api/files/folderitem>`", "Represents the file that was opened."
+   "path", ":doc:`String</api/data_types/string>`", "The path or an empty string."
+   "pathMode", ":doc:`Constant</api/language/constants>`", "The type of path that is passed. See the Notes section for details."
+
+
+
+
+
+
+Notes
+-----
+The `GetFolderItem` function creates a :doc:`FolderItem</api/files/folderitem>` object for a specific item (application, document, or folder). `GetFolderItem` can be passed a file name for a specific item or an empty string. If you want to access an item via an absolute path, it is safer to use the :ref:`FolderItem<folderitem.driveat>` function and the Child method of the :doc:`FolderItem</api/files/folderitem>` class.
+
+If you intend to open an existing file with `GetFolderItem`, you should check the :ref:`Exists<folderitem.exists>` property of the :doc:`FolderItem</api/files/folderitem>` to be sure that the file actually exists before accessing that :doc:`FolderItem's</api/files/folderitem>` properties. 
+
+Passing an empty string returns a :doc:`FolderItem</api/files/folderitem>` representing the current folder of the running app.
+
+For macOS applications, `GetFolderItem` returns the :doc:`FolderItem</api/files/folderitem>` for the directory containing the bundle.
+
+----
+
+.. _/api/deprecated/getfolderitem/specifying_the_type_of_path:
+
+Specifying the type of path
+***************************
+
+
+The PathMode is specified via a :doc:`FolderItem</api/files/folderitem>` class constant. The following are valid values:
+
+
+
+.. csv-table::
+   :header: "Class Constant", "Value"
+   :widths: auto
+
+   "PathTypeAbsolute", "0"
+   "PathTypeShell", "1"
+   "PathTypeURL", "2"
+   "PathTypeNative", "3"
+
+
+Use the class constants, not the numeric values in your code. The numeric values are provided for your information only and the values associated with the constants may change in subsequent versions. The *pathtype* parameter indicates whether the path is a Shell path, an “ordinary” path, or path in the form of a URL. 
+
+For example, to specify a Shell path, use the expression
+
+
+.. code:: xojo
+    
+    FolderItem.PathTypeShell
+
+If you pass a Shell path, it must be an absolute path. If not, an :doc:`UnsupportedFormatException</api/exceptions/unsupportedformatexception>` will result. See the ShellPath property of the :doc:`FolderItem</api/files/folderitem>` class for information about shell paths. If you pass :doc:`FolderItem</api/files/folderitem>`.PathTypeURL, it must begin with "file:///".
+
+----
+
+.. _/api/deprecated/getfolderitem/resolving_aliases_on_macos:
+
+Resolving aliases on macOS
+**************************
+
+
+GetFolderItem automatically resolves aliases when *filename* represents an alias. To prevent this, use GetFolderItem.
+
+If necessary, macOS will mount external volumes and may present a login dialog during alias resolution.
+
+
+
+Sample code
+-----------
+This code displays the name of the current folder in a message box.
+
+
+.. code:: xojo
+    
+    Dim currentFolder As FolderItem
+    currentFolder = GetFolderItem("")
+    MsgBox(currentFolder.Name)
+
+
+----
+
+The following code gets an item within the current directory:
+
+
+.. code:: xojo
+    
+    Dim f As FolderItem
+    f = GetFolderItem("Resources")
+
+
+----
+
+The following code uses the Parent property of the :doc:`FolderItem</api/files/folderitem>` class to get the parent directory for the directory that contains the application:
+
+
+.. code:: xojo
+    
+    Dim f As FolderItem
+    f = GetFolderItem("").Parent
+
+
+----
+
+The following code opens a PNG file in the current folder and uses it as the background image ("backdrop") for a :doc:`Canvas</api/deprecated/canvas>` control:
+
+
+.. code:: xojo
+    
+    Dim f As FolderItem
+    f = GetFolderItem("Zippy.png")
+    If f.Exists Then
+      Canvas1.BackDrop = Picture.Open(f)
+    End If
+
+
+----
+
+To get a reference using an absolute path, construct it using the :ref:`FolderItem<folderitem.driveat>` function and the Child method of the :doc:`FolderItem</api/files/folderitem>` class:. The code uses a :doc:`Try</api/language/try>` block to handle the exception if the path is invalid.
+
+
+.. code:: xojo
+    
+    Dim f As FolderItem
+    Try
+      f = SpecialFolder.Documents.Child("Schedule")
+    Catch err As NilObjectException
+      MsgBox("The path is invalid!")
+    End Try
+
+
+----
+
+The following code uses the URL path to the user's "Documents" folder on Windows:
+
+
+.. code:: xojo
+    
+    Dim f As FolderItem
+    f = GetFolderItem("file:///C:/Documents%20and%20Settings/Joe%20User/My%20Documents/",  _
+      FolderItem.PathTypeURL)
+    If f.Exists Then
+      MsgBox(f.NativePath)
+    Else
+      MsgBox("The folderitem does not exist.")
+    End If
+
+
+----
+
+The following code uses the shell path to the Documents folder on macOS:
+
+
+.. code:: xojo
+    
+    Dim f As FolderItem
+    f = GetFolderItem("/Users/Joe/Documents", FolderItem.PathTypeShell)
+    If f.Exists Then
+      TextField1.Text = f.NativePath
+    Else
+      MsgBox("The FolderItem does not exist.")
+    End If
+
+
+----
+
+This code returns a :doc:`FolderItem</api/files/folderitem>` for the "Documents" folder in the home directory on Linux for user "Joe":
+
+
+.. code:: xojo
+    
+    Dim f As FolderItem
+    f = GetFolderItem("/home/Joe/Documents", FolderItem.PathTypeShell)
+    If f.Exists Then
+      TextField1.Text = f.NativePath
+    Else
+      MsgBox("The FolderItem does not exist.")
+    End If
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+:doc:`FolderItem</api/files/folderitem>`, :doc:`FolderItemDialog</api/user_interface/desktop/folderitemdialog>`, :doc:`RuntimeException</api/exceptions/runtimeexception>` classes; :doc:`NilObjectException</api/exceptions/nilobjectexception>` error; :doc:`Nil</api/language/nil>` object.

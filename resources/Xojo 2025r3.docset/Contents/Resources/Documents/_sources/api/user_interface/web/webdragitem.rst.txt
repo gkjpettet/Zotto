@@ -1,0 +1,244 @@
+Class
+
+===========
+WebDragItem
+===========
+
+----
+
+Description
+-----------
+
+Contains the details for a control that was dragged and now dropped onto another control.
+
+
+
+Properties
+----------
+
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`OriginX<webdragitem.originx>`, :doc:`Integer</api/data_types/integer>`
+   :ref:`OriginY<webdragitem.originy>`, :doc:`Integer</api/data_types/integer>`
+   :ref:`Sender<webdragitem.sender>`, :doc:`WebUIControl</api/user_interface/web/webuicontrol>`
+   :ref:`Tag<webdragitem.tag>`, :doc:`Variant</api/data_types/variant>`
+
+Methods
+-------
+
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Picture<webdragitem.picture>`, , :doc:`Picture</api/graphics/picture>`
+   :ref:`PictureAvailable<webdragitem.pictureavailable>`, , :doc:`Boolean</api/data_types/boolean>`
+   :ref:`RawData<webdragitem.rawdata>`, , :doc:`String</api/data_types/string>`
+   :ref:`RawDataAvailable<webdragitem.rawdataavailable>`, , :doc:`Boolean</api/data_types/boolean>`
+   :ref:`TextValue<webdragitem.textvalue>`, , :doc:`String</api/data_types/string>`
+   :ref:`TextValueAvailable<webdragitem.textvalueavailable>`, , :doc:`Boolean</api/data_types/boolean>`
+
+Enumerations
+------------
+
+.. _webdragitem.dragactiontypes:
+
+.. rst-class:: forsearch
+
+WebDragItem.DragActionTypes
+
+DragActionTypes
+***************
+
+    Specifies the type of drag the user is making.
+
+    .. csv-table::
+        :header: "Name"
+        :widths: auto
+
+        None
+        Copy
+        Move
+        Link
+        CopyAndMove
+        CopyAndLink
+        LinkAndMove
+        All
+
+Property descriptions
+---------------------
+
+.. _webdragitem.originx:
+
+----
+
+.. rst-class:: forsearch
+
+WebDragItem.OriginX
+
+**OriginX** As :doc:`Integer</api/data_types/integer>`
+
+    Indicates the X coordinate within the Sender WebControl where the drag began.
+
+.. _webdragitem.originy:
+
+----
+
+.. rst-class:: forsearch
+
+WebDragItem.OriginY
+
+**OriginY** As :doc:`Integer</api/data_types/integer>`
+
+    Indicates the Y coordinate within the Sender WebControl where the drag began.
+
+.. _webdragitem.sender:
+
+----
+
+.. rst-class:: forsearch
+
+WebDragItem.Sender
+
+**Sender** As :doc:`WebUIControl</api/user_interface/web/webuicontrol>`
+
+    The control from which the item was dragged.
+
+.. _webdragitem.tag:
+
+----
+
+.. rst-class:: forsearch
+
+WebDragItem.Tag
+
+**Tag** As :doc:`Variant</api/data_types/variant>`
+
+    The tag which indicates the specific item that was dragged.
+
+
+
+Method descriptions
+-------------------
+
+.. _webdragitem.picture:
+
+----
+
+.. rst-class:: forsearch
+
+WebDragItem.Picture
+
+**Picture** As :doc:`Picture</api/graphics/picture>`
+
+    The picture which was dragged. This value will be :doc:`Nil</api/language/nil>` if no picture was dragged.
+
+.. _webdragitem.pictureavailable:
+
+----
+
+.. rst-class:: forsearch
+
+WebDragItem.PictureAvailable
+
+**PictureAvailable** As :doc:`Boolean</api/data_types/boolean>`
+
+    Returns :doc:`True</api/language/true>` if a picture object is associated with the `WebDragItem`.
+
+.. _webdragitem.rawdata:
+
+----
+
+.. rst-class:: forsearch
+
+WebDragItem.RawData
+
+**RawData** As :doc:`String</api/data_types/string>`
+
+    Returns an object associated with the `WebDragItem`.
+
+.. _webdragitem.rawdataavailable:
+
+----
+
+.. rst-class:: forsearch
+
+WebDragItem.RawDataAvailable
+
+**RawDataAvailable** As :doc:`Boolean</api/data_types/boolean>`
+
+    Returns :doc:`True</api/language/true>` if a RawData item of the specified Mime type is available on the `WebDragItem`.
+
+.. _webdragitem.textvalue:
+
+----
+
+.. rst-class:: forsearch
+
+WebDragItem.TextValue
+
+**TextValue** As :doc:`String</api/data_types/string>`
+
+    The text which was dragged. This value will be empty if the `WebDragItem` contains no text.
+
+.. _webdragitem.textvalueavailable:
+
+----
+
+.. rst-class:: forsearch
+
+WebDragItem.TextValueAvailable
+
+**TextValueAvailable** As :doc:`Boolean</api/data_types/boolean>`
+
+    Returns :doc:`True</api/language/true>` if a the `WebDragItem` contains text.
+
+
+Sample Code
+-----------
+
+Add the following code into the :ref:`Opening<webuicontrol.opening>`-Event of your :doc:`WebUIControl</api/user_interface/web/webuicontrol>`:
+
+.. code:: xojo
+
+    Me.AllowTextDrag(WebDragItem.DragActionTypes.Copy)
+
+
+Next, insert this code into the :ref:`Opening<webuicontrol.opening>`-Event of the receiving object:
+
+.. code:: xojo
+
+    Me.AcceptTextDrop(WebDragItem.DragActionTypes.Copy)
+
+Add the :ref:`DropObject<webuicontrol.dropobject>`-Event to the receiving object. Here we assume that a :doc:`WebRectangle</api/user_interface/web/webrectangle>` instance can be dragged onto a :doc:`WebTextArea</api/user_interface/web/webtextarea>`:
+
+.. code:: xojo
+
+    ' Casts obj.Sender to the original WebRectangle type
+    Var rectangle As WebRectangle = WebRectangle(obj.Sender)
+
+    '' Appends the name of the control and its CornerSize property
+    Me.Text = Me.Text + obj.Sender.Name + ", CornerSize: " + rectangle.CornerSize.ToString + EndOfLine
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+        :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`Supporting Drag and Drop</topics/user_interface/desktop/supporting_drag_and_drop>` topic

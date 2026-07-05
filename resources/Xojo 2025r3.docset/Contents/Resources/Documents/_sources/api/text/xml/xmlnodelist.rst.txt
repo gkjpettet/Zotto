@@ -1,0 +1,179 @@
+Class
+
+===========
+XMLNodeList
+===========
+
+
+----
+
+
+
+Description
+-----------
+Stores the results of an XQL query done by the :ref:`XQL<xmlnode.xql>` method of the :doc:`XMLNode</api/text/xml/xmlnode>` class. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`LastError<xmlnodelist.lasterror>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`Length<xmlnodelist.length>`, :doc:`Integer</api/data_types/integer>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Item<xmlnodelist.item>`, "Index As :doc:`Integer</api/data_types/integer>`", ":doc:`XMLNode</api/text/xml/xmlnode>`",
+   :ref:`ToString<xmlnodelist.tostring>`, "[tagName As :doc:`String</api/data_types/string>`]", ":doc:`String</api/data_types/string>`",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _xmlnodelist.lasterror:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+XMLNodeList.LastError
+
+**LastError** As :doc:`Integer</api/data_types/integer>`
+
+  The last error code that was received. 
+
+.. _xmlnodelist.length:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+XMLNodeList.Length
+
+**Length** As :doc:`Integer</api/data_types/integer>`
+
+  The number of nodes in the list. 
+
+
+
+Method descriptions
+-------------------
+
+
+.. _xmlnodelist.item:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+XMLNodeList.Item
+
+**Item**\(Index As :doc:`Integer</api/data_types/integer>`) As :doc:`XMLNode</api/text/xml/xmlnode>`
+
+  Retrieves the specified XML node from the list and returns it as an :doc:`XMLNode</api/text/xml/xmlnode>`. The *Index* parameter is zero-based. 
+
+.. _xmlnodelist.tostring:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+XMLNodeList.ToString
+
+**ToString**\([tagName As :doc:`String</api/data_types/string>`]) As :doc:`String</api/data_types/string>`
+
+Returns a :doc:`String</api/data_types/string>` representation of the nodes. The optional parameter *tagName* puts a tag around the NodeList to make it parsable. 
+
+
+
+Sample code
+-----------
+The example code below uses this XML. Assign it to a constant called ``kTestXml``:
+
+.. code:: xml
+    
+      <?xml version="1.0" encoding="UTF-8"?>
+      <League>
+      	<Team name="Seagulls">
+      		<Player name="Bob" position="1B" />
+      		<Player name="Tom" position="2B" />
+      	</Team>
+      	<Team name="Pigeons">
+      		<Player name="Bill" position="1B" />
+      		<Player name="Tim" position="2B" />
+      	</Team>
+      	<Team name="Crows">
+      		<Player name="Ben" position="1B" />
+      		<Player name="Ty" position="2B" />
+      	</Team>
+      </League>
+
+
+To get all the player names, you can use "//Player" as the query and loop through the returned `XMLNodeList`:
+
+.. code:: xojo
+    
+    ' Load XML
+    Var xml As New XmlDocument
+    Try
+      xml.LoadXml(kTestXml)
+    Catch e As XmlException
+      MessageBox("XML error: " + e.Message)
+    End Try
+        
+    ' Display all the Player names
+    Var nodes As XmlNodeList
+    nodes = xml.XQL("//Player") ' Find all Player nodes in XML
+      
+    ' Loop through results and display each name attribute
+    Var node As XmlNode
+    For i As Integer = 0 To nodes.Length - 1
+      node = nodes.Item(i)
+      MessageBox("Player: " + node.GetAttribute("name"))
+    Next
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Mobile, Web"
+  "**Operating Systems**", "iOS, Linux, macOS, Windows"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`XMLNode</api/text/xml/xmlnode>` class, :ref:`XMLNode.XQL<xmlnode.xql>` method

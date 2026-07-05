@@ -1,0 +1,259 @@
+Class
+
+===============
+ConstructorInfo
+===============
+
+.. rst-class:: forsearch
+
+Introspection
+
+----
+
+
+
+Description
+-----------
+Contains information about the constructors for a class via the :doc:`Introspection</api/language/introspection/introspection>` system.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`IsPrivate<constructorinfo.isprivate>`, :doc:`Boolean</api/data_types/boolean>`, ✓,
+   :ref:`IsProtected<constructorinfo.isprotected>`, :doc:`Boolean</api/data_types/boolean>`, ✓,
+   :ref:`IsPublic<constructorinfo.ispublic>`, :doc:`Boolean</api/data_types/boolean>`, ✓,
+   :ref:`Name<constructorinfo.name>`, :doc:`String</api/data_types/string>`, ✓,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`GetAttributes<constructorinfo.getattributes>`, "", ":doc:`AttributeInfo()</api/language/introspection/attributeinfo>`",
+   :ref:`GetParameters<constructorinfo.getparameters>`, "", ":doc:`ParameterInfo()</api/language/introspection/parameterinfo>`",
+   :ref:`Invoke<constructorinfo.invoke>`, ":doc:`Optional</api/language/optional>` params() As :doc:`Variant</api/data_types/variant>`", ":doc:`Variant</api/data_types/variant>`",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _constructorinfo.isprivate:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ConstructorInfo.IsPrivate
+
+**IsPrivate** As :doc:`Boolean</api/data_types/boolean>`
+
+  If :doc:`True</api/language/true>`, the item has Private scope.
+
+  This property is read-only.
+
+  The following example checks the IsPrivate property before taking an action.
+
+  .. code:: xojo
+      
+      Var d As DateTime = DateTime.Now
+
+      For Each prop As Introspection.PropertyInfo In Introspection.GetType(d).GetProperties
+        If prop.IsPrivate Then
+          ' take an action here..
+        End If
+      Next
+
+
+.. _constructorinfo.isprotected:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ConstructorInfo.IsProtected
+
+**IsProtected** As :doc:`Boolean</api/data_types/boolean>`
+
+  Is :doc:`True</api/language/true>`, the item has Protected scope.
+
+  This property is read-only.
+
+  .. code:: xojo
+      
+      Var d As DateTime = DateTime.Now
+
+      For Each prop As Introspection.PropertyInfo In Introspection.GetType(d).GetProperties
+        If prop.IsProtected Then
+          ' take an action here..
+        End If
+      Next
+
+
+.. _constructorinfo.ispublic:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ConstructorInfo.IsPublic
+
+**IsPublic** As :doc:`Boolean</api/data_types/boolean>`
+
+  If :doc:`True</api/language/true>`, the item has Public scope.
+
+  This property is read-only.
+
+  This example checks the IsPublic property before taking an action.
+
+  .. code:: xojo
+      
+      Var d As DateTime = DateTime.Now
+
+      For Each prop As Introspection.PropertyInfo In Introspection.GetType(d).GetProperties
+        If prop.IsPublic Then
+          ' take an action here..
+        End If
+      Next
+      
+    
+
+
+.. _constructorinfo.name:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ConstructorInfo.Name
+
+**Name** As :doc:`String</api/data_types/string>`
+
+  The name of the item. This is only the class name. To get the full namespace path, use FullName instead.
+
+  This property is read-only.
+
+  This code gets the list of properties for the passed type instance.
+
+  .. code:: xojo
+      
+      Var d As DateTime = DateTime.Now
+
+      For Each prop As Introspection.PropertyInfo In Introspection.GetType(d).GetProperties
+        ListBox1.AddRow(prop.Name)
+      Next
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _constructorinfo.getattributes:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ConstructorInfo.GetAttributes
+
+**GetAttributes** As :doc:`AttributeInfo()</api/language/introspection/attributeinfo>`
+
+  Returns an array of :doc:`AttributeInfo</api/language/introspection/attributeinfo>` objects.
+
+  The following gets the attributes of window1.
+
+  .. code:: xojo
+      
+    Var myAttributes() As Introspection.AttributeInfo = Introspection.GetType(Window1).GetAttributes
+
+
+.. _constructorinfo.getparameters:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ConstructorInfo.GetParameters
+
+**GetParameters** As :doc:`ParameterInfo()</api/language/introspection/parameterinfo>`
+
+  Returns an array of :doc:`ParameterInfo</api/language/introspection/parameterinfo>` items. Use GetParameters to obtain datatype information on the constructor's parameters. 
+
+.. _constructorinfo.invoke:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+ConstructorInfo.Invoke
+
+**Invoke**\(:doc:`Optional</api/language/optional>` params() As :doc:`Variant</api/data_types/variant>`) As :doc:`Variant</api/data_types/variant>`
+
+  Invokes the constructor. Pass the optional array of variants for the constructor's parameter values, if any. You will get an :doc:`OutOfBoundsException</api/exceptions/outofboundsexception>` if the number of parameters does not match or an :doc:`IllegalCastException</api/exceptions/illegalcastexception>` if the types do not match. 
+
+
+
+
+Sample code
+-----------
+This code uses the Invoke method to call the FolderItem constructor that takes no parameters:
+
+.. code:: xojo
+    
+    Var ti As Introspection.TypeInfo = GetTypeInfo(FolderItem)
+    Var ci() As Introspection.ConstructorInfo = ti.GetConstructors
+    
+    Var f As FolderItem
+    f = ci(0).Invoke
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`MemberInfo</api/language/introspection/memberinfo>` parent class; :doc:`Introspection</api/language/introspection/introspection>` module; :doc:`AttributeInfo</api/language/introspection/attributeinfo>`, :doc:`MemberInfo</api/language/introspection/memberinfo>`, :doc:`MethodInfo</api/language/introspection/methodinfo>`, :doc:`ObjectIterator</api/language/introspection/objectiterator>`, :doc:`ParameterInfo</api/language/introspection/parameterinfo>`, :doc:`PropertyInfo</api/language/introspection/propertyinfo>`, :doc:`TypeInfo</api/language/introspection/typeinfo>` classes; :doc:`GetTypeInfo</api/language/introspection/gettypeinfo>` function.

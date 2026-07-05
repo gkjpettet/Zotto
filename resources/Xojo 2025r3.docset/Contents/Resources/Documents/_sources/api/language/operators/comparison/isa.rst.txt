@@ -1,0 +1,202 @@
+Operator
+
+====
+IsA
+====
+
+.. rst-class:: forsearch
+
+Operator
+
+----
+
+
+
+Description
+-----------
+Used to determine the class of a particular object reference. 
+
+.. _/api/language/isa/usage:
+
+Usage
+-----
+
+.. code:: xojo
+   
+   result = object IsA object class
+   
+
+.. csv-table::
+   :header: "Part", "Type", "Description"
+   :widths: auto
+
+   "result", ":doc:`Boolean</api/data_types/boolean>`", "Any container expecting a :doc:`boolean</api/data_types/boolean>` value."
+   "object", ":doc:`Object</api/data_types/additional_types/object>`", "Any object name."
+   "object class", "Object class", "Any object class or class interface."
+
+
+
+
+
+
+Notes
+-----
+If object is of type class, then `IsA` returns :doc:`True</api/language/true>`; if not, it returns :doc:`False</api/language/false>`. If object is :doc:`Nil</api/language/nil>`, then `IsA` returns :doc:`False</api/language/false>`. The `IsA` operator returns :doc:`True</api/language/true>` for the object's own class as well as the super class from which that class was derived, all the way to the Object class. `IsA` will report that all classes ultimately derive from Object. 
+
+Remember that object must always be a class instance, not just a variable with the class of the type. For example, this code always returns :doc:`False</api/language/false>` because d is not an instance:
+
+.. code:: xojo
+    
+  Var d As Dictionary
+    
+  ' Returns False because d is not an instance
+  If d IsA Dictionary Then
+    ...
+  Else
+    ... 
+  End If
+
+
+Instead you create an instance like this:
+
+.. code:: xojo
+    
+  Var d As New Dictionary
+    
+  ' Returns True because d an instance of Dictionary
+  If d IsA Dictionary Then
+    ...
+  Else
+    ... 
+  End If
+
+
+----
+
+.. _/api/language/isa/superclasses:
+
+Superclasses
+************
+
+The `IsA` operator returns :doc:`True</api/language/true>` for the object's own class as well as the super class from which that class was derived, all the way to the :doc:`Object</api/data_types/additional_types/object>` class. `IsA` will report that all classes ultimately derive from :doc:`Object</api/data_types/additional_types/object>`. 
+
+For example, suppose you create a subclass of :doc:`TextField</api/user_interface/desktop/desktoptextfield>` called SecureTextField, that disables the Cut and Copy commands in the Edit menu. If TextField1 is an instance of SecureTextField, the tests:
+
+.. code:: xojo
+    
+  TextField1 IsA DesktopTextField
+
+
+and 
+
+.. code:: xojo
+    
+  TextField1 IsA SecureTextField
+
+
+both return :doc:`True</api/language/true>`.
+
+----
+
+.. _/api/language/isa/casting:
+
+Casting
+*******
+
+You use the `IsA` operator to cast objects. With the `IsA` operator, you test whether an object is of a specific subclass and, if it is, cast it as that type to do something specific with it. 
+
+Here is an example that uses a :doc:`For</api/language/loops/for...next>` loop to cycle through all the controls in a window to test whether each control is a :doc:`DesktopTextField</api/user_interface/desktop/desktoptextfield>`. If it is, it casts the control, gets its name and the value of its Text property, and assigns the contents of the :doc:`DesktopTextField</api/user_interface/desktop/desktoptextfield>` to the field in a database table named *fieldname*.
+
+.. code:: xojo
+    
+  For i As Integer = 0 To Self.ControlCount - 1
+    ' Check if the control is a DesktopTextField
+    If Self.ControlAt(i) IsA DesktopTextField Then
+      ' Cast the control to a TextField in order to access the Text property
+      DesktopTextField(Self.ControlAt(i)).Text = "Found You!"
+    End If
+  Next
+
+
+As you can see, the code is generic since it uses no references to specific :doc:`DesktopTextFields</api/user_interface/desktop/desktoptextfield>` or databases.
+
+A second example of casting uses the :doc:`DesktopWindow</api/user_interface/desktop/desktopwindow>` function to get the frontmost window and then using `IsA` to determine which what kind of window it is (i.e., Window1, Window2) and then casts it as that type to access something specific about the window:
+
+.. code:: xojo
+    
+  If Window(0) IsA Window1 then
+    Window1(Window(0)).Button1.Enabled = True
+  End if
+
+
+----
+
+.. _/api/language/isa/select...case:
+
+Select...case
+*************
+
+The `IsA` operator works in Select...Case statements like this (in the Pressed event of a :doc:`DesktopButton</api/user_interface/desktop/desktopbutton>`):
+
+.. code:: xojo
+    
+  Select Case Me
+  Case IsA DesktopButton
+    MessageBox("I'm a Button.")
+  Case IsA DesktopTextField
+    MessageBox("Nope!")
+  End Select
+
+
+----
+
+.. _/api/language/isa/class_interfaces:
+
+Class interfaces
+****************
+
+You also use the `IsA` operator in connection with a class interface. If a custom class implements a particular class interface, then `IsA` return :doc:`True</api/language/true>`. For example, if you create a class interface, myClassInterface, and custom control classes subclassed from the :doc:`Label</api/user_interface/desktop/desktoplabel>`, :doc:`TextFields</api/user_interface/desktop/desktoptextfield>`, :doc:`TextAreas</api/user_interface/desktop/desktoptextarea>`, and :doc:`Canvas</api/user_interface/desktop/desktopcanvas>` classes all implement myClassInterface, then the `IsA` operator will return :doc:`True</api/language/true>` for each such test. 
+
+In this way, you can write generic code that examines all controls in a window to determine whether each control implements a particular class interface. If it does, then you can execute any methods of the class interface.
+
+For example, if you wrote a class interface called FontInterfaceManger that updates the font displayed by a control using a method called UpdateTheFont, you use code such as this to call the method only for the controls in a window that implement the FontInterfaceManager class interface. This following example, which can be the Pressed event handler of a DesktopButton in a window, examines all the controls in the window and calls the UpdateTheFont method for those controls that implement the class interface FontInterfaceManager.
+
+.. code:: xojo
+    
+  For i As Integer = 0 To Self.ControlCount - 1
+    If Self.ControlAt(i) IsA FontInterfaceManager Then
+      FontInterfaceManager(Self.ControlAt(i)).UpdateTheFont
+    End If
+  Next
+
+
+
+
+Sample code
+-----------
+This example uses the `IsA` operator to determine if the variable p is a :doc:`DesktopButton</api/user_interface/desktop/desktopbutton>` object. If it is, the caption property is assigned "OK".
+
+.. code:: xojo
+    
+  If b IsA DesktopButton Then
+    DesktopButton(b).Caption="OK"
+  End if
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Select Case</api/language/select_case>` statement; :doc:`Operator precedence</api/language/operators/operator_precedence>`

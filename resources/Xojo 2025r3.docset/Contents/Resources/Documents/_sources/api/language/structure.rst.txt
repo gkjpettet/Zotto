@@ -1,0 +1,233 @@
+DataType
+
+=========
+Structure
+=========
+
+----
+
+Description
+-----------
+A `Structure` is a compound value type. It consists of a series of fields that are grouped together as a single block. You can control the size and order of the fields. A `Structure` can provide a convenient alternative to the :doc:`MemoryBlock</api/language/memoryblock>`.
+You will typically only use structures when you have very specific memory or performance requirements or when you need to interface with an outside API that requires a `Structure`.  Instead of structures, you will usually want to use a Class with the appropriate properties for most of your data management.
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Size<structure.size>`, ":doc:`Integer</api/data_types/integer>`", ✓
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`ByteValue<structure.bytevalue>`, "littleEndian As :doc:`Boolean</api/data_types/boolean>`", ":doc:`UInt8()</api/data_types/additional_types/uint8>`",
+   :ref:`StringValue<structure.stringvalue>`, "littleEndian As :doc:`Boolean</api/data_types/boolean>`", ":doc:`String</api/data_types/string>`",
+
+Property descriptions
+---------------------
+
+.. _structure.size:
+
+----
+
+.. rst-class:: forsearch
+
+Structure.Size
+
+**Size** As :doc:`Integer</api/data_types/integer>`
+
+    The total size of the `Structure` in bytes.
+
+    This property is read-only.
+
+    .. important:: This property is not currently supported for Android.
+
+
+
+Method descriptions
+-------------------
+
+.. _structure.bytevalue:
+
+----
+
+.. rst-class:: forsearch
+
+Structure.ByteValue
+
+**ByteValue**\(littleEndian As :doc:`Boolean</api/data_types/boolean>`) As :doc:`UInt8()</api/data_types/additional_types/uint8>`
+
+    Gets the `Structure` data using a byte array.
+
+    .. important:: This method is not currently supported for Android.
+
+.. _structure.stringvalue:
+
+----
+
+.. rst-class:: forsearch
+
+Structure.StringValue
+
+**StringValue**\(littleEndian As :doc:`Boolean</api/data_types/boolean>`) As :doc:`String</api/data_types/string>`
+
+    Gets the StringValue of the `Structure`.
+
+    The StringValue getter and setter methods let you treat the `Structure` as a String. This is useful for copying structures into and out of :doc:`MemoryBlock</api/language/memoryblock>`, for reading and writing structures to files, and for transmitting structures through sockets.
+
+    .. important:: This method is not currently supported for Android.
+
+
+
+Notes
+-----
+Structures cannot be created in code. You must create them in the IDE by adding a `Structure` to your project item.
+
+Once you have defined a `Structure`, you can use it in almost any context where you would use any other data type. You use the same dot syntax to access `Structure` fields as you would use to access object properties, but when you use dot syntax with a `Structure`, you are manipulating the `Structure` variable itself, not a reference to data somewhere else.
+
+:doc:`ByRef</api/language/byref>` works the same with `Structure` as it does with other non-intrinsic data types: a :doc:`ByRef</api/language/byref>` `Structure` passes the pointer to the `Structure`. This can be useful with Declares.
+
+.. important:: For Android, the following types are supported for use with `Structures`: :doc:`Integer</api/data_types/integer>`, :doc:`UInteger</api/data_types/additional_types/uinteger>`, :doc:`Double</api/data_types/double>`, :doc:`Single</api/data_types/single>`, :doc:`Int64</api/data_types/additional_types/int64>`, :doc:`UInt64</api/data_types/additional_types/uint64>`, :doc:`Int32</api/data_types/additional_types/int32>`, :doc:`UInt32</api/data_types/additional_types/uint32>`, :doc:`Int16</api/data_types/additional_types/int16>`, :doc:`UInt16</api/data_types/additional_types/uint16>`, :doc:`Int8</api/data_types/additional_types/int8>`, :doc:`UInt8</api/data_types/additional_types/uint8>`, :doc:`Byte</api/data_types/additional_types/byte>`, :doc:`Boolean</api/data_types/boolean>`, :doc:`CGFloat</api/data_types/additional_types/cgfloat>`, :doc:`Color</api/data_types/color>`, :doc:`String</api/data_types/string>`, :doc:`CString</api/data_types/additional_types/cstring>`, :doc:`PString</api/data_types/additional_types/pstring>`, :doc:`WString</api/data_types/additional_types/wstring>` and :doc:`Ptr</api/data_types/additional_types/ptr>`.
+
+----
+
+.. _/api/language/structure/arrays:
+
+Arrays
+******
+
+`Structure` fields can be defined as arrays, using the usual array syntax:
+
+.. code:: xojo
+    
+    fieldName(LastIndex) As DataType
+
+Arrays in `Structure` fields can't be manipulated in the same ways as normal arrays; they represent a fixed chunk of storage inside the `Structure`, not a dynamic object that can be resized and manipulated. `Structure` field arrays cannot be resized, cannot be assigned, and do not support any of the array methods.
+
+.. important:: Properties of type Array are not currently supported for Android Structures.
+
+----
+
+.. _/api/language/structure/strings:
+
+Strings
+*******
+
+Strings also have a special syntax and behavior inside a `Structure`:
+
+.. code:: xojo
+    
+    fieldName As String * size
+
+
+When you create fields in a `Structure`, you indicate the number of bytes it will use. A string in a `Structure` is a simple array of bytes. Unlike String variables, a string field has a fixed size and does not store text encoding information. If a string value contains fewer bytes than the declared size, unassigned bytes are assigned null bytes. If you use the Len function to get the length of the field, it will return the length of the string.
+
+Just as you convert text to a specific encoding when writing it to a file or a socket, and assign the correct encoding to it when reading it back in, you must convert strings to a specific encoding when you assign them to a `Structure` and define them to the correct encoding when reading them back out.
+
+----
+
+.. _/api/language/structure/using_structures:
+
+Using structures
+****************
+
+Once you've defined a `Structure`, you can use it in almost any context where you would use any other data type. Use the dot syntax to access the fields. You can define an object or module property as a `Structure`; you can declare a method parameter as a `Structure`; you can even embed one `Structure` as a field in another. 
+
+In addition to the fields you define, structures contain three built-in items:
+
+.. csv-table::
+   :header: "Name", "Parameters", "Description"
+   :widths: auto
+
+   "Size", "", "This constant returns the total size of the `Structure` in bytes."
+   "ByteValue", "littleEndian As Boolean", "Gets or sets the `Structure` data using a byte array."
+   "StringValue", "littleEndian as :doc:`Boolean</api/data_types/boolean>`", "Gets the StringValue of the structure. You must pass the desired endianness, which should match the LittleEndian property on the :doc:`MemoryBlock</api/language/memoryblock>` on :doc:`BinaryStream</api/files/binarystream>`. StringValue will convert the structure's fields to or from the appropriate endianness as necessary."
+
+The StringValue getter and setter methods let you treat the `Structure` as a :doc:`String</api/data_types/string>`. This is useful for copying structures into and out of :doc:`MemoryBlocks</api/language/memoryblock>`, for reading and writing structures to files, and for transmitting structures through sockets.
+
+----
+
+.. _/api/language/structure/structure_alignment:
+
+`Structure` alignment
+*********************
+
+Introduced 2008r5 `Structure` alignment refers to aligning the data at a memory offset equal to some multiple of the word size. Data alignment can increase the computer's performance. 
+
+Structures can be aligned using Attributes. You add the attribute *StructureAlignment* to a `Structure` and use one of the legal values: 0, 1, 2, 4, 8, 16, 32, 64, and 128 as the value. A value of 0 indicates that the compiler should perform a natural alignment, which ensures that the `Structure` will be laid out correctly for a given OS platform's ABI (app binary interface) rules.
+
+To specify a `Structure` alignment, add an attribute to the Attribute List in the Inspector. Specify *StructureAlignment* in the Name field and enter the desired alignment value.
+
+
+Sample code
+-----------
+Suppose you have created a `Structure` called Employee that is defined as follows:
+
+.. code:: xojo
+    
+      EmpNumber As Integer
+      EmpOffice As String * 50
+      EmpPhone As String * 20
+
+----
+
+To work with the `Structure`, you can declare a variable or property as a `Structure` and get and set the fields that you declared. For example,
+
+.. code:: xojo
+    
+    Var person As Employee
+    person.EmpNumber = 5
+    person.EmpOffice = "Tyler Hall"
+    person.EmpPhone = "555-1212"
+
+----
+
+Then you can get any of the values in the `Structure`, i.e.,
+
+.. code:: xojo
+    
+    MessageBox(person.EmpOffice)
+
+----
+
+You can also assign a `Structure` to a :doc:`Variant</api/data_types/variant>`. The :doc:`VarType</api/language/vartype>` of a `Structure` is 36. and get the value as a string or another `Structure`. For example:
+
+.. code:: xojo
+    
+    Var v As Variant
+    
+    v = person ' entire structure
+    v = person.EmpOffice ' one field
+    v = person.StringValue(False) ' Gets the entire structure as a string
+
+----
+
+If you create a public `Structure` in a class, then you would declare an instance outside the class with the syntax *ClassName.StructureName*, e.g.
+
+.. code:: xojo
+    
+    Var person As MyClass.Employee
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+  
+
+.. seealso::
+
+    :doc:`Declare</api/language/declare>` command; :doc:`Variant</api/data_types/variant>` data type; :doc:`VarType</api/language/vartype>` function; :doc:`BinaryStream</api/files/binarystream>`, :doc:`MemoryBlock</api/language/memoryblock>` classes, :ref:`Advanced Language Features-Structures</getting_started/using_the_xojo_language/advanced_language_features/structures>` topic

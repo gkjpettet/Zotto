@@ -1,0 +1,522 @@
+Class
+
+=============
+MessageDialog
+=============
+
+
+----
+
+
+
+Description
+-----------
+Used to design and display customized message dialog boxes.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`ActionButton<messagedialog.actionbutton>`, :doc:`MessageDialogButton</api/user_interface/desktop/messagedialogbutton>`,,
+   :ref:`AlternateActionButton<messagedialog.alternateactionbutton>`, :doc:`MessageDialogButton</api/user_interface/desktop/messagedialogbutton>`,,
+   :ref:`CancelButton<messagedialog.cancelbutton>`, :doc:`MessageDialogButton</api/user_interface/desktop/messagedialogbutton>`,,
+   :ref:`Explanation<messagedialog.explanation>`, :doc:`String</api/data_types/string>`,,
+   :ref:`IconType<messagedialog.icontype>`, :ref:`IconTypes<messagedialog.icontypes>`,,
+   :ref:`Message<messagedialog.message>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Title<messagedialog.title>`, :doc:`String</api/data_types/string>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Show<messagedialog.show>`, "message As :doc:`String</api/data_types/string>`", "", ✓
+   :ref:`ShowModal<messagedialog.showmodal>`, "", ":doc:`MessageDialogButton</api/user_interface/desktop/messagedialogbutton>`",
+
+
+
+
+
+
+Enumerations
+------------
+
+
+
+
+.. _messagedialog.icontypes:
+
+.. rst-class:: forsearch
+
+MessageDialog.IconTypes
+
+IconTypes
+*********
+
+  The types of icons that can be displayed (None, Caution, Note, Question, Stop).
+
+  .. csv-table::
+    :header: "Enum", "Description"
+    :widths: auto
+
+    "None", "Do not display an icon (macOS always displays the apps icon)."
+    "Caution", "Displays a caution icon. On macOS, the app icon is overlaid on the caution icon."
+    "Note", "Displays a note icon. On macOS, only the app icon is displayed."
+    "Question", "Displays a question icon. On macOS, only the app icon is displayed."
+    "Stop", "Displays a stop icon. On macOS, only the app icon is displayed."
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _messagedialog.actionbutton:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MessageDialog.ActionButton
+
+**ActionButton** As :doc:`MessageDialogButton</api/user_interface/desktop/messagedialogbutton>`
+
+  The button that performs the default action. 
+
+  The ActionButton's Visible property is :doc:`True</api/language/true>` by default. By default, its caption is "OK" or an equivalent in the language used by the application. To be safe, you should set the caption property explicitly.
+
+  The following example creates and manages a "Save Changes" dialog box without the need to create an instance of the :doc:`Window</api/user_interface/desktop/desktopwindow>` class.
+
+  .. code:: xojo
+      
+      Var d As New MessageDialog                   ' declare the MessageDialog object
+
+      d.IconType = MessageDialog.IconTypes.Caution ' display warning icon
+      d.ActionButton.Caption = "Save"
+      d.CancelButton.Visible = True                ' show the Cancel button
+      d.AlternateActionButton.Visible = True       ' show the "Don't Save" button
+      d.AlternateActionButton.Caption = "Don't Save"
+      d.Message = "Do you want to save changes to this document before closing?"
+      d.Explanation = "If you don't save, your changes will be lost."
+      
+      Var b As MessageDialogButton                 ' for handling the result
+
+      b = d.ShowModal                              ' display the dialog
+
+      Select Case b                                ' determine which button was pressed.
+      Case d.ActionButton
+        ' user pressed Save
+      Case d.AlternateActionButton
+        ' user pressed Don't Save
+      Case d.CancelButton
+        ' user pressed Cancel
+      End Select
+
+
+.. _messagedialog.alternateactionbutton:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MessageDialog.AlternateActionButton
+
+**AlternateActionButton** As :doc:`MessageDialogButton</api/user_interface/desktop/messagedialogbutton>`
+
+  The optional button that performs an alternate action. 
+
+  The AlternateActionButton's Visible property is :doc:`False</api/language/false>` by default. It has no default text; if you display it, you should specify its caption.
+
+  The following example creates and manages a "Save Changes" dialog box without the need to create an instance of the :doc:`Window</api/user_interface/desktop/desktopwindow>` class.
+
+  .. code:: xojo
+      
+      Var d As New MessageDialog                   ' declare the MessageDialog object
+
+      d.IconType = MessageDialog.IconTypes.Caution ' display warning icon
+      d.ActionButton.Caption = "Save"
+      d.CancelButton.Visible = True                ' show the Cancel button
+      d.AlternateActionButton.Visible = True       ' show the "Don't Save" button
+      d.AlternateActionButton.Caption = "Don't Save"
+      d.Message = "Do you want to save changes to this document before closing?"
+      d.Explanation = "If you don't save, your changes will be lost."
+      
+      Var b As MessageDialogButton                 ' for handling the result
+
+      b = d.ShowModal                              ' display the dialog
+
+      Select Case b                                ' determine which button was pressed.
+      Case d.ActionButton
+        ' user pressed Save
+      Case d.AlternateActionButton
+        ' user pressed Don't Save
+      Case d.CancelButton
+        ' user pressed Cancel
+      End Select
+
+
+.. _messagedialog.cancelbutton:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MessageDialog.CancelButton
+
+**CancelButton** As :doc:`MessageDialogButton</api/user_interface/desktop/messagedialogbutton>`
+
+  The optional "Cancel" button. 
+
+  The CancelButton's Visible property is :doc:`False</api/language/false>` by default. Its default Caption is "Cancel".
+
+  .. note:: Be aware that the default caption may not appear localized on non-English systems. Therefore, if your application is localized for other languages, be sure to set this caption explicitly to the equivalent translation.
+
+  The following example creates and manages a "Save Changes" dialog box without the need to create an instance of the :doc:`Window</api/user_interface/desktop/desktopwindow>` class.
+
+  .. code:: xojo
+      
+      Var d As New MessageDialog                   ' declare the MessageDialog object
+
+      d.IconType = MessageDialog.IconTypes.Caution ' display warning icon
+      d.ActionButton.Caption = "Save"
+      d.CancelButton.Visible = True                ' show the Cancel button
+      d.AlternateActionButton.Visible = True       ' show the "Don't Save" button
+      d.AlternateActionButton.Caption = "Don't Save"
+      d.Message = "Do you want to save changes to this document before closing?"
+      d.Explanation = "If you don't save, your changes will be lost."
+      
+      Var b As MessageDialogButton                 ' for handling the result
+
+      b = d.ShowModal                              ' display the dialog
+
+      Select Case b                                ' determine which button was pressed.
+      Case d.ActionButton
+        ' user pressed Save
+      Case d.AlternateActionButton
+        ' user pressed Don't Save
+      Case d.CancelButton
+        ' user pressed Cancel
+      End Select
+
+
+.. _messagedialog.explanation:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MessageDialog.Explanation
+
+**Explanation** As :doc:`String</api/data_types/string>`
+
+  The text of a secondary message. 
+
+  This appears in a smaller font size below *Message* only on macOS. On other platforms it appears in the same font size as *Message*. Use this text to provide a fuller description of the situation, its consequences, and how to get out of it. For example, a warning that an action cannot be undone is an appropriate use of explanation text.
+
+  The following example creates and manages a "Save Changes" dialog box without the need to create an instance of the :doc:`Window</api/user_interface/desktop/desktopwindow>` class.
+
+  .. code:: xojo
+      
+      Var d As New MessageDialog                   ' declare the MessageDialog object
+
+      d.IconType = MessageDialog.IconTypes.Caution ' display warning icon
+      d.ActionButton.Caption = "Save"
+      d.CancelButton.Visible = True                ' show the Cancel button
+      d.AlternateActionButton.Visible = True       ' show the "Don't Save" button
+      d.AlternateActionButton.Caption = "Don't Save"
+      d.Message = "Do you want to save changes to this document before closing?"
+      d.Explanation = "If you don't save, your changes will be lost."
+      
+      Var b As MessageDialogButton                 ' for handling the result
+
+      b = d.ShowModal                              ' display the dialog
+
+      Select Case b                                ' determine which button was pressed.
+      Case d.ActionButton
+        ' user pressed Save
+      Case d.AlternateActionButton
+        ' user pressed Don't Save
+      Case d.CancelButton
+        ' user pressed Cancel
+      End Select
+
+
+.. _messagedialog.icontype:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MessageDialog.IconType
+
+**IconType** As :ref:`IconTypes<messagedialog.icontypes>`
+
+  Indicates the type of icon to be displayed in the dialog. 
+
+  Use the :ref:`IconTypes<messagedialog.icontypes>` enumeration to specify the icon type.
+
+.. _messagedialog.message:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MessageDialog.Message
+
+**Message** As :doc:`String</api/data_types/string>`
+
+  The text of the message to be displayed. 
+
+  Use this property to present a short summary of the error, condition, or choice. Often, the message is posed as a question. On macOS, the text is emphasized in a bold font. Use the Explanation property for a more detailed message.
+
+  The following example creates and manages a "Save Changes" dialog box without the need to create an instance of the :doc:`Window</api/user_interface/desktop/desktopwindow>` class.
+
+  .. code:: xojo
+      
+      Var d As New MessageDialog                   ' declare the MessageDialog object
+
+      d.IconType = MessageDialog.IconTypes.Caution ' display warning icon
+      d.ActionButton.Caption = "Save"
+      d.CancelButton.Visible = True                ' show the Cancel button
+      d.AlternateActionButton.Visible = True       ' show the "Don't Save" button
+      d.AlternateActionButton.Caption = "Don't Save"
+      d.Message = "Do you want to save changes to this document before closing?"
+      d.Explanation = "If you don't save, your changes will be lost."
+      
+      Var b As MessageDialogButton                 ' for handling the result
+
+      b = d.ShowModal                              ' display the dialog
+
+      Select Case b                                ' determine which button was pressed.
+      Case d.ActionButton
+        ' user pressed Save
+      Case d.AlternateActionButton
+        ' user pressed Don't Save
+      Case d.CancelButton
+        ' user pressed Cancel
+      End Select
+
+
+.. _messagedialog.title:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MessageDialog.Title
+
+**Title** As :doc:`String</api/data_types/string>`
+
+  Text to be displayed in the Title bar (Windows and Linux only). 
+
+  The following example creates and manages a "Save Changes" dialog box without the need to create an instance of the :doc:`Window</api/user_interface/desktop/desktopwindow>` class.
+
+  .. code:: xojo
+      
+      Var d As New MessageDialog                   ' declare the MessageDialog object
+
+      d.IconType = MessageDialog.IconTypes.Caution ' display warning icon
+      d.ActionButton.Caption = "Save"
+      d.CancelButton.Visible = True                ' show the Cancel button
+      d.AlternateActionButton.Visible = True       ' show the "Don't Save" button
+      d.AlternateActionButton.Caption = "Don't Save"
+      d.Message = "Do you want to save changes to this document before closing?"
+      d.Explanation = "If you don't save, your changes will be lost."
+      
+      Var b As MessageDialogButton                 ' for handling the result
+
+      b = d.ShowModal                              ' display the dialog
+
+      Select Case b                                ' determine which button was pressed.
+      Case d.ActionButton
+        ' user pressed Save
+      Case d.AlternateActionButton
+        ' user pressed Don't Save
+      Case d.CancelButton
+        ' user pressed Cancel
+      End Select
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _messagedialog.show:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MessageDialog.Show
+
+**Show**\(message As :doc:`String</api/data_types/string>`)
+
+  Displays the message in a  `MessageDialog` window. 
+
+  This method is :doc:`shared</api/language/shared>`.
+
+  For multi-platform compatibility, also look at the :doc:`MessageBox</api/user_interface/messagebox>` method.
+
+  .. warning::  You should avoid using `MessageDialog`.Show for displaying debugging messages. The displaying of the dialog will alter event order and may give unexpected results. Instead use the :doc:`Debugger</getting_started/debugging/debugger_usage>`, :ref:`System<system.debuglog>` or your own logging mechanism.
+
+  .. code:: xojo
+      
+      MessageDialog.Show("Hello, World!")
+
+
+.. _messagedialog.showmodal:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+MessageDialog.ShowModal
+
+**ShowModal** As :doc:`MessageDialogButton</api/user_interface/desktop/messagedialogbutton>`
+
+  Displays the `MessageDialog` window. 
+
+  It returns a :doc:`MessageDialogButton</api/user_interface/desktop/messagedialogbutton>`, which indicates which button was pressed. To find out which button was pressed, compare it to the button instances in the dialog.
+
+  If a parentWindow is passed, the window being displayed will be modal to the parent window on macOS.
+
+  The following code creates and manages a "Save Changes" dialog box without the need to create an instance of the :doc:`Window</api/user_interface/desktop/desktopwindow>` class:
+
+  .. code:: xojo
+      
+      Var d As New MessageDialog                   ' declare the MessageDialog object
+
+      d.IconType = MessageDialog.IconTypes.Caution ' display warning icon
+      d.ActionButton.Caption = "Save"
+      d.CancelButton.Visible = True                ' show the Cancel button
+      d.AlternateActionButton.Visible = True       ' show the "Don't Save" button
+      d.AlternateActionButton.Caption = "Don't Save"
+      d.Message = "Do you want to save changes to this document before closing?"
+      d.Explanation = "If you don't save, your changes will be lost."
+      
+      Var b As MessageDialogButton                 ' for handling the result
+
+      b = d.ShowModal                              ' display the dialog
+
+      Select Case b                                ' determine which button was pressed.
+      Case d.ActionButton
+        ' user pressed Save
+      Case d.AlternateActionButton
+        ' user pressed Don't Save
+      Case d.CancelButton
+        ' user pressed Cancel
+      End Select
+
+
+
+
+Notes
+-----
+A `MessageDialog` dialog can have up to three buttons, an icon, and main and subordinate text. On Windows and Linux, it can also have text in its title bar. By default, only the ActionButton's Visible property is :doc:`True</api/language/true>`. To use any other buttons, you must set their Visible properties to :doc:`True</api/language/true>`.
+
+.. warning::  You should avoid using `MessageDialog` for displaying debugging messages. The displaying of the dialog will alter event order and may give unexpected results. Instead use the :doc:`Debugger</getting_started/debugging/debugger_usage>`, :ref:`System.DebugLog<system.debuglog>` or your own logging mechanism.
+
+----
+
+.. _/api/user_interface/desktop/messagedialog/icons:
+
+Icons
+*****
+
+
+The four icons supported by `MessageDialog` are not the same on all platforms. In particular, macOS shows the generic application icon for the values ``None``, ``Note``, and ``Question``.
+
+----
+
+.. _/api/user_interface/desktop/messagedialog/handling_the_button_click:
+
+Handling the button click
+*************************
+
+
+After the user has clicked a button in the `MessageDialog`, the ShowModal method returns the :doc:`MessageDialogButton</api/user_interface/desktop/messagedialogbutton>` that was pressed. You need to check this against the three types of :doc:`MessageDialogButtons</api/user_interface/desktop/messagedialogbutton>` belonging to the `MessageDialog` to determine which button the user clicked. See the example.
+
+
+
+Sample code
+-----------
+The following code creates and manages a Save Changes dialog box without the need to create an instance of the :doc:`Window</api/user_interface/desktop/desktopwindow>` class.
+
+.. code:: xojo
+    
+    Var d As New MessageDialog                   ' declare the MessageDialog object
+
+    d.IconType = MessageDialog.IconTypes.Caution ' display warning icon
+    d.ActionButton.Caption = "Save"
+    d.CancelButton.Visible = True                ' show the Cancel button
+    d.AlternateActionButton.Visible = True       ' show the "Don't Save" button
+    d.AlternateActionButton.Caption = "Don't Save"
+    d.Message = "Do you want to save changes to this document before closing?"
+    d.Explanation = "If you don't save, your changes will be lost."
+    
+    Var b As MessageDialogButton                 ' for handling the result
+
+    b = d.ShowModal                              ' display the dialog
+    
+    Select Case b                                ' determine which button was pressed.
+    Case d.ActionButton
+      ' user pressed Save
+    Case d.AlternateActionButton
+      ' user pressed Don't Save
+    Case d.CancelButton
+      ' user pressed Cancel
+    End Select
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Desktop"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`MessageDialogButton</api/user_interface/desktop/messagedialogbutton>`, :doc:`DesktopWindow</api/user_interface/desktop/desktopwindow>` classes.

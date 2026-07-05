@@ -1,0 +1,238 @@
+=====================
+Testing a web service
+=====================
+
+
+In order to help you with testing a web service, the Eddie's Electronics web service is available for use with your apps. This web service is hosted on :doc:`Xojo Cloud</topics/xojo_cloud/introduction_to_xojo_cloud>` as a Xojo web app and uses a SQLite database for its data.
+
+
+.. _/topics/communication/internet/testing_a_web_service/usage:
+
+
+
+Usage
+-----
+
+
+
+.. _/topics/communication/internet/testing_a_web_service/base_url:
+
+
+
+Base URL
+********
+
+All web services calls are done through the base URL:
+
+https://eews-demos.xojo.com
+
+.. note:: You cannot call the base URL directly. You must append one of the following API calls to the URL.
+
+
+.. _/topics/communication/internet/testing_a_web_service/getallcustomers:
+
+
+
+GetAllCustomers
+***************
+
+HTTP Method: GET or POST
+
+This API call returns a JSON document containing the object "GetAllCustomers" which is a key-value store of a customer ID and its data, including FirstName, LastName, City, State and Zip.
+
+
+
+
+
+Sample Xojo code
+^^^^^^^^^^^^^^^^
+
+Add a Generic Object to a Window layout. Change its name to EEConnector and its Super to :doc:`URLConnection</api/networking/urlconnection>`.
+
+This code sends the web service request using the URLConnection:
+
+
+.. code:: xojo
+    
+    EEConnector.AllowCertificateValidation = False
+    ' Send request to web service
+    Var content As String = EEConnector.SendSync("POST", "https://eews-demos.xojo.com/GetAllCustomers")
+    
+    content = content.DefineEncoding(Encodings.UTF8)
+    
+    Var json As New JSONItem(content)
+    
+    If json.HasName("GetAllCustomers") Then
+      Var customers As JSONItem = json.Value("GetAllCustomers")
+      
+      Var cnt As Integer = customers.Count
+      Var names() As String = customers.Names
+      
+      For Each id As String In customers.Names
+        Var customer As JSONItem = customers.Value(id)
+        
+        ResultsArea.AddText(customer.Value("FirstName") + " " + customer.Value("LastName") + EndOfLine)
+      Next
+    Elseif json.HasName("GetCustomer") Then
+      Var customer As JSONItem = json.Value("GetCustomer")
+      
+      ResultsArea.AddText(customer.Value("FirstName") + " " + customer.Value("LastName") + EndOfLine)
+    End If
+
+
+
+
+
+
+
+Sample JSON result
+^^^^^^^^^^^^^^^^^^
+
+
+.. code-block:: json
+    
+    {
+    "GetAllCustomers":
+        {
+            "10174":
+            {
+                "FirstName":"Abdul",
+                "LastName":"Mcconnell",
+                "City":"Colorado Springs",
+                "State":"CO",
+                "Zip":"80935"
+            },
+            "10179":
+            {
+                "FirstName":"Abel",
+                "LastName":"Alexander",
+                "City":"Arcadia",
+                "State":"IA",
+                "Zip":"51430"
+            }
+        }
+    }
+
+
+
+.. _/topics/communication/internet/testing_a_web_service/getcustomer:
+
+
+
+GetCustomer
+***********
+
+HTTP Method: POST
+
+This API call returns all the details for a single customer. You specify the customer by providing a simple JSON document (as request content) containing the ID of the customer you want.
+
+
+
+
+
+Sample Xojo code
+^^^^^^^^^^^^^^^^
+
+This code (using the same socket used in the example above) sends a request for a specific customer's data:
+
+
+.. code:: xojo
+    
+    Var cust As New JSONItem
+    cust.Value("ID") = 10179
+    
+    EEConnector.SetRequestContent(cust.ToString, "application/json")
+    EEConnector.AllowCertificateValidation = False
+    Var content As String = EEConnector.SendSync("POST", "https://eews-demos.xojo.com/GetCustomer")
+    
+    content = content.DefineEncoding(Encodings.UTF8)
+    
+    Var json As New JSONItem(content)
+    
+    If json.HasName("GetAllCustomers") Then
+      Var customers As JSONItem = json.Value("GetCustomer")
+      
+      Var cnt As Integer = customers.Count
+      Var names() As String = customers.Names
+      
+      For Each id As String In customers.Names
+        Var customer As JSONItem = customers.Value(id)
+        
+        ResultsArea.AddText(customer.Value("FirstName") + " " + customer.Value("LastName") + EndOfLine)
+      Next
+    Elseif json.HasName("GetCustomer") Then
+      Var customer As JSONItem = json.Value("GetCustomer")
+      
+      ResultsArea.AddText(customer.Value("FirstName") + " " + customer.Value("LastName") + EndOfLine)
+    End If
+
+
+
+
+
+
+
+Sample JSON request
+^^^^^^^^^^^^^^^^^^^
+
+This JSON asks for information for customer ID 10179:
+
+
+.. code:: json
+    
+    {"ID": 10179}
+
+
+
+
+
+
+
+Sample JSON result
+^^^^^^^^^^^^^^^^^^
+
+This is the resulting JSON containing information for customer 10179:
+
+
+.. code:: json
+    
+    {
+        "GetCustomer":
+        {
+            "ID":"10179",
+            "FirstName":"Abel",
+            "LastName":"Alexander",
+            "City":"Arcadia",
+            "State":"IA",
+            "Zip":"51430",
+            "Phone":"1-261-529-7025",
+            "Email":"elit.sed@aliquamarcu.edu",
+            "Photo":"Base64EncodedData",
+            "Taxable":"0"
+        }
+    }
+
+
+
+.. _/topics/communication/internet/testing_a_web_service/implementation:
+
+
+
+Implementation
+--------------
+
+Like all web services made with Xojo, the Eddie's Web Services uses the :ref:`HandleURL<webapplication.handleurl>` event on :doc:`WebApplication</api/web/webapplication>`. The Eddie's WS uses HandleURL to determine which of the above methods was called in the URL to the web service. It then calls out to other methods that get the data from the SQLite database and convert it to JSON.
+
+Finally, HandleURL uses the :ref:`WebResponse.Write<webresponse.write>` method to send the JSON back to the caller.
+
+
+.. _/topics/communication/internet/testing_a_web_service/see_also:
+
+
+
+.. seealso::
+  
+  :doc:`Accessing Web Services</topics/communication/internet/accessing_web_services>` topic
+
+
+

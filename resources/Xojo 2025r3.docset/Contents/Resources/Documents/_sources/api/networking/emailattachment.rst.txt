@@ -1,0 +1,268 @@
+Class
+
+===============
+EmailAttachment
+===============
+
+.. rst-class:: forsearch
+
+EMail
+
+----
+
+
+
+Description
+-----------
+Used to hold attachments to an email. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`ContentEncoding<emailattachment.contentencoding>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Data<emailattachment.data>`, :doc:`String</api/data_types/string>`,,
+   :ref:`MIMEType<emailattachment.mimetype>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Name<emailattachment.name>`, :doc:`String</api/data_types/string>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`LoadFromFile<emailattachment.loadfromfile>`, "File As :doc:`FolderItem</api/files/folderitem>`"
+   :ref:`ParseAttachment<emailattachment.parseattachment>`, "type As :doc:`String</api/data_types/string>`, header As :doc:`String</api/data_types/string>`, fileData as :doc:`String</api/data_types/string>`"
+   :ref:`SaveToFile<emailattachment.savetofile>`, "File As :doc:`FolderItem</api/files/folderitem>`", ":doc:`Boolean</api/data_types/boolean>`"
+
+
+
+Property descriptions
+---------------------
+
+
+.. _emailattachment.contentencoding:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EmailAttachment.ContentEncoding
+
+**ContentEncoding** As :doc:`String</api/data_types/string>`
+
+  Content encoding of the attachment. 
+
+  The following example specifies the UTF8 encoding.
+
+  .. code:: xojo
+      
+      Var file As EmailAttachment
+      file = New EmailAttachment
+      file.ContentEncoding = "UTF8"
+
+
+.. _emailattachment.data:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EmailAttachment.Data
+
+**Data** As :doc:`String</api/data_types/string>`
+
+  When receiving an attachment, the contents of the attachment. 
+
+  .. code:: xojo
+      
+      file = New EmailAttachment
+      file.ContentEncoding = "UTF8"
+      file.Data = TextArea1.Text
+
+
+.. _emailattachment.mimetype:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EmailAttachment.MIMEType
+
+**MIMEType** As :doc:`String</api/data_types/string>`
+
+  The MIME type of the attachment. Here is a reference of MIME types: http://www.ltsw.se/knbase/internet/mime.htp. 
+
+  You should set the MIME type for most attachments to ensure that mail clients and services do not flag things as spam.
+
+  .. code:: xojo
+      
+      file = New EmailAttachment
+      file.MIMEType = "image/jpeg"
+
+
+.. _emailattachment.name:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EmailAttachment.Name
+
+**Name** As :doc:`String</api/data_types/string>`
+
+  The name of the attached file. 
+
+  .. code:: xojo
+      
+      If Not fileField.Text.IsEmpty Then
+        file = New EmailAttachment
+        file.Name = "Attached file"
+      End If
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _emailattachment.loadfromfile:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EmailAttachment.LoadFromFile
+
+**LoadFromFile**\(File As :doc:`FolderItem</api/files/folderitem>`)
+
+  Attaches the passed *File*. 
+
+  Set the MIMEType for the attachment after loading the file.
+
+  This example specifies an attachment file by taking the contents of a :doc:`TextField</api/user_interface/desktop/desktoptextfield>`.
+
+  .. code:: xojo
+      
+      ' add image attachments
+      If Not fileField.Text.IsEmpty Then
+        file = New EmailAttachment
+        file.LoadFromFile(New FolderItem(fileField.Text, FolderItem.PathModes.Native))
+        file.MIMEType = "image/jpeg"
+        mail.Attachments.Add(file)
+      End If
+        
+
+.. _emailattachment.parseattachment:
+
+----
+
+.. rst-class:: forsearch
+
+EmailAttachment.ParseAttachment
+
+**ParseAttachment**\(type As :doc:`String</api/data_types/string>`, header As :doc:`String</api/data_types/string>`, fileData as :doc:`String</api/data_types/string>`)
+
+  Updates the `EmailAttachment` using the data passed. Specifically the *type* is the :ref:`MIMEType<emailattachment.mimetype>`, the *header* impacts the :ref:`ContentEncoding<emailattachment.contentencoding>` and the *fileData* is assigned to the :ref:`Data<emailattachment.data>` property.
+
+.. _emailattachment.savetofile:
+
+----
+
+.. rst-class:: forsearch
+
+EmailAttachment.SaveToFile
+
+**SaveToFile**\(File As :doc:`FolderItem</api/files/folderitem>`) As :doc:`Boolean</api/data_types/boolean>`
+
+  Saves the attachment to *File*. Returns a :doc:`Boolean</api/data_types/boolean>`, :doc:`True</api/language/true>` if successful. 
+
+  .. code:: xojo
+      
+      ' attachment is an EmailAttachment
+      Var saveFile As FolderItem = SpecialFolder.Documents.Child(file.Name)
+      
+      If attachment.SaveToFile(saveFile) Then
+        MessageBox("The attachment was saved!")
+      End If
+
+
+
+
+Sample code
+-----------
+The following example takes a path to a file and adds it as an email attachment. The path has been entered into the :doc:`TextField</api/user_interface/desktop/desktoptextfield>` named fileField.
+
+.. code:: xojo
+    
+    Var mail As New EmailMessage
+    If Not fileField.Text.IsEmpty Then
+      Var file As New EmailAttachment
+      file.LoadFromFile(New FolderItem(fileField.Text, FolderItem.PathModes.Native))
+      mail.Attachments.Add(file)
+    End If
+
+
+----
+
+This code accounts for some different file types:
+
+.. code:: xojo
+    
+    Var mail As New EmailMessage
+    Var file As FolderItem = FolderItem.ShowOpenFileDialog("")
+    If file <> Nil And file.Exists Then
+        Var attachment As New EmailAttachment
+        attachment.LoadFromFile(file)
+        attachment.Name = file.Name
+        If file.Name.Right(4) = ".pdf" Then
+          attachment.MIMEType = "application/pdf"
+        ElseIf file.Name.Right(4) = ".png" Then
+          attachment.MIMEType = "image/png"
+        ElseIf file.Name.Right(4) = ".jpg" Or attachment.Name.Right(5) = ".jpeg" Then
+          attachment.MIMEType = "image/jpeg"
+          ' Else ' and so on with other extensions
+        End If
+        mail.Attachments.Add(attachment)
+      End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+    
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`EmailMessage</api/networking/emailmessage>`, :doc:`EmailHeaders</api/networking/emailheaders>`, :doc:`POP3SecureSocket</api/networking/pop3securesocket>`, :doc:`POP3SecureSocket</api/networking/pop3securesocket>`, :doc:`SMTPSecureSocket</api/networking/smtpsecuresocket>`, :doc:`SMTPSecureSocket</api/networking/smtpsecuresocket>`, :doc:`SocketCore</api/networking/socketcore>`, :doc:`TCPSocket</api/networking/tcpsocket>` classes.

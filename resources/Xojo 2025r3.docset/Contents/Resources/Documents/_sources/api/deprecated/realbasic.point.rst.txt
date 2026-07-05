@@ -1,0 +1,315 @@
+.. meta::
+   :robots: noindex
+
+Class
+
+===============
+Realbasic.Point
+===============
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2019r2. Please use :doc:`Point</api/graphics/point>` as a replacement.
+
+
+
+Description
+-----------
+An object used to represent and work with a given point in the coordinate system. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`X<realbasic.point.x>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`Y<realbasic.point.y>`, :doc:`Integer</api/data_types/integer>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Clone<realbasic.point.clone>`, "", "Realbasic.Point",
+   :ref:`Constructor<realbasic.point.constructor0>`, "", "",
+   :ref:`Constructor<realbasic.point.constructor1>`, "X As :doc:`Integer</api/data_types/integer>`, Y As :doc:`Integer</api/data_types/integer>`", "",
+   :ref:`Distance<realbasic.point.distance>`, "Other As Realbasic.Point", ":doc:`Double</api/data_types/double>`",
+   :ref:`Offset<realbasic.point.offset>`, "DeltaX As :doc:`Integer</api/data_types/integer>`, DeltaY As :doc:`Integer</api/data_types/integer>`", "",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _realbasic.point.x:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Realbasic.Point.X
+
+**X** As :doc:`Integer</api/data_types/integer>`
+
+The horizontal coordinate of the point. 
+
+This code is in the MouseDown event handler. The new mouseposition is passed as the X,Y coordinates and mouseoffset is a property of the window.
+
+
+.. code:: xojo
+    
+    ' Update our mouse position.
+    mouseposition = New Realbasic.Point(x, y)
+      
+    ' Now we determine which rect our cursor is in
+    ' and save the offset (how far the cursor is inside the rect)
+    ' so when the user moves the cursor, the rect
+    ' won't jump around.
+    If rectone.Contains(mouseposition) Then
+      mouseoffset.X = rectone.Origin.X - mouseposition.X
+      mouseoffset.Y = rectone.Origin.Y - mouseposition.X
+      draggingrect = rectone
+    ElseIf recttwo.Contains(mouseposition) Then
+      mouseoffset.X = recttwo.Origin.X - mouseposition.X
+      mouseoffset.Y = recttwo.Origin.Y - mouseposition.Y
+      draggingrect = recttwo
+    Else
+      mouseoffset.X = 0
+      mouseoffset.Y = 0
+      draggingrect = Nil
+    End If
+      
+    ' refresh, without erasing the background
+    Me.Invalidate(False)
+    Return True
+
+
+.. _realbasic.point.y:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Realbasic.Point.Y
+
+**Y** As :doc:`Integer</api/data_types/integer>`
+
+The horizontal coordinate of the point. 
+
+This code is in the MouseDown event handler. The new mouseposition is passed as the X,Y coordinates and mouseoffset is a property of the window.
+
+
+.. code:: xojo
+    
+    ' Update our mouse position.
+    mouseposition = New Realbasic.Point(x, y)
+    
+    ' Now we determine which rect our cursor is in
+    ' and save the offset (how far the cursor is inside the rect)
+    ' so when the user moves the cursor, the rect
+    ' won't jump around.
+    If rectone.Contains(mouseposition) Then
+      mouseoffset.X = rectone.Origin.X - mouseposition.X
+      mouseoffset.Y = rectone.Origin.Y - mouseposition.X
+      draggingrect = rectone
+    ElseIf recttwo.Contains(mouseposition) Then
+      mouseoffset.X = recttwo.Origin.X - mouseposition.X
+      mouseoffset.Y = recttwo.Origin.Y - mouseposition.Y
+      draggingrect = recttwo
+    Else
+      mouseoffset.X = 0
+      mouseoffset.Y = 0
+      draggingrect = Nil
+    End If
+    
+    ' refresh, without erasing the background
+    Me.Invalidate(False)
+    Return True
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _realbasic.point.clone:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Realbasic.Point.Clone
+
+**Clone**  As Realbasic.Point
+
+
+
+Creates a duplicate of the point. 
+
+This example is in the MouseDrag event of a :doc:`Rect</api/graphics/rect>`. The object is being cloned as the way to update its position.
+
+
+.. code:: xojo
+    
+    ' Update our mouse position.
+    mousePosition = New Realbasic.Point(x, y)
+      
+    ' If we're actually dragging something, move the rect.
+    ' We update the rect's origin with a CLONE of the mouse position,
+    ' because MousePosition is an instance of the REALbasic.Point class.
+    ' Without the clone, when we call the offset function, we'll also update
+    ' the MousePosition property, since both DraggingRect.Origin and MousePosition
+    ' would point to the same variable.
+      
+    ' The offset function shifts the rect. Positive for right/down,
+    ' negative for left/up.
+      
+    If draggingrect <> Nil Then
+      DraggingRect.Origin = Mouseposition.Clone
+      DraggingRect.Offset(MouseOffset.x, MouseOffset.y)
+    End If
+      
+    ' refresh, without erasing the background
+    Me.Invalidate(False)
+
+
+.. _realbasic.point.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Realbasic.Point.Constructor
+
+**Constructor**
+
+.. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+Creates a point at position (0, 0).
+
+.. _realbasic.point.constructor1:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Realbasic.Point.Constructor
+
+**Constructor**\(X as :doc:`Integer</api/data_types/integer>`, Y as :doc:`Integer</api/data_types/integer>`)
+
+.. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+Creates a basic point with the passed coordinates. 
+
+Create a point at 100, 50:
+
+
+.. code:: xojo
+    
+    Dim p As New Realbasic.Point(100, 50)
+
+
+.. _realbasic.point.distance:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Realbasic.Point.Distance
+
+**Distance**\(Other As Realbasic.Point) As :doc:`Double</api/data_types/double>`
+
+
+
+Calculates the distance between the point and the passed point. 
+
+
+
+.. code:: xojo
+    
+    Dim thePoint As Realbasic.Point = DraggingRect.Origin
+    Dim d As Double = thePoint.Distance(RectTwo.Origin)
+
+
+.. _realbasic.point.offset:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Realbasic.Point.Offset
+
+**Offset**\(DeltaX As :doc:`Integer</api/data_types/integer>`, DeltaY As :doc:`Integer</api/data_types/integer>`)
+
+Moves the point the given number of pixels. Positive numbers move the point down or to the right, negative move it up or to the left. 
+
+This example is in the MouseDrag event of a :doc:`Rect</api/graphics/rect>`. The object is being cloned as the way to update its position. MouseOffset is a `Realbasic.Point` property of the window.
+
+
+.. code:: xojo
+    
+    ' Update our mouse position.
+    mouseposition = New Realbasic.Point(x, y)
+      
+    ' If we're actually dragging something, move the rect.
+    ' We update the rect's origin with a CLONE of the mouse position,
+    ' because MousePosition is an instance of the REALbasic.Point class.
+    ' Without the clone, when we call the offset function, we'll also update
+    ' the MousePosition property, since both DraggingRect.Origin and MousePosition
+    ' would point to the same variable.
+      
+    ' The offset function shifts the rect. Positive for right/down,
+    ' negative for left/up.
+      
+    If draggingrect <> Nil Then
+      draggingrect.Origin = mouseposition.Clone
+      draggingrect.Offset(mouseoffset.X, mouseoffset.Y)
+    End If
+      
+    ' refresh, without erasing the background
+    Me.Invalidate(False)
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+Object parent class; :doc:`Canvas</api/deprecated/canvas>` control; :doc:`Window</api/deprecated/window>`, :doc:`DesktopContainer</api/user_interface/desktop/desktopcontainer>`, :doc:`Rect</api/graphics/rect>`, :doc:`Size</api/graphics/size>` classes.

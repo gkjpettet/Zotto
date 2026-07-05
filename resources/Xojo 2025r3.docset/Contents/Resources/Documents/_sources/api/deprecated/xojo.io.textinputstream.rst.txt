@@ -1,0 +1,324 @@
+.. meta::
+   :robots: noindex
+
+Class
+
+=======================
+Xojo.IO.TextInputStream
+=======================
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2020r2. Please use :doc:`TextInputStream</api/files/textinputstream>` as a replacement.
+
+
+
+Description
+-----------
+Used to read text of a specific encoding from a file.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`BytePosition<xojo.io.textinputstream.byteposition>`, :doc:`UInt64</api/data_types/additional_types/uint64>`,,
+   :ref:`Encoding<xojo.io.textinputstream.encoding>`, :doc:`TextEncoding</api/text/encoding_text/textencoding>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Close<xojo.io.textinputstream.close>`, "", "",
+   :ref:`Constructor<xojo.io.textinputstream.constructor0>`, "handle As :doc:`Ptr</api/data_types/additional_types/ptr>`, type As Xojo.IO.HandleTypes, encoding As :doc:`TextEncoding</api/text/encoding_text/textencoding>`", "",
+   :ref:`EOF<xojo.io.textinputstream.eof>`, "", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`Handle<xojo.io.textinputstream.handle>`, "type As Xojo.IO.HandleTypes", ":doc:`Ptr</api/data_types/additional_types/ptr>`",
+   :ref:`Open<xojo.io.textinputstream.open>`, "file As :doc:`FolderItem</api/files/folderitem>`, encoding As :doc:`TextEncoding</api/text/encoding_text/textencoding>`", ":doc:`TextInputStream</api/files/textinputstream>`",
+   :ref:`Read<xojo.io.textinputstream.read>`, "numberOfBytes As :doc:`UInt64</api/data_types/additional_types/uint64>`", ":doc:`String</api/data_types/string>`",
+   :ref:`ReadAll<xojo.io.textinputstream.readall>`, "", ":doc:`String</api/data_types/string>`",
+   :ref:`ReadLine<xojo.io.textinputstream.readline>`, "", ":doc:`String</api/data_types/string>`",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _xojo.io.textinputstream.byteposition:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.TextInputStream.BytePosition
+
+**BytePosition** As :doc:`UInt64</api/data_types/additional_types/uint64>`
+
+Gets or sets the byte position of the file pointer, not the character position. The first position is numbered zero.
+
+.. _xojo.io.textinputstream.encoding:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.TextInputStream.Encoding
+
+**Encoding** As :doc:`TextEncoding</api/text/encoding_text/textencoding>`
+
+Gets or sets the default encoding for the Read, ReadAll and ReadLine methods.
+
+
+
+.. code:: xojo
+    
+    Using Xojo.Core
+    inputStream.Encoding = TextEncoding.ASCII
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _xojo.io.textinputstream.close:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.TextInputStream.Close
+
+**Close**
+
+Closes the stream. The stream is also closed automatically when it goes out of scope.
+
+
+
+.. code:: xojo
+    
+    inputStream.Close
+
+
+.. _xojo.io.textinputstream.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.TextInputStream.Constructor
+
+**Constructor**\(handle As :doc:`Ptr</api/data_types/additional_types/ptr>`, type As Xojo.IO.HandleTypes, encoding As :doc:`TextEncoding</api/text/encoding_text/textencoding>`)
+
+.. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+Creates a new TextInputStream based on the handle that was passed.
+
+.. _xojo.io.textinputstream.eof:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.TextInputStream.EOF
+
+**EOF**  As :doc:`Boolean</api/data_types/boolean>`
+
+
+
+Returns True when a Read or ReadLine method reaches the end of the text stream.
+
+
+
+.. code:: xojo
+    
+    Var line As Text
+    While Not inputStream.EOF
+      line = inputStream.ReadLine
+    Wend
+
+
+.. _xojo.io.textinputstream.handle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.TextInputStream.Handle
+
+**Handle**\(type As Xojo.IO.HandleTypes) As :doc:`Ptr</api/data_types/additional_types/ptr>`
+
+
+
+Returns a handle to the stream for use by OS API calls.
+
+.. _xojo.io.textinputstream.open:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.TextInputStream.Open
+
+**Open**\(file As :doc:`FolderItem</api/files/folderitem>`, encoding As :doc:`TextEncoding</api/text/encoding_text/textencoding>`) As :doc:`TextInputStream</api/files/textinputstream>`
+
+
+
+Creates a TextInputStream and connects it to the specified file.
+
+Open a file and read all its text:
+
+
+.. code:: xojo
+    
+    Using Xojo.Core
+    Using Xojo.IO
+      
+    Var f As FolderItem
+    f = SpecialFolder.Documents.Child("SaveData.txt")
+      
+    If Not f.Exists Then
+      ' Cannot read the file if it does not exist
+      Return
+    End If
+    
+    Var errorText As Text
+    Try
+      Var input As TextInputStream
+      input = TextInputStream.Open(f, TextEncoding.UTF8)
+      TextFileArea.Value = input.ReadAll
+      input.Close
+    Catch e As IOException
+      errorText = "File IO Error: " + e.Reason
+    End Try
+
+
+.. _xojo.io.textinputstream.read:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.TextInputStream.Read
+
+**Read**\(numberOfBytes As :doc:`UInt64</api/data_types/additional_types/uint64>`) As :doc:`String</api/data_types/string>`
+
+
+
+Reads the specified number of bytes from the stream and returns them as a Text object.
+
+.. _xojo.io.textinputstream.readall:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.TextInputStream.ReadAll
+
+**ReadAll**  As :doc:`String</api/data_types/string>`
+
+
+
+Reads all remaining bytes from the stream and returns them as a Text object.
+
+
+
+.. code:: xojo
+    
+    Var allText As Text
+    allText = inputStream.ReadAll
+
+
+.. _xojo.io.textinputstream.readline:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.TextInputStream.ReadLine
+
+**ReadLine**  As :doc:`String</api/data_types/string>`
+
+
+
+Reads bytes from the stream until an EOL character is encountered and returns them as a Text object.
+
+Load each line of the text file into an array:
+
+
+.. code:: xojo
+    
+    Using Xojo.Core
+    Using Xojo.IO
+      
+    Var f As FolderItem
+    f = SpecialFolder.Documents.Child("SaveData.txt")
+      
+    If Not f.Exists Then
+      ' Cannot read the file if it does not exist
+      Return
+    End If
+    
+    Var errorText As Text
+    Var lines() As Text
+    Try
+      Var input As TextInputStream
+      input = TextInputStream.Open(f, TextEncoding.UTF8)
+      While Not input.EOF
+        lines.AddRow(input.ReadLine)
+      Wend
+      input.Close
+    Catch e As IOException
+      errorText = "File IO Error: " + e.Reason
+    End Try
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+:doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`BinaryStream</api/files/binarystream>`, :doc:`FolderItem</api/files/folderitem>`, :doc:`TextOutputStream</api/files/textoutputstream>` classes

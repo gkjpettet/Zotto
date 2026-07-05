@@ -1,0 +1,880 @@
+Class
+
+============
+PrinterSetup
+============
+
+.. rst-class:: forsearch
+
+Printing
+
+.. rst-class:: forsearch
+
+Print
+
+----
+
+
+
+Description
+-----------
+Used to get and set the page setup settings. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Height<printersetup.height>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`HorizontalResolution<printersetup.horizontalresolution>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`Landscape<printersetup.landscape>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`Left<printersetup.left>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`MaximumHorizontalResolution<printersetup.maximumhorizontalresolution>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`MaximumVerticalResolution<printersetup.maximumverticalresolution>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`PageHeight<printersetup.pageheight>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`PageLeft<printersetup.pageleft>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`PageTop<printersetup.pagetop>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`PageWidth<printersetup.pagewidth>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`Settings<printersetup.settings>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Top<printersetup.top>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`VerticalResolution<printersetup.verticalresolution>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`Width<printersetup.width>`, :doc:`Integer</api/data_types/integer>`, ✓,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`OpenPrinter<printersetup.openprinter>`, "setup As PrinterSetup", ":doc:`Graphics</api/graphics/graphics>`", ✓, 
+   :ref:`ShowPageSetupDialog<printersetup.showpagesetupdialog>`, ":doc:`Optional</api/language/optional>` parentWindow As :doc:`DesktopWindow</api/user_interface/desktop/desktopwindow>`", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`ShowPrinterDialog<printersetup.showprinterdialog>`, ":doc:`Optional</api/language/optional>` parentWindow As :doc:`DesktopWindow</api/user_interface/desktop/desktopwindow>`", ":doc:`Graphics</api/graphics/graphics>`",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _printersetup.height:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PrinterSetup.Height
+
+**Height** As :doc:`Integer</api/data_types/integer>`
+
+  The height of the printable area on the page (in pixels). The height is the PageHeight minus the margins. 
+
+  This property is read-only.
+
+  This example displays the Page Setup box and then displays the page size, printable area, and margins in Label controls. Results, of course, depend on the page size that the user selects. Since PageLeft and PageTop are the horizontal and vertical margins as measured from the printable area rather than the edge of the page, they are negative.
+
+  .. code:: xojo
+      
+      Var settings As String
+      Var p As New PrinterSetup
+
+      If p.ShowPageSetupDialog Then
+        settings = p.Settings
+      End If
+      
+      Label1.Text = "PageLeft=" + p.PageLeft.ToString
+      Label2.Text = "PageTop=" + p.PageTop.ToString
+      Label3.Text = "PageHeight=" + p.PageHeight.ToString
+      Label4.Text = "PageWidth=" + p.PageWidth.ToString
+      Label5.Text = "Height=" + p.Height.ToString
+      Label6.Text = "Width=" + p.Width.ToString
+      Label7.Text = "Computed height=" + Str(p.Height - 2 * p.PageTop)
+      Label8.Text = "Computed width=" + Str(p.Width - 2 * p.PageLeft)
+
+
+.. _printersetup.horizontalresolution:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PrinterSetup.HorizontalResolution
+
+**HorizontalResolution** As :doc:`Integer</api/data_types/integer>`
+
+  The horizontal resolution in dots per inch of the output device (usually a printer). 
+
+  This property is read-only.
+
+  This example displays the Page Setup box and then displays the page size, printable area, and margins in Label controls. Results, of course, depend on the page size that the user selects. Since PageLeft and PageTop are the horizontal and vertical margins as measured from the printable area rather than the edge of the page, they are negative. 
+
+  .. code:: xojo
+      
+      Var settings As String
+      Var p As New PrinterSetup
+
+      If p.ShowPageSetupDialog Then
+        settings = p.Settings
+      End If
+      
+      Label1.Text = "PageLeft=" + p.PageLeft.ToString
+      Label2.Text = "PageTop=" + p.PageTop.ToString
+      Label3.Text = "PageHeight=" + p.PageHeight.ToString
+      Label4.Text = "PageWidth=" + p.PageWidth.ToString
+      Label5.Text = "Height=" + p.Height.ToString
+      Label6.Text = "Width=" + p.Width.ToString
+      Label7.Text = "Computed height=" + Str(p.Height - 2 * p.PageTop)
+      Label8.Text = "Computed width=" + Str(p.Width - 2 * p.PageLeft)
+      Label9.Text = "Horizontal resolution=" + p.HorizontalResolution.ToString
+      Label10.Text = "Vertical Resolution=" + p.VerticalResolution.ToString
+
+
+.. _printersetup.landscape:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PrinterSetup.Landscape
+
+**Landscape** As :doc:`Boolean</api/data_types/boolean>`
+
+  Gets and sets the landscape state of the `PrinterSetup` object. It is :doc:`True</api/language/true>` for the landscape orientation; :doc:`False</api/language/false>` otherwise. Currently supported on Windows and macOS only. 
+
+  This example sets the Landscape property.
+
+  .. code:: xojo
+      
+        Var settings As String
+        Var p As New PrinterSetup
+
+        If p.ShowPageSetupDialog Then
+          settings = p.Settings
+        End If
+
+        p.MaximumHorizontalResolution = 300
+        p.MaximumVerticalResolution = 300
+        p.Landscape = True
+
+
+.. _printersetup.left:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PrinterSetup.Left
+
+**Left** As :doc:`Integer</api/data_types/integer>`
+
+  The left origin of the printable area. 
+  This should always be zero. 
+
+  This property is read-only.
+
+  This example displays the Page Setup box and then displays the page size, printable area, and margins in Label controls. Results, of course, depend on the page size that the user selects. Since PageLeft and PageTop are the horizontal and vertical margins as measured from the printable area rather than the edge of the page, they are negative. 
+
+  .. code:: xojo
+      
+      Var settings As String
+      Var p As New PrinterSetup
+
+      If p.ShowPageSetupDialog Then
+        settings = p.Settings
+      End If
+      
+      Label1.Text = "PageLeft=" + p.PageLeft.ToString
+      Label2.Text = "PageTop=" + p.PageTop.ToString
+      Label3.Text = "PageHeight=" + p.PageHeight.ToString
+      Label4.Text = "PageWidth=" + p.PageWidth.ToString
+      Label5.Text = "Height=" + p.Height.ToString
+      Label6.Text = "Width=" + p.Width.ToString
+      Label7.Text = "Computed height=" + Str(p.Height - 2 * p.PageTop)
+      Label8.Text = "Computed width=" + Str(p.Width - 2 * p.PageLeft)
+      Label9.Text = "Horizontal resolution=" + p.HorizontalResolution.ToString
+      Label10.Text = "Vertical Resolution=" + p.VerticalResolution.ToString
+      Label11.Text = "Left=" + p.Left.ToString
+
+
+.. _printersetup.maximumhorizontalresolution:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PrinterSetup.MaximumHorizontalResolution
+
+**MaximumHorizontalResolution** As :doc:`Integer</api/data_types/integer>`
+
+  Set to request the maximum horizontal resolution for the printer to use. 
+
+  You can change it to the maximum printer resolution you're prepared to handle or -1 for the highest possible resolution of the output device. After calling :ref:`ShowPageSetupDialog<printersetup.showpagesetupdialog>`, :ref:`OpenPrinter<printersetup.openprinter>`, or :ref:`ShowPrinterDialog<printersetup.showprinterdialog>`, the :ref:`HorizontalResolution<printersetup.horizontalresolution>` property will automatically be set to the highest resolution supported by the printer driver, within your specified constraints, although this may be less than what you have specified. Printing occurs at :ref:`HorizontalResolution<printersetup.horizontalresolution>`, so you should always check and use that value after setting this value.
+
+  This example sets the MaximumHorizontalResolution and :ref:`MaximumVerticalResolution<printersetup.maximumverticalresolution>` properties.
+
+  .. code:: xojo
+      
+        Var settings As String
+        Var p As New PrinterSetup
+
+        If p.ShowPageSetupDialog Then
+          settings = p.ConfigurationData
+        End If
+        p.MaximumHorizontalResolution = 1200
+        p.MaximumVerticalResolution = 1200
+
+
+.. _printersetup.maximumverticalresolution:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PrinterSetup.MaximumVerticalResolution
+
+**MaximumVerticalResolution** As :doc:`Integer</api/data_types/integer>`
+
+  Set to the maximum vertical resolution at which you wish to print. The default value is 72. 
+
+  You can change it to the maximum printer resolution you're prepared to handle or -1 for the highest possible resolution of the output device. After calling :ref:`ShowPageSetupDialog<printersetup.showpagesetupdialog>`, :ref:`OpenPrinter<printersetup.openprinter>`, or :ref:`ShowPrinterDialog<printersetup.showprinterdialog>`, the :ref:`VerticalResolution<printersetup.verticalresolution>` property will automatically be set to the highest resolution supported by the printer driver, within your specified constraints, although this may be less than what you have specified. Printing occurs at :ref:`VerticalResolution<printersetup.verticalresolution>`, so you should always check and use that value after setting this value.
+
+  This example sets the MaximumVerticalResolution and :ref:`MaximumHorizontalResolution<printersetup.maximumhorizontalresolution>` properties.
+
+  .. code:: xojo
+      
+        Var settings As String
+        Var p As New PrinterSetup
+
+        If p.ShowPageSetupDialog Then
+          settings = p.ConfigurationData
+        End If
+        p.MaximumHorizontalResolution = 1200
+        p.MaximumVerticalResolution = 1200
+
+
+.. _printersetup.pageheight:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PrinterSetup.PageHeight
+
+**PageHeight** As :doc:`Integer</api/data_types/integer>`
+
+  The height of the page in pixels. 
+
+  This property is read-only.
+
+  This example displays the Page Setup box and then displays the page size, printable area, and margins in Label controls. Results, of course, depend on the page size that the user selects. Since PageLeft and PageTop are the horizontal and vertical margins as measured from the printable area rather than the edge of the page, they are negative.
+
+  .. code:: xojo
+      
+      Var settings As String
+      Var p As New PrinterSetup
+
+      If p.ShowPageSetupDialog Then
+        settings = p.Settings
+      End If
+      
+      Label1.Text = "PageLeft=" + p.PageLeft.ToString
+      Label2.Text = "PageTop=" + p.PageTop.ToString
+      Label3.Text = "PageHeight=" + p.PageHeight.ToString
+      Label4.Text = "PageWidth=" + p.PageWidth.ToString
+      Label5.Text = "Height=" + p.Height.ToString
+      Label6.Text = "Width=" + p.Width.ToString
+      Label7.Text = "Computed height=" + Str(p.Height - 2 * p.PageTop)
+      Label8.Text = "Computed width=" + Str(p.Width - 2 * p.PageLeft)
+      Label9.Text = "Horizontal resolution=" + p.HorizontalResolution.ToString
+      Label10.Text = "Vertical Resolution=" + p.VerticalResolution.ToString
+
+
+.. _printersetup.pageleft:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PrinterSetup.PageLeft
+
+**PageLeft** As :doc:`Integer</api/data_types/integer>`
+
+  The offset distance (in pixels) from the left margin of the printable area to the left edge of the physical page, i.e., the left margin. 
+
+  This property is read-only.
+
+  This example displays the Page Setup box and then displays the page size, printable area, and margins in Label controls. Results, of course, depend on the page size that the user selects. Since PageLeft and PageTop are the horizontal and vertical margins as measured from the printable area rather than the edge of the page, they are negative. 
+
+  .. code:: xojo
+      
+      Var settings As String
+      Var p As New PrinterSetup
+
+      If p.ShowPageSetupDialog Then
+        settings = p.Settings
+      End If
+      
+      Label1.Text = "PageLeft=" + p.PageLeft.ToString
+      Label2.Text = "PageTop=" + p.PageTop.ToString
+      Label3.Text = "PageHeight=" + p.PageHeight.ToString
+      Label4.Text = "PageWidth=" + p.PageWidth.ToString
+      Label5.Text = "Height=" + p.Height.ToString
+      Label6.Text = "Width=" + p.Width.ToString
+      Label7.Text = "Computed height=" + Str(p.Height - 2 * p.PageTop)
+      Label8.Text = "Computed width=" + Str(p.Width - 2 * p.PageLeft)
+      Label9.Text = "Horizontal resolution=" + p.HorizontalResolution.ToString
+      Label10.Text = "Vertical Resolution=" + p.VerticalResolution.ToString
+
+
+.. _printersetup.pagetop:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PrinterSetup.PageTop
+
+**PageTop** As :doc:`Integer</api/data_types/integer>`
+
+  The offset distance (in pixels) from the top margin of the printable area to the top edge of the physical page, i.e., the top margin. 
+
+  This property is read-only.
+
+  This example displays the Page Setup box and then displays the page size, printable area, and margins in Label controls. Results, of course, depend on the page size that the user selects. Since PageLeft and PageTop are the horizontal and vertical margins as measured from the printable area rather than the edge of the page, they are negative. 
+
+  .. code:: xojo
+      
+      Var settings As String
+      Var p As New PrinterSetup
+
+      If p.ShowPageSetupDialog Then
+        settings = p.Settings
+      End If
+      
+      Label1.Text = "PageLeft=" + p.PageLeft.ToString
+      Label2.Text = "PageTop=" + p.PageTop.ToString
+      Label3.Text = "PageHeight=" + p.PageHeight.ToString
+      Label4.Text = "PageWidth=" + p.PageWidth.ToString
+      Label5.Text = "Height=" + p.Height.ToString
+      Label6.Text = "Width=" + p.Width.ToString
+      Label7.Text = "Computed height=" + Str(p.Height - 2 * p.PageTop)
+      Label8.Text = "Computed width=" + Str(p.Width - 2 * p.PageLeft)
+      Label9.Text = "Horizontal resolution=" + p.HorizontalResolution.ToString
+      Label10.Text = "Vertical Resolution=" + p.VerticalResolution.ToString
+
+
+.. _printersetup.pagewidth:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PrinterSetup.PageWidth
+
+**PageWidth** As :doc:`Integer</api/data_types/integer>`
+
+  The width of the page in pixels. 
+
+  This property is read-only.
+
+  This example displays the Page Setup box and then displays the page size, printable area, and margins in Label controls. Results, of course, depend on the page size that the user selects. Since PageLeft and PageTop are the horizontal and vertical margins as measured from the printable area rather than the edge of the page, they are negative. 
+
+  .. code:: xojo
+      
+      Var settings As String
+      Var p As New PrinterSetup
+
+      If p.ShowPageSetupDialog Then
+        settings = p.Settings
+      End If
+      
+      Label1.Text = "PageLeft=" + p.PageLeft.ToString
+      Label2.Text = "PageTop=" + p.PageTop.ToString
+      Label3.Text = "PageHeight=" + p.PageHeight.ToString
+      Label4.Text = "PageWidth=" + p.PageWidth.ToString
+      Label5.Text = "Height=" + p.Height.ToString
+      Label6.Text = "Width=" + p.Width.ToString
+      Label7.Text = "Computed height=" + Str(p.Height - 2 * p.PageTop)
+      Label8.Text = "Computed width=" + Str(p.Width - 2 * p.PageLeft)
+      Label9.Text = "Horizontal resolution=" + p.HorizontalResolution.ToString
+      Label10.Text = "Vertical Resolution=" + p.VerticalResolution.ToString
+
+
+.. _printersetup.settings:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PrinterSetup.Settings
+
+**Settings** As :doc:`String</api/data_types/string>`
+
+  A value that represents all of the other properties. 
+
+  When the user clicks OK in the Page Setup dialog box, this value will be populated. You can then store this value to store the user's Page Setup settings. Assigning one of these stored values to this property will then update all of the other properties restoring the page setup settings.
+
+  This example displays the Page Setup dialog box and then stores the settings the user chose in a variable:
+
+  .. code:: xojo
+      
+      Var s As String
+      Var pageSetup As New PrinterSetup
+
+      If pageSetup.ShowPageSetupDialog Then
+        s = pageSetup.Settings
+      End If
+
+
+  This example restores the page setup settings stored in a variable (s) and then displays the Page Setup dialog box with those settings:
+
+  .. code:: xojo
+      
+      Var pageSetup As New PrinterSetup
+
+      pageSetup.Settings = s
+
+      If pageSetup.ShowPageSetupDialog Then
+        s = pageSetup.Settings
+      End If
+
+
+.. _printersetup.top:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PrinterSetup.Top
+
+**Top** As :doc:`Integer</api/data_types/integer>`
+
+  The top origin of the printable area. This should always be zero. 
+
+  This property is read-only.
+
+  This example displays the Page Setup box and then displays the page size, printable area, and margins in Label controls. Results, of course, depend on the page size that the user selects. Since PageLeft and PageTop are the horizontal and vertical margins as measured from the printable area rather than the edge of the page, they are negative. 
+
+  .. code:: xojo
+      
+      Var settings As String
+      Var p As New PrinterSetup
+
+      If p.ShowPageSetupDialog Then
+        settings = p.Settings
+      End If
+      
+      Label1.Text = "PageLeft=" + p.PageLeft.ToString
+      Label2.Text = "PageTop=" + p.PageTop.ToString
+      Label3.Text = "PageHeight=" + p.PageHeight.ToString
+      Label4.Text = "PageWidth=" + p.PageWidth.ToString
+      Label5.Text = "Height=" + p.Height.ToString
+      Label6.Text = "Width=" + p.Width.ToString
+      Label7.Text = "Computed height=" + Str(p.Height - 2 * p.PageTop)
+      Label8.Text = "Computed width=" + Str(p.Width - 2 * p.PageLeft)
+      Label9.Text = "Horizontal resolution=" + p.HorizontalResolution.ToString
+      Label10.Text = "Vertical Resolution=" + p.VerticalResolution.ToString
+
+
+.. _printersetup.verticalresolution:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PrinterSetup.VerticalResolution
+
+**VerticalResolution** As :doc:`Integer</api/data_types/integer>`
+
+  The vertical resolution in dots per inch of the output device (usually a printer). 
+
+  This property is read-only.
+
+  This example displays the Page Setup box and then displays the page size, printable area, and margins in Label controls. Results, of course, depend on the page size that the user selects. Since PageLeft and PageTop are the horizontal and vertical margins as measured from the printable area rather than the edge of the page, they are negative. 
+
+  .. code:: xojo
+      
+      Var settings As String
+      Var p As New PrinterSetup
+
+      If p.ShowPageSetupDialog Then
+        settings = p.Settings
+      End If
+      
+      Label1.Text = "PageLeft=" + p.PageLeft.ToString
+      Label2.Text = "PageTop=" + p.PageTop.ToString
+      Label3.Text = "PageHeight=" + p.PageHeight.ToString
+      Label4.Text = "PageWidth=" + p.PageWidth.ToString
+      Label5.Text = "Height=" + p.Height.ToString
+      Label6.Text = "Width=" + p.Width.ToString
+      Label7.Text = "Computed height=" + Str(p.Height - 2 * p.PageTop)
+      Label8.Text = "Computed width=" + Str(p.Width - 2 * p.PageLeft)
+      Label9.Text = "Horizontal resolution=" + p.HorizontalResolution.ToString
+      Label10.Text = "Vertical Resolution=" + p.VerticalResolution.ToString
+
+
+.. _printersetup.width:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PrinterSetup.Width
+
+**Width** As :doc:`Integer</api/data_types/integer>`
+
+  The width of the printable area on the page in pixels. The width is the PageWidth minus the margins.
+
+  This property is read-only.
+
+  This example displays the Page Setup box and then displays the page size, printable area, and margins in Label controls. Results, of course, depend on the page size that the user selects. Since PageLeft and PageTop are the horizontal and vertical margins as measured from the printable area rather than the edge of the page, they are negative. 
+
+  .. code:: xojo
+      
+      Var settings As String
+      Var p As New PrinterSetup
+
+      If p.ShowPageSetupDialog Then
+        settings = p.Settings
+      End If
+      
+      Label1.Text = "PageLeft=" + p.PageLeft.ToString
+      Label2.Text = "PageTop=" + p.PageTop.ToString
+      Label3.Text = "PageHeight=" + p.PageHeight.ToString
+      Label4.Text = "PageWidth=" + p.PageWidth.ToString
+      Label5.Text = "Height=" + p.Height.ToString
+      Label6.Text = "Width=" + p.Width.ToString
+      Label7.Text = "Computed height=" + Str(p.Height - 2 * p.PageTop)
+      Label8.Text = "Computed width=" + Str(p.Width - 2 * p.PageLeft)
+      Label9.Text = "Horizontal resolution=" + p.HorizontalResolution.ToString
+      Label10.Text = "Vertical Resolution=" + p.VerticalResolution.ToString
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _printersetup.openprinter:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PrinterSetup.OpenPrinter
+
+**OpenPrinter**\(setup As PrinterSetup) As :doc:`Graphics</api/graphics/graphics>`
+
+  The OpenPrinter function returns a :doc:`Graphics</api/graphics/graphics>` object. The various drawing routines can then be used to draw into the :doc:`Graphics</api/graphics/graphics>` object and will be sent to the printer for printing.
+
+  Although the pageSetup parameter is optional, in order to get the correct horizontal and vertical resolutions for drawing and positioning you will need to provide a `PrinterSetup`. You can do this without prompting the user with a dialog like this:
+
+  .. code:: xojo
+      
+      Var p As New PrinterSetup
+      Var g As Graphics = PrinterSetup.OpenPrinter(p)
+      Var horizontalDPI As Integer = p.HorizontalResolution
+      Var verticalDPI As Integer = p.VerticalResolution
+
+
+  This code prints "Hello World" to the currently selected printer:
+
+  .. code:: xojo
+      
+      Var p As New PrinterSetup
+      Var g As Graphics = PrinterSetup.OpenPrinter(p)
+
+      If g <> Nil Then
+        ' Draw text 1 inch across and 1 inch down
+        g.DrawText("Hello World", p.HorizontalResolution, p.VerticalResolution)
+      End If
+
+
+  This code uses the Page Setup properties for the printer chosen by the user by the PageSetup dialog:
+
+  .. code:: xojo
+      
+      Var ps As New PrinterSetup
+
+      If ps.ShowPageSetupDialog Then
+
+        Var g As Graphics = PrinterSetup.OpenPrinter(ps)
+
+        If g <> Nil Then
+          ' Draw text 1 inch across and 1 inch down
+          g.DrawText("Hello World", ps.HorizontalResolution, ps.VerticalResolution)
+        End If
+
+      End If
+
+
+.. _printersetup.showpagesetupdialog:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PrinterSetup.ShowPageSetupDialog
+
+**ShowPageSetupDialog**\(:doc:`Optional</api/language/optional>` parentWindow As :doc:`DesktopWindow</api/user_interface/desktop/desktopwindow>`) As :doc:`Boolean</api/data_types/boolean>`
+
+  Displays the standard Page Setup dialog box. 
+
+  If the Settings property has been populated before this method is called, the Page Setup dialog box will reflect the settings stored in the Settings property. After the user clicks the OK button to close the Page Setup dialog box, all of the `PrinterSetup` properties will be updated to reflect the settings the user chose. 
+
+  On a macOS, PageSetupDialog takes an optional parameter, *parentWindow*. If specified, the Page Setup dialog will appear as a sheet connected to that window.
+
+  Returns a :doc:`Boolean</api/data_types/boolean>`. This function returns :doc:`True</api/language/true>` if the User clicks OK and :doc:`False</api/language/false>` if the user clicks Cancel.
+
+  This example displays the Page Setup dialog box and then stores the settings the user chose in a variable:
+
+  .. code:: xojo
+      
+      Var printerSettings As String
+      Var printer As New PrinterSetup
+
+      If printer.ShowPageSetupDialog Then
+        printerSettings = printer.Settings
+      End If
+
+
+.. _printersetup.showprinterdialog:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+PrinterSetup.ShowPrinterDialog
+
+**ShowPrinterDialog**\(:doc:`Optional</api/language/optional>` parentWindow As :doc:`DesktopWindow</api/user_interface/desktop/desktopwindow>`) As :doc:`Graphics</api/graphics/graphics>`
+
+  Displays the standard Print dialog box and returns a :doc:`Graphics</api/graphics/graphics>` object in order to print to the currently selected printer.
+
+  The ShowPrinterDialog function returns a :doc:`Graphics</api/graphics/graphics>` object. The various drawing routines can then be used to draw into the :doc:`Graphics</api/graphics/graphics>` object and will be sent to the printer for printing. You can get the values in the Copies, From and To fields of the Print dialog box using the Copies, FirstPage and LastPage properties of the :doc:`Graphics</api/graphics/graphics>` object returned by the ShowPrinterDialog function.
+
+  If the user clicks the Cancel button, the ShowPrinterDialog function returns :doc:`Nil</api/language/nil>`.
+
+  Although the pageSetup parameter is optional, in order to get the correct horizontal and vertical resolutions for drawing and positioning you will need to provide a `PrinterSetup`. You can do this without prompting the user with a dialog like this:
+
+  .. code:: xojo
+      
+      Var ps As New PrinterSetup
+      Var g As Graphics = ps.ShowPrinterDialog(MyWindow)
+      Var horizontalDPI As Integer = ps.HorizontalResolution
+      Var verticalDPI As Integer = ps.VerticalResolution
+
+
+  This example prints "Hello World" to the currently selected printer.
+
+  .. code:: xojo
+      
+      Var ps As New PrinterSetup
+      Var g As Graphics = ps.ShowPrinterDialog
+
+      If g <> Nil Then
+        ' Draw text 1 inch across and 1 inch down
+        g.DrawText("Hello World", ps.HorizontalResolution, ps.VerticalResolution)
+      End If
+
+
+  This example uses the Page Setup properties for the printer chosen by the user by the PageSetup dialog:
+
+  .. code:: xojo
+      
+      Var ps As New PrinterSetup
+
+      If ps.ShowPageSetupDialog Then
+
+        Var g As Graphics = ps.ShowPrinterDialog
+
+        If g <> Nil Then
+          ' Draw text 1 inch across and 1 inch down
+          g.DrawText("Hello World", ps.HorizontalResolution, ps.VerticalResolution)
+        End If
+
+      End If
+
+
+  This example checks if the Windows printer supports alpha blending:
+
+  .. code:: xojo
+      
+      Const SHADEBLENDCAPS = 120
+      Const SB_NONE = 0
+      Const SB_CONST_ALPHA = 1
+      Const SB_PIXEL_ALPHA = 2
+      Const SB_PREMULT_ALPHA = 4
+      Const SB_GRAD_RECT = &h10
+      Const SB_GRAD_TRI = &h20
+
+      Var ps As New PrinterSetup
+      Var g As Graphics = ps.ShowPrinterDialog
+      Var hdc As Ptr = g.Handle(Graphics.HandleTypes.HDC)
+      
+      Declare Function GetDeviceCaps Lib "gdi32" (hdc As Ptr, index As Int32) As Int32
+
+      If GetDeviceCaps(hdc, SHADEBLENDCAPS) = SB_NONE Then
+        MessageBox("This Printer does not support alpha blending.")
+      Else
+        MessageBox("Yay! This Printer supports alpha blending.")
+      End If
+
+
+
+.. _printersetup.notes:
+
+Notes
+-----
+The printer reports back a virtual drawing surface that has the resolution supplied in the :ref:`HorizontalResolution<printersetup.horizontalresolution>` and :ref:`VerticalResolution<printersetup.verticalresolution>` properties. This varies by OS platform. Actual printing resolution is determined by the printer based on guidance provided by you using the :ref:`MaximumHorizontalResolution<printersetup.maximumhorizontalresolution>` and :ref:`MaximumVerticalResolution<printersetup.maximumverticalresolution>` properties.
+
+When drawing to the Graphic object returned by :ref:`OpenPrinter<printersetup.openprinter>`, you should always use the :ref:`HorizontalResolution<printersetup.horizontalresolution>` and :ref:`VerticalResolution<printersetup.verticalresolution>` properties to ensure correct sizing. This allows your print output to draw correctly when the printer draws at its native resolution.
+
+Passing a `PrinterSetup` object to the :ref:`OpenPrinter<printersetup.openprinter>` or :ref:`ShowPrinterDialog<printersetup.showprinterdialog>` functions will cause the printer to utilize those `PrinterSetup` object's properties when printing. For example, if the user chose 200% for the scale in the Page Setup dialog box, the printer would automatically print at 200%.
+
+----
+
+.. _printersetup.notes.maximumhorizontalresolution_and_maximumverticalresolution:
+
+MaximumHorizontalResolution and MaximumVerticalResolution
+*********************************************************
+
+
+These tell the printer the maximum resolutions you would like to use. Changing these does not mean the printer will use the resolutions you specify. You still have to use the :ref:`HorizontalResolution<printersetup.horizontalresolution>` and :ref:`VerticalResolution<printersetup.verticalresolution>` properties to get the resolution to use for drawing.
+
+
+
+Sample code
+-----------
+This code displays the Page Setup dialog box and then stores the settings the user chose in a variable:
+
+.. code:: xojo
+    
+    Var s As String
+    Var pageSetup As New PrinterSetup
+
+    If pageSetup.ShowPageSetupDialog Then
+      s = pageSetup.Settings
+    End If
+
+
+----
+
+This code restores the page setup settings stored in a String variable called "settings" and then displays the Page Setup dialog box with those settings:
+
+.. code:: xojo
+    
+    Var pageSetup As New PrinterSetup
+
+    pageSetup.Settings = s
+
+    If pageSetup.ShowPageSetupDialog Then
+      s = pageSetup.Settings
+    End If
+
+
+----
+
+This code displays the Page Setup dialog box and then passes the settings the user chose to the :ref:`ShowPrinterDialog<printersetup.showprinterdialog>` function. It then prints a sample string:
+
+.. code:: xojo
+    
+    Var p As New PrinterSetup
+
+    If p.ShowPageSetupDialog Then
+
+      Var g As Graphics = p.ShowPrinterDialog
+
+      If g <> Nil Then
+        g.DrawText("Hello World", 50, 50)
+      End If
+
+    End If
+
+
+----
+
+This code displays the Page Setup box and then displays the page size, printable area, and margins in :doc:`Label</api/user_interface/desktop/desktoplabel>` controls. Results, of course, depend on the page size that the user selects. Since PageLeft and PageTop are the horizontal and vertical margins as measured from the printable area rather than the edge of the page, they are negative.
+
+.. code:: xojo
+    
+    Var settings As String
+    Var p As New PrinterSetup
+
+    If p.ShowPageSetupDialog Then
+      settings = p.Settings
+    End If
+    
+    Label1.Text = "PageLeft=" + p.PageLeft.ToString
+    Label2.Text = "PageTop=" + p.PageTop.ToString
+    Label3.Text = "PageHeight=" + p.PageHeight.ToString
+    Label4.Text = "PageWidth=" + p.PageWidth.ToString
+    Label5.Text = "Height=" + p.Height.ToString
+    Label6.Text = "Width=" + p.Width.ToString
+    Label7.Text = "Computed height=" + Str(p.Height - 2 * p.PageTop)
+    Label8.Text = "Computed width=" + Str(p.Width - 2 * p.PageLeft)
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Desktop"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    Object parent class; :doc:`Graphics</api/graphics/graphics>`, :doc:`StyledTextPrinter</api/printing/styledtextprinter>` classes; :ref:`OpenPrinter<printersetup.openprinter>`, :ref:`ShowPrinterDialog<printersetup.showprinterdialog>` functions.

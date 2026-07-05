@@ -1,0 +1,117 @@
+===============
+Accessing files
+===============
+
+
+These questions are related to file handling, which make use of the :doc:`FolderItem</api/files/folderitem>` class.
+
+
+.. _/topics/file_management/accessing_files/how_do_i_load_and_save_data_to_a_file?:
+
+
+
+How do I load and save data to a file?
+--------------------------------------
+
+There are several classes to help you load and save your data. If you are working with text files, you use the :doc:`TextInputStream</api/files/textinputstream>` class to load data and the :doc:`TextOutputStream</api/files/textoutputstream>` class to save data. If you are working with binary data (or data with a fixed-size file format) you can use the :doc:`BinaryStream</api/files/binarystream>` class.
+
+This code prompts the user to choose a file and then its contents are read and displayed in a text area:
+
+
+.. code:: xojo
+    
+    Var f As FolderItem = FolderItem.ShowOpenFileDialog("")
+    If f <> Nil Then
+      If f.Exists Then
+        ' Be aware that TextInputStream.Open could raise an exception
+        Var t As TextInputStream
+        Try
+          t = TextInputStream.Open(f)
+          t.Encoding = Encodings.UTF8
+          TextArea1.Text = t.ReadAll
+        Catch e As IOException
+          MessageBox("Error accessing file.")
+        End Try
+        t.Close
+      End If
+    End If
+
+
+This code saves text in a TextArea to a text file in the Documents folder:
+
+
+.. code:: xojo
+    
+    Var Documents As FolderItem = SpecialFolder.Documents
+    If Documents <> Nil Then
+      Var f As FolderItem = Documents.Child("Sample.txt")
+      If f <> Nil Then
+        Try
+          ' TextOutputStream.Create raises an IOException if it can't open the file for some reason.
+          Var t As TextOutputStream = TextOutputStream.Create(f)
+          t.Write(TextField1.Text.ConvertEncoding(Encodings.UTF8))
+          t.Close
+        Catch e As IOException
+          ' handle
+        End Try
+      End If
+    End If
+
+
+
+.. _/topics/file_management/accessing_files/how_do_i_list_files_in_a_folder?:
+
+
+
+How do I list files in a folder?
+--------------------------------
+
+The FolderItem class is used to access the file system. You can use its :ref:`Children<folderitem.children>` property to iterate through files contained in a folder.
+
+This code puts the name of all files on the Desktop into a ListBox:
+
+
+.. code:: xojo
+    
+   For Each item As FolderItem In SpecialFolder.Desktop.Children
+    ListBox1.AddRow(item.Name)
+   Next
+
+
+
+.. _/topics/file_management/accessing_files/how_do_i_upload_and_download_files_in_a_web_app?:
+
+
+
+How do I upload and download files in a web app?
+------------------------------------------------
+
+To allow users to upload files to you web app, you use the :doc:`WebFileUploader</api/user_interface/web/webfileuploader>` control. This control provides a user interface for the user to select and add files to a list to be uploaded. You then add a button to the page that calls the :ref:`WebFileUploader.StartUpload<webfileuploader.startupload>` method on the control to actually upload the files to your web app on the server. When the upload has finished, the :ref:UploadFinished`<webfileuploader.uploadfinished>` event handler is called where you can get a list of the files that were uploaded so that you can process them as necessary.
+
+To make a file available for download, you first have to create a :doc:`WebFile</api/web/webfile>` that refers to the file on the drive. This WebFile should be a Property of the WebPage so that it does not go out of scope while the file is downloading, which would cause an incomplete download. You then want to set the :ref:`WebFile.ForceDownload<webfile.forcedownload>` property to True so that the file is downloaded rather than displayed in the browser. To start the download, you call ShowURL and pass in the URL of the WebFile that you created.
+
+For more information:
+
+* Examine the WebFileUploader example project (Examples/API/User Interface/Web) that shows you how to upload files to a web app.
+* Examine the Downloading example project (Examples/Topics/Web/Downloading Files) that shows you how to download files from a web app.
+* Watch the `Uploading and Downloading Files with a Web App <https://youtu.be/vbamS7wujKE>`_ video.
+
+
+.. _/topics/file_management/accessing_files/how_do_i_create_a_folder?:
+
+
+
+How do I create a folder?
+-------------------------
+
+To create a folder, you first create a FolderItem that points to where you want the folder. Then you call the :ref:`FolderItem.CreateFolder<folderitem.createfolder>` method.
+
+This code creates a folder called "MyData" in the Documents folder:
+
+
+.. code:: xojo
+    
+    Var myData As FolderItem = SpecialFolder.Documents.Child("MyData")
+    myData.CreateFolder
+
+

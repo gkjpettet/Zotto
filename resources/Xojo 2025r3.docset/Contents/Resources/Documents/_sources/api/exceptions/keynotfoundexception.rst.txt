@@ -1,0 +1,189 @@
+Class
+
+====================
+KeyNotFoundException
+====================
+
+
+----
+
+
+
+Description
+-----------
+You tried to access an item in a :doc:`Dictionary</api/language/dictionary>` using a key that is not in the :doc:`Dictionary</api/language/dictionary>`. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`ErrorNumber<keynotfoundexception.errornumber>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`Message<keynotfoundexception.message>`, :doc:`String</api/data_types/string>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Constructor<keynotfoundexception.constructor0>`, "message As :doc:`String</api/data_types/string>` = \""\"", errorNumber As :doc:`Integer</api/data_types/integer>` = 0", "",
+   :ref:`Stack<keynotfoundexception.stack>`, "", ":doc:`String()</api/data_types/string>`",
+   :ref:`StackFrames<keynotfoundexception.stackframes>`, "", ":doc:`StackFrame()</api/exceptions/stackframe>`",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _keynotfoundexception.errornumber:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+KeyNotFoundException.ErrorNumber
+
+**ErrorNumber** As :doc:`Integer</api/data_types/integer>`
+
+   Used to contain an error number that describes the runtime error. 
+
+.. _keynotfoundexception.message:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+KeyNotFoundException.Message
+
+**Message** As :doc:`String</api/data_types/string>`
+
+   Used to contain descriptive text to display when the runtime exception is encountered. 
+
+
+
+Method descriptions
+-------------------
+
+
+.. _keynotfoundexception.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+KeyNotFoundException.Constructor
+
+**Constructor**\(message As :doc:`String</api/data_types/string>` = \"\", errorNumber As :doc:`Integer</api/data_types/integer>` = 0)
+
+   .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+   Used to raise your own :doc:`RuntimeException</api/exceptions/runtimeexception>` with a *message* and optional error number.
+
+.. _keynotfoundexception.stack:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+KeyNotFoundException.Stack
+
+**Stack** As :doc:`String()</api/data_types/string>`
+
+   Returns a :doc:`String</api/data_types/string>` array that contains a list of all of the methods in the stack from the main entrypoint to the point at which the exception was invoked. 
+
+   The stack contains all the method names up and including the current method name.
+
+   This feature only works if the **IncludeFunctionNames** property on the App object is selected in the Shared Build Settings.
+
+   In addition to your own method calls, you will also see framework method calls, but these may not always be completely accurate due to insufficient symbols for the OS to resolve.
+
+.. _keynotfoundexception.stackframes:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+KeyNotFoundException.StackFrames
+
+**StackFrames** As :doc:`StackFrame()</api/exceptions/stackframe>`
+
+   Returns an array containing the stack when the exception was first raised.
+
+
+
+Notes
+-----
+You can avoid this exception by making use of the :ref:`Dictionary.Lookup<dictionary.lookup>` method to provide a default value if the key is not found or by using the :ref:`Dictionary.HasKey<dictionary.haskey>` method to check if the key exists.
+
+
+
+Sample code
+-----------
+The following :doc:`For...Next</api/language/loops/for...next>` loop produces a `KeyNotFoundException` error when the loop runs with the counter equal to 1. The value of 1 — which is a :doc:`Variant</api/data_types/variant>`, not an :doc:`Integer</api/data_types/integer>` — has just been removed.
+
+.. code:: xojo
+    
+    Var d As New Dictionary
+    Var i As Integer
+    d.Value(0) = "Clark Kent"
+    d.Value(1) = "Lois Lane"
+    d.Value(2) = "Jimmy Olsen"
+    d.Remove(1)
+    For i = 0 To d.Count - 1  ' fails when i=1
+      ListBox1.Addrow(d.Value(i))
+    Next
+
+
+----
+
+To handle the error, add an :doc:`Exception</api/exceptions/exception>` block to the end of the method, such as:
+
+
+.. code:: xojo
+    
+    Exception err As KeyNotFoundException
+      MessageBox("You tried to access a nonexistent item!")
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`RuntimeException</api/exceptions/runtimeexception>` parent class; :doc:`Dictionary</api/language/dictionary>` class; :doc:`Exception</api/exceptions/exception>` block.

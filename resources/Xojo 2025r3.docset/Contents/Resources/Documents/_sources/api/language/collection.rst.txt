@@ -1,0 +1,264 @@
+Class
+
+==========
+Collection
+==========
+
+
+----
+
+
+
+Description
+-----------
+Used to store a set of related items in a larger structure. The concept of a `Collection` is similar to that of an array, except that each element in a `Collection` can be a different data type. A `Collection` can be thought of as an array of :doc:`variants</api/data_types/variant>`. Also, each element in a `Collection` can be named. Elements in a `Collection` can be referred to either by number or name.
+
+.. tip:: This class is primarily for Visual Basic compatibility. The :doc:`Dictionary</api/language/dictionary>` class provides the same functionality but with greater speed.
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Add<collection.add>`, "Value As :doc:`Variant</api/data_types/variant>`, [Key As :doc:`String</api/data_types/string>`]", "",
+   :ref:`Count<collection.count>`, "", ":doc:`Integer</api/data_types/integer>`",
+   :ref:`Item<collection.item>`, "index As :doc:`Integer</api/data_types/integer>`", ":doc:`Variant</api/data_types/variant>`",
+   :ref:`Key<collection.key>`, "index As :doc:`Integer</api/data_types/integer>`", ":doc:`Variant</api/data_types/variant>`",
+   :ref:`Remove<collection.remove>`, "index As :doc:`Integer</api/data_types/integer>`", "",
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _collection.add:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Collection.Add
+
+**Add**\(Value As :doc:`Variant</api/data_types/variant>`, [Key As :doc:`String</api/data_types/string>`])
+
+    Adds *Value* as the last element of the `Collection`. 
+
+    If *Key* is provided, it may be used to refer to the element using the Item property. *Key* defaults to the empty string.
+
+    The following code creates a `Collection`, populates it with both :doc:`string</api/data_types/string>` and numeric values, and displays each element in :doc:`TextFields</api/user_interface/desktop/desktoptextfield>` or a :doc:`Canvas</api/user_interface/desktop/desktopcanvas>` control (The picture "lois" has been added to the project). Note that a `Collection` is much like a database record.
+
+    .. code:: xojo
+        
+        Var c As New Collection
+        c.Add(1, "ID")
+        c.Add("Lois Lane", "Name")
+        c.Add("Reporter", "JobTitle")
+        c.Add(85000, "Salary")
+        c.Add(lois, "Picture")
+        TextField1.Text = c.Item("ID")
+        TextField2.Text = c.Item(2) ' returns "Lois Lane"
+        TextField3.Text = c.Item("JobTitle")
+        TextField4.Text = c.Item("Salary")
+        Canvas1.Backdrop = c.Item("Picture")
+
+
+.. _collection.count:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Collection.Count
+
+**Count** As :doc:`Integer</api/data_types/integer>`
+
+    The number of elements in the `Collection`. Returns an :doc:`integer</api/data_types/integer>`. Each element is a *Value*, *Key* pair. 
+
+    The following code displays the value of Count in a :doc:`TextField</api/user_interface/desktop/desktoptextfield>`.
+
+    .. code:: xojo
+        
+        Var c As New Collection
+        c.Add(1, "ID")
+        c.Add("Lois Lane", "Name")
+        c.Add("Reporter", "JobTitle")
+        c.Add(85000, "Salary")
+        c.Add(lois, "Picture") ' lois is a Picture added to the project
+        TextField1.Text = c.Item("ID")
+        TextField2.Text = c.Item(2) ' returns "Lois Lane"
+        TextField3.Text = c.Item("JobTitle")
+        TextField4.Text = c.Item("Salary")
+        Canvas1.Backdrop = c.Item("Picture")
+        
+        TextField5.Text = c.Count.ToString
+
+
+.. _collection.item:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Collection.Item
+
+**Item**\(index As :doc:`Integer</api/data_types/integer>`) As :doc:`Variant</api/data_types/variant>`
+
+    Refers to an element of a `Collection` by the value of its Key. 
+
+    The following code displays the elements in the `Collection` using Item.
+
+    .. code:: xojo
+        
+        Var c As New Collection
+        c.Add(1, "ID")
+        c.Add("Lois Lane", "Name")
+        c.Add("Reporter", "JobTitle")
+        c.Add(85000, "Salary")
+        c.Add(lois, "Picture") ' lois is a Picture added to the project
+        TextField1.Text = c.Item("ID")
+        TextField2.Text = c.Item(2) ' returns "Lois Lane"
+        TextField3.Text = c.Item("JobTitle")
+        TextField4.Text = c.Item("Salary")
+        Canvas1.Backdrop = c.Item("Picture")
+
+
+.. _collection.key:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Collection.Key
+
+**Key**\(index As :doc:`Integer</api/data_types/integer>`) As :doc:`Variant</api/data_types/variant>`
+
+    Refers to the key for an element of a `Collection`. *index* is 1-based. 
+
+    The following code fetches some elements in the `Collection`:
+
+    .. code:: xojo
+        
+        Var c As New Collection
+        c.Add(1, "ID")
+        c.Add("Lois Lane", "Name")
+        c.Add("Reporter", "JobTitle")
+        c.Add(85000, "Salary")
+        Var name As String = c.Item(2) ' returns "Lois Lane"
+        Var nameKey As String = c.Key(2) ' returns "Name"
+
+
+.. _collection.remove:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Collection.Remove
+
+**Remove**\(index As :doc:`Integer</api/data_types/integer>`)
+
+    Removes the element of a `Collection` specified by the value of its Key. 
+
+    This code removes the first element.
+
+    .. code:: xojo
+        
+        Var c As New Collection
+        .
+        .
+        c.Remove(1)
+
+
+    If you want to use the Item or Remove methods to refer to an item, use parentheses around the parameter passed to the method. This is because the compiler doesn't know which data type you are passing. For example, use
+
+    .. code:: xojo
+        
+        c.Remove("Name")
+
+
+    rather than
+
+    .. code:: xojo
+        
+        c.Remove "Name"
+
+
+
+
+Notes
+-----
+The :doc:`Dictionary</api/language/dictionary>` class provides all the functionality of the `Collection` class and offers several advantages: With the `Collection` class, the time taken to locate an item is a function of the number of items in the `Collection` because the search is sequential. A :doc:`Dictionary</api/language/dictionary>` uses a hash table, making the time (relatively) independent of the number of items. It is designed for high-speed lookups. Also, the key parameter in a :doc:`Dictionary</api/language/dictionary>` is a :doc:`Variant</api/data_types/variant>`, but is a :doc:`String</api/data_types/string>` in the `Collection` class. Therefore, we recommend that you use the :doc:`Dictionary</api/language/dictionary>` class rather than the `Collection` class whenever possible.
+
+
+
+Sample code
+-----------
+The following example creates a `Collection`, populates it with both :doc:`string</api/data_types/string>` and numeric values, and displays each element in :doc:`TextFields</api/user_interface/desktop/desktoptextfield>` or a :doc:`Canvas</api/user_interface/desktop/desktopcanvas>` control (The picture "lois" has been added to the project). Note that a `Collection` is much like a database record.
+
+.. code:: xojo
+    
+    Var c As New Collection
+    c.Add(1, "ID")
+    c.Add("Lois Lane", "Name")
+    c.Add("Reporter", "JobTitle")
+    c.Add(85000, "Salary")
+    c.Add(lois, "Picture") ' lois is a Picture added to the project
+    TextField1.Text = c.Item("ID")
+    TextField2.Text = c.Item(2) ' returns "Lois Lane"
+    TextField3.Text = c.Item("JobTitle")
+    TextField4.Text = c.Item("Salary")
+    Canvas1.Backdrop = c.Item("Picture")
+
+
+----
+
+If you want to use the Item or Remove methods to refer to an item, use parentheses around the parameter passed to the method. This is because the compiler doesn't know which data type you are passing. For example, use
+
+.. code:: xojo
+    
+    c.Remove("Name")
+
+
+----
+
+rather than
+
+.. code:: xojo
+    
+    c.Remove "Name"
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`Dictionary</api/language/dictionary>`, :doc:`Variant</api/data_types/variant>` classes; :doc:`VarType</api/language/vartype>` function; :doc:`Nil</api/language/nil>` datatype

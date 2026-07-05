@@ -1,0 +1,825 @@
+.. meta::
+   :robots: noindex
+
+Class
+
+=============
+DatabaseField
+=============
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2019r2. Please use :doc:`DatabaseColumn</api/databases/databasecolumn>` as a replacement.
+
+
+
+Description
+-----------
+Used to access the values of fields in a record in a database table. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`BlobValue<databasefield.blobvalue>`, :doc:`String</api/data_types/string>`,,
+   :ref:`BooleanValue<databasefield.booleanvalue>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`CurrencyValue<databasefield.currencyvalue>`, :doc:`Currency</api/data_types/currency>`,,
+   :ref:`DateTimeValue<databasefield.datetimevalue>`, :doc:`DateTime</api/data_types/datetime>`,,
+   :ref:`DateValue<databasefield.datevalue>`, :doc:`Date</api/deprecated/date>`,,
+   :ref:`DoubleValue<databasefield.doublevalue>`, :doc:`Double</api/data_types/double>`,,
+   :ref:`Int64Value<databasefield.int64value>`, :doc:`Int64</api/data_types/additional_types/int64>`,,
+   :ref:`IntegerValue<databasefield.integervalue>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`Name<databasefield.name>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`NativeValue<databasefield.nativevalue>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`PictureValue<databasefield.picturevalue>`, :doc:`Picture</api/graphics/picture>`,,
+   :ref:`StringValue<databasefield.stringvalue>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Type<databasefield.type>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`Value<databasefield.value>`, :doc:`Variant</api/data_types/variant>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`GetString<databasefield.getstring>`, "", ":doc:`String</api/data_types/string>`",
+   :ref:`SetString<databasefield.setstring>`, "newValue As :doc:`String</api/data_types/string>`", "",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _databasefield.blobvalue:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DatabaseField.BlobValue
+
+**BlobValue** As :doc:`String</api/data_types/string>`
+
+Used to get and set the values of Blob (Binary Large OBject) field types. 
+
+If the field is not of this type, BlobValue will try to return the value as a :doc:`String</api/data_types/string>`. :doc:`SQLiteDatabase</api/databases/sqlitedatabase>` converts text to UTF-8 text encoding.
+
+When using this property to assign binary data, no encoding is added.
+
+.. _databasefield.booleanvalue:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DatabaseField.BooleanValue
+
+**BooleanValue** As :doc:`Boolean</api/data_types/boolean>`
+
+Used to get and set the values of :doc:`Boolean</api/data_types/boolean>` field types. 
+
+The values "0" and "False" are treated as :doc:`False</api/language/false>` and "1" and "True" are treated as :doc:`True</api/language/true>`. The behavior of any other values is undefined when retrieved using BooleanValue. Use StringValue to retrieve the original values in the field.
+
+For situations where you need to set a database column to NULL, you should use the Value property like this:
+
+
+.. code:: xojo
+    
+    rs.Edit
+    rs.Field("MyBooleanColumn").Value = Nil ' sets to NULL in the database
+    rs.Update
+
+
+Get the boolean value of a column in a :doc:`RowSet</api/databases/rowset>`:
+
+
+.. code:: xojo
+    
+    ' rs is a RecordSet with a boolean column called "AllowEmails"
+    If rs.Field("AllowEmails").BooleanValue Then
+      MsgBox("Emails are allowed.")
+    End If
+
+
+Set the boolean value of a column in a :doc:`RowSet</api/databases/rowset>`:
+
+
+.. code:: xojo
+    
+    ' rs is a RecordSet with a boolean column called "AllowEmails":
+    rs.Edit
+    rs.Field("AllowEmails").BooleanValue = True
+    rs.Update
+
+
+.. _databasefield.currencyvalue:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DatabaseField.CurrencyValue
+
+**CurrencyValue** As :doc:`Currency</api/data_types/currency>`
+
+Used to get and set the values of :doc:`Currency</api/data_types/currency>` field types. 
+
+For situations where you need to set a database column to NULL, you should use the Value property like this:
+
+
+.. code:: xojo
+    
+    rs.Edit
+    rs.Field("MyCurrencyColumn").Value = Nil ' sets to NULL in the database
+    rs.Update
+
+
+Get the currency value of a column in a :doc:`RowSet</api/databases/rowset>`:
+
+
+
+.. code:: xojo
+    
+    ' rs is a RecordSet with a currency column called "Amount"
+    Dim amount As Currency
+    amount = rs.Field("Amount").CurrencyValue
+
+
+Set the currency value of a column in a :doc:`RowSet</api/databases/rowset>`:
+
+
+.. code:: xojo
+    
+    ' rs is a RecordSet with a currency column called "Amount":
+    rs.Edit
+    rs.Field("Amount").CurrencyValue = 123.45
+    rs.Update
+
+
+.. _databasefield.datetimevalue:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DatabaseField.DateTimeValue
+
+**DateTimeValue** As :doc:`DateTime</api/data_types/datetime>`
+
+Used to get and set the values of :doc:`DateTime</api/data_types/datetime>` field types. 
+
+For situations where you need to set a database column to NULL, you should use the Value property like this:
+
+
+.. code:: xojo
+    
+    rs.EditRow
+    rs.DateTimeColumn("MyDateColumn").Value = Nil ' sets to NULL in the database
+    rs.SaveRow
+
+
+Get the date value of a column in a :doc:`RowSet</api/databases/rowset>`:
+
+
+.. code:: xojo
+    
+    ' rs is a RowSet with a date column called "InvoiceDate"
+    Var invoiceDate As DateTime
+    invoiceDate = rs.Column("InvoiceDate").DateTimeValue
+
+
+Set the date value of a column in a :doc:`RowSet</api/databases/rowset>`:
+
+
+.. code:: xojo
+    
+    ' rs is a RowSet with a date column called "InvoiceDate":
+    rs.EditRow
+    Var d As New DateTime
+    rs.DateTimeColumn("InvoiceDate").DateTime = d
+    rs.SaveRow
+
+
+.. _databasefield.datevalue:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DatabaseField.DateValue
+
+**DateValue** As :doc:`Date</api/deprecated/date>`
+
+Used to get and set the values of :doc:`DateTime</api/data_types/datetime>` field types. 
+
+For situations where you need to set a database column to NULL, you should use the Value property like this:
+
+
+.. code:: xojo
+    
+    rs.Edit
+    rs.Field("MyDateColumn").Value = Nil ' sets to NULL in the database
+    rs.Update
+
+
+Get the date value of a column in a :doc:`RowSet</api/databases/rowset>`:
+
+
+.. code:: xojo
+    
+    ' rs is a RecordSet with a date column called "InvoiceDate"
+    Dim invoiceDate As Date
+    invoiceDate = rs.Field("InvoiceDate").DateValue
+
+
+Set the date value of a column in a :doc:`RowSet</api/databases/rowset>`:
+
+
+.. code:: xojo
+    
+    ' rs is a RecordSet with a date column called "InvoiceDate":
+    rs.Edit
+    Dim d As New Date
+    rs.Field("InvoiceDate").Date = d
+    rs.Update
+
+
+.. _databasefield.doublevalue:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DatabaseField.DoubleValue
+
+**DoubleValue** As :doc:`Double</api/data_types/double>`
+
+Used to get and set the values of :doc:`Double</api/data_types/double>` field types. 
+
+For situations where you need to set a database column to NULL, you should use the Value property like this:
+
+
+.. code:: xojo
+    
+    rs.Edit
+    rs.Field("MyDoubleColumn").Value = Nil ' sets to NULL in the database
+    rs.Update
+
+
+Get the double value of a column in a :doc:`RowSet</api/databases/rowset>`:
+
+
+.. code:: xojo
+    
+    ' rs is a RecordSet with a double column called "InterestRate"
+    Dim interestRate As Double
+    interestRate = rs.Field("InterestRate").DoubleValue
+
+
+Set the double value of a column in a :doc:`RowSet</api/databases/rowset>`:
+
+
+.. code:: xojo
+    
+    ' rs is a RecordSet with a double column called "InterestRate":
+    rs.Edit
+    rs.Field("InterestRate").DoubleValue = 3.625
+    rs.Update
+
+
+.. _databasefield.int64value:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DatabaseField.Int64Value
+
+**Int64Value** As :doc:`Int64</api/data_types/additional_types/int64>`
+
+Used to get and set the values of :doc:`Int64</api/data_types/additional_types/int64>` field types. 
+
+Support for 64-bit integers is at the framework level. Database plug-ins need to be updated to support 64-bit integers.
+
+For situations where you need to set a database column to NULL, you should use the Value property like this:
+
+
+.. code:: xojo
+    
+    rs.Edit()
+    rs.Field("MyColumn").Value = Nil ' sets to NULL in the database
+    rs.Update()
+
+
+Get the Int64 value of a column in a :doc:`RowSet</api/databases/rowset>`:
+
+
+.. code:: xojo
+    
+    ' rs is a RecordSet with a Int64 column called "ID"
+    Dim id As Int64
+    id = rs.Field("ID").Int64Value
+
+
+Set the Int64 value of a column in a :doc:`RowSet</api/databases/rowset>`:
+
+
+
+.. code:: xojo
+    
+    ' rs is a RecordSet with a Int64 column called "ID":
+    rs.Edit
+    rs.Field("ID").Int64Value = 456789
+    rs.Update
+
+
+.. _databasefield.integervalue:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DatabaseField.IntegerValue
+
+**IntegerValue** As :doc:`Integer</api/data_types/integer>`
+
+Used to get and set the values of :doc:`Integer</api/data_types/integer>` field types. 
+
+For situations where you need to set a database column to NULL, you should use the Value property like this:
+
+
+.. code:: xojo
+    
+    rs.Edit
+    rs.Field("MyIntegerColumn").Value = Nil ' sets to NULL in the database
+    rs.Update
+
+
+Get the integer value of a column in a :doc:`RowSet</api/databases/rowset>`:
+
+
+.. code:: xojo
+    
+    ' rs is a RecordSet with an integer column called "Quantity"
+    Dim quantity As Integer
+    quantity = rs.Field("Quantity").IntegerValue
+
+
+Set the integer value of a column in a :doc:`RowSet</api/databases/rowset>`:
+
+
+.. code:: xojo
+    
+    ' rs is a RecordSet with an integer column called "Quantity":
+    rs.Edit
+    rs.Field("Quantity").IntegerValue = 3
+    rs.Update
+
+.. _databasefield.name:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DatabaseField.Name
+
+**Name** As :doc:`String</api/data_types/string>`
+
+Used to get the name of the column. 
+
+This property is read-only.
+
+The following method populates a :doc:`ListBox</api/deprecated/listbox>` with a :doc:`RowSet</api/databases/rowset>`. It uses the Name and StringValue properties to obtain the fieldnames and values:
+
+
+.. code:: xojo
+    
+    Sub PopulateListBox(dataList As Listbox, rs As RecordSet)
+      If rs Is Nil Then Return
+    
+      ' set up listbox state for population
+      dataList.DeleteAllRows
+      dataList.Columncount = rs.Fieldcount
+      
+        ' Add the DB columns as the heades for the ListBox
+        dataList.ColumnCount = rs.FieldCount
+        dataList.Column(-1).WidthExpression = "100"
+        For i As Integer = 0 To rs.FieldCount - 1
+          dataList.Heading(i) = rs.IdxField(i + 1).Name
+        Next
+    
+        ' Add the data from the table
+        While Not rs.EOF
+          dataList.AddRow("")
+          
+          For i As Integer = 0 To rs.FieldCount - 1
+            dataList.Cell(dataList.LastIndex, i) = rs.IdxField(i + 1).StringValue
+          Next
+          
+          rs.MoveNext
+        Wend
+    End Sub
+
+.. _databasefield.nativevalue:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DatabaseField.NativeValue
+
+**NativeValue** As :doc:`String</api/data_types/string>`
+
+Used to get the values of fields in their native encoding. Useful for reading blobs from database fields. Use :ref:`Value<databasecolumn.value>` or :ref:`StringValue<databasecolumn.stringvalue>` to set Blob values in database fields. 
+
+This property is read-only.
+
+Get the native value of a column in a :doc:`RowSet</api/databases/rowset>`:
+
+
+.. code:: xojo
+    
+    ' rs is a RecordSet with a BLOB column called "FileData"
+    Dim data As String
+    data = rs.Field("FileData").NativeValue
+
+
+.. _databasefield.picturevalue:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DatabaseField.PictureValue
+
+**PictureValue** As :doc:`Picture</api/graphics/picture>`
+
+Gets or sets the PictureValue. 
+
+For most databases you will want to use the NativeValue property instead.
+
+For situations where you need to set a database column to NULL, you should use the Value property like this:
+
+
+.. code:: xojo
+    
+    rs.Edit
+    rs.Field("MyColumn").Value = Nil ' sets to NULL in the database
+    rs.Update
+
+
+Get the picture value of a column in a :doc:`RowSet</api/databases/rowset>`:
+
+
+.. code:: xojo
+    
+    ' rs is a RecordSet with a picture column called "ProductImage"
+    Dim productImage As Picture
+    productImage = rs.Field("ProductImage").PictureValue
+
+
+Set the picture value of a column in a :doc:`RowSet</api/databases/rowset>`:
+
+
+.. code:: xojo
+    
+    ' rs is a RecordSet with a picture column called "ProductImage":
+    rs.Edit
+    rs.Field("ProductImage").PictureValue = Canvas1.Backdrop
+    rs.Update
+
+
+Get the picture value of a column in a :doc:`RowSet</api/databases/rowset>`, converting it to JPEG:
+
+
+.. code:: xojo
+    
+    ' rs is a RecordSet with a picture column called "ProductImage"
+    Dim productImage As Picture
+    productImage = rs.Field("ProductImage").PictureValue(Picture.FormatJPEG)
+
+
+.. _databasefield.stringvalue:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DatabaseField.StringValue
+
+**StringValue** As :doc:`String</api/data_types/string>`
+
+Used to get and set the values of :doc:`String</api/data_types/string>`/Character field types. 
+
+If the field is not of this type, StringValue will try to return the value as a :doc:`String</api/data_types/string>`. :doc:`SQLiteDatabase</api/databases/sqlitedatabase>` converts text to UTF-8 text encoding.
+
+When using this property to assign binary data, no encoding is added.
+
+For situations where you need to set a database column to NULL, you should use the Value property like this:
+
+
+.. code:: xojo
+    
+    rs.Edit
+    rs.Field("MyStringColumn").Value = Nil ' sets to NULL in the database
+    rs.Update
+
+
+Get the string value of a column in a :doc:`RowSet</api/databases/rowset>`:
+
+
+.. code:: xojo
+    
+    ' rs is a RecordSet with a string column called "ProductName"
+    Dim productName As String
+    productName = rs.Field("ProductName").StringValue
+
+
+Set the string value of a column in a :doc:`RowSet</api/databases/rowset>`:
+
+
+.. code:: xojo
+    
+    ' rs is a RecordSet with a string column called "ProductName":
+    rs.Edit
+    rs.Field("ProductName").StringValue = "Generic Widgets"
+    rs.Update
+
+.. _databasefield.type:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DatabaseField.Type
+
+**Type** As :doc:`Integer</api/data_types/integer>`
+
+Used to get the values of type of a column. 
+
+This property is read-only.
+
+See :ref:`RowSet.ColumnType<rowset.columntype>` for a list of integers and their associated types.
+
+.. _databasefield.value:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DatabaseField.Value
+
+**Value** As :doc:`Variant</api/data_types/variant>`
+
+Used to get and set the value of a field of any data type. 
+
+The type-specific properties that get and set the values are recommended over Value.
+
+When using this property to assign binary data, no encoding is added.
+
+For situations where you need to set a database column to NULL, you should use the Value property like this:
+
+
+.. code:: xojo
+    
+    rs.Edit
+    rs.Field("MyColumn").Value = Nil ' sets to NULL in the database
+    rs.Update
+
+
+Get the double value of a column in a :doc:`RowSet</api/databases/rowset>`:
+
+
+.. code:: xojo
+    
+    ' rs is a RecordSet with a double column called "InterestRate"
+    Dim interestRate As Double
+    interestRate = rs.Field("InterestRate").Value ' Converts from a Variant to a Double
+
+
+Set the double value of a column in a :doc:`RowSet</api/databases/rowset>`:
+
+
+.. code:: xojo
+    
+    ' rs is a RecordSet with a double column called "InterestRate":
+    rs.Edit
+    rs.Field("InterestRate").Value = 3.625
+    rs.Update
+
+
+
+Method descriptions
+-------------------
+
+
+.. _databasefield.getstring:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DatabaseField.GetString
+
+**GetString**  As :doc:`String</api/data_types/string>`
+
+
+
+Gets the value of the field as a :doc:`String</api/data_types/string>`. 
+
+This is equivalent to using StringValue to get the value.
+
+Get the string value of a column in a :doc:`RowSet</api/databases/rowset>`:
+
+
+.. code:: xojo
+    
+    ' rs is a RecordSet with a string column called "ProductName"
+    Dim productName As String
+    productName = rs.Field("ProductName").GetString
+
+.. _databasefield.setstring:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DatabaseField.SetString
+
+**SetString**\(newValue As :doc:`String</api/data_types/string>`)
+
+Sets the value of the field to the passed :doc:`String</api/data_types/string>`. 
+
+This is equivalent to using :ref:`StringValue<databasecolumn.stringvalue>` to set the value.
+
+Set the string value of a column in a :doc:`RowSet</api/databases/rowset>`:
+
+
+.. code:: xojo
+    
+    ' rs is a RecordSet with a string column called "ProductName":
+    rs.Edit
+    rs.Field("ProductName").SetString("Generic Widgets")
+    rs.Update
+
+
+
+
+Notes
+-----
+Assignments to the DateValue property store the time as well as the date, as with :doc:`DatabaseRecords</api/databases/databaserow>`. When getting a value, the resulting :doc:`DateTime</api/data_types/datetime>` object may contain a time as well as a date. For fields of type :doc:`DateTime</api/data_types/datetime>`, the time will be 00:00:00 (midnight); and for fields of type Time, the date will be January 1, 0001. Fields of type TimeStamp contain valid data for both the date and time.
+
+:doc:`Boolean</api/data_types/boolean>` fields are strict about what they expect when using the BooleanValue function: "0" and "False" are treated as :doc:`False</api/language/false>` and "1" and "True" are treated as :doc:`True</api/language/true>`. The behavior of any other values is undefined when retrieved using BooleanValue. The StringValue property, on the other hand, should be able to retrieve the original data if it can't be identified as a :doc:`Boolean</api/data_types/boolean>`.
+
+The conversion operator, :doc:`Operator Convert</api/language/operators/operator_overloads/operator_convert>`, has been added to StringValue, BooleanValue, DateValue, IntegerValue, and DoubleValue.
+
+Typically you should use the type-specific "Value" properties to get and set values from the database.
+
+----
+
+.. _/api/deprecated/databasefield/null_columns:
+
+Null columns
+************
+
+
+The properties that return intrinsic value types (Boolean, Currency, Double, Int64, Integer, String) all return their appropriate default value if the database column is NULL.
+
+To check if a column is NULL, use the Value property like this:
+
+
+.. code:: xojo
+    
+    If rs.Field("MyColumn").Value Is Nil Then
+      ' Column value is NULL
+    End If
+
+
+For situations where you need to set a database column to NULL, you should use the Value property like this:
+
+
+.. code:: xojo
+    
+    rs.Edit
+    rs.Field("MyColumn").Value = Nil ' sets to NULL in the database
+    rs.Update
+
+
+
+
+Sample code
+-----------
+The following method populates a :doc:`ListBox</api/deprecated/listbox>` with a :doc:`RowSet</api/databases/rowset>`. It uses the Name and StringValue properties to obtain the fieldnames and values:
+
+
+.. code:: xojo
+    
+    Sub PopulateListBox(dataList As Listbox, rs As RecordSet)
+      If rs Is Nil Then Return
+    
+      ' set up listbox state for population
+      dataList.DeleteAllRows
+      dataList.Columncount = rs.Fieldcount
+      
+        ' Add the DB columns as the heades for the ListBox
+        dataList.ColumnCount = rs.FieldCount
+        dataList.Column(-1).WidthExpression = "100"
+        For i As Integer = 0 To rs.FieldCount - 1
+          dataList.Heading(i) = rs.IdxField(i + 1).Name
+        Next
+    
+        ' Add the data from the table
+        While Not rs.EOF
+          dataList.AddRow("")
+          
+          For i As Integer = 0 To rs.FieldCount - 1
+            dataList.Cell(dataList.LastIndex, i) = rs.IdxField(i + 1).StringValue
+          Next
+          
+          rs.MoveNext
+        Wend
+    End Sub
+
+
+----
+
+The following code uses the Value property to set the values of fields of different data types.
+
+
+.. code:: xojo
+    
+    Dim myDB As RealSQLDatabase
+    Dim rs As RecordSet
+    rs = myDB.SQLSelect("SELECT * FROM MyTable")
+    rs.Edit
+    rs.Field("MyName").Value = Nil ' NULL this field, does not work for all database plugins
+    rs.Field("MyID").Value = 23
+    rs.Field("MyText").Value = "Test"
+    rs.Update
+    If Not myDB.Error Then
+      myDB.Commit
+    Else
+      MsgBox("Error: " + myDB.ErrorMessage)
+    End If
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+:doc:`DatabaseColumn</api/databases/databasecolumn>` parent class; :doc:`Database</api/databases/database>`, :doc:`DatabaseRow</api/databases/databaserow>`, :doc:`RowSet</api/databases/rowset>` classes.

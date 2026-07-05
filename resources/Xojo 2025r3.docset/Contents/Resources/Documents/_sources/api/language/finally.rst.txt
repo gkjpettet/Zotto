@@ -1,0 +1,121 @@
+Keyword
+
+=======
+Finally
+=======
+
+
+----
+
+
+
+Description
+-----------
+Contains code that will run after a method or function is finished, even if a :doc:`RuntimeException</api/exceptions/runtimeexception>` has occurred. 
+
+.. _/api/language/finally/usage:
+
+Usage
+-----
+
+.. code:: xojo
+   
+   Try
+     ' Your code
+   Catch
+     ' code that executes if run time exceptions were raised
+   Finally
+     ' code that executes even if runtime exceptions were raised
+   End Try
+
+
+
+Notes
+-----
+Sometimes a method needs to do some cleanup work whether it is finishing normally or aborting early because of an :doc:`exception</api/exceptions/runtimeexception>`. The optional `Finally` block at the end of a method or function runs after its exception handlers, if it has any. Code in this block will be executed even if an exception has occured, whether the exception was handled or not.
+
+More commonly you will use `Finally` as part of a :doc:`Try</api/language/try>` statement.
+
+For example, you can write:
+
+.. code:: xojo
+    
+    Sub SomeFunction()
+      ' some code here...
+    Finally
+      ' some more code that will always execute (unless a Return statement is used, see below)
+    End Sub
+
+
+However, the code in the `Finally` block does *not* execute if you exit the method with a :doc:`Return</api/language/return>` statement. See the following code:
+
+.. code:: xojo
+    
+    Sub SomeFunction(x As Integer)
+      If x = 0 Then
+        Return ' -> the Finally block won't execute
+      End If
+    Finally
+      Break ' Debugger would stop here to check if it executes
+    End Sub
+
+
+See also the entries for the :doc:`Sub</api/language/sub>` and :doc:`Function</api/language/function>` statements.
+
+----
+
+.. _/api/language/finally/returning_from_a_finally_block:
+
+Returning from a `Finally` block
+********************************
+
+You should not use :doc:`Return</api/language/return>` statements within a `Finally` block.  The execution of a :doc:`Return</api/language/return>` statement will cause any exceptions raised inside the :doc:`Try</api/language/try>` and Catch blocks to be lost to the caller.
+
+Here is an example:
+
+.. code:: xojo
+    
+    Sub Test()
+      Raise New OutOfBoundsException
+    Finally
+      Return ' This is a bad idea!
+    End Sub
+
+
+If you call this Test method, it will return as if there had been no exception raised inside. Therefore, avoid Return statements at all costs. If you really want to drop any raised exceptions, it is suggested that you be more explicit of that intention by adding a Catch block.
+
+Also note that because a :doc:`Return</api/language/return>` statement will skip any following `Finally` blocks, code that requires cleanup should be nested in its own :doc:`Try</api/language/try>` block, with any return statement outside that block. `Finally` blocks at the method level are better avoided.
+
+
+
+Sample code
+-----------
+This simple example shows a `Finally` block that executes even after an exception.
+
+.. code:: xojo
+    
+    Try
+      Raise New RuntimeException
+    Finally
+      ' Executes even though the exception is not handled
+      MessageBox("Finally")
+    End Try
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Catch</api/language/catch>`, :doc:`Function</api/language/function>`, :doc:`Sub</api/language/sub>` statements; :doc:`Exception</api/exceptions/exception>`, :doc:`Try</api/language/try>` statements.

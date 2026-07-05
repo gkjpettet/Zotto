@@ -1,0 +1,224 @@
+Class
+
+===========
+IOException
+===========
+
+
+----
+
+
+
+Description
+-----------
+Raised when an IO error occurs using :doc:`BinaryStream</api/files/binarystream>`, :doc:`TextOutputStream</api/files/textoutputstream>`, or :doc:`TextInputStream</api/files/textinputstream>`. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`ErrorNumber<ioexception.errornumber>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`Message<ioexception.message>`, :doc:`String</api/data_types/string>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Constructor<ioexception.constructor0>`, "message As :doc:`String</api/data_types/string>` = \""\"", errorNumber As :doc:`Integer</api/data_types/integer>` = 0", "",
+   :ref:`Stack<ioexception.stack>`, "", ":doc:`String()</api/data_types/string>`",
+   :ref:`StackFrames<ioexception.stackframes>`, "", ":doc:`StackFrame()</api/exceptions/stackframe>`",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _ioexception.errornumber:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IOException.ErrorNumber
+
+**ErrorNumber** As :doc:`Integer</api/data_types/integer>`
+
+   Used to contain an error number that describes the runtime error. 
+
+.. _ioexception.message:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IOException.Message
+
+**Message** As :doc:`String</api/data_types/string>`
+
+   Used to contain descriptive text to display when the runtime exception is encountered. 
+
+
+
+Method descriptions
+-------------------
+
+
+.. _ioexception.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IOException.Constructor
+
+**Constructor**\(message As :doc:`String</api/data_types/string>` = \"\", errorNumber As :doc:`Integer</api/data_types/integer>` = 0)
+
+   .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+   Used to raise your own :doc:`RuntimeException</api/exceptions/runtimeexception>` with a *message* and optional error number.
+
+.. _ioexception.stack:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IOException.Stack
+
+**Stack** As :doc:`String()</api/data_types/string>`
+
+   Returns a :doc:`String</api/data_types/string>` array that contains a list of all of the methods in the stack from the main entrypoint to the point at which the exception was invoked. 
+
+   The stack contains all the method names up and including the current method name.
+
+   This feature only works if the **IncludeFunctionNames** property on the App object is selected in the Shared Build Settings.
+
+   In addition to your own method calls, you will also see framework method calls, but these may not always be completely accurate due to insufficient symbols for the OS to resolve.
+
+.. _ioexception.stackframes:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+IOException.StackFrames
+
+**StackFrames** As :doc:`StackFrame()</api/exceptions/stackframe>`
+
+   Returns an array containing the stack when the exception was first raised.
+
+
+
+Notes
+-----
+The `IOException` represents errors that can occur while using the shared methods for opening and creating streams: :ref:`BinaryStream<binarystream.open>`, :ref:`BinaryStream<binarystream.create>`, :ref:`TextOutputStream<textoutputstream.create>`, :ref:`TextOutputStream<textoutputstream.open>`, and :ref:`TextInputStream<textinputstream.open>`. If you are using older APIs, you need to check the `IOException` property.
+
+----
+
+.. _/api/exceptions/ioexception/error_codes:
+
+Error codes
+***********
+
+
+The :ref:`ErrorNumber<runtimeexception.errornumber>` property of an `IOException` may be set to an OS error code.   
+
+----
+
+.. _/api/exceptions/ioexception/macos:
+
+macOS
+'''''
+
+
+The `OS Status <https://osstatus.com>`_ web site can help track down error code meanings.
+
+In addition, you can use the ``macerror`` command in Terminal to find a description of an error.
+
+For example:
+
+``macerror -49`` displays: ``Mac OS error -49 (opWrErr): file already open with write permission``
+
+----
+
+.. _/api/exceptions/ioexception/windows:
+
+Windows
+'''''''
+
+
+Windows error codes are available at `MSDN <http://msdn.microsoft.com/en-us/library/ms681382(VS.85).aspx>`_.
+
+----
+
+.. _/api/exceptions/ioexception/linux:
+
+Linux
+'''''
+
+Error Codes for Linux can be found `here <https://www.thegeekstuff.com/2010/10/linux-error-codes/>`_.
+
+
+
+Sample code
+-----------
+The following example catches an `IOException` if it occurs.
+
+.. code:: xojo
+    
+    Var f As FolderItem = FolderItem.ShowSaveFileDialog(FileTypes1.Text, "Create Example.txt")
+    
+    If f <> Nil Then
+      Var t As TextOutputStream = TextOutputStream.Create(f)  ' this line could raise an IOException.
+      t.WriteLine(TextField1.Text)
+      t.Close
+    End If
+    
+    Exception err As IOException
+      MessageBox("An error occurred while attempting to create/save the file.")
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`RuntimeException</api/exceptions/runtimeexception>` parent class; :doc:`BinaryStream</api/files/binarystream>`, :doc:`TextInputStream</api/files/textinputstream>`, :doc:`TextOutputStream</api/files/textoutputstream>` classes.

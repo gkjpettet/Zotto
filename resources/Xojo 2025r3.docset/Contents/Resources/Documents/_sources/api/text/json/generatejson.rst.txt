@@ -1,0 +1,170 @@
+Method
+
+============
+GenerateJSON
+============
+
+.. rst-class:: forsearch
+
+GenerateJSON
+
+.. rst-class:: forsearch
+
+JSO
+
+----
+
+
+
+Description
+-----------
+Generates JSON text from the supplied value, which is typically a Dictionary, an array of Dictionaries or an array of primitive data types (Integer, Text, etc.).
+
+.. _/api/text/json/generatejson/usage:
+
+Usage
+-----
+
+.. code:: xojo
+   
+   result = GenerateJSON(value, expanded)
+
+
+.. csv-table::
+   :header: "Part", "Type", "Description"
+   :widths: auto
+
+   "result", ":doc:`String</api/data_types/string>`", "JSON text."
+   "value", ":doc:`Variant</api/data_types/variant>`", "The original value to be converted into JSON text."
+   "expanded", ":doc:`Boolean</api/data_types/boolean>`", "If :doc:`True</api/language/true>`, the JSON returned includes white space that makes it more human-readable."
+
+or
+
+.. code:: xojo
+   
+   result = GenerateJSON(value, options)
+
+
+.. csv-table::
+   :header: "Part", "Type", "Description"
+   :widths: auto
+
+   "result", ":doc:`String</api/data_types/string>`", "JSON text."
+   "value", ":doc:`Variant</api/data_types/variant>`", "The original value to be converted into JSON text."
+   "options", ":doc:`JSONOptions</api/text/json/jsonoptions>`", "Formatting options for the string output of the JSON."
+
+
+
+
+Notes
+-----
+The Dictionary must consist of valid JSON. Here are some rules to follow:
+
+* Keys must be strings.
+* Values must be a valid JSON data type (String, Integer, Double, Dictionary Object, Array, Boolean or Nil). Currency is not a valid type that can be converted to JSON.
+* No generic Xojo objects.
+
+Learn more about `JSON syntax <https://www.w3schools.com/js/js_json_syntax.asp>`_.
+
+The order of data in a Dictionary is not guaranteed to match the order in the generated JSON. Order is retained for arrays.
+You can actually supply a single value that is not a Dictionary or an array and get it back as a single valid JSON object (it will encode quotes in text, for example), but those are not valid JSON by themselves.
+
+.. note:: If one of the types in value cannot be converted to a JSON data type, an :doc:`InvalidArgumentException</api/exceptions/invalidargumentexception>` will be raised.
+
+----
+
+
+
+
+Sample code
+-----------
+Convert a simple array of Text to JSON data:
+
+.. code:: xojo
+    
+    Var values() As String = Array("Red Sox", "Yankees", "Orioles", "Blue Jays", "Rays")
+    Var json As String = GenerateJSON(values)
+    ' ["Red Sox","Yankees","Orioles","Blue Jays","Rays"]
+
+
+----
+
+Convert a Dictionary of values to JSON data:
+
+.. code:: xojo
+    
+    Var d As New Dictionary
+    d.Value("Team") = "Red Sox"
+    d.Value("City") = "Boston"
+    
+    Var json As String
+    json = GenerateJSON(d, True) ' With expanded format
+    ' {
+    '    "Team": "Red Sox",
+    '    "City": "Boston"
+    ' }
+
+
+----
+
+If you want to store an array of information, create an array of Dictionaries and use that to generate the JSON:
+
+.. code:: xojo
+    
+    Var dictArray() As Dictionary
+    Var d As Dictionary
+      
+    d = New Dictionary
+    d.Value("Team") = "Red Sox"
+    d.Value("City") = "Boston"
+    dictArray.Add(d)
+      
+    d = New Dictionary
+    d.Value("Team") = "Yankees"
+    d.Value("City") = "New York"
+    dictArray.Add(d)
+      
+    Var json As String
+    json = GenerateJSON(dictArray)
+    ' [{"City":"Boston","Team":"Red Sox"},{"City":"New York","Team":"Yankees"}]
+
+----
+
+In this example, the JSON string is formatted according to the set options:
+
+.. code:: xojo
+            
+    Var d As New Dictionary
+    d.Value("Team") = "Red Sox"
+    d.Value("City") = "Boston"
+
+    Var options As New JSONOptions
+    options.Compact = False
+    options.IndentSpacing = 5
+
+    Var json As String
+    json = GenerateJSON(d, options)
+
+    ' {
+    '      "City":"Boston",
+    '      "Team":"Red Sox"
+    ' }
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+    
+     :doc:`ParseJSON</api/text/json/parsejson>` method; :doc:`JSONItem</api/text/json/jsonitem>`, :doc:`JSONOptions</api/text/json/jsonoptions>` class

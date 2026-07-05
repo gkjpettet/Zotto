@@ -1,0 +1,175 @@
+================
+Remote debugging
+================
+
+.. rst-class:: forsearch
+
+Remote Debugger
+
+When you run your project it runs on the same platform you are using. So if you develop on Mac, then clicking Run will run your project on macOS.
+
+Since Xojo is a cross-platform development tool, you are likely to want to also run your projects on other platforms for debugging purposes. You can do this using the Remote Debugger, which has two version: Desktop and Console.
+
+The desktop version is used to remotely debug to an OS that has a desktop UI. It can be used with desktop and console apps. The console version is used to remotely debug to an OS that does not have a UI (such as servers). It can debug console and web apps.
+
+
+.. _/getting_started/debugging/remote_debugging/remote_debugger_configuration:
+
+
+
+Remote debugger configuration
+-----------------------------
+
+The Remote Debugger is a small app that lets you run your project on a different target platform. Xojo communicates with it so that when you run your project, it sends it to the target platform rather than running it locally. Normally when you run your project from within Xojo (Project > Run), it runs the debug build locally. If you have the Remote Debugger configured, you can instead have Xojo send and run your debug build on a remote computer, which is incredibly useful for testing cross-platform apps. This remote build still communicates with Xojo, so you can access the debugger and test just as if you were running it locally.
+
+
+.. _/getting_started/debugging/remote_debugging/remote_debugger_desktop:
+
+
+
+Remote debugger desktop
+***********************
+
+On the remote machine, you need to run Remote Debugger Desktop, which is included with your Xojo installation in the Extras folder. Supported configurations are:
+
+* macOS: 64-bit (ARM and x86)
+* Windows: 32-bit and 64-bit (ARM and x86)
+* Linux: 32-bit and 64-bit (ARM and x86)
+
+.. note:: The x86 Remote Debugger for Windows runs in emulation mode on ARM.
+
+.. image:: images/remote_debugging_remote_debugger_desktop.png
+
+Copy the version you need to the platform you are using.
+
+.. image:: images/remote_debugging_remote_debugger_options.png
+
+You can only use the 64-bit Remote Debugger on 64-bit operating systems. A 64-bit Remote Debugger can run either a 32-bit or a 64-bit app. When using a 64-bit Remote Debugger, the build settings for the target are used to determine if a 32-bit or a 64-bit build is sent.
+
+A 32-bit Remote Debugger can only run 32-bit apps.
+
+Remote Debugger Desktop has an Options window that lets you configure its settings.
+
+* Name: The name of the machine. This appears on the Developer Machine in Xojo's Remote Debugger preferences.
+* Password: An optional password used to connect to the Remote Debugger.
+* Download Location: Click the Choose button to set the location where the app will be download to and run from. Be sure you have read/write access to this location.
+* Network Interface: If you have more than one network interface, you can choose the one to use here. Typically you'll leave this as "Default".
+* Port: The default port is 44553, which you'll need to make sure is open in the firewall for both UDP and TCP connections.
+* Max Connections: This specifies how many concurrent connections to the Remote Debugger are allowed.
+* Public: Allows the Remote Debugger to be displayed on the Developer Machine in Xojo's Remote Debugger preferences.
+
+After you have set the Options, click OK and leave Remote Debugger Desktop running.
+
+The "Launch executable after receiving" checkbox is used to disable the automatic running of your app after the Remote Debugger receives it. You may want to disable this if you have to manually set up specific things on the remote machine (copy files or folders, start a separate app, etc.) before your app should launch.
+
+If you are using a firewall on the remote machine, you need to make sure that port 44553 is open for both UDP and TCP connections.
+
+If you hold Shift when launching the Remote Debugger Stub, it creates a "Stub Log" file on the desktop that contains log information that can help you troubleshoot any Remote Debugger configuration issues.
+
+On Windows, the Remote Debugger Stub can be minimized into the System Tray.
+
+
+.. _/getting_started/debugging/remote_debugging/remote_debugger_console:
+
+
+
+Remote debugger console
+-----------------------
+
+The console version can debug console and web apps on remote machines that do not have a desktop interface (such as servers). Currently it can only be used across a local network (or VPN).
+
+On the remote machine, you need to run Remote Debugger Console, which is included with your Xojo installation in the Extras folder. Supported configurations are:
+
+* macOS: 64-bit (ARM and x86)
+* Windows: 32-bit and 64-bit (ARM and x86)
+* Linux: 32-bit and 64-bit (ARM and x86)
+
+.. note:: The x86 Remote Debugger for Windows runs in emulation mode on ARM.
+    
+Copy the version you need to the platform you are using.
+
+You can only use the 64-bit Remote Debugger on 64-bit operating systems. A 64-bit Remote Debugger can run either a 32-bit or a 64-bit app (macOS or Linux. You cannot remote debug 64-bit Windows apps at this time). When using a 64-bit Remote Debugger, the build settings for the target are used to determine if a 32-bit or a 64-bit build is sent.
+
+A 32-bit Remote Debugger can only run 32-bit apps.
+
+Remote Debugger Console runs from Terminal or the command line. The first time you launch it, you are prompted for the settings:
+
+* Machine Name: The name of the machine.
+* Download Directory: The location to download the app to and run from. Be sure you have read/write access to this location.
+* IP Address: Specifies the IP address to listen on (must match an IP address available on the computer).
+* Maximum Connections: Sets the maximum number of connections.
+* Auto Launch: Have the remote debugger automatically launch the app being debugged.
+* Public: Indicates if the remote debugger is publicly visible.
+* Password: Specifies an optional connection password.
+
+These settings are saved in the RDS.config file in the same folder as the Console Remote Debugger.
+
+You can also provide these an other options via the command line. Use the “--help” argument to get a list of all available command line options.
+
+
+.. _/getting_started/debugging/remote_debugging/development_machine_configuration:
+
+
+
+Development machine configuration
+---------------------------------
+
+
+.. image:: images/remote_debugging_remote_debugger_ide_preferences.png
+
+On the development machine, you need to configure Xojo so that it can see the Remote Debugger. In Preferences, select Debugger. There you'll see a list of configured remote machines. You can also see this list by going to Project > Run Remotely > Setup.
+
+Click Add to add your remote machine. Depending on your network configuration, the remote machine may appear as a public remote machine. If it does, you can just click its name and then OK to add it. If it does not appear, you can enter the IP address (specified on the Remote Debugger App on the remote machine) and give it a name.
+
+If you are using a firewall on your development machine, you need to make sure that port 44553 is open for UDP and TCP connections and port 13897 is open for TCP connections.
+
+.. note:: Virtual machine software such as VMware Fusion, Parallels Desktop, VMware Desktop and Microsoft Virtual PC all work great with remote debugging, but you typically want to have their networking configured to use "Bridged Networking" so that they will have their own IP address.
+
+
+.. _/getting_started/debugging/remote_debugging/remote_debugging:
+
+
+
+Remote debugging
+----------------
+
+Now you can try running a project remotely. On the development machine, create a new desktop project.
+
+To run the project remotely, instead of selecting Project > Run (or clicking the Run button on the toolbar), choose Project > Run Remotely and click your remote machine name. Your project is compiled and linked as usual, but you will now see an additional step where this debug build is sent over to the Remote Debugger App on the remote machine.
+
+When the Remote Debugger App has received the debug build, it runs it. Interact with the running app on the remote machine. Any breakpoints you have set will jump to the debugger on the development machine.
+
+
+.. _/getting_started/debugging/remote_debugging/virtual_machines:
+
+
+
+Virtual machines
+----------------
+
+Microsoft makes available several `different versions of Windows <https://dev.windows.com/en-us/microsoft-edge/tools/vms/windows/>`_ for testing purposes, which you can use with virtual machines to test your Xojo apps.
+
+.. youtube:: o7cR983OJqs
+
+Linux distributions are generally free and work fine within most virtual machines.
+
+You are allowed to run macOS 10.7 and later within a virtual machine, but only if the VM is running on a Mac.
+
+Here are some commonly used Virtual Machine products:
+
+* VirtualBox
+* VMware Fusion
+* Parallels Desktop
+* Virtual PC
+
+
+.. _/getting_started/debugging/remote_debugging/see_also:
+
+
+
+.. seealso::
+  
+  :doc:`Debugger Usage</getting_started/debugging/debugger_usage>`, Remote Debugging topics; :doc:`TargetRemoteDebugger</api/compiler_directives/targetremotedebugger>` constant
+
+
+

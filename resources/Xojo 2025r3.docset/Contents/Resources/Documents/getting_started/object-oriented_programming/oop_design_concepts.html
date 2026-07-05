@@ -1,0 +1,409 @@
+<html class="writer-html5" lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OOP design concepts</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e38b776c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7">
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b">
+      <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=ee278ae5">
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/typesense-docsearch-css@0.3.0">
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.png">
+    <link rel="canonical" href="https://documentation.xojo.com/getting_started/object-oriented_programming/oop_design_concepts.html">
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=b3ba4146"></script>
+      <script src="../../_static/doctools.js?v=888ff710"></script>
+      <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/js/custom.js?v=66c7f411"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/typesense-docsearch.js@3.0.1"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html">
+    <link rel="search" title="Search" href="../../search.html">
+    <link rel="next" title="Subclassing examples" href="subclassing_examples.html">
+    <link rel="prev" title="OOP classes" href="oop_classes.html">
+<meta name="docsearch:docusaurus_tag" content="default">
+<meta name="docsearch:language" content="en">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0K88XP34FP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0K88XP34FP');
+</script>
+
+<style>footer {
+    display: none !important;
+}</style></head>
+
+<body class="wy-body-for-nav"> 
+  <!--   <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Xojo
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">GETTING STARTED</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstarts/index.html">QuickStarts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../using_the_ide/index.html">Using the IDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../using_the_xojo_language/index.html">Using the Xojo Language</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Object-Oriented Programming</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="class_properties-_methods_and_events.html">Class Properties, Methods and Events</a></li>
+<li class="toctree-l2"><a class="reference internal" href="me_vs._self.html">Me vs. Self</a></li>
+<li class="toctree-l2"><a class="reference internal" href="oop_classes.html">OOP Classes</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">OOP Design Concepts</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#encapsulation">Encapsulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#private">Private</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#protected">Protected</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#public">Public</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#how-scope-affects-access">How scope affects access</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#overloading">Overloading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#inheritance-subclassing">Inheritance (subclassing)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#what-is-a-subclass">What is a subclass?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#creating-a-subclass-from-an-existing-class">Creating a subclass from an existing class</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#creating-a-superclass-from-an-existing-class">Creating a superclass from an existing class</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#virtual-methods-overriding">Virtual methods (overriding)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#polymorphism">Polymorphism</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#animal-example">Animal example</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="subclassing_examples.html">Subclassing Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="constructors_and_destructors.html">Constructors and Destructors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced_oop_features.html">Advanced OOP Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interfaces.html">Interfaces</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../example_projects/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">TOPICS</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/advanced_features/index.html">Advanced features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/api_design/index.html">API design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/application_deployment/index.html">Application deployment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/application_structure/index.html">Application structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/build_automation/index.html">Build automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/code_management/index.html">Code management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/communication/index.html">Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/custom_controls/index.html">Custom controls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/data_processing/index.html">Data processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/debugging/index.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/declares/index.html">Declares</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/file_management/index.html">File management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/graphics/index.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/linux/index.html">Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/localizing_your_apps/index.html">Localizing your apps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/migrating_from_other_tools/index.html">Migrating from other development tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/office_automation/index.html">Office Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/os_information/index.html">OS information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/raspberry_pi/index.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/text_handling/index.html">Text handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/threading/index.html">Threading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/xojo_cloud/index.html">Xojo Cloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/xojoscript/index.html">XojoScript</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/compiler_directives/index.html">Compiler directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/console/index.html">Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/cryptography/index.html">Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/data_types/index.html">Data types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/deprecated/index.html">Deprecated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/exceptions/index.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/files/index.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/graphics/index.html"><cite>Graphics</cite></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/hardware/index.html">Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/language/index.html">Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/math/index.html">Math</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/mobile/index.html">Mobile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/os/index.html">OS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/pdf/index.html">PDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/text/index.html">Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/xojocloud/index.html">Xojo Cloud</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">RESOURCES</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/deprecations.html">Deprecations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/learn_object-oriented_programming.html">Learn object-oriented programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/previous_releases/index.html">Previous releases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/programming_the_raspberry_pi_with_xojo.html">Programming the Raspberry Pi with Xojo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/release_notes/2025r3.html">Xojo 2025r3 Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/reporting_bugs_and_making_feature_requests.html">Reporting bugs and making feature requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/system_requirements_for_current_release.html">System requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/extras/index.html">Extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/updating_older_projects.html">Updating older projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/videos/index.html">Videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/xojotalk_podcast.html">XojoTalk podcast</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ESPAÑOL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/guia_rapida/index.html">Guía Rápida</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/iniciacion.html">Iniciación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/tutorial/index.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">FINE PRINT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/copyrights_and_trademarks.html">Copyrights and trademarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/end_user_license_agreement.html">End User License Agreement</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Xojo</a>
+      </nav>
+ -->
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+<!-- 
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Object-Oriented Programming</a></li>
+      <li class="breadcrumb-item active">OOP design concepts</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+ -->
+<p>             
+  </p><section id="oop-design-concepts">
+<a name="//apple_ref/Section/OOP%20design%20concepts" class="dashAnchor"></a><h1 id="OOPdesignconcepts">OOP design concepts</h1>
+<p>This topic covers some of the important object-oriented design concepts that apply to classes: Encapsulation, Overloading, Inheritance and Polymorphism.</p>
+<section id="encapsulation">
+<span id="getting-started-object-oriented-programming-oop-design-concepts-encapsulation"></span><h2>Encapsulation</h2>
+<p>Encapsulation is the process of hiding information that does not need to be exposed to other parts of the code. With classes, you can control this using the scope of your properties and methods. In order from least visible to most visible, there are: Private, Protected and Public.</p>
+<img alt="../../_images/oop_design_concepts_class_scope.png" src="../../_images/oop_design_concepts_class_scope.png">
+<section id="private">
+<span id="getting-started-object-oriented-programming-oop-design-concepts-private"></span><h3>Private</h3>
+<p>Setting the scope to private means that the item is only accessibly from with the current class instance (or class for shared items). This makes it inaccessible to the rest of your code.</p>
+<p>Private is the most restrictive setting. It is good coding practice to get into the habit of setting your items to Private if they are not needed outside the class instance. Private items can be referenced by their name.</p>
+</section>
+<section id="protected">
+<span id="getting-started-object-oriented-programming-oop-design-concepts-protected"></span><h3>Protected</h3>
+<p>A scope of protected means the item is accessible from the current class instance (or the class itself for shared items) and its subclasses.</p>
+<p>A Protected method, property, or constant is available only to other code within the class and subclasses based on the class. It is inaccessible to the rest of your code. When other code in the class needs to access a Protected method, property, or constant, you reference it by name. If you try to access a Protected method, property, or constant outside of the class, you will get an error message indicating that the item is out of scope when you try to run your project.</p>
+</section>
+<section id="public">
+<span id="getting-started-object-oriented-programming-oop-design-concepts-public"></span><h3>Public</h3>
+<p>A Public method, property, or constant is available to code throughout the project. Within the class, you can refer to the item by its name. In code outside the class, you reference it using dot notation using the class reference and the name, such as:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell0"><span></span><span class="nv">car</span><span class="p">.</span><span class="nv">Model</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="how-scope-affects-access">
+<span id="getting-started-object-oriented-programming-oop-design-concepts-how-scope-affects-access"></span><h3>How scope affects access</h3>
+<p>Given ClassA as an Object and ClassB is a subclass of ClassA.</p>
+<ul class="simple">
+<li><p>ClassA defines a public method, MyPublicMethod. That method can be called from any code.</p></li>
+<li><p>ClassA defines a protect method, MyProtectedMethod. Code in ClassA or ClassB can call that method.</p></li>
+<li><p>ClassA defines a private method, MyPrivateMethod. Only code in ClassA may call the method.</p></li>
+</ul>
+</section>
+</section>
+<section id="overloading">
+<span id="getting-started-object-oriented-programming-oop-design-concepts-overloading"></span><h2>Overloading</h2>
+<p>Overloading is the term for methods that have the same name, but have different method signatures (such as a different number of parameters or different data types for the parameters).</p>
+<p>You cannot overload methods based on different return types, although overloads do distinguish between having any return type and not having a return type at all.</p>
+<p>To overload a method in your own classes, add a new method to the class and give it the same name as an existing method, but with different parameters. The method appears in the Navigator with the overloaded parameters shown below the method so that you can tell them apart.</p>
+<img alt="../../_images/oop_design_concepts_class_method_overloading.png" src="../../_images/oop_design_concepts_class_method_overloading.png">
+<p>To overload methods in built-in framework classes, you first need to create a subclass using inheritance.</p>
+<p>You can also overload operators using a variety of specially implemented functions. A good example of a built-in overloaded operator is the “+” operator. If its arguments are numbers, it computes the sum; if the arguments are text, it concatenates the text. Refer to Operator Overloading for more information.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Overloading by return type or by having no return type is not currently supported for Android.</p>
+</div>
+</section>
+<section id="inheritance-subclassing">
+<span id="getting-started-object-oriented-programming-oop-design-concepts-inheritance-subclassing"></span><h2>Inheritance (subclassing)</h2>
+<p>Inheritance a feature of object-oriented programming where you create a new class that is based on an existing class. The new class is called the subclass and the existing class is called the super class. The subclass "inherits" and can thus use all the public and protected properties and methods of its superclass.</p>
+<p>Why is this useful? You may find situations where you would like to have an object that is a slightly altered version of one of the built-in classes. For example, you might want a version of the TextArea control that disables the Cut and Copy items on the Edit menu, preventing the user from putting sensitive data on the Clipboard. You might want to create a List Box that, by default, has the months of the year in it. You can create your own versions of these built-in classes by creating subclasses that you add to your project.</p>
+<p>There's an important difference between adding an instance of TextField to a window versus adding a subclass based on TextField to your project. In the latter case, you can customize the subclass based on TextField itself and use instances of the customized subclass in several places in the application. You can also save the customized subclass so that you can reuse it in other projects.</p>
+<section id="what-is-a-subclass">
+<span id="getting-started-object-oriented-programming-oop-design-concepts-what-is-a-subclass"></span><h3>What is a subclass?</h3>
+<p>A subclass is a class that has a super class. A super class is a class the subclass is based on, also sometimes called the parent class. Subclasses inherit all of their super's (public or protected) properties, methods and constants. The subclass can also implement any event handlers that were not implemented on the super class or it can implement event definitions on the super class.</p>
+<p>In fact, a subclass works identically to its super class until you start modifying it. After that, it's different from its super class only in the ways you make it different by adding properties, modifying events, or adding or modifying methods.</p>
+<p>A subclass can use any of the public or protected properties and methods on the super class by default.</p>
+</section>
+<section id="creating-a-subclass-from-an-existing-class">
+<span id="getting-started-object-oriented-programming-oop-design-concepts-creating-a-subclass-from-an-existing-class"></span><h3>Creating a subclass from an existing class</h3>
+<p>There are several ways to create a subclass from an existing class in your project or from an existing framework class.</p>
+<ol class="arabic simple">
+<li><p>If want to subclass a built-in control class, you can drag the control from the Library to the Navigator.</p></li>
+<li><p>You can select a class in the Navigator and use the contextual menu option “New Subclass” to create a new subclass based on the selected class.</p></li>
+<li><p>You can add a class to your project (using the Insert button on the toolbar or the Insert menu) and then manually change its Super property to the name of the class that it is based on. You can just type the name of the superclass in the Super field or you can click the small "pencil" button icon next to the field to display the Select Super Class window where you can choose a class.</p></li>
+</ol>
+<img alt="../../_images/oop_design_concepts_select_superclass.png" src="../../_images/oop_design_concepts_select_superclass.png">
+</section>
+<section id="creating-a-superclass-from-an-existing-class">
+<span id="getting-started-object-oriented-programming-oop-design-concepts-creating-a-superclass-from-an-existing-class"></span><h3>Creating a superclass from an existing class</h3>
+<p>If you have an existing class that you have determined should really be a subclass, you can create a super class from it. Use the contextual menu for the class and select “Extract Superclass”. This opens a window that allows you to specify the name of the super class and to choose the method and properties to move from the class to the super class.</p>
+<img alt="../../_images/oop_design_concepts_extract_superclass.png" src="../../_images/oop_design_concepts_extract_superclass.png">
+<p>If you extract a superclass from an existing subclass, the new class will be added between the old superclass and the current subclass.</p>
+</section>
+</section>
+<section id="virtual-methods-overriding">
+<span id="getting-started-object-oriented-programming-oop-design-concepts-virtual-methods-overriding"></span><h2>Virtual methods (overriding)</h2>
+<p>Virtual methods provide a way for a subclass to override its own version of a method that its super class has. Ordinarily, a subclass inherits the methods belonging to its parent.</p>
+<p>When a subclass has a method that has the same name (and parameters) as a method on the super class, the subclass method is instead called. This is referred to as “overriding”. You can still call the method on the superclass by calling it specifically using the <a class="reference internal" href="../../api/language/super.html"><span class="doc">Super</span></a> prefix with the method call:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell1"><span></span><span class="bp">Super</span><span class="p">.</span><span class="nv">MethodName</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="polymorphism">
+<span id="getting-started-object-oriented-programming-oop-design-concepts-polymorphism"></span><h2>Polymorphism</h2>
+<p>Polymorphism is the ability to have completely different data types (typically classes) behave in a uniform manner. You can do this using inheritance and overriding, inheritance and events or class interfaces.</p>
+<section id="animal-example">
+<span id="getting-started-object-oriented-programming-oop-design-concepts-animal-example"></span><h3>Animal example</h3>
+<p>A simple example of this is the Animal, Cat and Dog relationship. If you want to have a generic animal object that knows how to speak “Meow!” or “Woof!” depending on whether it is actually a Cat or Dog, you could implement it using inheritance and overriding.</p>
+<p>First, create a new class called Animal. Add to it a Speak method that returns String. Now create a subclass of Animal, called Cat. Add to it a Speak method that returns String. This means you are overriding the unimplemented Speak method on Animal. The code for this method is:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell2"><span></span><span class="kr">Return</span> <span class="s">"Meow!"</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Next, create another subclass of Animal, called Dog. Add to it a Speak method that returns a String with this code:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell3"><span></span><span class="kr">Return</span> <span class="s">"Woof!"</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>To test this, add a button to a layout. In the Pressed event of the button add code to create an array of Animals and then to loop through the array calling the Speak method:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell4"><span></span><span class="kd">Var</span> <span class="nv">animals</span><span class="p">()</span> <span class="kr">As</span> <span class="n n-XojoType">Animal</span>
+
+<span class="nv">animals</span><span class="p">.</span><span class="nv">Add</span><span class="p">(</span><span class="kr">New</span> <span class="nv">Cat</span><span class="p">)</span>
+<span class="nv">animals</span><span class="p">.</span><span class="nv">Add</span><span class="p">(</span><span class="kr">New</span> <span class="nv">Dog</span><span class="p">)</span>
+
+<span class="kr">For</span> <span class="kr">Each</span> <span class="nv">a</span> <span class="kr">As</span> <span class="n n-XojoType">Animal</span> <span class="kr">In</span> <span class="nv">animals</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="nv">a</span><span class="p">.</span><span class="nv">Speak</span><span class="p">)</span>
+<span class="kr">Next</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>When you run this code, you will see “Meow!” and then “Woof!”. Because Cat and Dog are both subclasses of Animal, they are allowed to be assigned to a variable (the animals array) with a type of Animal. So an Animal can be either a Cat or Dog.</p>
+<p>And when you call the Speak method of Animal (in the loop), because of polymorphism, your code calls the Speak method of the actual subclass type that was added to the array.</p>
+<p>You can also achieve the same effect by using Inheritance with Events or with Class Interfaces.</p>
+<div class="admonition seealso" id="getting-started-object-oriented-programming-oop-design-concepts-see-also">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="advanced_oop_features.html"><span class="doc">Advanced OOP Features</span></a> topic</p>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="oop_classes.html" class="btn btn-neutral float-left" title="OOP classes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="subclassing_examples.html" class="btn btn-neutral float-right" title="Subclassing examples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p>© Copyright 2025, Xojo, Inc.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   <p>Have a suggestion about the docs? <a href="https://www.xojo.com/newissue">Let us know.</a></p><p>Docs for the Xojo programming language and IDE</p>
+<button onclick="topFunction()" class="btn btn-neutral" id="topbutton" title="Top" accesskey="t" rel="top" style="display: none;">Top <span class="fa fa-arrow-circle-up"></span></button>
+
+
+</footer>
+        
+      
+    
+  
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+
+</body></html>

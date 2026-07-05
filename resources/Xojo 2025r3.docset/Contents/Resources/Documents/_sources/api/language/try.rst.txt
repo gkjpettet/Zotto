@@ -1,0 +1,113 @@
+Keyword
+
+====
+Try
+====
+
+
+----
+
+
+
+Description
+-----------
+Used to handle :doc:`RuntimeException</api/exceptions/runtimeexception>` errors prior to the :doc:`Exception</api/exceptions/exception>` statement. 
+
+.. _/api/language/try/usage:
+
+Usage
+-----
+
+.. code:: xojo
+
+    Try
+      ' Your code
+    Catch [ [ errorParameter As ] ErrorType ]
+      ' Your code to handle the exception
+    Finally
+      ' Your code that will execute even if an exception has occurred
+    End [ Try ]
+
+
+.. csv-table::
+   :header: "Part", "Description"
+   :widths: auto
+
+   "`Try`", "The code that that while executing will results in the Catch section executing should an exception occur."
+   :doc:`Catch</api/language/catch>`, "Optional. This code executes should an exception occur. The optional *errorParameter* allows you to be specific about the type of exception (:doc:`IOException</api/exceptions/ioexception>`, :doc:`RuntimeException</api/exceptions/runtimeexception>`, etc.) you wish to catch. The *errorType* is also optional but can only be used in conjunction with an *errorParameter*. A `Try` Catch statement can continue multiple Catch statements that handle different types of exceptions."
+   :doc:`Finally</api/language/finally>`, "Optional. This code that executes regardless of whether or not an exception occurred."
+   ":doc:`End</api/language/end>` `Try`", "Signifies the end of the `Try` Catch statement. The `Try` keyword here is optional."
+
+
+Notes
+-----
+The `Try` statement is similar to the :doc:`Exception</api/exceptions/exception>` statement. Exceptions that occur within the `Try` statement are caught by the :doc:`Catch</api/language/catch>` statement. It has the same syntax as the :doc:`Exception</api/exceptions/exception>` statement. See the :doc:`RuntimeException</api/exceptions/runtimeexception>` statement or the Runtime Errors theme for descriptions of each type of runtime error.
+
+Unlike the :doc:`Exception</api/exceptions/exception>` statement, `Try` statements can be nested. If a `Try` statement does not handle an exception or re-raises it, it can be handled by the next outermost `Try` statement, or by the :doc:`Exception</api/exceptions/exception>` statement itself if there are no containing `Try` statements.
+
+A `Try` statement can contain its own :doc:`Finally</api/language/finally>` statement. The code in the :doc:`Finally</api/language/finally>` statement will execute regardless of whether or not an exception was raised within the `Try` statement. However, the code in the `Finally` block does *not* execute if you exit the `Try` or `Catch` statement with a :doc:`Return</api/language/return>` statement. Please note that Android is an exception here. Kotlin also calls `Finally` statements after the `Return` statement has been used.
+
+
+
+Sample code
+-----------
+This example uses the :doc:`Catch</api/language/catch>` statement in a window's Opening event handler to handle out of memory exceptions when trying to draw an imported gif image. The variable MyPicture is a global property of type :doc:`Picture</api/graphics/picture>`. The picture "Logo" has been added to the Project.
+
+.. code:: xojo
+    
+    Try
+      MyPicture = New Picture(Logo.Width, Logo.Height)
+      MyPicture.Graphics.DrawPicture(Logo, 0, 0)
+    Catch err As OutOfMemoryException
+      MessageBox("Insufficient memory to draw the picture!")
+    End Try
+
+
+----
+
+The following example handles an attempt to access a nonexistent value in a :doc:`Dictionary</api/language/dictionary>`.
+
+.. code:: xojo
+    
+    Try
+      someValue = myDict.Value("doesn't exist")
+    Catch err As KeyNotFoundException
+      MessageBox("The requested key does not exist.")
+    End Try
+
+
+----
+
+The following catches any exception in the code block:
+
+.. code:: xojo
+    
+    Try
+      Var d As DateTime
+      Var day As Integer = d.Day ' NilObjectException will be caught below
+    Catch e As RunTimeException
+      If e IsA EndException Or e IsA ThreadEndException Then
+        Raise e ' Re-raise the exception for the framework
+      End If
+    
+      MessageBox(e.Message)
+    End Try
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Catch</api/language/catch>`, :doc:`Exception</api/exceptions/exception>`, :doc:`Finally</api/language/finally>`, :doc:`Function</api/language/function>`, :doc:`Raise</api/language/raise>`, :doc:`Sub</api/language/sub>` statements; :doc:`RuntimeException</api/exceptions/runtimeexception>` class; :doc:`Exception Handling</getting_started/debugging/exception_handling>` topic

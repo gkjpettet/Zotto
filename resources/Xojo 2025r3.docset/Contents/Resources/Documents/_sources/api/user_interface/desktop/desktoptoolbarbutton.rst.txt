@@ -1,0 +1,380 @@
+Class
+
+====================
+DesktopToolbarButton
+====================
+
+.. rst-class:: forsearch
+
+Toolbar
+
+.. rst-class:: forsearch
+
+ToolbarButton
+
+----
+
+
+
+Description
+-----------
+A button for a :doc:`DesktopToolbar</api/user_interface/desktop/desktoptoolbar>`. Use the `DesktopToolbarButton` class to create the items in cross-platform toolbars. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`ButtonStyle<desktoptoolbarbutton.buttonstyle>`, :ref:`ButtonStyles<desktoptoolbarbutton.buttonstyles>`,,
+   :ref:`Caption<desktoptoolbarbutton.caption>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Enabled<desktoptoolbarbutton.enabled>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`Icon<desktoptoolbarbutton.Icon>`, :doc:`Picture</api/graphics/picture>`,,
+   :ref:`Menu<desktoptoolbarbutton.menu>`, :doc:`DesktopMenuItem</api/user_interface/desktop/desktopmenuitem>`,,
+   :ref:`Name<desktoptoolbarbutton.name>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Pressed<desktoptoolbarbutton.pressed>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`Tag<desktoptoolbarbutton.tag>`, :doc:`Variant</api/data_types/variant>`,,
+   :ref:`Tooltip<desktoptoolbarbutton.tooltip>`, :doc:`String</api/data_types/string>`,,
+
+
+
+
+Enumerations
+------------
+
+
+
+
+.. _desktoptoolbarbutton.buttonstyles:
+
+.. rst-class:: forsearch
+
+DesktopToolbarButton.ButtonStyles
+
+ButtonStyles
+************
+
+  Specifies the type of button.
+
+  .. csv-table::
+    :header: "enum", "Description"
+    :widths: auto
+
+    "PushButton", "The ToolButton is a pushbutton."
+    "ToggleButton", "The ToolbarButton is a button that toggles between its normal and depressed state. It does not affect the state of any other Toggle buttons in the Toolbar. On macOS, only a single ToggleButton may be in the ""Pressed"" state at one time. Pressing one changes the state of the other toggle buttons, effectively making them work similarly to RadioButtons."
+    "Separator", "The ToolbarButton is a separator. Not supported on macOS."
+    "DropDown", "The ToolbarButton is a drop-down menu. On Windows, an arrow is drawn by default. To specify the menu, assign it to the :ref:`Menu<desktoptoolbarbutton.menu>` property of the :doc:`DesktopToolbarButton</api/user_interface/desktop/desktoptoolbarbutton>` class. Handle the selected menu item in the :ref:`MenuItemSelected<desktoptoolbar.menuitemselected>` event of the :doc:`DesktopToolbar</api/user_interface/desktop/desktoptoolbar>` class. See the example for the ToolbarButton class."
+    "SeparateDropDown", "The ToolbarButton is a drop-down menu with a separate down arrow on its right. There is room for the caption and the icon. To specify the menu, assign it to the :ref:`Menu<desktoptoolbarbutton.menu>` property of the :doc:`DesktopToolbarButton</api/user_interface/desktop/desktoptoolbarbutton>` class. Handle the selected menu item in the :ref:`MenuItemSelected<desktoptoolbar.menuitemselected>` event of the :doc:`DesktopToolbar</api/user_interface/desktop/desktoptoolbar>` class. See the example for the `DesktopToolbarButton` class."
+    "Space", "The ToolbarButton is a fixed-width space between ToolbarButtons. This is not supported on Windows, so no extra button or space appears."
+    "FlexibleSpace", "The ToolbarButton is a variable-width space between ToolbarButtons. It right-aligns the buttons to its right as the window is resized. This is not supported on Windows, so no extra space or button will be inserted."
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _desktoptoolbarbutton.buttonstyle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopToolbarButton.ButtonStyle
+
+**ButtonStyle** As :ref:`ButtonStyles<desktoptoolbarbutton.buttonstyles>`
+
+  Determines the type of button. 
+
+  Get and set this property using the :ref:`DesktopToolbarButton<desktoptoolbarbutton.buttonstyles>` enumeration.
+
+.. _desktoptoolbarbutton.caption:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopToolbarButton.Caption
+
+**Caption** As :doc:`String</api/data_types/string>`
+
+  The caption of the ToolbarItem.
+
+  This property can be set inside the IDE or programmatically.
+
+  To set an accelerator character, precede the character in the Caption with an ampersand.  In order to show an ampersand in the Caption, use two ampersands in a row.
+
+  This code sets the caption of the ToolBarItem to "Bold".
+
+  .. code:: xojo
+      
+    Me.Caption = "Bold"
+
+
+.. _desktoptoolbarbutton.enabled:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopToolbarButton.Enabled
+
+**Enabled** As :doc:`Boolean</api/data_types/boolean>`
+
+  :doc:`True</api/language/true>` if the **DesktopToolbarItem** is enabled. 
+
+.. _desktoptoolbarbutton.icon:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopToolbarButton.Icon
+
+**Icon** As :doc:`Picture</api/graphics/picture>`
+
+  The picture to be displayed by the `DesktopToolbarButton`. 
+
+  This example adds icons to the Cities menu and each :doc:`DesktopMenuItem</api/user_interface/desktop/desktopmenuitem>` in the Opening event of the :doc:`DesktopToolbar</api/user_interface/desktop/desktoptoolbar>`.
+
+  .. code:: xojo
+    
+    Var DropDownButton As New DesktopToolbarButton
+    DropDownButton.ButtonStyle = DesktopToolbarButton.ButtonStyles.DropDownMenu
+    DropDownButton.Caption = "Cities"
+
+    ' create a menu
+    Var myMenu As New DesktopMenuItem
+    Var myMenuItem1 As New DesktopMenuItem
+    Var myMenuItem2 As New DesktopMenuItem
+    Var myMenuitem3 As New DesktopMenuItem
+
+    DropDownButton.Name = "Cities Menu"
+    myMenu.Text = "Cities"
+    myMenu.Icon = IndiaImage
+
+    myMenuItem1.Text = "Grand Blanc"
+    myMenuItem2.Text = "Bad Axe"
+    myMenuitem3.Text = "Flint"
+    ' icons added to the project
+    myMenuItem1.Icon = SaturnImage
+    myMenuItem2.Icon = VenusImage
+    myMenuItem3.Icon = UranusImage
+    myMenu.AddMenu(myMenuItem1)
+    myMenu.AddMenu(myMenuItem2)
+    myMenu.AddMenu(myMenuItem3)
+
+    ' assign the new menu to the toolbar button.
+    DropDownButton.Menu = myMenu
+
+    ' add to the toolbar
+    Me.AddButton(DropDownButton)
+
+
+.. _desktoptoolbarbutton.menu:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopToolbarButton.Menu
+
+**Menu** As :doc:`DesktopMenuItem</api/user_interface/desktop/desktopmenuitem>`
+
+  The menu that is used with a button of style DropDown or SeparateDropDown. Use the :ref:`ButtonStyle<desktoptoolbarbutton.buttonstyle>` property to set the type of button. 
+
+  This example is in the `DesktopToolbarButton` example discussed on the page for this class. This code is in the Opening event of a DesktopToolbar. It builds the menu, attaches it to a DropDownButton, and adds it to the toolbar.
+
+  .. code:: xojo
+      
+      DropDownButton = New DesktopToolbarButton
+      DropDownButton.ButtonStyle = DesktopToolbarButton.ButtonStyles.DropDownMenu
+      DropDownButton.Caption = "Cities"
+        
+      ' create a menu
+      Var myMenu As New DesktopMenuItem
+      Var myMenuItem1 As New DesktopMenuItem
+      Var myMenuItem2 As New DesktopMenuItem
+      Var myMenuitem3 As New DesktopMenuItem
+        
+      DropDownButton.Name = "Cities Menu"
+      myMenu.Text = "Cities"
+        
+      myMenuItem1.Text = "Grand Blanc"
+      myMenuItem2.Text = "Bad Axe"
+      myMenuitem3.Text = "Flint"
+      myMenu.AddMenu(myMenuItem1)
+      myMenu.AddMenu(myMenuItem2)
+      myMenu.AddMenu(myMenuItem3)
+        
+      ' assign the new menu to the toolitem..
+      DropDownButton.Menu = myMenu
+        
+      ' add to the toolbar
+      Me.AddButton(DropDownButton)
+
+
+.. _desktoptoolbarbutton.name:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopToolbarButton.Name
+
+**Name** As :doc:`String</api/data_types/string>`
+
+  The name of the **DesktopToolbarItem**. 
+
+.. _desktoptoolbarbutton.pressed:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopToolbarButton.Pressed
+
+**Pressed** As :doc:`Boolean</api/data_types/boolean>`
+
+  :doc:`True</api/language/true>` if the `DesktopToolbarButton` was pressed. It can be used to set the toggled state of a toggle-style `DesktopToolbarButton` at runtime. 
+
+.. _desktoptoolbarbutton.tag:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopToolbarButton.Tag
+
+**Tag** As :doc:`Variant</api/data_types/variant>`
+
+  A "hidden" value associated with the toolbar item. 
+
+  The tag is accessible via code when the user chooses the toolbar item but, unlike the Caption property, is not displayed in the toolbar.
+
+  This example is in the Toolbar Opening event of the main window.
+
+  .. code:: xojo
+    
+    Me.SaveButton.Tag = folderItemToSave
+
+
+.. _desktoptoolbarbutton.tooltip:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopToolbarButton.Tooltip
+
+**Tooltip** As :doc:`String</api/data_types/string>`
+
+  The tooltip that is displayed when the pointer is over the **DesktopToolbarItem**. 
+
+
+
+Sample code
+-----------
+This code creates a `DesktopToolbarButton` of style Drop-down and adds it to the toolbar. The window has a property DropDownButton as `DesktopToolbarButton`. The :ref:`Opening<desktopcontrol.opening>` event of the Toolbar in the window has the following code:
+
+.. code:: xojo
+    
+    Var dropDownButton As New DesktopToolbarButton
+    dropDownButton.ButtonStyle = DesktopToolbarButton.ButtonStyles.DropDownMenu
+    dropDownButton.Caption = "Cities"
+    dropDownButton.Name = "CitiesMenu"
+      
+    ' Create a menu
+    Var myMenu As New DesktopMenuItem
+    myMenu.AddMenu(New DesktopMenuItem("Grand Blanc"))
+    myMenu.AddMenu(New DesktopMenuItem("Bad Axe"))
+    myMenu.AddMenu(New DesktopMenuItem("Flint"))
+      
+    ' Assign the new menu to the toolitem..
+    dropDownButton.Menu = myMenu
+      
+    ' Add to the toolbar
+    Me.AddButton(dropDownButton)
+
+
+----
+
+The following code in the :doc:`Toolbar's</api/user_interface/desktop/desktoptoolbar>` MenuItemSelected event handles the menu selection.
+
+.. code:: xojo
+    
+    Event MenuItemSelected(button As DesktopToolbarItem, selectedItem As DesktopMenuItem)
+      Select Case selectedItem.Text
+      Case "Grand Blanc"
+        MessageBox("You chose Grand Blanc from the " + selectedItem.Name + " .")
+      Case "Flint"
+        MessageBox("You chose Flint from the " + selectedItem.Name + " .")
+      Case "Bad Axe"
+        MessageBox("you chose Bad Axe from the " + selectedItem.Name + " .")
+      End Select
+    End Event
+
+
+----
+
+This code adds a toggle style button to the toolbar. This code is in the :ref:`Opening<desktopcontrol.opening>` event of the Toolbar:
+
+.. code:: xojo
+    
+    Var toggleButton As New DesktopToolbarButton
+    toggleButton.ButtonStyle = DesktopToolbarButton.ButtonStyles.ToggleButton
+    toggleButton.Caption = "Toggle"
+    Me.AddButton(toggleButton)
+
+
+----
+
+This code will push a toggle style button that is the first button on a toolbar (code is in the :ref:`Opening<desktopcontrol.opening>` event handler of the Toolbar):
+
+.. code:: xojo
+    
+    ToolButton.Pressed = Not DesktopToolbarButton.Pressed
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Desktop"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`DesktopToolbarItem</api/user_interface/desktop/desktoptoolbaritem>` parent class; :doc:`DesktopToolbar</api/user_interface/desktop/desktoptoolbar>` class.

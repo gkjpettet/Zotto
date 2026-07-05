@@ -1,0 +1,57 @@
+.. meta::
+   :robots: noindex
+
+Method
+
+======================
+FolderItem.OpenAsSound
+======================
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2019r2. Please use :ref:`Sound.Open<sound.open>` as a replacement.
+
+
+
+Description
+-----------
+Opens the **FolderItem** to be read and returns its contents as a sound object. 
+
+
+
+Notes
+-----
+
+On macOS `OpenAsSound` recognizes sound formats that `Core Audio can play <https://developer.apple.com/library/ios/documentation/MusicAudio/Conceptual/CoreAudioOverview/SupportedAudioFormatsMacOSX/SupportedAudioFormatsMacOSX.html>`_.
+
+On Windows WAVs, WMAs, MP3s, and MIDI files can be played, but only WAVs play with `DirectSound <http://msdn.microsoft.com/en-us/library/windows/desktop/ee416960(v=vs.85).aspx>`_ (this allows individual pan and volume settings for each sound. You can also play multiple sounds simultaneously).
+
+On Linux `GStreamer <http://gstreamer.freedesktop.org>`_, `xine <http://www.xine-project.org/home>`_, or `libsndfile <http://en.wikipedia.org/wiki/Libsndfile>`_ is used (in that order if available).  :doc:`Nil</api/language/nil>` is returned if the sound can't be read or isn't a sound file at all.
+
+
+
+Sample code
+-----------
+This example loads a sound file called “hello.mp3” from the current directory (folder) into a :doc:`Sound</api/os/sound>` object and plays it.
+
+
+
+.. code:: xojo
+    
+    Dim f As FolderItem
+    f = GetFolderItem("hello.mp3")
+    
+    If f <> Nil And f.Exists Then
+      Dim s As Sound
+      s = f.OpenAsSound
+      s.Play
+    End If
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.

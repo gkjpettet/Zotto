@@ -1,0 +1,443 @@
+Class
+
+=======
+WebFile
+=======
+
+
+----
+
+
+
+Description
+-----------
+`WebFile` is used to create binary content for the user to download. As long as the `WebFile` is in memory (something has a reference to it) the file will be available. Once the object is disposed of, the file will no longer be available for download. Make sure you keep a reference in a :doc:`WebPage</api/user_interface/web/webpage>`, the session or on a control to make sure the `WebFile` lives long enough for the download to finish.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Cached<webfile.cached>`, :doc:`Boolean</api/data_types/boolean>`, ✓,
+   :ref:`FileName<webfile.filename>`, :doc:`String</api/data_types/string>`,,
+   :ref:`ForceDownload<webfile.forcedownload>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`MIMEType<webfile.mimetype>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Session<webfile.session>`, :doc:`WebSession</api/web/websession>`,,
+   :ref:`URL<webfile.url>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`UseCompression<webfile.usecompression>`, :doc:`Boolean</api/data_types/boolean>`,,
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Data<webfile.data>`, "",:doc:`MemoryBlock</api/language/memoryblock>`
+   "", ":doc:`Assigns</api/language/assigns>` value As :doc:`MemoryBlock</api/language/memoryblock>`", ,
+   :ref:`Download<webfile.download>`, "", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`Identifier<webfile.identifier>`, "", ":doc:`String</api/data_types/string>`",
+   :ref:`Open<webfile.open>`, "file As :doc:`FolderItem</api/files/folderitem>`, inMemory As :doc:`Boolean</api/data_types/boolean>` = :doc:`True</api/language/true>`", "`WebFile`", ✓
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`Downloaded<webfile.downloaded>`, "", ""
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _webfile.cached:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebFile.Cached
+
+**Cached** As :doc:`Boolean</api/data_types/boolean>`
+
+  Indicates whether or not the file is cached on the browser.
+
+  This property is read-only.
+
+
+.. _webfile.filename:
+
+----
+
+.. rst-class:: forsearch
+
+WebFile.FileName
+
+**FileName** As :doc:`String</api/data_types/string>`
+
+  The name of the file. 
+
+  Create a new file for downloading:
+
+  .. code:: xojo
+      
+    TextFile = New WebFile ' TextFile is a property of the web page
+    TextFile.MimeType = "text/plain"
+    TextFile.ForceDownload = True ' If False, the browser may try to display the file instead of download it
+    TextFile.FileName = "TextFile.txt"
+      
+    TextFile.Data = "Hello, world!"
+      
+    Self.GoToURL(TextFile.URL) ' This causes the file to be downloaded
+
+
+.. _webfile.forcedownload:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebFile.ForceDownload
+
+**ForceDownload** As :doc:`Boolean</api/data_types/boolean>`
+
+  Indicates whether the browser will always download the file instead of trying to display it (depending on the :ref:`MIMEType<webfile.mimetype>`). The default is :doc:`False</api/language/false>`.
+
+  When :doc:`True</api/language/true>`, the browser will always download the file rather than try to display it. For example, most web browsers will try to display simple text files and many will display PDF files inline. Set ForceDownload to :doc:`True</api/language/true>` to instead ensure these types of files are downloaded instead.
+
+  If you find that FireFox users can't download files, try using :ref:`Self.GoToURL<webcontrol.gotourl>` and pass :doc:`True</api/language/true>` for the InNewWindow parameter as well as having the user disable popup blockers.
+
+  Create a new file for downloading:
+
+  .. code:: xojo
+      
+    TextFile = New WebFile ' TextFile is a property of the web page
+    TextFile.MimeType = "text/plain"
+    TextFile.ForceDownload = True ' If False, the browser may try to display the file instead of download it
+    TextFile.FileName = "TextFile.txt"
+      
+    TextFile.Data = "Hello, world!"
+      
+    Self.GoToURL(TextFile.URL) ' This causes the file to be downloaded
+
+
+.. _webfile.mimetype:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebFile.MIMEType
+
+**MIMEType** As :doc:`String</api/data_types/string>`
+
+  This is the MIME type of the content. Browsers rely on this to determine what to do with the content. Setting :ref:`WebFile<webfile.forcedownload>` to :doc:`True</api/language/true>` will override the MIMEType. Defaults to "application/octet-stream". 
+
+  This example creates a text file to make available for download. You can put it on the Pressed event handler for a :doc:`WebButton</api/user_interface/web/webbutton>` so that the file is downloaded when the user clicks the button:
+
+  .. code:: xojo
+      
+    TextFile = New WebFile ' TextFile is a property of the web page
+    TextFile.MimeType = "text/plain"
+    TextFile.ForceDownload = True ' If False, the browser may try to display the file instead of download it
+    TextFile.FileName = "TextFile.txt"
+      
+    TextFile.Data = "Hello, world!"
+      
+    Self.GoToURL(TextFile.URL) ' This causes the file to be downloaded
+
+
+.. _webfile.session:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebFile.Session
+
+**Session** As :doc:`WebSession</api/web/websession>`
+
+  Session defaults to the current session which means it will only be accessible from that session. 
+
+  .. tip:: Maintaining separate files for each session will use up more memory. To make a file accessible to all sessions and thus be stored in memory only once, set the Session property to :doc:`Nil</api/language/nil>`.
+
+.. _webfile.url:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebFile.URL
+
+**URL** As :doc:`String</api/data_types/string>`
+
+  The url to the file. Best used with :ref:`WebControl.GoToURL<webcontrol.gotourl>`. 
+
+  This property is read-only.
+
+  The Downloading example project uses `WebFile`.URL to download the png test file that was opened in the :doc:`WebApplication</api/web/webapplication>` event. The code for the Static Download button is:
+
+  .. code:: xojo
+      
+    If App.LogoFile <> Nil Then
+      Self.GoToURL(App.LogoFile.URL)
+    Else
+      MessageBox("Whoops, no logo file available")
+    End If
+
+
+.. _webfile.usecompression:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebFile.UseCompression
+
+**UseCompression** As :doc:`Boolean</api/data_types/boolean>`
+
+  Determines if the web framework should compress a file before sending it to browsers that support gzip compression. The default value is :doc:`True</api/language/true>`.
+
+
+
+Method descriptions
+-------------------
+
+.. _webfile.data:
+
+----
+
+.. rst-class:: forsearch
+
+WebFile.Data
+
+**Data** As :doc:`MemoryBlock</api/language/memoryblock>`
+
+**Data**\(:doc:`Assigns</api/language/assigns>` value As :doc:`MemoryBlock</api/language/memoryblock>`)
+
+  Contains the data in the file. *Data* is initially a 0-byte :doc:`MemoryBlock</api/language/memoryblock>`. The developer should create a new :doc:`MemoryBlock</api/language/memoryblock>` of the size that will be needed to store the data. 
+
+  You can also just assign a :doc:`String</api/data_types/string>` as the *Data*.
+
+  Create a new file for downloading:
+
+  .. code:: xojo
+      
+    TextFile = New WebFile ' TextFile is a property of the web page
+    TextFile.MimeType = "text/plain"
+    TextFile.ForceDownload = True ' If False, the browser may try to display the file instead of download it
+    TextFile.FileName = "TextFile.txt"
+      
+    TextFile.Data = "Hello, world!"
+      
+    Self.GoToURL(TextFile.URL) ' This causes the file to be downloaded
+
+.. _webfile.download:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebFile.Download
+
+**Download** As :doc:`Boolean</api/data_types/boolean>`
+
+  Asks the browser to download the file. If this method returns :doc:`True</api/language/true>`, it means that the request was sent to the browser, not that it was actually downloaded.
+
+  This example creates a text file to make available for download. You can put it on the Pressed event handler for a :doc:`WebButton</api/user_interface/web/webbutton>` so that the file is downloaded when the user clicks the button:
+
+  .. code:: xojo
+      
+    TextFile = New WebFile ' TextFile is a property of the web page
+    TextFile.MimeType = "text/plain"
+    TextFile.ForceDownload = True ' If False, the browser may try to display the file instead of download it
+    TextFile.FileName = "TextFile.txt"
+      
+    TextFile.Data = "Hello, world!"
+      
+    If TextFile.Download Then ' This causes the file to be downloaded
+      ' Download requested
+    End If
+
+
+.. _webfile.identifier:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebFile.Identifier
+
+**Identifier** As :doc:`String</api/data_types/string>`
+
+  An identifier that is unique to this `WebFile`.
+
+.. _webfile.open:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebFile.Open
+
+**Open**\(file As :doc:`FolderItem</api/files/folderitem>`, inMemory As :doc:`Boolean</api/data_types/boolean>` = :doc:`True</api/language/true>`) As `WebFile`
+
+  Converts the passed :doc:`FolderItem</api/files/folderitem>` to a `WebFile` that can be downloaded. The entire *file* is loaded in memory when *inMemory* is :doc:`True</api/language/true>` (the default). When *inMemory* is :doc:`False</api/language/false>`, the file is referenced directly from the disk and data is accessed in 64K chunks.
+
+  This method is :doc:`shared</api/language/shared>`.
+
+  Loading the entire *file* into memory means that the largest file that can be used is limited to the amount of free memory, up to a maximum of about 3GB or so.
+
+  When the *inMemory* parameter is :doc:`False</api/language/false>`, the file is attempted to be loaded using 64K chunks. It is still possible, depending on the OS, for the entire file to be temporarily loaded into memory. This is not permanent as this memory will be released by the OS as part of its normal housecleaning.
+
+  If you want to download an existing file on the server, you need to create a `WebFile` that points to it and save the reference. The best way to do this is to use a property of the :doc:`WebApplication</api/web/webapplication>` class. In the App.Opening event handler:
+
+  .. code:: xojo
+      
+    Var f As FolderItem = New FolderItem("MyFile.txt", FolderItem.PathModes.Native) ' Get the file using a FolderItem
+    
+    If f <> Nil And f.Exists Then
+      ' Convert the FolderItem to a WebFile
+      App.MyFile = WebFile.Open(f) ' MyFile is a property on the App object
+      App.MyFile.ForceDownload = True
+    End If
+
+
+  Now in a :doc:`WebButton</api/user_interface/web/webbutton>` on a page, you can download this file like this:
+
+  .. code:: xojo
+      
+    If App.MyFile <> Nil Then
+      Self.GoToURL(App.MyFile.URL) ' Download the file
+    End If
+
+
+
+
+Event descriptions
+------------------
+
+
+.. _webfile.downloaded:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebFile.Downloaded
+
+**Downloaded**
+
+  Fires when the current browser requests the file.
+
+  Use this event to display a message telling the user that the download is underway or perhaps to navigate them to a new page.
+
+  After the download is underway, send the user back to the main web page:
+
+  .. code:: xojo
+      
+    MainPage.Show
+
+
+
+
+Notes
+-----
+To get a reference to an existing :doc:`FolderItem</api/files/folderitem>`, use the :ref:`Open<webfile.open>` shared method.
+
+If you find that FireFox users can't download files, try using :ref:`WebControl.GoToURL<webcontrol.gotourl>` and pass :doc:`True</api/language/true>` for the InNewWindow parameter as well as having the user disable popup blockers.
+
+
+
+Sample code
+-----------
+This example creates a text file to make available for download. You can put it on the Pressed event handler for a :doc:`WebButton</api/user_interface/web/webbutton>` so that the file is downloaded when the user clicks the button:
+
+.. code:: xojo
+    
+  TextFile = New WebFile ' "TextFile As WebFile" is a property of the web page
+  TextFile.MimeType = "text/plain"
+  TextFile.ForceDownload = True ' If False, the browser may try to display the file instead of download it
+  TextFile.FileName = "TextFile.txt"
+    
+  TextFile.Data = "Hello, world!"
+    
+  TextFile.Download ' This causes the file to be downloaded
+
+
+----
+
+If you instead want to download an existing file on the server, you need to create a `WebFile` that points to it and save the reference. The best way to do this is to use a property of the :doc:`WebApplication</api/web/webapplication>` class. In the App.Opening event handler:
+
+.. code:: xojo
+    
+  Var f As FolderItem = New FolderItem("MyFile.txt", FolderItem.PathModes.Native)
+  
+  If f <> Nil And f.Exists Then
+    App.MyFile = WebFile.Open(f) ' "MyFile As WebFile" is a property on the App object
+    App.MyFile.ForceDownload = True
+  End If
+
+
+----
+
+Now in a :doc:`WebButton</api/user_interface/web/webbutton>` on a page, you can download this file like this:
+
+.. code:: xojo
+    
+  If App.MyFile <> Nil Then
+    Self.GoToURL(App.MyFile.URL) ' Download the file
+  End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`WebHTMLViewer</api/user_interface/web/webhtmlviewer>`, :doc:`WebPicture</api/graphics/webpicture>`, :doc:`FolderItem</api/files/folderitem>`

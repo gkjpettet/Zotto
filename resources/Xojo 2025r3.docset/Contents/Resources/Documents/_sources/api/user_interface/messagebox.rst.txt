@@ -1,0 +1,112 @@
+Method
+
+==========
+MessageBox
+==========
+
+
+----
+
+
+
+Description
+-----------
+Displays message box showing the :doc:`String</api/data_types/string>` passed. With the exception of simple message boxes, you should use the :doc:`MessageDialog</api/user_interface/desktop/messagedialog>`, :doc:`WebDialog</api/user_interface/web/webdialog>` or :doc:`MobileMessageBox</api/user_interface/mobile/mobilemessagebox>` classes instead. 
+
+.. _/api/user_interface/messagebox/usage:
+
+Usage
+-----
+When used in **Web** apps:
+
+.. code:: xojo
+  
+  MessageBox(message)
+
+
+Calling `MessageBox` in a session displays the dialog box. Unlike with desktop, this call is not synchronous.
+
+Calling `MessageBox` outside a session depends on whether you are running from a built app or from the IDE:
+
+* Running in a built app: It prints the message to the console just like a console app.
+* Running from the IDE: It displays the message in the IDE's message pane.
+
+When used in **Mobile** apps:
+
+.. code:: xojo
+
+  MobileMessageBox.Message = message
+  MobileMessageBox.Show
+
+
+Displays *message*  in a browser dialog with a single OK button.
+
+When used in **Desktop** apps:
+
+.. code:: xojo
+
+  MessageBox(message)
+
+
+.. csv-table::
+  :header: "Part", "Type", "Description"
+  :widths: auto
+
+  "message", ":doc:`String</api/data_types/string>`", "Any valid :doc:`string</api/data_types/string>` expression."
+
+.. tip:: In desktop and web apps, if the message contains two :doc:`EndOfLine</api/text/endofline>` characters back-to-back, the text that precedes them will be displayed larger, bold font style while the text that follows will be displayed in a smaller, plain font style.
+
+
+
+Notes
+-----
+.. warning::  You should avoid using `MessageBox` for displaying debugging messages. The displaying of the Message Box will alter event order and may give unexpected results. Instead use the :doc:`Debugger</getting_started/debugging/debugger_usage>`, :ref:`System.DebugLog<system.debuglog>` or your own logging mechanism.
+
+A message can be presented to the user with either the `MessageBox` method or the :doc:`MessageDialog</api/user_interface/desktop/messagedialog>` class. The `MessageBox` method is recommended for simple informational messages only. For other situations, the :doc:`MessageDialog</api/user_interface/desktop/messagedialog>` class is more appropriate. It enables you to add up to three buttons, label them in any way, and take any action after the user clicked a button.
+
+The Message box opened by `MessageBox` has a Title bar. On Windows, the dialog also has a Close widget in its Title bar. The dialog can be closed either by clicking OK or clicking the Close widget. On Windows and Linux, the width increases to accommodate the longest paragraph. On macOS, the Message box has a fixed width and the text word-wraps to fit the width of the `MessageBox`.
+
+Multiple paragraphs can be passed in the message parameter by separating each paragraph with the :doc:`EndOfLine</api/text/endofline>` function. 
+
+Closing a `MessageBox` gives the focus back to the window, which calls its Activated event.
+
+On macOS only the Caution icon is displayed. This is the result of changes made by Apple in HID specs. See `here <http://developer.apple.com/legacy/mac/library/qa/qa2004/qa1378.html>`_ for details.
+
+
+
+Sample code
+-----------
+This code displays a one line Message box.
+
+.. code:: xojo
+    
+  MessageBox("Hello, world!")
+
+
+----
+
+The following desktop or web code displays a multiline Message box. The text after the two :doc:`EndOfLine</api/text/endofline>` function calls appears in plain type with a smaller font size. Please note that it is entered as one line in the Code Editor.
+
+.. code:: xojo
+    
+  MessageBox("Please enter all your credit card info, bank accounts, and trust funds before proceeding to run my shareware application." _
+    + EndOfLine + EndOfLine + "Any additional voluntary contributions are gratefully accepted.")
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Desktop, Mobile, Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`EndOfLine</api/text/endofline>`, :doc:`MessageDialog</api/user_interface/desktop/messagedialog>`, :doc:`WebDialog</api/user_interface/web/webdialog>`, :doc:`MobileMessageBox</api/user_interface/mobile/mobilemessagebox>` classes.

@@ -1,0 +1,220 @@
+Class
+
+==========
+RGBSurface
+==========
+
+
+----
+
+
+
+Description
+-----------
+Used for direct-color pixel manipulations. The `RGBSurface` property of a :doc:`Picture</api/graphics/picture>` object allows you to manipulate the picture at the pixel level. Can be used only for pictures created by the :doc:`Picture</api/graphics/picture>` constructor with no pixel depth or a depth of only 16 or 32. 
+
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`FloodFill<rgbsurface.floodfill>`, "x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`, FillColor As :doc:`Color</api/data_types/color>`", "",
+   :ref:`Pixel<rgbsurface.pixel>`, "x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`", ":doc:`Color</api/data_types/color>`"
+   "", "x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`, :doc:`Assigns</api/language/assigns>` value As :doc:`Color</api/data_types/color>`"
+   :ref:`Transform<rgbsurface.transform>`, "map() As :doc:`Integer</api/data_types/integer>`"
+   "", "redMap() As :doc:`Integer</api/data_types/integer>`, greenMap() As :doc:`Integer</api/data_types/integer>`, blueMap() As :doc:`Integer</api/data_types/integer>`"
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _rgbsurface.floodfill:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+RGBSurface.FloodFill
+
+**FloodFill**\(x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`, FillColor As :doc:`Color</api/data_types/color>`)
+
+  Performs a "floodfill" (the action performed by a PaintBucket tool in an image editing program) on an `RGBSurface`. 
+
+  The pixel at *x*, *y* and all adjacent pixels of the same color are changed to the passed *FillColor*.
+
+  .. important:: This method is not currently supported for Android.
+
+  The following code uses the FloodFill method to paint an `RGBSurface` object in a random color. It is in the MouseDown event of a :doc:`DesktopCanvas</api/user_interface/desktop/desktopcanvas>` control. The variable p is a :doc:`Picture</api/graphics/picture>` object.
+
+  .. code:: xojo
+      
+      Var randomColor As Color
+      randomColor = Color.RGB(Rnd * 255, Rnd * 255, Rnd * 255) ' create random color
+      p.RGBSurface.FloodFill(x, y, randomColor) ' fill the area with the color
+      Me.Graphics.DrawPicture(p, 0, 0) ' repaint the canvas control
+
+
+.. _rgbsurface.pixel:
+
+----
+
+.. rst-class:: forsearch
+
+RGBSurface.Pixel
+
+**Pixel**\(x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`) As :doc:`Color</api/data_types/color>`
+
+  Returns the :doc:`color</api/data_types/color>` of the object at location specified by the *x* and *y* parameters. 
+
+  This example replaces all the black pixels in a :doc:`Picture</api/graphics/picture>`, somePicture, with white:
+
+  .. code:: xojo
+      
+      Var surf As RGBSurface = somePicture.RGBSurface
+      Var lastX As Integer = somePicture.Width - 1
+      Var lastY As Integer = somePicture.Height - 1
+      For y As Integer = 0 To lastY
+        For x As Integer = 0 To lastX
+          If surf.Pixel(x, y) = &c000000 Then
+            surf.Pixel(x, y) = &cFFFFFF
+          End if
+        Next
+      Next
+
+----
+
+**Pixel**\(x As :doc:`Double</api/data_types/double>`, y As :doc:`Double</api/data_types/double>`, :doc:`Assigns</api/language/assigns>` value As :doc:`Color</api/data_types/color>`)
+
+  The :doc:`color</api/data_types/color>` *value* is assigned to the location specified by the *x* and *y* parameters. 
+
+.. _rgbsurface.transform:
+
+----
+
+.. rst-class:: forsearch
+
+RGBSurface.Transform
+
+**Transform**\(map() As :doc:`Integer</api/data_types/integer>`)
+
+  Applies a one-to-one pixel transformation to all pixels of an `RGBSurface`. 
+
+  Each map parameter is an 256 element array of integers. The transformation works as follows: For each pixel, the pixel's RGB value is used as an index into the map arrays and the value found becomes the new R, G, or B value for the pixel. 
+
+  For example, if you set up a map such that map(i)=255-i, then calling Transform(Map) will invert the image.
+
+  .. important:: This method is not currently supported for Android.
+
+  The following example uses the Transform method to invert an image:
+
+  .. code:: xojo
+      
+      Const kMaxMapOffset = 255
+      Var map(kMaxMapOffset) As Integer
+      For i As Integer = 0 To kMaxMapOffset
+        map(i) = kMaxMapOffset - i
+      Next
+      somePicture.RGBSurface.Transform(map)
+
+----
+
+**Transform**\(redMap() As :doc:`Integer</api/data_types/integer>`, greenMap() As :doc:`Integer</api/data_types/integer>`, blueMap() As :doc:`Integer</api/data_types/integer>`)
+
+  Applies a one-to-one pixel transformation by primary color (red, green, blue) of an `RGBSurface`. 
+
+  .. important:: This method is not currently supported for Android.
+
+Notes
+-----
+
+Pixel manipulations using the `RGBSurface` property are faster than the same manipulations using the :doc:`Graphics</api/graphics/graphics>` class methods.
+
+32-bit `RGBSurface` objects are mapped to 24-bit objects on Windows. 
+
+`RGBSurface` supports alpha channels by taking them into account when rendering objects.
+
+
+
+Sample code
+-----------
+This example replaces all the black pixels in a :doc:`Picture</api/graphics/picture>`, somePicture, with white. Put it in the Paint event handler of a Canvas and reference a picture you have added to the project.
+
+.. code:: xojo
+    
+    Var surf As RGBSurface = somePicture.RGBSurface
+    Var lastX As Integer = somePicture.Width - 1
+    Var lastY As Integer = somePicture.Height - 1
+    For y As Integer = 0 To lastY
+      For x As Integer = 0 To lastX
+        If surf.Pixel(x, y) = &c000000 Then 
+          surf.Pixel(x, y) = &cFFFFFF
+        End if
+      Next
+    Next
+    
+    g.DrawPicture(somePicture, 0, 0, somePicture.Width, somePicture.Height)
+
+
+----
+
+The following example uses the FloodFill method to paint an `RGBSurface` object in a random color. You can put it in the Paint event handle of a Canvas.
+
+.. code:: xojo
+    
+    ' Create a random color
+    Var randomColor As Color
+    randomColor = Color.RGB(Rnd * 255, Rnd * 255, Rnd * 255)  //create random color
+      
+    ' Starting in the top left, fill the picture with the color
+    somePicture.RGBSurface.FloodFill(0, 0, randomColor)
+      
+    ' Display the picture
+    g.DrawPicture(somePicture, 0, 0)
+
+
+----
+
+The following example uses the Transform method to invert an image.  You can put it in the Paint event handle of a Canvas.
+
+.. code:: xojo
+    
+    Const kMaxMapOffset = 255
+    Var map(kMaxMapOffset) As Integer
+    For i As Integer = 0 To kMaxMapOffset
+      map(i) = kMaxMapOffset - i
+    Next
+    somePicture.RGBSurface.Transform(map)
+    
+    ' Display the picture
+    g.DrawPicture(somePicture, 0, 0)
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+    
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :ref:`RGBSurface<picture.rgbsurface>` property of the :doc:`Picture</api/graphics/picture>` object.

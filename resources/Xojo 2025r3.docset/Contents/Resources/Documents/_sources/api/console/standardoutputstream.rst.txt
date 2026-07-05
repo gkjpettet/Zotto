@@ -1,0 +1,181 @@
+Class
+
+====================
+StandardOutputStream
+====================
+
+
+----
+
+
+
+Description
+-----------
+Used for writing data to the output or error streams in console applications. 
+
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Flush<standardoutputstream.flush>`, "", "",
+   :ref:`Operator_Convert<standardoutputstream.operator_convert>`, "", ":doc:`TCPSocket</api/networking/tcpsocket>`",
+   :ref:`Write<standardoutputstream.write>`, "msg As :doc:`String</api/data_types/string>`", "",
+   :ref:`WriteLine<standardoutputstream.writeline>`, "msg As :doc:`String</api/data_types/string>`", "",
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _standardoutputstream.flush:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+StandardOutputStream.Flush
+
+**Flush**
+
+    Immediately sends the contents of internal write buffers to disk or to the output stream. 
+
+    This function can be useful in point-to-point communication over sockets and similar connections: To optimize for transmission performance, some types of output streams try to collect small pieces of written data into one larger piece for sending instead of sending each piece out individually. By calling Flush, the data collection is stopped and the data is sent without further delay, reducing latency.
+
+    When using this on a stream that ends up as a file on disk, it is useful, too: Any short parts of previously written data are written to disk right away, ensuring the data is actually on disk if the application terminates abruptly, e.g. due to a crash.
+
+    Avoid calling this method too often. For example, do not call it between successive Write calls because you'll slow down performance without getting much benefit.
+
+    A typical use case would look like this:
+
+    .. code:: xojo
+        
+        mySocket.Write("you typed: ")
+        mySocket.Write(key)
+        mySocket.Write(".")
+        mySocket.Flush
+
+
+.. _standardoutputstream.operator_convert:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+StandardOutputStream.Operator_Convert
+
+**Operator_Convert** As :doc:`TCPSocket</api/networking/tcpsocket>`
+
+    Used to convert to a :doc:`TCPSocket</api/networking/tcpsocket>`. See the :doc:`Operator Convert</api/language/operators/operator_overloads/operator_convert>` method. 
+
+    `StandardOutputStream` incorporates a conversion operator so that you can use :doc:`StdOut</api/console/stdout>` and :doc:`StdErr</api/console/stderr>` as :doc:`TCPSockets</api/networking/tcpsocket>`. This is useful only for services that are started for you by xinetd on macOS or Linux. Here is an example of how to use this:
+
+    .. code:: xojo
+        
+        Var Outgoing As TCPSocket = StdOut
+        Var ErrMsg As TCPSocket = StdErr
+
+
+.. _standardoutputstream.write:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+StandardOutputStream.Write
+
+**Write**\(msg As :doc:`String</api/data_types/string>`)
+
+    Writes the passed data (*msg*) to the output stream. 
+
+    Note that in order to make sure that the data actually ends up on disk or gets sent to the socket it is connected to, the stream must either get closed or the :ref:`Flush<writeable.flush>` method be called. Otherwise, the data, if small, may end up temporarily in a write buffer before either a certain time has passed or more data is written. This buffering increases performance when writing lots of small pieces of data, but may be causing unwanted delays when another process, e.g. the other end of a socket connection, is waiting for the data. Consider calling the :ref:`Flush<writeable.flush>` method to reduce latencies that this buffering may cause in such cases.
+
+    If Write fails, an :doc:`IOException</api/exceptions/ioexception>` will be raised.
+
+    This example displays the Save As dialog box and writes the contents of the TextArea1 to a text file.
+
+    .. code:: xojo
+        
+        Var f As FolderItem
+        Var stream As BinaryStream
+        f = FolderItem.ShowSaveFileDialog(FileTypes1.Text, "Untitled.txt")
+        If f<> Nil Then
+        stream = BinaryStream.Create(f, True)
+        stream.Write(TextArea1.Text)
+        stream.Close
+        End If
+
+
+.. _standardoutputstream.writeline:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+StandardOutputStream.WriteLine
+
+**WriteLine**\(msg As :doc:`String</api/data_types/string>`)
+
+    Writes the passeed data (*msg*) to the output stream. WriteLine appends the NewLine character to *msg*. 
+
+    .. code:: xojo
+        
+        stdout.writeline ("This is going to the output device.")
+
+
+.. _standardoutputstream.interfaces:
+
+Interfaces
+----------
+
+This class implements the :doc:`Writeable</api/files/writeable>` class interface.
+
+
+.. _standardoutputstream.notes:
+
+Notes
+-----
+Since there is only one `StandardOutputStream` for the system, you do not need to create a `StandardOutputStream` object to use; you just use :doc:`StdOut</api/console/stdout>` or :doc:`StdErr</api/console/stderr>` for the Error stream.
+
+`StandardOutputStream` incorporates a conversion operator so that you can use :doc:`StdOut</api/console/stdout>` and :doc:`StdErr</api/console/stderr>` as :doc:`TCPSockets</api/networking/tcpsocket>`. This is useful only for services that are started for you by xinetd on macOS or Linux. Here is an example of how to use this:
+
+.. code:: xojo
+    
+    Var outgoing As TCPSocket = StdOut
+    Var errMsg As TCPSocket = StdErr
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`ConsoleApplication</api/console/consoleapplication>` class; :doc:`Input</api/console/input>`, :doc:`Print</api/console/print>`, :doc:`StandardInputStream</api/console/standardinputstream>`, :doc:`StdErr</api/console/stderr>`, :doc:`StdIn</api/console/stdin>`, :doc:`StdOut</api/console/stdout>`, methods; :doc:`TargetConsole</api/compiler_directives/targetconsole>` constant.

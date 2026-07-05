@@ -1,0 +1,233 @@
+Class
+
+===============
+DesktopTrayItem
+===============
+
+
+----
+
+.. _desktoptrayitem.description:
+
+Description
+-----------
+Used to add items to the System Tray. Windows and Linux only. 
+
+.. _desktoptrayitem.properties:
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Handle<desktoptrayitem.handle>`, :doc:`Ptr</api/data_types/additional_types/ptr>`, ✓,
+   :ref:`Icon<desktoptrayitem.icon>`, :doc:`Picture</api/graphics/picture>`,,
+   :ref:`Tooltip<desktoptrayitem.tooltip>`, :doc:`String</api/data_types/string>`,,
+
+
+.. _desktoptrayitem.events:
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`Pressed<desktoptrayitem.pressed>`, "cause As :ref:`PressedTypes<desktoptrayitem.pressedtypes>`", ""
+
+
+.. _desktoptrayitem.enumerations:
+
+Enumerations
+------------
+
+.. _desktoptrayitem.pressedtypes:
+
+----
+
+.. rst-class:: forsearch
+
+DesktopTrayItem.PressedTypes
+
+PressedTypes
+************
+
+  The mouse clicks that can occur on a `DesktopTrayItem`.
+
+  .. csv-table::
+    :header: "Name", "Description"
+    :widths: auto
+
+    DoubleClick, "A double-click occurred."
+    LeftClick, "The left mouse button was clicked."
+    RightClick, "The right mouse button was clicked."
+
+.. _desktoptrayitem.property_descriptions:
+
+Property descriptions
+---------------------
+
+
+.. _desktoptrayitem.handle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopTrayItem.Handle
+
+**Handle** As :doc:`Ptr</api/data_types/additional_types/ptr>`
+
+  Returns the window handle that the `DesktopTrayItem` belongs to on Windows and the GtkStatusIcon widget on Linux. On Windows, the first `DesktopTrayItem` has a ID of 1000 and subsequent adds will increment this ID. 
+
+  This property is read-only.
+
+.. _desktoptrayitem.icon:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopTrayItem.Icon
+
+**Icon** As :doc:`Picture</api/graphics/picture>`
+
+  The icon displayed as the `DesktopTrayItem`. 
+
+.. _desktoptrayitem.tooltip:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopTrayItem.Tooltip
+
+**Tooltip** As :doc:`String</api/data_types/string>`
+
+  Help associated with the `DesktopTrayItem`. 
+
+.. _desktoptrayitem.event_descriptions:
+
+
+
+Event descriptions
+------------------
+
+
+.. _desktoptrayitem.pressed:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+DesktopTrayItem.Pressed
+
+**Pressed**\(Cause As :ref:`PressedTypes<desktoptrayitem.pressedtypes>`)
+
+  The user has clicked on the `DesktopTrayItem`. 
+
+  The parameter *Cause* indicates the type of click.
+
+.. _desktoptrayitem.notes:
+
+
+
+Notes
+-----
+See also the :ref:`DesktopApplication.AddTrayItem<desktopapplication.addtrayitem>` method for information on adding a `DesktopTrayItem`.
+
+.. _desktoptrayitem.sample_code:
+
+
+
+Sample code
+-----------
+Add a class to your project (call it AppTrayItem) and change its super to `DesktopTrayItem`. Also add a property to the App class:
+
+.. code:: xojo
+    
+    Tray As AppTrayItem
+
+
+----
+
+This code instantiates it in the App.Opening event handler:
+
+.. code:: xojo
+    
+    Tray = New AppTrayItem
+    If Not Self.AddTrayItem(Tray) Then
+      ' There was an error adding the TrayItem
+    End If
+
+
+----
+
+The following code in the Pressed event of the AppTrayItem handles mouse clicks and double-clicks:
+
+.. code:: xojo
+    
+    Select Case cause
+    Case DesktopTrayItem.PressedTypes.LeftClick
+      MessageBox("Left button clicked")
+    Case DesktopTrayItem.PressedTypes.DoubleClick
+      MessageBox("Double-clicked")
+    Case DesktopTrayItem.PressedTypes.RightClick
+      Var trayMenu As New DesktopMenuItem
+      trayMenu.AddMenu(New DesktopMenuItem("About"))
+      trayMenu.AddMenu(New DesktopMenuItem("Exit"))
+      
+      Var result As DesktopMenuItem
+      result = trayMenu.PopUp
+      
+      Select Case result.Text
+      Case "About"
+        MessageBox("The TrayItem example")
+      Case "Exit"
+        Quit
+      End Select
+    End Select
+
+
+----
+
+When the application quits, you call the RemoveTrayItem method of the :doc:`DesktopApplication</api/user_interface/desktop/desktopapplication>` class. This goes in the Closing event handler of the :doc:`App</api/language/app>` object.
+
+.. code:: xojo
+    
+    If Tray <> Nil Then
+      Self.RemoveTrayItem(Tray)
+    End If
+
+
+.. _desktoptrayitem.compatibility:
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Desktop"
+  "**Operating Systems**", "Linux, Windows"
+
+
+.. _desktoptrayitem.see_also:
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`DesktopApplication</api/user_interface/desktop/desktopapplication>` class.

@@ -1,0 +1,392 @@
+Class
+
+=========
+Clipboard
+=========
+
+
+----
+
+
+
+Description
+-----------
+Used to read and write information to and from the `Clipboard`.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Picture<clipboard.picture>`, :doc:`Picture</api/graphics/picture>`,,
+   :ref:`Text<clipboard.text>`, :doc:`String</api/data_types/string>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Close<clipboard.close>`, "", "",
+   :ref:`PictureAvailable<clipboard.pictureavailable>`, "", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`RawData<clipboard.rawdata>`, "dataType As :doc:`String</api/data_types/string>`", ":doc:`String</api/data_types/string>`",
+   :ref:`RawData<clipboard.rawdata>`, "dataType As :doc:`String</api/data_types/string>`, :doc:`Assigns</api/language/assigns>` value As :doc:`String</api/data_types/string>`", "",
+   :ref:`RawDataAvailable<clipboard.rawdataavailable>`, "dataType As :doc:`String</api/data_types/string>`", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`TextAvailable<clipboard.textavailable>`, "", ":doc:`Boolean</api/data_types/boolean>`",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _clipboard.picture:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Clipboard.Picture
+
+**Picture** As :doc:`Picture</api/graphics/picture>`
+
+  The picture on the `Clipboard`.
+
+  This code is in the Pressed event of a button. It tests whether a picture is on the `Clipboard`. If so, it assigns it to the Backdrop property of the :doc:`Canvas</api/user_interface/desktop/desktopcanvas>`. This causes the picture to appear in the control. It will be cropped to the size of the :doc:`Canvas</api/user_interface/desktop/desktopcanvas>`.
+
+  .. code:: xojo
+      
+      Var c As Clipboard
+        
+      ' create a new instance of the clipboard
+      c = New Clipboard
+        
+      ' check to see if a picture is available
+      If c.PictureAvailable Then
+        Var myPicture As Picture
+        myPicture = c.Picture ' get the picture
+        Canvas1.Backdrop = myPicture ' set the backdrop
+      End If
+        
+      ' close the clipboard
+      c.Close
+
+
+.. _clipboard.text:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Clipboard.Text
+
+**Text** As :doc:`String</api/data_types/string>`
+
+  The text on the `Clipboard`. 
+
+  On macOS, if you need to change the Text in the `Clipboard` after you have set it, you should create a new `Clipboard` object first.
+
+  This code is in the Pressed event of a button. It checks the `Clipboard` for text. If it finds text, it assigns it to the Text property of the :doc:`DesktopTextField</api/user_interface/desktop/desktoptextfield>`. 
+
+  .. code:: xojo
+      
+      Var c As Clipboard
+        
+      ' create an instance of the clipboard
+      c = New Clipboard
+        
+      ' check for textAvailable
+      If c.TextAvailable Then
+        ' text is available, set the TextField to it
+        TextField1.Text = c.Text
+      End If
+        
+      ' close it
+      c.Close
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _clipboard.close:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Clipboard.Close
+
+**Close**
+
+  Closes the `Clipboard` which enables other `Clipboard` objects or other programs to access the `Clipboard`'s data. This function only affects Windows and is automatically called by the `Clipboard`'s Destructor. 
+
+  .. important:: This method is not supported for iOS.
+
+  This code gets the text on the `Clipboard` and copies it to a variable.
+
+  .. code:: xojo
+      
+      Var c As New Clipboard
+      Var s As String = c.Text
+      c.Close
+
+
+.. _clipboard.pictureavailable:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Clipboard.PictureAvailable
+
+**PictureAvailable** As :doc:`Boolean</api/data_types/boolean>`
+
+  Returns :doc:`True</api/language/true>` if the `Clipboard` contains a picture. 
+
+  The following code is in the Presssed event of a button. If a picture is on the `Clipboard`, it assigns it to the Backdrop property of a :doc:`Canvas</api/user_interface/desktop/desktopcanvas>`. The result is that the picture appears immediately.
+
+  .. code:: xojo
+      
+      Var c As Clipboard
+      
+      ' create a new instance of the clipboard
+      c = New Clipboard
+      
+      ' check to see if a picture is available
+      If c.PictureAvailable Then
+        Var myPicture As Picture
+        myPicture = c.Picture ' get the picture
+        Canvas1.Backdrop = myPicture ' set the backdrop
+      End If
+      
+      ' close the clipboard
+      c.Close
+
+
+.. _clipboard.rawdata:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Clipboard.RawData
+
+**RawData**\(dataType As :doc:`String</api/data_types/string>`) As :doc:`String</api/data_types/string>`
+
+**RawData**\(dataType As :doc:`String</api/data_types/string>`, :doc:`Assigns</api/language/assigns>` value As :doc:`String</api/data_types/string>`)
+
+  Used to get and set binary data from/to the `Clipboard` as a :doc:`string</api/data_types/string>` for the specified type or UTI. 
+
+  The *dataType* parameter supports both the older MacType and newer UTIs. If the *dataType* parameter is exactly 4 bytes then it is treated as a MacType for backwards compatibility. Otherwise it is treated as a UTI. An example would be "public.rtf".
+
+  On Windows you can use the a special *dataType* called `"HTML Format" <http://msdn.microsoft.com/en-us/library/aa767917(v=vs.85).aspx>`_ to add or fetch HTML data from the `Clipboard`.
+
+  .. important:: This method is not supported for iOS and Android.
+
+  This code reads the contents of the `Clipboard` as an mp3 file.
+
+  .. code:: xojo
+      
+      Var c As New Clipboard
+      Var s As String
+      s = c.RawData("public.mp3") ' UTI
+      c.Close
+
+
+  On Windows, this code gets HTML data from the `Clipboard`:
+
+  .. code:: xojo
+      
+      Var c As New Clipboard
+      Var html As String
+      html = c.RawData("HTML Format")
+      c.Close
+
+
+  The following code places the contents of TextArea1 on the `Clipboard`. It contains RTF text:
+
+  .. code:: xojo
+      
+      Var c As New Clipboard
+      c.RawData("public.rtf") = TextArea1.Text
+      c.Close
+
+
+.. _clipboard.rawdataavailable:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Clipboard.RawDataAvailable
+
+**RawDataAvailable**\(dataType As :doc:`String</api/data_types/string>`) As :doc:`Boolean</api/data_types/boolean>`
+
+  Returns :doc:`True</api/language/true>` if the `Clipboard` contains data. 
+
+  The *dataType* parameter supports both the older MacType and newer UTIs. If the *dataType* parameter is exactly 4 bytes then it is treated as a MacType for backwards compatibility. Otherwise it is treated as a UTI.
+
+  On Windows you can use the a special *dataType* called "HTML Format" to add or fetch `HTML data <http://msdn.microsoft.com/en-us/library/aa767917(v=vs.85).aspx>`_ from the `Clipboard`.
+
+  .. important:: This method is not supported for iOS and Android.
+
+  The following code checks the RawDataAvailable flag prior to reading the contents of the `Clipboard`.
+
+  .. code:: xojo
+      
+      If c.RawDataAvailable("public.text") Then
+        TextField1.Text = c.RawData("public.text")
+      End If
+
+      c.Close
+
+
+.. _clipboard.textavailable:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Clipboard.TextAvailable
+
+**TextAvailable** As :doc:`Boolean</api/data_types/boolean>`
+
+  Returns :doc:`True</api/language/true>` if the data on the `Clipboard` is text. 
+
+  This code is in the Pressed event of a button. It checks the `Clipboard` for text. If it finds text, it assigns it to the Text property of the :doc:`DesktopTextField</api/user_interface/desktop/desktoptextfield>`. 
+
+  .. code:: xojo
+      
+      Var c As Clipboard
+      
+      ' create an instance of the clipboard
+      c = New Clipboard
+      
+      ' check for textAvailable
+      If c.TextAvailable Then
+        ' text is available, set the TextField to it
+        TextField1.Text = c.Text
+      End If
+      
+      ' close it
+      c.Close
+
+
+
+
+Notes
+-----
+In order to read text from or write text to the `Clipboard`, you must create an object of type `Clipboard` and then access the Text or Picture properties of the `Clipboard` object you create. You can place a picture on the `Clipboard` by setting the Picture property. You can use the SetText and AddRawData methods to write text or binary data to the `Clipboard`. The `Clipboard` class is not available to Console applications.
+
+For best results, create a new `Clipboard` object each time you need to use the `Clipboard`.
+
+The `Clipboard` supports :doc:`UTIs \(Uniform Type Identifiers\)</topics/file_management/understanding_uniform_type_identifiers>`.
+
+
+
+
+Sample code
+-----------
+This code gets the text on the `Clipboard` and copies it to a variable:
+
+.. code:: xojo
+    
+    Var c As New Clipboard
+    Var s As String
+    s = c.Text
+    c.Close
+
+
+----
+
+This code puts text on the `Clipboard`:
+
+.. code:: xojo
+    
+    Var c As New Clipboard
+    c.Text = "The Quick Brown Fox outran the Lazy Dog"
+    c.Close
+
+
+----
+
+This code checks to see if the `Clipboard` is text data and if so, copies the contents of the `Clipboard` to a :doc:`TextField</api/user_interface/desktop/desktoptextfield>`:
+
+.. code:: xojo
+    
+    Var c As New Clipboard
+    If c.TextAvailable Then
+      TextField1.Text = c.Text
+    End If
+    c.Close
+
+
+----
+
+This code copies an image to the `Clipboard`:
+
+.. code:: xojo
+    
+    Var c As New Clipboard
+    If ImageViewer1.Image <> Nil Then
+      c.Picture = ImageViewer1.Image
+      c.Close
+    Else
+      MessageBox("No picture is available!")
+    End If
+
+
+----
+
+When you want to put more than one item on the `Clipboard`, you can't use the properties of this class to append new text or graphics to existing material. You need to do the appending in your code and just use one call to the Text property:
+
+.. code:: xojo
+    
+    Var text1 As String = "This is the first item being put on the clipboard!"
+    Var text2 As String = "This is the second item being put on the clipboard"
+    Var c As New Clipboard
+    c.Text = text1 + text2
+    c.Close
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Desktop, Mobile"
+  "**Operating Systems**", "All"

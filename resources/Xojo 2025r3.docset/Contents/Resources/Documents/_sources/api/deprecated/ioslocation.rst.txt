@@ -1,0 +1,377 @@
+.. meta::
+   :robots: noindex
+
+Class
+
+===========
+iOSLocation
+===========
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2020r2. Please use :doc:`MobileLocation</api/mobile/mobilelocation>` as a replacement.
+
+
+
+Description
+-----------
+An `iOSLocation` allows the user to request location coordinates and updates from the device.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Accuracy<ioslocation.accuracy>`, :ref:`Accuracies<ioslocation.accuracies>`,,
+   :ref:`AuthorizationState<ioslocation.authorizationstate>`, :ref:`AuthorizationStates<ioslocation.authorizationstates>`, ✓,
+   :ref:`Enabled<ioslocation.enabled>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`Handle<ioslocation.handle>`, :doc:`Ptr</api/data_types/additional_types/ptr>`, ✓,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`RequestAlwaysAuthorization<ioslocation.requestalwaysauthorization>`, "", "",
+   :ref:`RequestInUseAuthorization<ioslocation.requestinuseauthorization>`, "", "",
+
+
+
+
+
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`AuthorizationChanged<ioslocation.authorizationchanged>`, "", ""
+   :ref:`LocationChanged<ioslocation.locationchanged>`, "latitude As :doc:`Double</api/data_types/double>`, longitude As :doc:`Double</api/data_types/double>`, accuracy As :doc:`Double</api/data_types/double>`, altitude As :doc:`Double</api/data_types/double>`, altitudeAccuracy As :doc:`Double</api/data_types/double>`, course As :doc:`Double</api/data_types/double>`, speed As :doc:`Double</api/data_types/double>`", ""
+
+
+
+
+
+
+Enumerations
+------------
+
+
+
+
+.. _ioslocation.accuracies:
+
+.. rst-class:: forsearch
+
+iOSLocation.Accuracies
+
+Accuracies
+**********
+
+
+The available degrees of accuracy to track. Used by the Accuracy property.
+
+.. csv-table::
+   :header: "Enum", "Description"
+   :widths: auto
+
+   "BestForNavigation", "Use the highest possible accuracy and combine it with additional sensor data. This level of accuracy is intended for use in navigation applications that require precise position information at all times and are intended to be used only while the device is plugged in."
+   "Best", "(Default) Use the highest-level of accuracy."
+   "NearestTenMeters", "Accurate to within ten meters of the desired target."
+   "HundredMeters", "Accurate to within one hundred meters."
+   "Kilometer", "Accurate to the nearest kilometer."
+   "ThreeKilometers", "Accurate to the nearest three kilometers."
+
+
+
+
+.. _ioslocation.authorizationstates:
+
+.. rst-class:: forsearch
+
+iOSLocation.AuthorizationStates
+
+AuthorizationStates
+*******************
+
+
+These are the available authorization states for an app. The AuthorizationState property contains the type of location the user has authorized.
+
+.. csv-table::
+   :header: "Enum", "Description"
+   :widths: auto
+
+   "NotDetermined", "The user has not yet made a choice regarding whether this app can use location services."
+   "Restricted", "This app is not authorized to use location services. The user cannot change this app's status, possibly due to active restrictions such as parental controls being in place."
+   "Denied", "The user explicitly denied the use of location services for this app or location services are currently disabled in Settings."
+   "AuthorizedAlways", "This app is authorized to start location services at any time. This authorization allows you to use all location services, including those for monitoring regions and significant location changes."
+   "AuthorizedWhenInUse", "This app is authorized to start most location services while running in the foreground. This authorization does not allow you to use APIs that could launch your app in response to an event, such as region monitoring and the significant location change services."
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _ioslocation.accuracy:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSLocation.Accuracy
+
+**Accuracy** As :ref:`Accuracies<ioslocation.accuracies>`
+
+Specifies the level of accuracy you need for the location data. Default is Accuracies.Best. Greater accuracy generally uses more battery power.
+
+You should assign a value to this property that is appropriate for your usage scenario. For example, if you need the current location only within a kilometer, you should specify Accuracies.Kilometer and not Accuracies.BestForNavigation. Determining a location with greater accuracy requires more time and more power.
+
+
+
+.. code:: xojo
+    
+    MyLocation.Accuracy = iOSLocation.Accuracies.Kilometer
+
+
+.. _ioslocation.authorizationstate:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSLocation.AuthorizationState
+
+**AuthorizationState** As :ref:`AuthorizationStates<ioslocation.authorizationstates>`
+
+Returns the app's authorization state for using location services.
+
+This property is read-only.
+
+.. _ioslocation.enabled:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSLocation.Enabled
+
+**Enabled** As :doc:`Boolean</api/data_types/boolean>`
+
+Default is False. Set Enabled to True so that the LocationChanged event is called at appropriate times. Set this to False when you do not need locations in order to not waste battery power.
+
+Do not enable if AuthorizationState is AuthorizationStates.Restricted or AuthorizationStates.Denied.
+
+You will typically use code like this in the Open event handler of your view to initialize `iOSLocation`:
+
+
+.. code:: xojo
+    
+    If MyLocation.AuthorizationState = iOSLocation.AuthorizationStates.AuthorizedWhenInUse Then
+      ' we've got our requested authorization state, start getting LocationChanged events
+      MyLocation.Enabled = True
+    Else
+      ' we don't have authorization yet, so ask for it
+      MyLocation.RequestInUseAuthorization
+    End If
+
+
+.. _ioslocation.handle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSLocation.Handle
+
+**Handle** As :doc:`Ptr</api/data_types/additional_types/ptr>`
+
+The underlying CLLocationManager for use by Declares.
+
+This property is read-only.
+
+
+
+Method descriptions
+-------------------
+
+
+.. _ioslocation.requestalwaysauthorization:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSLocation.RequestAlwaysAuthorization
+
+**RequestAlwaysAuthorization**
+
+Request authorization for this app to use location information at any time.
+
+This requires the plist key "NSLocationAlwaysUsageDescription" of the app to be populated.
+
+
+
+.. code:: xojo
+    
+    If myLocation.AuthorizationState = iOSLocation.AuthorizationStates.AuthorizedWhenInUse Then
+      ' we've got our requested authorization state, start getting LocationChanged events
+      MyLocation.Enabled = True
+    Else
+      ' we don't have authorization yet, so ask for it
+      MyLocation.RequestInUseAuthorization
+    End If
+
+
+.. _ioslocation.requestinuseauthorization:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSLocation.RequestInUseAuthorization
+
+**RequestInUseAuthorization**
+
+Request authorization for this app to use location information only when it is active.
+
+This requires the plist key "NSLocationWhenInUseUsageDescription" of the app to be populated.
+
+
+
+.. code:: xojo
+    
+    If myLocation.AuthorizationState = iOSLocation.AuthorizationStates.AuthorizedWhenInUse Then
+      ' we've got our requested authorization state, start getting LocationChanged events
+      MyLocation.Enabled = True
+    Else
+      ' we don't have authorization yet, so ask for it
+      MyLocation.RequestInUseAuthorization
+    End If
+
+
+
+
+Event descriptions
+------------------
+
+
+.. _ioslocation.authorizationchanged:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSLocation.AuthorizationChanged
+
+**AuthorizationChanged**
+
+Called when the app's authorization to location services has changed. You can check the AuthorizationState property to see the new state.
+
+This code enables the control so it gets events when the location changes:
+
+
+.. code:: xojo
+    
+    If Me.AuthorizationState = iOSLocation.AuthorizationStates.AuthorizedWhenInUse Then
+      ' start getting LocationChanged events
+      Me.Enabled = True
+    End If
+
+
+.. _ioslocation.locationchanged:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+iOSLocation.LocationChanged
+
+**LocationChanged**\(latitude As :doc:`Double</api/data_types/double>`, longitude As :doc:`Double</api/data_types/double>`, accuracy As :doc:`Double</api/data_types/double>`, altitude As :doc:`Double</api/data_types/double>`, altitudeAccuracy As :doc:`Double</api/data_types/double>`, course As :doc:`Double</api/data_types/double>`, speed As :doc:`Double</api/data_types/double>`)
+
+Called when a location update is received from iOS.
+
+Display some of the location values in labels:
+
+
+.. code:: xojo
+    
+    LatitudeLabel.Text = latitude.ToText
+    LongitudeLabel.Text = longitude.ToText
+    SpeedLabel.Text = speed.ToText
+
+
+
+
+Notes
+-----
+Use the Debug > Location menu in the iOS Simulator to provide fake locations for testing.
+
+----
+
+.. _/api/deprecated/ioslocation/initial_setup:
+
+Initial setup
+*************
+
+
+In the Open event handler of the view, you will need to initialize the location like this:
+
+
+.. code:: xojo
+    
+    If MyLocation.AuthorizationState = iOSLocation.AuthorizationStates.AuthorizedWhenInUse Then
+      ' we've got our requested authorization state, start getting LocationChanged events
+      MyLocation.Enabled = True
+    Else
+      ' we don't have authorization yet, so ask for it
+      MyLocation.RequestInUseAuthorization
+    End If
+
+
+
+
+Compatibility
+-------------
+iOS projects on the iOS operating system.
+
+
+
+See also
+--------
+:doc:`Object</api/data_types/additional_types/object>` parent class; [CLLocationManager https://developer.apple.com/library/ios/documentation/CoreLocation/Reference/CLLocationManager_Class/]

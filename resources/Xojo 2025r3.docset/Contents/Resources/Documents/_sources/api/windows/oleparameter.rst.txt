@@ -1,0 +1,236 @@
+Module
+
+============
+OLEParameter
+============
+
+
+----
+
+
+
+Description
+-----------
+Use to pass an OLE parameter. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`PassByref<oleparameter.passbyref>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`Position<oleparameter.position>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`Type<oleparameter.type>`, :doc:`Integer</api/data_types/integer>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Value<oleparameter.value>`, "", ":doc:`Variant</api/data_types/variant>`",
+   :ref:`ValueArray<oleparameter.valuearray>`, "", ":doc:`Variant()</api/data_types/variant>`",
+   "", "", ":doc:`Variant()</api/data_types/variant>`",
+
+
+.. _/api/windows/oleparameter/constants:
+
+Constants
+---------
+
+   Use the following class constants to set the value of the Type property.
+
+   .. csv-table::
+      :header: "Name"
+      :widths: auto
+
+      "ParamTypeBoolean"
+      "ParamTypeChar"
+      "ParamTypeDouble"
+      "ParamTypeNull"
+      "ParamTypeSigned64Bit"
+      "ParamTypeSignedChar"
+      "ParamTypeSignedLong"
+      "ParamTypeSignedShort"
+      "ParamTypeSingle"
+      "ParamTypeString"
+      "ParamTypeUnsigned64Bit"
+      "ParamTypeUnsignedLong"
+      "ParamTypeUnsignedShort"
+
+
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _oleparameter.passbyref:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OLEParameter.PassByref
+
+**PassByref** As :doc:`Boolean</api/data_types/boolean>`
+
+   If :doc:`True</api/language/true>`, the parameter is passed :doc:`ByRef</api/language/byref>`. The default is :doc:`False</api/language/false>`. 
+
+.. _oleparameter.position:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OLEParameter.Position
+
+**Position** As :doc:`Integer</api/data_types/integer>`
+
+   Allows you to specify which position (1-based index) that you want the parameter to be passed in. 
+
+   This is akin to named parameters, if you know the position of the parameter within the function that you want to call, you can create an `OLEParameter` object and set its Position property to achieve the same effect. The default value is 0, which means no positioning.
+
+.. _oleparameter.type:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OLEParameter.Type
+
+**Type** As :doc:`Integer</api/data_types/integer>`
+
+   Specifies the type of the parameter. 
+
+   Use the following class constants to specify the type:
+
+   .. csv-table::
+      :header: "Class Constant"
+      :widths: auto
+
+      "ParamTypeBoolean"
+      "ParamTypeChar"
+      "ParamTypeDouble"
+      "ParamTypeNull"
+      "ParamTypeSigned64Bit"
+      "ParamTypeSignedChar"
+      "ParamTypeSignedLong"
+      "ParamTypeSignedShort"
+      "ParamTypeSingle"
+      "ParamTypeString"
+      "ParamTypeUnsigned64Bit"
+      "ParamTypeUnsignedLong"
+      "ParamTypeUnsignedShort"
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _oleparameter.value:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OLEParameter.Value
+
+**Value** As :doc:`Variant</api/data_types/variant>`
+
+   The value of the parameter. It accepts one-dimensional arrays. It has a getter and setter pair via the :doc:`Assigns</api/language/assigns>` keyword. 
+
+.. _oleparameter.valuearray:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+OLEParameter.ValueArray
+
+**ValueArray** As :doc:`Variant()</api/data_types/variant>`
+
+   The value of the parameter if the parameter is a two-dimensional array. 
+
+----
+
+.. rst-class:: forsearch
+
+OLEParameter.ValueArray
+
+**ValueArray** As :doc:`Variant()</api/data_types/variant>`
+
+   The value of the parameter if the parameter is a two-dimensional array. 
+
+
+
+Notes
+-----
+This code launches Word and draws a curve in a new document.
+
+.. code:: xojo
+    
+    Var word As New WordApplication
+    Var doc As WordDocument
+    Var param As New OLEParameter
+    Var pts(3, 1) As Variant
+    pts(0, 0) = 50
+    pts(0, 1) = 20
+    pts(1, 0) = 100
+    pts(1, 1) = 160
+    pts(2, 0) = 150
+    pts(2, 1) = 160
+    pts(3, 0) = 200
+    pts(3, 1) = 20
+    
+    param.Type = OLEParameter.ParamTypeSingle
+    param.ValueArray = pts
+    
+    doc = word.Documents.Add
+    doc.Shapes.AddCurve(param)
+    word.Visible = True
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "Windows"
+
+
+
+.. seealso::
+
+    :doc:`ExcelApplication</api/windows/excelapplication>`, :doc:`DesktopOLEContainer</api/user_interface/desktop/desktopolecontainer>`, :doc:`OLEObject</api/windows/oleobject>`, :doc:`PowerPointApplication</api/windows/powerpointapplication>`, :doc:`WordApplication</api/windows/wordapplication>` classes; :doc:`OLEException</api/exceptions/oleexception>` error.

@@ -1,0 +1,250 @@
+.. meta::
+   :robots: noindex
+
+Module
+
+=====================
+Xojo.IO.SpecialFolder
+=====================
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2020r2. Please use :doc:`SpecialFolder</api/files/specialfolder>` as a replacement.
+
+
+
+Description
+-----------
+The SpecialFolder modules provides access to OS-specific folders.
+
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`ApplicationSupport<xojo.io.specialfolder.applicationsupport>`, "", ":doc:`FolderItem</api/files/folderitem>`",
+   :ref:`Caches<xojo.io.specialfolder.caches>`, "", ":doc:`FolderItem</api/files/folderitem>`",
+   :ref:`Documents<xojo.io.specialfolder.documents>`, "", ":doc:`FolderItem</api/files/folderitem>`",
+   :ref:`GetResource<xojo.io.specialfolder.getresource>`, "name As :doc:`String</api/data_types/string>`", ":doc:`FolderItem</api/files/folderitem>`",
+   :ref:`Temporary<xojo.io.specialfolder.temporary>`, "", ":doc:`FolderItem</api/files/folderitem>`",
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _xojo.io.specialfolder.applicationsupport:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.SpecialFolder.ApplicationSupport
+
+**ApplicationSupport**  As :doc:`FolderItem</api/files/folderitem>`
+
+
+
+The location of application support files.
+
+
+.. csv-table::
+   :header: "Windows", "Mac", "Linux", "iOS"
+   :widths: auto
+
+   "\Users\UserName\AppData\Roaming\", "/Users/UserName/Library/Application Support", "/home/UserName/", "../Library/ApplicationSupport"
+
+
+.. warning:: A :doc:`RuntimeException</api/exceptions/runtimeexception>` will be raised if the folder does not exist.
+
+
+
+.. code:: xojo
+    
+    Dim appSupport As Xojo.IO.FolderItem
+    appSupport = Xojo.IO.SpecialFolder.ApplicationSupport
+
+
+.. _xojo.io.specialfolder.caches:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.SpecialFolder.Caches
+
+**Caches**  As :doc:`FolderItem</api/files/folderitem>`
+
+
+
+The OS folder for storing cache data.
+
+{| class="genericTable"
+! width=25% | Windows
+! width=25% | Mac
+! width=25% | Linux
+! width=25% | iOS
+|-
+| C:\Users\UserName\AppData\Local\Microsoft\Windows\INetCache\
+| /Users/UserName/Library/Caches
+| /home/UserName/.cache/
+| ../Library/Caches
+|-
+|}
+
+.. warning::  A :doc:`RuntimeException</api/exceptions/runtimeexception>` will be raised if the folder does not exist.
+
+
+
+.. code:: xojo
+    
+    Dim cache As Xojo.IO.FolderItem
+    cache = Xojo.IO.SpecialFolder.Caches
+
+
+.. _xojo.io.specialfolder.documents:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.SpecialFolder.Documents
+
+**Documents**  As :doc:`FolderItem</api/files/folderitem>`
+
+
+
+The Document folder is where you will likely want to place most user-created files or data.
+
+
+.. csv-table::
+   :header: "Windows", "Mac", "Linux", "iOS"
+   :widths: auto
+
+   "C:\Users\UserName\Documents\", "/Users/UserName/Documents", "/home/UserName/Documents/", "../Documents"
+
+
+.. warning::  A :doc:`RuntimeException</api/exceptions/runtimeexception>` will be raised if the folder does not exist.
+
+
+
+.. code:: xojo
+    
+    Dim docFile As Xojo.IO.FolderItem
+    docFile = Xojo.IO.SpecialFolder.Documents.Child("MyDocument.txt")
+
+
+.. _xojo.io.specialfolder.getresource:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.SpecialFolder.GetResource
+
+**GetResource**\(name As :doc:`String</api/data_types/string>`) As :doc:`FolderItem</api/files/folderitem>`
+
+
+
+Gets the specified file (by name) located in the Resource folder of the app's main bundle (Mac or iOS) or in the Resource folder on Windows, Linux and console apps.
+
+Use a Copy Files Build Step to copy files into the Resource folder.
+
+.. warning::  An :doc:`InvalidArgumentException</api/exceptions/invalidargumentexception>` will be raised if the file the does not exist.
+
+Gets a file that has been copied to the Resource folder:
+
+
+.. code:: xojo
+    
+    Dim bundleFile As Xojo.IO.Folderitem
+    bundleFile = Xojo.IO.SpecialFolder.GetResource("AppDatabase.sqlite")
+
+
+.. _xojo.io.specialfolder.temporary:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Xojo.IO.SpecialFolder.Temporary
+
+**Temporary**  As :doc:`FolderItem</api/files/folderitem>`
+
+
+
+The user's temporary folder.
+
+{| class="genericTable"
+! width=25% | Windows
+! width=25% | Mac
+! width=25% | Linux
+! width=25% | iOS
+|-
+| C:\Users\UserName\AppData\Local\Temp\
+| /var/folders/gp/wtyftxf176l22dz9qlwqw5v40000gn/T (varies)
+| /tmp/
+| .../tmp
+|-
+|}
+
+.. warning::  A :doc:`RuntimeException</api/exceptions/runtimeexception>` will be raised if the folder does not exist.
+
+
+
+.. code:: xojo
+    
+    Dim tmp As Xojo.IO.FolderItem
+    tmp = Xojo.IO.SpecialFolder.Temporary
+
+
+
+
+Notes
+-----
+For desktop, web and console projects you can create a Xojo.IO.FolderItem from a FolderItem returned from a classic framework class or method. Use this to access the classic SpecialFolder for more available locations:
+
+
+.. code:: xojo
+    
+    Dim desktopClassic As FolderItem = SpecialFolder.Desktop
+    Dim desktop As New Xojo.IO.FolderItem(desktopClassic.NativePath.ToText)
+
+All path locations noted for the methods below are from recent versions of the various operating systems. Keeps in mind that paths can vary across OS versions and in the case of Linux, specific distributions. These operating systems were used to determine paths:
+* Windows 10 Anniversary Edition
+* macOS Sierra 10.12.1
+* Linux Mint 18
+* iOS 10.1
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.
+
+
+
+See also
+--------
+:doc:`FolderItem</api/files/folderitem>` class

@@ -1,0 +1,74 @@
+.. meta::
+   :robots: noindex
+
+Method
+
+============================
+ODBCDatabase.DataSourceNames
+============================
+
+
+----
+
+
+.. warning:: This item was deprecated in version 2020r2. Please use :ref:`ODBCDatabase.DataSources<odbcdatabase.datasources>` as a replacement.
+
+
+
+Description
+-----------
+Returns a :doc:`RowSet</api/databases/rowset>` with a list of configured Data Source Names (DSN). Returns both User and System DSNs in a single :doc:`RowSet</api/databases/rowset>`. 
+
+
+
+Notes
+-----
+
+The instance of the ODBCDatabase does not have to be connected to a database in order to use this method.
+
+The :doc:`RowSet</api/databases/rowset>` returned by `DataSourceNames` has two columns. They are:
+
+* Name: The data source name
+* Description: The Name of the ODBC driver.
+
+----
+
+.. _/api/deprecated/deprecated_class_members/odbcdatabase.datasourcenames/references:
+
+References
+**********
+
+
+`SQLDataSources ODBC function <http://msdn.microsoft.com/en-us/library/windows/desktop/ms711004(v=vs.85).aspx>`_
+
+
+
+Sample code
+-----------
+This code gets all the ODBC data source names and adds them to a ListBox:
+
+
+
+.. code:: xojo
+    
+      DataSourceList.DeleteAllRows
+      
+      Dim db As New ODBCDatabase
+      
+      Dim rs As RecordSet
+      rs = db.DataSourceNames
+      
+      If rs <> Nil Then
+        While Not rs.EOF
+          DataSourceList.AddRow(rs.Field("Name").StringValue, rs.Field("Description").StringValue)
+          rs.MoveNext
+        Wend
+        rs.Close
+      End If
+
+
+
+
+Compatibility
+-------------
+All project types on all supported operating systems.

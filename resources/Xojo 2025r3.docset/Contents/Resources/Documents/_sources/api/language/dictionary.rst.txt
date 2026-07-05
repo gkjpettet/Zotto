@@ -1,0 +1,650 @@
+Class
+
+==========
+Dictionary
+==========
+
+
+----
+
+
+
+Description
+-----------
+An object that contains a list of *key-value* pairs. Both keys and values are :doc:`Variants</api/data_types/variant>`. ASCII :doc:`String</api/data_types/string>` keys are case-insensitive, but non-ASCII :doc:`String</api/data_types/string>` keys can be case-sensitive. :doc:`String</api/data_types/string>` keys are encoding-sensitive. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`BinCount<dictionary.bincount>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`KeyCount<dictionary.keycount>`, :doc:`Integer</api/data_types/integer>`, ✓,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Clone<dictionary.clone>`, "", "Dictionary",
+   :ref:`Constructor<dictionary.constructor0>`, "keyComparison As :ref:`Dictionary.KeyComparisonDelegate<dictionary.keycomparisondelegate>`", "",
+   :ref:`Constructor<dictionary.constructor1>`, ":doc:`ParamArray</api/language/paramarray>` entries As :doc:`Pair</api/language/pair>`", "",
+   :ref:`HasKey<dictionary.haskey>`, "key As :doc:`Variant</api/data_types/variant>`", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`Key<dictionary.key>`, "index As :doc:`Integer</api/data_types/integer>`", ":doc:`Variant</api/data_types/variant>`",
+   :ref:`Keys<dictionary.keys>`, "", ":doc:`Variant()</api/data_types/variant>`"
+   :ref:`Lookup<dictionary.lookup>`, "key As :doc:`Variant</api/data_types/variant>`, defaultValue As :doc:`Variant</api/data_types/variant>`", ":doc:`Variant</api/data_types/variant>`",
+   :ref:`Remove<dictionary.remove>`, "key As :doc:`Variant</api/data_types/variant>`", "",
+   :ref:`RemoveAll<dictionary.removeall>`, "", "",
+   :ref:`Value<dictionary.value>`, "key As :doc:`Variant</api/data_types/variant>`", ":doc:`Variant</api/data_types/variant>`"
+   "", "key As :doc:`Variant</api/data_types/variant>`, :doc:`Assigns</api/language/assigns>` value As :doc:`Variant</api/data_types/variant>`"
+   :ref:`Values<dictionary.values>`, "", ":doc:`Variant()</api/data_types/variant>`",
+
+
+
+
+.. _/api/language/dictionary/delegate_methods:
+
+Delegate Methods
+----------------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`KeyComparisonDelegate<dictionary.keycomparisondelegate>`, "leftKey As :doc:`Variant</api/data_types/variant>`, rightKey As :doc:`Variant</api/data_types/variant>`", ":doc:`Integer</api/data_types/integer>`"
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _dictionary.bincount:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Dictionary.BinCount
+
+**BinCount** As :doc:`Integer</api/data_types/integer>`
+
+  The number of bins the hash table uses. This is a measure of the hash table size, independent of the number of items the `Dictionary` contains. 
+
+  Normally, you do not need to be concerned with bins and the hash table. BinCount would be of use to you only if you have very large dictionaries consisting of thousands of entries and you want to try to optimize performance.
+
+  If you set BinCount to a positive value, the `Dictionary` will use that number of bins regardless of the number of items in the `Dictionary`.
+
+  If you set BinCount to a value equal to or less than zero, the `Dictionary` will pick whatever value it thinks is appropriate for the number of items in the `Dictionary`. It will dynamically change the number of bins as items are added or removed from the `Dictionary` (or until you assign a positive value to BinCount).
+
+  The latter is the default behavior.
+
+  This example sets the number of bins:
+
+  .. code:: xojo
+      
+    Var d As New Dictionary
+    d.BinCount = 100
+
+
+.. _dictionary.keycount:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Dictionary.KeyCount
+
+**KeyCount** As :doc:`Integer</api/data_types/integer>`
+
+  The number of *key-value* pairs in the `Dictionary`.  
+
+  This property is read-only.
+
+  Returns the actual Count, not the Ubound of an array.
+
+  The following code displays the number of *key-value* pairs:
+
+  .. code:: xojo
+      
+      Var d As New Dictionary
+      ' display the entries for the dictionary
+      MessageBox(d.KeyCount.ToString)
+
+
+
+
+Method descriptions
+-------------------
+
+.. _dictionary.clone:
+
+----
+
+.. rst-class:: forsearch
+
+Dictionary.Clone
+
+**Clone** As `Dictionary`
+
+  Returns a copy of the contents of the `Dictionary` allowing it to be manipulated independently of the original. Because any `Dictionary` items that are objects are really just references to the object, while the references themselves are duplicated, the objects they reference are not. Changing an object in one will change it in the other.
+
+  In the example code below, the `Dictionary` (reservation1) is cloned into reservation2. The item "Name" in reservation2 is changed to ``Samwise Gamgee`` which leaves the "Name" value unchanged in reservation1. However, because a :doc:`DateTime</api/data_types/datetime>` is an object, the "Date" item in reservation2 is still the same as it is in reservation1 because it's a reference a :doc:`DateTime</api/data_types/datetime>` object and not a copy of it. In the last line of the example, a new :doc:`DateTime</api/data_types/datetime>` object is created using :ref:`DateTime.AddInterval<datetime.addinterval>` to create a :doc:`DateTime</api/data_types/datetime>` that is 1 year later. At that point, the two "Date" items point to two different :doc:`DateTime</api/data_types/datetime>` objects.
+
+  .. code:: xojo
+      
+      Var today As DateTime = DateTime.Now
+      Var reservation1 As New Dictionary
+      reservation1.Value("Name") = "Frodo Baggins"
+      reservation1.Value("Date") = today
+
+      Var reservation2 As Dictionary
+      reservation2 = reservation1.Clone
+      reservation2.Value("Name") = "Samwise Gamgee"
+
+      reservation2.Value("Date") = reservation2.Value("Date").DateTimeValue.AddInterval(1)
+
+  If you prefer to copy objects referenced in a `Dictionary`, you will have to handle that yourself.
+
+  For example, if the last line in the example above was replaced by the following line, the "Date" value would be a copy of the original rather than a reference to it.
+
+  .. code:: xojo
+
+      reservation2.Value("Date") = New DateTime(reservation1.Value("Date").DateTimeValue)
+
+.. _dictionary.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Dictionary.Constructor
+
+**Constructor**\(keyComparison As :ref:`Dictionary.KeyComparisonDelegate<dictionary.keycomparisondelegate>`)
+
+  .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.  
+    
+  Creates a `Dictionary` that gives you control over how key uniqueness is determined. For example, you'd use this if you wanted to create case-sensitive keys.
+
+  .. important:: This constructor is not currently supported for Android.
+
+.. _dictionary.constructor1:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Dictionary.Constructor
+
+**Constructor**\(:doc:`ParamArray</api/language/paramarray>` entries As :doc:`Pair</api/language/pair>`)
+
+  The parameter is the list of :doc:`Pairs</api/language/pair>` that will make up the `Dictionary`. 
+
+  This example passes the specs for a rectangle as as a list of :doc:`Pairs</api/language/pair>`. The *key*s are Top, Left, Width, and Height and the values are the values that belong to each *key* value.
+
+  .. code:: xojo
+      
+    Var d As New Dictionary("left" : 0, "top" : 10, "width" : 300, "height" : 300)
+
+
+.. _dictionary.haskey:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Dictionary.HasKey
+
+**HasKey**\(key As :doc:`Variant</api/data_types/variant>`) As :doc:`Boolean</api/data_types/boolean>`
+
+  Returns :doc:`True</api/language/true>` if *key* is in the `Dictionary` and :doc:`False</api/language/false>` if it is not. 
+
+  Returns a :doc:`Boolean</api/data_types/boolean>`. The HasKey function is encoding-sensitive. The `Dictionary` works off hash functions and the hash of a UTF-16 string is vastly different from the hash of a UTF-8 string.
+
+  This example checks to see if the key corresponding to the passed color is in the `Dictionary`.
+
+  .. code:: xojo
+      
+    If d.HasKey(Color.Red) Then
+      MessageBox(d.Value(Color.Red))
+    Else
+      MessageBox("The Red Key is not in the dictionary.")
+    End If
+
+
+.. _dictionary.key:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Dictionary.Key
+
+**Key**\(index As :doc:`Integer</api/data_types/integer>`) As :doc:`Variant</api/data_types/variant>`
+
+  Returns the value of *key* for the item in the `Dictionary` at the index passed. 
+
+  Keys are not case-sensitive, but they are encoding-sensitive. If there is no item in the `Dictionary` at the index passed, a call generates an :doc:`OutOfBoundsException</api/exceptions/outofboundsexception>` error.
+
+  .. code:: xojo
+      
+      Var d As New Dictionary
+      d.Value(Color.Red) = "This is pure red."
+      d.Value(Color.Blue) = "This is pure blue."
+      MessageBox(d.Value(d.Key(1))( ' retrieves "This is pure blue."
+
+
+.. _dictionary.keys:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Dictionary.Keys
+
+**Keys** As :doc:`Variant()</api/data_types/variant>`
+
+  Returns an array of keys allowing you to iterate through all the key/value pairs in the `Dictionary`.
+
+  The order is stable and matches the order returned by the :ref:`Values<dictionary.values>` method at least until the `Dictionary` is modified. Use this method with :doc:`For Each</api/language/loops/for_each...next>` or :doc:`For...Next</api/language/loops/for...next>` to loop through all the keys. Keys are not case-sensitive, but they are encoding-sensitive.
+
+  Suppose you have a `Dictionary` wordCounts whose keys are words, and whose values are the number of occurrences of the key in some text.  You can produce a list of words sorted by count as follows.
+
+  .. code:: xojo
+      
+      Var word() As String
+      Var count() As Integer
+        
+      For Each key As Variant In wordCounts.Keys
+        word.Add(key)
+        count.Add(wordCounts.Value(key))
+      Next
+
+      count.SortWith(word)
+
+
+.. _dictionary.lookup:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Dictionary.Lookup
+
+**Lookup**\(key As :doc:`Variant</api/data_types/variant>`, defaultValue As :doc:`Variant</api/data_types/variant>`) As :doc:`Variant</api/data_types/variant>`
+
+  Looks up the passed value of *Key*. Returns a :doc:`Variant</api/data_types/variant>`. 
+
+  If *Key* is found, it returns the corresponding value. If *key* is not found, it returns the passed *defaultValue*.
+
+  This example looks up the passed color in the `Dictionary`.
+
+  .. code:: xojo
+      
+      Var d As New Dictionary
+      d.Value(Color.Red) = "This is pure red."
+      d.Value(Color.Blue) = "This is pure blue."
+      
+      Var a As Variant
+      a = d.Lookup(Color.Red, "Default color")
+
+
+.. _dictionary.remove:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Dictionary.Remove
+
+**Remove**\(key As :doc:`Variant</api/data_types/variant>`)
+
+  Removes the *key* :subscript:`th`  *value-key* pair from the `Dictionary`. 
+
+  If *key* is not in the `Dictionary`, it raises a :doc:`KeyNotFoundException</api/exceptions/keynotfoundexception>` error.
+
+  The following code removes the passed entry from the `Dictionary`:
+
+  .. code:: xojo
+      
+    Try
+      d.Remove(Color.Red)
+    Catch err As KeyNotFoundException
+      MessageBox("You tried to access a nonexistent item!")
+    End Try
+
+
+.. _dictionary.removeall:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Dictionary.RemoveAll
+
+**RemoveAll**
+
+  Removes all entries from the `Dictionary`. This invalidates all iterators that were created from the `Dictionary`.
+
+  Remove all entries from a `Dictionary`:
+
+  .. code:: xojo
+      
+      d1.RemoveAll
+
+
+.. _dictionary.value:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Dictionary.Value
+
+**Value**  value As :doc:`Variant</api/data_types/variant>`
+
+  Retrieves a value to the *key* item in the `Dictionary`. 
+
+**Value**\(value As :doc:`Variant</api/data_types/variant>`, :doc:`Assigns</api/language/assigns>` value As :doc:`Variant</api/language/assigns>`)
+
+  Assigns a value to the *key* item in the `Dictionary`.
+
+  The Value function is encoding-sensitive. The `Dictionary` works of hash functions and the hash of a UTF-16 string is vastly different than the hash of a UTF-8 string. 
+
+  If you attempt to read a value for a key that is not in the `Dictionary`, a :doc:`KeyNotFoundException</api/exceptions/keynotfoundexception>` error is raised. To avoid the exception, use the :ref:`Lookup<dictionary.lookup>` method to provide a default value if the key is not found or use the :ref:`HasKey<dictionary.haskey>` method to check if the key exists.
+
+  The `Dictionary` example in the Examples folder allows you to enter and display `Dictionary` entries. It uses only strings for the key and value, but you can actually use any type that can be stored as a :doc:`Variant</api/data_types/variant>`. The fields *KeyField* and *ValueField* contain the new *key:value* pair.
+
+  To use the example, enter a key and value pair and then press the “Set Value for Key” button. Its code is:
+
+  .. code:: xojo
+      
+      ' add a value the same way you would set the value
+      ' the key is a variant, which means it can be
+      ' any data type.
+      //
+      ' the value is also a variant
+      ' however, this example only uses strings for keys and values
+        
+      myDictionary.Value(KeyField.Text) = ValueField.Text
+        
+      UpdateListbox
+
+
+  *UpdateListbox* is a window method and it repopulates the ListBox.
+
+  .. code:: xojo
+      
+      ListBox1.RemoveAllRows
+        
+      For Each entry As DictionaryEntry In MyDictionary
+        ListBox1.AddRow(entry.Key)
+      Next
+
+
+.. _dictionary.values:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Dictionary.Values
+
+**Values** As :doc:`Variant()</api/data_types/variant>`
+
+  Returns all the values in the `Dictionary` as an array of :doc:`Variants</api/data_types/variant>`. 
+
+  The order is stable and matches the order returned by Keys at least until the `Dictionary` is modified. Use this method with :doc:`For Each</api/language/loops/for_each...next>` to loop through all the values.
+
+  The following code retrieves the entries in the `Dictionary` and populates an array of :doc:`Variants</api/data_types/variant>`:
+
+  .. code:: xojo
+      
+      Var d As New Dictionary
+      d.Value(1) = "123"
+      d.Value(2) = "234"
+      d.Value(3) = "123"
+      
+      Var v() As Variant
+      v = d.Values ' after this line v will be an array of variants that are all the values in the dictionary
+
+
+.. _/api/language/dictionary/delegate_descriptions:
+
+Delegate descriptions
+---------------------
+
+
+.. _dictionary.keycomparisondelegate:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Dictionary.KeyComparisonDelegate
+
+**KeyComparisonDelegate**\(leftKey As :doc:`Variant</api/data_types/variant>`, rightKey As :doc:`Variant</api/data_types/variant>`) As :doc:`Integer</api/data_types/integer>`
+
+  Implement this delegate if you would like the `Dictionary` to support case-sensitive keys.
+  Return integer with value like String.Compare function.
+
+  .. important:: This delegate is not supported for Android.
+
+
+Interfaces
+----------
+
+This class implements the :doc:`Iterable</api/language/iterable>` class interface.
+
+
+Notes
+-----
+The `Dictionary` class provides the functionality of the :doc:`Collection</api/language/collection>` class and offers several advantages: With the :doc:`Collection</api/language/collection>` class, the time taken to locate an item is a function of the number of items in the :doc:`Collection</api/language/collection>` because the search is sequential. A `Dictionary` uses a hash table, making the time (relatively) independent of the number of items. It is designed for high-speed lookups. Also, the key parameter in a `Dictionary` is a :doc:`Variant</api/data_types/variant>`, but is a :doc:`String</api/data_types/string>` in the :doc:`Collection</api/language/collection>` class, giving you greater flexibility. On the other hand, the Collection can store multiple values per key. When you assign a value to a key that is already in the `Dictionary`, the new value replaces the old one
+
+The :doc:`Pair</api/language/pair>` class also stores key-value items. The :doc:`Pair</api/language/pair>` class stores the key-value items in its Left and Right properties and an array of pairs can be set up as a linked list. The :doc:`Pair</api/language/pair>` class has only the two properties that contain the values of the pair.
+
+----
+
+.. _/api/language/dictionary/iterating_through_a_dictionary:
+
+Iterating through a `Dictionary`
+********************************
+
+To iterate through the contents of a `Dictionary`, use the :doc:`DictionaryEntry</api/language/dictionaryentry>` class.
+ 
+
+.. _/api/language/dictionary/string_key_differences:
+
+String key differences
+**********************
+
+
+Dictionaries use hashes for their lookup functions. Because of this, string keys need to match exactly; otherwise the `Dictionary` will not consider them equal. The only exception to this rule is with regard to string case. The characters "a" and "A" are treated as identical in `Dictionary` keys because of a case-insensitive hashing function. However, non-ASCII characters such as "é" and "É" are not treated as identical in `Dictionary` keys, even though they are equal in a direct string comparison.
+
+While a UTF-16 string can be compared to a UTF-8 function in your code, they will provide different hashes when working with dictionaries.
+
+Although the keys are case-insensitive, the case of the key is remembered. And the case of the key is not changed if a subsequent assignment uses a different case for the key. For example:
+
+.. code:: xojo
+    
+    Var d As New Dictionary
+    d.Value("a") = "lower"
+    d.Value("A") = "UPPER"
+    
+    MessageBox(d.Value("a")) ' Displays "UPPER"
+    MessageBox(d.Value("A")) ' Displays "UPPER"
+    
+    ' The actual key value is "a" as you can test using the Key method:
+    MessageBox(d.Key(0)) ' Displays "a"
+
+
+----
+
+.. _/api/language/dictionary/integer_key_differences:
+
+Integer key differences
+***********************
+
+
+Due to a particularity of Variant comparison, it is possible that Integer keys of different types may not evaluate as equivalent. For example,
+
+.. code:: xojo
+    
+    Var v1 As Int32 = -1
+    Var v2 As Int64 = -1
+    
+    Var d As New Dictionary
+    d.Value(v1) = "something"
+    If d.HasKey(v2)  Then
+      ' Won't get here, because the two keys are not considered equivalent
+    End If
+
+
+Case-Sensitive keys
+*******************
+
+While `Dictionary` keys are case-insensitive, you can create case-sensitive keys if you need them:
+
+This function provides a case-sensitive comparison:
+
+.. code:: xojo
+    
+  Public Function CaseSensitiveKeyComparisonDelegate(leftKey As Variant, rightKey As Variant) As Integer
+    Return leftKey.StringValue.Compare(rightKey.StringValue, ComparisonOptions.CaseSensitive)
+  End Function
+
+You then call the function above when creating a `Dictionary`:
+
+.. code:: xojo
+  
+  Var d As New Dictionary(AddressOf CaseSensitiveKeyComparisonDelegate)
+      
+  d.Value("Hello") = 123
+  d.Value("hello") = 234
+      
+  Break ' The dictionary has now 2 entries in the dictionary
+    
+
+
+
+Sample code
+-----------
+The following code takes advantage of the fact that the key is a :doc:`Variant</api/data_types/variant>`, and not necessarily a number. In this example, the keys are colors and the values are descriptions.
+
+.. code:: xojo
+    
+  Try
+    Var d As New Dictionary
+    d.Value(Color.Red) = "This is pure red."
+    d.Value(Color.Blue) = "This is pure blue."
+    MessageBox(d.Value(d.Key(1))) ' displays "This is pure blue."
+  Catch err As KeyNotFoundException
+    MessageBox("Key not in the dictionary")
+  Catch err As OutOfBoundsException
+    MessageBox("The index of the key is out of bounds!")
+  End Try
+
+
+----
+
+If the index passed to the Key method in the line:
+
+.. code:: xojo
+    
+    MessageBox(d.Value(d.Key(1)))
+
+
+----
+
+is not an element in the `Dictionary`, an :doc:`OutOfBoundsException</api/exceptions/outofboundsexception>` occurs and the :doc:`Exception block</api/exceptions/exception>` at the end of the method will trap it. You could also retrieve this value in the `Dictionary` by passing the Value method the key rather than the key's index
+
+.. code:: xojo
+    
+    MessageBox(d.Value(Color.Blue))
+
+
+----
+
+In this case, if you pass a key that is not in the `Dictionary`, a :doc:`KeyNotFoundException</api/exceptions/keynotfoundexception>` will occur and the :doc:`Exception block</api/exceptions/exception>` will also trap it and display the appropriate error message.
+
+This code returns the value of :ref:`KeyCount<dictionary.keycount>` for the above code:
+
+.. code:: xojo
+    
+    Var d As New Dictionary
+    d.Value(Color.Red) = "This is pure red."
+    d.Value(Color.Blue) = "This is pure blue."
+    MessageBox(d.KeyCount.ToString) ' displays "2"
+
+
+----
+
+Instead of the :doc:`Exception</api/exceptions/exception>` block, you could first use the HasKey method before trying to access the value:
+
+.. code:: xojo
+    
+    If d.HasKey(Color.Red) Then
+      MessageBox(d.Value(Color.Red))
+    Else
+      MessageBox("Key not in the dictionary!")
+    End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`DictionaryEntry</api/language/dictionaryentry>`, :doc:`KeyNotFoundException</api/exceptions/keynotfoundexception>` error; :doc:`Collection</api/language/collection>`, :doc:`Pair</api/language/pair>`, and :doc:`Variant</api/data_types/variant>` classes

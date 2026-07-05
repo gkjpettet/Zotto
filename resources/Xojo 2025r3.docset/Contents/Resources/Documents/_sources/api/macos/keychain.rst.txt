@@ -1,0 +1,312 @@
+Class
+
+========
+Keychain
+========
+
+
+----
+
+
+
+Description
+-----------
+Gives you access to the default macOS Keychains for your applications. It is a macOS-only feature. The `Keychain` class does not provide access to internet passwords. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Handle<keychain.handle>`, :doc:`Integer</api/data_types/integer>`, ✓,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`AddPassword<keychain.addpassword>`, "KCItem As :doc:`KeychainItem</api/macos/keychainitem>`, Password As :doc:`String</api/data_types/string>`", "",
+   :ref:`Constructor<keychain.constructor0>`, "Index As :doc:`Integer</api/data_types/integer>`", "",
+   :ref:`FindPassword<keychain.findpassword>`, ":doc:`ByRef</api/language/byref>` KCItem As :doc:`KeychainItem</api/macos/keychainitem>`", ":doc:`String</api/data_types/string>`",
+   :ref:`Lock<keychain.lock>`, "LockAll As :doc:`Boolean</api/data_types/boolean>`", "",
+   :ref:`Unlock<keychain.unlock>`, "Password As :doc:`String</api/data_types/string>`", "",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _keychain.handle:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Keychain.Handle
+
+**Handle** As :doc:`Integer</api/data_types/integer>`
+
+  Returns a Handle to the `Keychain`. Useful only if you want to refer to Keychains with :doc:`Declare</api/language/declare>` statements. 
+
+  This property is read-only.
+
+
+
+Method descriptions
+-------------------
+
+
+.. _keychain.addpassword:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Keychain.AddPassword
+
+**AddPassword**\(KCItem As :doc:`KeychainItem</api/macos/keychainitem>`, Password As :doc:`String</api/data_types/string>`)
+
+  Adds the *Password* to the `Keychain` and associates it with a :doc:`KeychainItem</api/macos/keychainitem>`. If it fails, it generates a :doc:`KeychainException</api/exceptions/keychainexception>`. 
+
+  The following example adds a :doc:`KeychainItem</api/macos/keychainitem>` for an application and assigns a password.
+
+  .. code:: xojo
+      
+      Var newItem As KeychainItem
+      If System.KeychainCount > 0 Then
+        newItem = New KeychainItem
+        ' Indicate the name of the application
+        newItem.ServiceName = "MyApplication"
+      
+        ' Create a new keychain item for the application and assign the password
+        System.Keychain.AddPassword(newItem, "SecretPassword")
+      Else
+        System.Beep
+        MessageBox("You don't have a key chain.")
+      End If
+      
+      Exception err As KeychainException
+        MessageBox("Can't add item: " + err.Message)
+
+
+.. _keychain.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Keychain.Constructor
+
+**Constructor**\(Index As :doc:`Integer</api/data_types/integer>`)
+
+  .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+  Gives you a reference to any `Keychain` known by the `Keychain` manager. The *Index* value should be in the range from 0 to :ref:`System.KeychainCount<system.keychaincount>` - 1. 
+
+  This constructor is in a :doc:`For...Next</api/language/loops/for...next>` loop that instantiates a `Keychain` for each for each `Keychain` item. It populates a ListBox with the list of keychains.
+
+  .. code:: xojo
+      
+      #If TargetMacOS
+        Declare Function KCGetKeychainName Lib "Carbon" (keychain As Integer, keychainName As Ptr) As Integer
+        
+        Var i As Integer
+        Var err As Integer
+        Var kc As Keychain
+        Var kcName As MemoryBlock
+          
+        kcName = New MemoryBlock(256)
+          
+        For i = 0 To System.KeychainCount - 1
+          kc = New Keychain(i)
+            
+          If kc = Nil Then
+            MessageBox("Keychain(" + i.ToString + ") returned nil")
+          Else
+            err = KCGetKeychainName(kc.Handle, kcName)
+              
+            If err <> 0 Then
+              MessageBox("KCGetKeychainName returned " + err.ToString)
+            Else
+              ListBox1.AddRow(kcName.PString(0))
+            End If
+          End If
+        Next
+      #Endif
+
+
+.. _keychain.findpassword:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Keychain.FindPassword
+
+**FindPassword**\(:doc:`ByRef</api/language/byref>` KCItem As :doc:`KeychainItem</api/macos/keychainitem>`) As :doc:`String</api/data_types/string>`
+
+  Attempts to find the password for an Item in the given `Keychain` that matches *KCItem*. At the end of a successful call, *KCItem* will point to the found `Keychain` Item. If it fails, it generates a :doc:`KeychainException</api/exceptions/keychainexception>`. 
+
+  The following example retrieves the password and displays it in a message box.
+
+  .. code:: xojo
+      
+      Var itemToFind As KeychainItem
+      Var password As String
+      
+      itemToFind = New KeychainItem
+      ' Indicate the name of the application whose keychain item you wish to find
+      itemToFind.ServiceName = "MyApplication"
+      
+      ' get application's password from the system keychain
+      password = System.Keychain.FindPassword(itemToFind)
+      MessageBox("The password for this item is: " + password)
+      
+      Exception err As KeychainException
+        MessageBox("Can't find item: " + err.Message)
+
+
+.. _keychain.lock:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Keychain.Lock
+
+**Lock**\(LockAll As :doc:`Boolean</api/data_types/boolean>`)
+
+  Locks the `Keychain`. 
+
+  If *LockAll* is :doc:`True</api/language/true>`, it will lock all the Keychains on the system. Note from Apple: There is usually no need for an application to ever call Lock. Unless your application is directly responding to a user's request for a `Keychain` to be locked, it is recommended that you leave the `Keychain` unlocked so that the user does not have to unlock it again in another application.
+
+  If it fails, it generates a :doc:`KeychainException</api/exceptions/keychainexception>`.
+
+  .. code:: xojo
+      
+      System.Keychain.Lock(True)
+
+
+.. _keychain.unlock:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+Keychain.Unlock
+
+**Unlock**\(Password As :doc:`String</api/data_types/string>`)
+
+  Unlocks the `Keychain` if the *Password* is the empty string (""). 
+
+  The system displays the standard Unlock dialog, and the passed `Keychain` will appear as the selected item in that dialog's pop-up menu.
+
+  .. note:: Because of the way Apple has implemented this, if you pass an incorrect password once to a particular `Keychain`, the system will require human interaction from then on that `Keychain` until the system is rebooted. 
+
+  If it fails, it generates a :doc:`KeychainException</api/exceptions/keychainexception>`.
+
+  .. code:: xojo
+      
+      System.Keychain.UnLock("")
+
+
+
+
+Notes
+-----
+The `Keychain` is a system-wide facility on macOS to store account passwords for applications. By taking advantage of the built-in `Keychain` facility, your users won't have to type their password if their `Keychain` is unlocked. You should always ask the user before storing something in the `Keychain`.
+
+An equivalent technology to the Mac OS `Keychain` doesn't currently exist on other platforms, so the `Keychain` class is supported only on macOS.
+
+
+
+Sample code
+-----------
+The following example adds a :doc:`KeychainItem</api/macos/keychainitem>` for an application and assigns a password.
+
+.. code:: xojo
+    
+    Var newItem As KeychainItem
+    If System.KeychainCount > 0 Then
+      newItem = New KeychainItem
+      ' Indicate the name of the application
+      newItem.ServiceName = "MyApplication"
+    
+      Try
+        ' Create a new keychain item for the application and assign the password
+        System.Keychain.AddPassword(newItem, "SecretPassword")
+      Catch error As KeychainException
+        MessageBox("Can't add item: " + error.Message)
+      End Try
+    Else
+      System.Beep
+      MessageBox("You don't have a key chain.")
+    End If
+
+
+----
+
+The following example retrieves the password and displays it in a message box.
+
+.. code:: xojo
+    
+    Var itemToFind As KeychainItem
+    Var password As String
+    
+    itemToFind = New KeychainItem
+    ' Indicate the name of the application whose keychain item you wish to find
+    itemToFind.ServiceName = "MyApplication"
+    
+    Try
+      ' get application's password from the system keychain
+      password = System.Keychain.FindPassword(itemToFind)
+      MessageBox("The password for this item is: " + password)
+    Catch Exception error As KeychainException
+      MessageBox("Can't find item: " + error.Message)
+    End Try
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Desktop"
+  "**Operating Systems**", "macOS"
+
+
+
+.. seealso::
+    
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`KeychainItem</api/macos/keychainitem>` class; :doc:`KeychainException</api/exceptions/keychainexception>` error; :doc:`System</api/os/system>` module.

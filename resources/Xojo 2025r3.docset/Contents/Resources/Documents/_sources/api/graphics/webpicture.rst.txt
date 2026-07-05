@@ -1,0 +1,556 @@
+Class
+
+==========
+WebPicture
+==========
+
+
+----
+
+
+
+Description
+-----------
+Creates a picture that can be used by the web browser, either for display or downloading.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Cached<webpicture.cached>`, :doc:`Boolean</api/data_types/boolean>`, ✓,
+   :ref:`FileName<webpicture.filename>`, :doc:`String</api/data_types/string>`,,
+   :ref:`ForceDownload<webpicture.forcedownload>`, :doc:`Boolean</api/data_types/boolean>`,,
+   :ref:`MIMEType<webpicture.mimetype>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Session<webpicture.session>`, :doc:`WebSession</api/web/websession>`,,
+   :ref:`URL<webpicture.url>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`UseCompression<webpicture.usecompression>`, :doc:`Boolean</api/data_types/boolean>`,,
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`BootstrapIcon<webpicture.bootstrapicon>`, "name As :doc:`String</api/data_types/string>`, fillColor As :doc:`Color</api/data_types/color>` = &c000000FF", "WebPicture", ✓
+   :ref:`Constructor<webpicture.constructor0>`, "data As :doc:`String</api/data_types/string>`, filename As :doc:`String</api/data_types/string>` = \""""", "",
+   :ref:`Constructor<webpicture.constructor1>`, "file As :doc:`FolderItem</api/files/folderitem>`", "",
+   :ref:`Constructor<webpicture.constructor2>`, "files() As :doc:`FolderItem</api/files/folderitem>`", "",
+   :ref:`Constructor<webpicture.constructor3>`, "mb As :doc:`MemoryBlock</api/language/memoryblock>`, filename As :doc:`String</api/data_types/string>` = \""""", "",
+   :ref:`Constructor<webpicture.constructor4>`, "source As :doc:`Picture</api/graphics/picture>`, format As :doc:`String</api/data_types/string>` = \""public.png\""", "",
+   :ref:`Constructor<webpicture.constructor5>`, "width As :doc:`Integer</api/data_types/integer>`, height As :doc:`Integer</api/data_types/integer>`, files() As :doc:`FolderItem</api/files/folderitem>`", "",
+   :ref:`Data<webpicture.data>`, "", :doc:`MemoryBlock</api/language/memoryblock>`
+   "", ":doc:`Assigns</api/language/assigns>` value As :doc:`MemoryBlock</api/language/memoryblock>`"
+   :ref:`Download<webpicture.download>`, "", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`Height<webpicture.height>`, "", :doc:`Integer</api/data_types/integer>`
+   :ref:`Identifier<webpicture.identifier>`, "", ":doc:`String</api/data_types/string>`",
+   :ref:`Open<webpicture.open>`, "file As :doc:`FolderItem</api/files/folderitem>`, inMemory As :doc:`Boolean</api/data_types/boolean>` = :doc:`True</api/language/true>`", ":doc:`WebFile</api/web/webfile>`", ✓
+   :ref:`Width<webpicture.width>`, "", :doc:`Integer</api/data_types/integer>`
+
+Events
+------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns"
+   :widths: auto
+
+   :ref:`Downloaded<webpicture.downloaded>`, "", ""
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _webpicture.cached:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebPicture.Cached
+
+**Cached** As :doc:`Boolean</api/data_types/boolean>`
+
+  Indicates whether or not the file is cached on the browser.
+
+  This property is read-only.
+
+.. _webpicture.filename:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebPicture.FileName
+
+**FileName** As :doc:`String</api/data_types/string>`
+
+  The name of the file. 
+
+  Create a new file for downloading:
+
+  .. code:: xojo
+      
+      TextFile = New WebFile ' TextFile is a property of the web page
+      TextFile.MimeType = "text/plain"
+      TextFile.ForceDownload = True ' If False, the browser may try to display the file instead of download it
+      TextFile.FileName = "TextFile.txt"
+      
+      TextFile.Data = "Hello, world!"
+      
+      System.GotoURL(TextFile.URL) ' This causes the file to be downloaded
+
+
+.. _webpicture.forcedownload:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebPicture.ForceDownload
+
+**ForceDownload** As :doc:`Boolean</api/data_types/boolean>`
+
+  Indicates whether the browser will always download the file instead of trying to display it (depending on the :ref:`MIMEType<webfile.mimetype>`). The default is :doc:`False</api/language/false>`.
+
+  When :doc:`True</api/language/true>`, the browser will always download the file rather than try to display it. For example, most web browsers will try to display simple text files and many will display PDF files inline. Set ForceDownload to :doc:`True</api/language/true>` to instead ensure these types of files are downloaded instead.
+
+  If you find that FireFox users can't download files, try using :ref:`WebControl.GotoURL<webcontrol.gotourl>` and pass :doc:`True</api/language/true>` for the *inNewWindow* parameter as well as having the user disable popup blockers.
+
+  Create a new file for downloading:
+
+  .. code:: xojo
+      
+      TextFile = New WebFile ' TextFile is a property of the web page
+      TextFile.MimeType = "text/plain"
+      TextFile.ForceDownload = True ' If False, the browser may try to display the file instead of download it
+      TextFile.FileName = "TextFile.txt"
+      
+      TextFile.Data = "Hello, world!"
+      
+      System.GotoURL(TextFile.URL) ' This causes the file to be downloaded
+
+.. _webpicture.mimetype:
+
+----
+
+.. rst-class:: forsearch
+
+WebPicture.MIMEType
+
+**MIMEType** As :doc:`String</api/data_types/string>`
+
+  This is the MIME type of the content. Browsers rely on this to determine what to do with the content. Setting :ref:`WebFile<webfile.forcedownload>` to :doc:`True</api/language/true>` will override the MIMEType. Defaults to "application/octet-stream". 
+
+  This example creates a text file to make available for download. You can put it on the Pressed event handler for a :doc:`WebButton</api/user_interface/web/webbutton>` so that the file is downloaded when the user clicks the button:
+
+  .. code:: xojo
+      
+      TextFile = New WebFile ' TextFile is a property of the web page
+      TextFile.MimeType = "text/plain"
+      TextFile.ForceDownload = True ' If False, the browser may try to display the file instead of download it
+      TextFile.FileName = "TextFile.txt"
+      
+      TextFile.Data = "Hello, world!"
+      
+      System.GotoURL(TextFile.URL) ' This causes the file to be downloaded
+
+.. _webpicture.session:
+
+----
+
+.. rst-class:: forsearch
+
+WebPicture.Session
+
+**Session** As :doc:`WebSession</api/web/websession>`
+
+  Session defaults to the current session which means it will only be accessible from that session. 
+
+  .. tip:: Maintaining separate pictures for each session will use up more memory. To make a picture accessible to all sessions and thus be stored in memory only once, set the Session property to :doc:`Nil</api/language/nil>`.
+
+.. _webpicture.url:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebPicture.URL
+
+**URL** As :doc:`String</api/data_types/string>`
+
+  The url to the file. Best used with :ref:`System<system.gotourl>`. 
+
+  This property is read-only.
+
+  The Downloading example project uses :doc:`WebFile</api/web/webfile>`.URL to download the png test file that was opened in the :doc:`WebApplication</api/web/webapplication>` event. The code for the Static Download button is:
+
+  .. code:: xojo
+      
+        If App.LogoFile <> Nil Then
+          System.GotoURL(App.LogoFile.URL)
+        Else
+          MessageBox("Whoops, no logo file available")
+        End If
+
+
+.. _webpicture.usecompression:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebPicture.UseCompression
+
+**UseCompression** As :doc:`Boolean</api/data_types/boolean>`
+
+  Determines if the web framework should compress a file before sending it to browsers that support gzip compression. The default value is :doc:`True</api/language/true>`.
+
+
+
+Method descriptions
+-------------------
+
+
+.. _webpicture.bootstrapicon:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebPicture.BootstrapIcon
+
+**BootstrapIcon**\(name As :doc:`String</api/data_types/string>`, fillColor As :doc:`Color</api/data_types/color>` = &c000000FF) As WebPicture
+
+  Returns the icon whose name matches the *name* passed in the color specified by *fillColor*.
+
+  This method is :doc:`shared</api/language/shared>`.
+
+  You can find a complete list of icons `here <https://icons.getbootstrap.com/>`_.
+
+.. _webpicture.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebPicture.Constructor
+
+**Constructor**\(Data As :doc:`String</api/data_types/string>`, Filename As :doc:`String</api/data_types/string>` = "")
+
+  .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+  Creates a `WebPicture` from the passed string *data* using the specified *fileName*.
+
+.. _webpicture.constructor1:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebPicture.Constructor
+
+**Constructor**\(file As :doc:`FolderItem</api/files/folderitem>`)
+
+  Creates a `WebPicture` from the specified *file*.
+
+.. _webpicture.constructor2:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebPicture.Constructor
+
+**Constructor**\(files() As :doc:`FolderItem</api/files/folderitem>`)
+
+  Creates a `WebPicture` using the provided image *files* at various resolutions so that the `WebPicture` can draw appropriately on HiDPI screens.
+
+.. _webpicture.constructor3:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebPicture.Constructor
+
+**Constructor**\(mb As :doc:`MemoryBlock</api/language/memoryblock>`, filename As :doc:`String</api/data_types/string>` = "")
+
+  Creates a `WebPicture` from *mb* using the supplied *filename*.
+
+.. _webpicture.constructor4:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebPicture.Constructor
+
+**Constructor**\(source As :doc:`Picture</api/graphics/picture>`, format As :doc:`String</api/data_types/string>` = "public.png")
+
+  Creates a `WebPicture` from the passed *source* :doc:`Picture</api/graphics/picture>` in the format specified by *format*. *format* is one of the :doc:`Picture</api/graphics/picture>` format class constants and defaults to PNG. By supplying a different format than the original picture format of the file, you can convert the picture to a new format.
+
+.. _webpicture.constructor5:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebPicture.Constructor
+
+**Constructor**\(width As :doc:`Integer</api/data_types/integer>`, height As :doc:`Integer</api/data_types/integer>`, files() As :doc:`FolderItem</api/files/folderitem>`)
+
+  Creates a new `WebPicture` based at the size indicated using the provided image *files* at various resolutions so that the `WebPicture` can draw appropriately on HiDPI screens.
+
+.. _webpicture.data:
+
+----
+
+.. rst-class:: forsearch
+
+WebPicture.Data
+
+**Data** As :doc:`MemoryBlock</api/language/memoryblock>`
+
+  Returns the data in the file.
+
+----
+
+**Data**\(:doc:`Assigns</api/language/assigns>` value As :doc:`MemoryBlock</api/language/memoryblock>`)
+
+  *value* is initially a 0-byte :doc:`MemoryBlock</api/language/memoryblock>`. You should create a new :doc:`MemoryBlock</api/language/memoryblock>` of the size that will be needed to store the data. 
+
+  You can also just assign a :doc:`String</api/data_types/string>` as the *value*.
+
+  Create a new file for downloading:
+
+  .. code:: xojo
+      
+      TextFile = New WebFile ' TextFile is a property of the web page
+      TextFile.MimeType = "text/plain"
+      TextFile.ForceDownload = True ' If False, the browser may try to display the file instead of download it
+      TextFile.FileName = "TextFile.txt"
+      
+      TextFile.Data = "Hello, world!"
+      
+      System.GotoURL(TextFile.URL) ' This causes the file to be downloaded
+
+.. _webpicture.download:
+
+----
+
+.. rst-class:: forsearch
+
+WebPicture.Download
+
+**Download** As :doc:`Boolean</api/data_types/boolean>`
+
+  Asks the browser to download the file. If this method returns true, it means that the request was sent to the browser, not that it was actually downloaded.
+
+  This example creates a text file to make available for download. You can put it on the Pressed event handler for a :doc:`WebButton</api/user_interface/web/webbutton>` so that the file is downloaded when the user clicks the button:
+
+  .. code:: xojo
+      
+      TextFile = New WebFile ' TextFile is a property of the web page
+      TextFile.MimeType = "text/plain"
+      TextFile.ForceDownload = True ' If False, the browser may try to display the file instead of download it
+      TextFile.FileName = "TextFile.txt"
+      
+      TextFile.Data = "Hello, world!"
+      
+      If TextFile.Download Then ' This causes the file to be downloaded
+        ' Download requested
+      End If
+
+.. _webpicture.height:
+
+----
+
+.. rst-class:: forsearch
+
+WebPicture.Height
+
+**Height** As :doc:`Integer</api/data_types/integer>`
+
+  The height of the picture.
+
+.. _webpicture.identifier:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebPicture.Identifier
+
+**Identifier** As :doc:`String</api/data_types/string>`
+
+  An identifier that is unique to this :doc:`WebFile</api/web/webfile>`.
+
+.. _webpicture.open:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebPicture.Open
+
+**Open**\(file As :doc:`FolderItem</api/files/folderitem>`, inMemory As :doc:`Boolean</api/data_types/boolean>` = :doc:`True</api/language/true>`) As :doc:`WebFile</api/web/webfile>`
+
+  Converts the passed :doc:`FolderItem</api/files/folderitem>` to a :doc:`WebFile</api/web/webfile>` that can be downloaded. The entire file is loaded in memory when *inMemory* is :doc:`True</api/language/true>` (the default). When *inMemory* is :doc:`False</api/language/false>`, the file is referenced directly from the disk and data is accessed in 64K chunks.
+
+  This method is :doc:`shared</api/language/shared>`.
+
+  Loading the entire file into memory means that the largest file that can be used is limited to the amount of free memory, up to a maximum of about 3GB or so.
+
+  When the *inMemory* parameter is :doc:`False</api/language/false>`, the file is attempted to be loaded using 64K chunks. It is still possible, depending on the OS, for the entire file to be temporarily loaded into memory. This is not permanent as this memory will be released by the OS as part of its normal housecleaning.
+
+  If you want to download an existing file on the server, you need to create a WebFile that points to it and save the reference. The best way to do this is to use a property of the :doc:`WebApplication</api/web/webapplication>` class. In the App.Opening event handler:
+
+  .. code:: xojo
+      
+      Var f As FolderItem = New FolderItem("MyFile.txt", FolderItem.PathModes.Native) ' Get the file using a FolderItem
+      
+      If f <> Nil And f.Exists Then
+        ' Convert the FolderItem to a WebFile
+        App.MyFile = WebFile.Open(f) ' MyFile is a property on the App object
+        App.MyFile.ForceDownload = True
+      End If
+
+
+  Now in a :doc:`WebButton</api/user_interface/web/webbutton>` on a page, you can download this file like this:
+
+  .. code:: xojo
+      
+      If App.MyFile <> Nil Then
+        System.GotoURL(App.MyFile.URL) ' Download the file
+      End If
+
+.. _webpicture.width:
+
+----
+
+.. rst-class:: forsearch
+
+WebPicture.Width
+
+**Width** As :doc:`Integer</api/data_types/integer>`
+
+  The width of the picture.
+
+Event descriptions
+------------------
+
+
+.. _webpicture.downloaded:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+WebPicture.Downloaded
+
+**Downloaded**
+
+  Fires when the current browser requests the file.
+
+  Use this event to display a message telling the user that the download is underway or perhaps to navigate them to a new page.
+
+  After the download is underway, send the user back to the main web page:
+
+  .. code:: xojo
+      
+      MainPage.Show
+
+
+
+
+Notes
+-----
+
+`WebPicture` has an :doc:`Operator Convert</api/language/operators/operator_overloads/operator_convert>` method which will turn itself from/into a :doc:`Picture</api/graphics/picture>`. Both the following syntaxes are legal:
+
+.. code:: xojo
+    
+    Var p As Picture = MyWebPicture
+    Var wp As WebPicture = p
+
+
+Converting Picture to `WebPicture` gives you a PNG encoded image. For better performance avoid converting from `WebPicture` to Picture in your application and keep original Picture object.
+
+Unlike :doc:`WebFile</api/web/webfile>`, `WebPicture` defaults the session property to the session which it was created in.
+
+
+
+Sample code
+-----------
+Convert a Picture, created at runtime to a `WebPicture` to display using a :doc:`WebImageViewer</api/user_interface/web/webimageviewer>`:
+
+.. code:: xojo
+    
+    Var p As New Picture(100, 100, 32)
+    p.Graphics.DrawingColor = Color.Blue
+    p.Graphics.FillRectangle(10, 10, 50, 50)
+    
+    Var wp As WebPicture = p
+    ImageViewer1.Picture = wp
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+    
+    :doc:`WebFile</api/web/webfile>` parent class; :doc:`WebHTMLViewer</api/user_interface/web/webhtmlviewer>`,  :doc:`WebFile</api/web/webfile>`, :doc:`WebImageViewer</api/user_interface/web/webimageviewer>`, :doc:`Picture</api/graphics/picture>`

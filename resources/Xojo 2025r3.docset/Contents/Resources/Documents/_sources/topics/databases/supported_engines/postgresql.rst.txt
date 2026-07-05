@@ -1,0 +1,263 @@
+==========
+PostgreSQL
+==========
+
+.. rst-class:: forsearch
+
+PostgreSQL
+
+
+PostgreSQL is a free, powerful, cross-platform, open-source database server. To use it, you need to make sure the PostgreSQLPlugin file is installed in the Plugins folder. If you have deleted it, you can find it in the Extras > Database Plugin Resources folder.
+
+You can connect to PostgreSQL from Desktop, Web and Console projects.
+
+.. note:: Connecting from a mobile app is not supported as holding a connection open is generally not supported by iOS itself due to the constant energy usage that would produce.
+
+You can learn more about PostgreSQL at its official web site: `www.PostgreSQL.org <http://www.PostgreSQL.org>`_
+
+
+.. _/topics/databases/supported_engines/postgresql/connecting_to_postgresql:
+
+
+
+Connecting to PostgreSQL
+------------------------
+
+To connect to PostgreSQL, you need to have a PostgreSQL server installed on either your computer or an accessible server. You 'll need to know several things about this installation, including:
+
+* The Host IP address or name
+* The Port being used (usually 5432)
+* The name of the database on the server
+* The username to use to connect to the server
+* The password to use to connect to the server
+
+With this information, you can connect to the database on the server using the :doc:`PostgreSQLDatabase</api/databases/postgresqldatabase>` class:
+
+
+.. code:: xojo
+    
+    Var db As New PostgreSQLDatabase
+
+    db.Host = "192.168.1.172"
+    db.Port = 5432
+    db.DatabaseName = "BaseballLeague"
+    db.UserName = "broberts"
+    db.Password = "streborb"
+    db.AppName = "MyApp"
+
+    Try
+      db.Connect
+      ' Use the database
+    Catch error As DatabaseException
+      ' DB Connection error
+      MessageBox(error.Message)
+    End Try
+
+
+
+.. _/topics/databases/supported_engines/postgresql/secure_connections:
+
+
+
+Secure connections
+******************
+
+You can also connect to a PostgreSQL database using SSL for a secure connection. You do this using the SSLMode property to specify the type of secure connection to use:
+
+
+.. code:: xojo
+    
+     Var db As New PostgreSQLDatabase
+    db.Host = "192.168.1.172"
+    db.SSLMode = PostgreSQLDatabase.SSLRequire
+    db.Port = 5432
+    db.DatabaseName = "BaseballLeague"
+    db.UserName = "broberts"
+    db.Password = "streborb"
+    db.AppName = "MyApp"
+    If db.Connect Then
+      ' Use the database
+    End If
+
+
+.. youtube:: 3zNeePbHn48
+
+
+.. _/topics/databases/supported_engines/postgresql/creating_a_table:
+
+
+
+Creating a table
+----------------
+
+This SQL creates the Team table used in previous examples:
+
+
+.. code:: SQL
+    
+    CREATE TABLE Team (ID INTEGER NOT NULL PRIMARY KEY, Name TEXT, Coach TEXT, City TEXT);
+
+
+In place of the TEXT data type, which allows an unlimited length string, you might also use the VARCHAR data type which allows you to specify a maximum size for the string:
+
+
+.. code:: SQL
+    
+    CREATE TABLE Team (ID INTEGER NOT NULL, Name VARCHAR(100), Coach VARCHAR(100), City VARCHAR(100));
+
+
+
+.. _/topics/databases/supported_engines/postgresql/case_sensitivity:
+
+
+
+Case sensitivity
+----------------
+
+PostgreSQL converts your SQL to lowercase by default. So take a look at this SQL:
+
+
+.. code:: SQL
+    
+    SELECT FullName FROM Person;
+
+
+This gets converted to:
+
+
+.. code:: SQL
+    
+    SELECT FullName FROM Person;
+
+
+The only time case is maintained is when you use quotes ("") around the names in the SQL statement. It is best to avoid using quotes in this manner since you'll be forced to use the quotes everywhere so that the case-sensitivity is maintained.
+
+
+.. _/topics/databases/supported_engines/postgresql/auto-incrementing_primary_keys:
+
+
+
+Auto-incrementing primary keys
+------------------------------
+
+PostgreSQL does not allow you to create a primary key that auto-increments. But the equivalent functionality is available by using Sequences. A Sequence is a database object that manages unique values for use by primary keys. You use the sequence when you create new rows in a table.
+
+This SQL declares a sequence for the Team table with values starting at 1:
+
+
+.. code:: SQL
+    
+    CREATE SEQUENCE TeamSeq START 1;
+
+
+You use the Sequence in INSERT SQL statements like this:
+
+
+.. code:: SQL
+    
+    INSERT INTO Team (ID, Name)
+    VALUES (nextval('TeamSeq'), 'Seagulls');
+
+
+The nextval, lastval and currval functions are used to access the next value in the sequence, the last value in the sequence and the current value of the sequence respectively.
+
+
+.. _/topics/databases/supported_engines/postgresql/large_objects:
+
+
+
+Large objects
+-------------
+
+Large Objects, or BLOBS, allow you to store non-traditional data in the database such as files, pictures and anything that is binary. Large Objects are stored independently of tables and are referenced using their own unique identifier. To work with BLOBs in PostgreSQL, you use the PostgreSQLLargeObject class.
+
+This example saves a file to a LargeObject:
+
+
+.. code:: xojo
+    
+    db.SQLExecute("BEGIN TRANSACTION;")
+    
+    ' Create the Large Object and save its reference
+    Var oid As Integer
+    oid = db.CreateLargeObject
+    
+    ' Open the newly created Large Object
+    Var lo As PostgreSQLLargeObject
+    lo = db.OpenLargeObject(oid)
+    
+    ' Write the file to the Large Object
+    Var bs As BinaryStream
+    bs.Open(inputFile)
+    Var data As String
+    While Not bs.EndOfFile
+      data = bs.Read(1000)
+      lo.Write(data)
+    Wend
+    bs.Close
+    lo.Close
+    db.SQLExecute("END TRANSACTION;")
+
+
+PostgreSQL requires that all large object operations be performed inside of a transaction as shown in the above example.
+
+
+.. _/topics/databases/supported_engines/postgresql/notifications:
+
+
+
+Notifications
+-------------
+
+Another feature of PostgreSQL is the Listen and Notify protocol. With Listen and Notify, you can have the PostgreSQL Server generate a notification for events that an app can listen for. To listen for notifications, call the Listen method with the name of the notification to listen for:
+
+
+.. code:: xojo
+    
+    db.Listen("LogInNotification")
+
+
+To actually ask the PostgreSQL Server if any of the notifications being listened for have arrived, call the CheckForNotifications method. Typically you want to do this with a timer so that your app checks for notifications regularly:
+
+
+.. code:: xojo
+    
+    db.CheckForNotifications
+
+
+When actual notifications arrive, the ReceivedNotificationEvent is called with the name of the notification. Send notifications using the Notify method like this:
+
+
+.. code:: xojo
+    
+    db.Notify("LogInNotification")
+
+
+
+.. _/topics/databases/supported_engines/postgresql/additional_information:
+
+
+|beginnosearch|
+
+Additional information
+----------------------
+
+For more information about PostgreSQL:
+
+* `Video: PostgreSQL <https://youtu.be/3zNeePbHn48>`_
+* In the IDE, choose New Project > Examples > Databases > Supported Engines > PostgreSQL
+* Official Site: `www.postgresql.org <http://www.postgresql.org>`_
+* Official Docs: `www.postgresql.org/docs <http://www.postgresql.org/docs/>`_
+* `Postgres.app <http://postgresapp.com/>`_
+|endnosearch|
+
+.. _/topics/databases/supported_engines/postgresql/see_also:
+
+
+
+.. seealso::
+  
+  :doc:`PostgreSQLDatabase</api/databases/postgresqldatabase>` class; :doc:`Database Basics for beginners</topics/databases/database_basics_for_beginners>`, :doc:`Adding, updating and deleting rows</topics/databases/adding-_updating_and_deleting_rows>` topics
+
+
+

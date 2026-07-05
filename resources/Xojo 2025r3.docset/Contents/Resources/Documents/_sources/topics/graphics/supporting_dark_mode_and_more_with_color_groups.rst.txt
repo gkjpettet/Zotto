@@ -1,0 +1,77 @@
+===============================================
+Supporting Dark Mode and more with Color Groups
+===============================================
+
+
+Many controls have properties that allow you to change the color of one or more parts of the control. Color is also used when drawing entirely new, custom controls using the :doc:`MobileCanvas</api/user_interface/mobile/mobilecanvas>` control. While Xojo does support color constants for this purpose, they are insufficient for managing color when the user's device changes from light mode to dark mode or dark mode to light mode. They also provide no way for you to access colors predefined by the OS. :doc:`Color Group</api/graphics/colorgroup>` objects solve these problems.
+
+
+.. _/topics/graphics/supporting_dark_mode_and_more_with_color_groups/what_is_a_color_group?:
+
+
+
+What is a Color Group?
+----------------------
+
+A :doc:`Color Group</api/graphics/colorgroup>` is a class you can add to your project (or instantiate via code) that can be either a single color or two colors (one for light mode and the other for dark mode). A :doc:`Color Group</api/graphics/colorgroup>` object can be used in all the same ways you use the intrinsic :doc:`Color</api/data_types/color>` type. The primary advantage of a :doc:`Color Group</api/graphics/colorgroup>` is that when you use one, your app will automatically use the appropriate color when the user's device switches from light mode to dark mode and back.
+
+A Color Group has three modes:
+
+
+.. csv-table::
+   :header: "Type", "Description"
+   :widths: auto
+
+    .. image:: images/supporting_dark_mode_and_more_with_color_groups_color_group_-_single.png,"A single color which does not change when the OS changes from light mode to dark mode."
+    .. image:: images/supporting_dark_mode_and_more_with_color_groups_color_group_dual.png,"Two colors, one for light mode and the other for dark mode."
+    .. image:: images/supporting_dark_mode_and_more_with_color_groups_color_group_-_named.png,"An OS-defined named color. For example, on iOS *labelColor* is a named color for labels which is black in light mode and white in dark mode."
+
+
+
+.. _/topics/graphics/supporting_dark_mode_and_more_with_color_groups/adding_a_color_group_to_a_project:
+
+
+
+Adding a Color Group to a project
+---------------------------------
+
+You add a :doc:`Color Group</api/graphics/colorgroup>` by choosing Color Group from the Insert toolbar button, from the Insert menu or dragging one from the Library to the Navigator.
+
+
+.. note::  Color Groups are supported for desktop, mobile and web projects.
+
+
+.. _/topics/graphics/supporting_dark_mode_and_more_with_color_groups/retrieving_colors_via_code:
+
+
+
+Retrieving colors via code
+--------------------------
+
+You can retrieve named colors via code using the :ref:`ColorGroup.NamedColor<colorgroup.namedcolor>` function:
+
+
+
+.. code:: xojo
+    
+    NamedColor(name as String) As Color
+
+
+This allows you to look up a named color based on the current state of the device/platform without having to create a ColorGroup first.
+
+.. warning::  Named colors are case-sensitive.
+
+As an example, you can get the previously mentioned labelColor like this:
+
+
+
+.. code:: xojo
+    
+    Var myLabelColor As Color = ColorGroup.NamedColor("labelColor")
+
+
+If you attempt to look up a named color which doesn't exist on the current OS, the iOS 13+ equivalent is returned.
+
+If you attempt to look up a named color that doesn't exist at all, an :doc:`InvalidArgumentException</api/exceptions/invalidargumentexception>` is raised.
+
+If you attempt to look up a named color on a platform that doesn't support named colors (or Color Groups at all), an :doc:`UnsupportedOperationException</api/exceptions/unsupportedoperationexception>` is raised.

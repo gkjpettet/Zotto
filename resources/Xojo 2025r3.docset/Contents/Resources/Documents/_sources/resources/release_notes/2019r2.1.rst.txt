@@ -1,0 +1,148 @@
+.. 2023-08-08
+
+
+
+
+
+
+
+|beginnosearch|
+
+========
+2019r2.1
+========
+
+
+Released on November 20th, 2019.
+
+This release has important improvements to :doc:`Xojo 2019r2</resources/release_notes/2019r2>`.
+
+Notable changes:
+
+* :ref:`DatabaseRow.Column<databaserow.column>` now returns a DatabaseColumn which can be used to obtain and set the column values. Other column methods have been removed.
+* Events have been reverted back to their pre-r2 names to make it easier to move between 2019r2.1 and prior versions. The IDE will automatically change any API 2.0 events back to the prior names when a project is loaded. If there are two events with the same purpose in a project (such as Open/Opening) they will be left alone so you can review the code and remove the now-unneeded additional event. You will need to adjust code that is moved from Toolbar.Pressed and Toolbar.MenuSelected back to Action and DropDownMenuAction due to different event parameter names.
+* Deprecations with replacements no longer show warnings by default. When you want to see the API 2.0 deprecations warnings for a specific project, go to Project->Analysis Warnings and select "Item1 is deprecated. You should use Item2 instead.".
+
+
+.. _/resources/release_notes/2019r2.1/bug_fixes_(51_cases):
+
+
+
+Bug fixes (51 cases)
+********************
+
+.. csv-table::
+   :header: "Case", "Area", "Description"
+   :widths: 5, 15, 50
+
+   `57875 <http://feedback.xojo.com/case/57875>`_,"Compiler","RemoveAllRows no longer crashes in certain circumstances, for example when referenced as a Window property using Self.Array.RemoveAllRows."
+   `57901 <http://feedback.xojo.com/case/57901>`_,"Compiler","Analyze project now reports Ubound(array) syntax as deprecated."
+   `57998 <http://feedback.xojo.com/case/57998>`_,"Crashes & Assertions » IDE Unhandled Exception","IDE Database Editor no longer throws exceptions when dropping table columns."
+   `58212 <http://feedback.xojo.com/case/58212>`_,"Crashes & Assertions » IDE Unhandled Exception","IDE no longer crashes when building the SuperClass contextual menu for a 3rd partly plugin control."
+   `58076 <http://feedback.xojo.com/case/58076>`_,"Database Plugins","RowSet.RowCount now raises an UnsupportedOperationException if getting the row count is not supported by the database (instead of returning -1)."
+   `57914 <http://feedback.xojo.com/case/57914>`_,"Database Plugins » MySQL","MySQLCommunityServer: LastInsertedID is now LastInsertedRowID as documented."
+   `58029 <http://feedback.xojo.com/case/58029>`_,"Database Plugins » ODBC","ODBCDatabase no longer leaks objects when binding parameters to prepared statements."
+   `57976 <http://feedback.xojo.com/case/57976>`_,"Database Plugins » SQLite","RowSet.ColumnAt and RowSet.Column no longer leaks a RowSet object."
+   `57696 <http://feedback.xojo.com/case/57696>`_,"Framework » All","Optimized Dictionary in the case where a custom key comparison delegate is used."
+   `57760 <http://feedback.xojo.com/case/57760>`_,"Framework » All","Deprecated FolderItem.TrueItem now correctly shows ChildAt as the replacement."
+   `57789 <http://feedback.xojo.com/case/57789>`_,"Framework » All","Color picker on 10.15 should no longer subtly change the color when the user doesn't change anything."
+   `57815 <http://feedback.xojo.com/case/57815>`_,"Framework » All","Deprecated Picture.Save method now points to overloaded Save replacement."
+   `57817 <http://feedback.xojo.com/case/57817>`_,"Framework » All","Deprecated Thread state constants now show corresponding ThreadStates enum value replacement."
+   `57823 <http://feedback.xojo.com/case/57823>`_,"Framework » All","Shell controls no longer lose their mode when saving/reloading a project."
+   `57916 <http://feedback.xojo.com/case/57916>`_,"Framework » All","Added missing SerialDevice.LastIndex shared property."
+   `57945 <http://feedback.xojo.com/case/57945>`_,"Framework » All","SerialConnection.Connect no longer fails to connect."
+   `57948 <http://feedback.xojo.com/case/57948>`_,"Framework » All","Picture.HasAlphaChannel is no longer marked as deprecated, also removed IsAlphaChannel."
+   `57960 <http://feedback.xojo.com/case/57960>`_,"Framework » All","Optimized FolderItem iteration (when using FolderItem.Children)."
+   `57974 <http://feedback.xojo.com/case/57974>`_,"Framework » All","ExecuteSQL and SelectSQL no longer creates unnecessary prepared statements if no parameters are passed in. This allows multi-statements to be run."
+   `57979 <http://feedback.xojo.com/case/57979>`_,"Framework » All","MSSQLServerDatabase and ODBCDatabase: Creating prepared statements no longer leaks, this also affected ExecuteSQL and SelectSQL."
+   `58008 <http://feedback.xojo.com/case/58008>`_,"Framework » All","Added ExecuteSQL to PreparedSQLStatement."
+   `58034 <http://feedback.xojo.com/case/58034>`_,"Framework » All","RowSet column values that are date/timestamps are now returned as DateTime instead of the deprecated Date class."
+   `58066 <http://feedback.xojo.com/case/58066>`_,"Framework » All","SSLSocket: Error event no longer missing RuntimeException parameter."
+   `58070 <http://feedback.xojo.com/case/58070>`_,"Framework » All","Fixed SegmentedButton.RemoveSegmentAt function definition to include an index parameter."
+   `58095 <http://feedback.xojo.com/case/58095>`_,"Framework » All","A Variant DateTime to Auto conversion now works instead of raising a failed assertion."
+   `58192 <http://feedback.xojo.com/case/58192>`_,"Framework » All","Label Text Alignment constants are now marked as deprecated."
+   `58208 <http://feedback.xojo.com/case/58208>`_,"Framework » All","DateTime.FromString is no longer as lenient in how it parses the date/time, i.e. incorrect values will now raise an exception instead of the parser trying to determine if months/days/years should roll over."
+   `58220 <http://feedback.xojo.com/case/58220>`_,"Framework » All","No longer leaking Database objects when they go out of scope or are set to Nil."
+   `58317 <http://feedback.xojo.com/case/58317>`_,"Framework » All","The value for SSLSocket.SSLConnectionTypes.SSLv23 has been corrected."
+   `55632 <http://feedback.xojo.com/case/55632>`_,"Framework » Windows","Webkit based HTMLViewer now renders correctly on a DoubleBuffered ContainerControl."
+   `57603 <http://feedback.xojo.com/case/57603>`_,"Framework » Windows","URLConnection no longer consumes 100% CPU while stopped in the debugger (may also affect built apps if one of the URLConnection events takes a long time to complete)."
+   `57949 <http://feedback.xojo.com/case/57949>`_,"Framework » Windows","URLConnection: If the server is configured to request an optional client certificate, the request no longer fails with an Error event being raised on Windows."
+   `57964 <http://feedback.xojo.com/case/57964>`_,"Framework » Windows","Consecutive AddArc drawing now draws at the correct offset and connects with its previous end point."
+   `58025 <http://feedback.xojo.com/case/58025>`_,"Framework » Windows","A BevelButton with width/height less than or equal to 0 no longer raises a failed assertion (this could happen in the IDE or at Runtime)."
+   `58142 <http://feedback.xojo.com/case/58142>`_,"Framework » Windows","Native HTMLViewer.LoadPage now works again instead of displaying an error/cancelation page."
+   `57799 <http://feedback.xojo.com/case/57799>`_,"Framework » macOS","Window.ShowModal now correctly repositions the window according to the bounds set."
+   `57865 <http://feedback.xojo.com/case/57865>`_,"Framework » macOS","Fix drag handling freeze on older (< 10.12) versions of macOS."
+   `57907 <http://feedback.xojo.com/case/57907>`_,"Framework » macOS","SpotlightItem.File no longer raises an UnsupportedFormatException."
+   `57952 <http://feedback.xojo.com/case/57952>`_,"Framework » macOS","Passing parameters to FolderItem.Launch now works again."
+   `58143 <http://feedback.xojo.com/case/58143>`_,"Framework » macOS","Getting the FolderItem.Parent for Volume roots now returns Nil which matches the behavior of 2019r1.1."
+   `58188 <http://feedback.xojo.com/case/58188>`_,"Framework » macOS","Support a few missing folder types when using SpecialFolder.GetFromDomainAndCode. Also if a folder type isn't supported we return Nil instead of always returning a FolderItem that points to ~/Library."
+   `57303 <http://feedback.xojo.com/case/57303>`_,"IDE » FileIO","CopyFilesSteps on Windows now work when the application name includes one or more unicode characters."
+   `57710 <http://feedback.xojo.com/case/57710>`_,"IDE » FileIO","BevelButton, PopupArrows, and a few other internal plugin controls, now correctly saves and loads the new property changes made in the Inspector."
+   `57897 <http://feedback.xojo.com/case/57897>`_,"IDE » FileIO","TextField.HasBorder now saves its value properly."
+   `57803 <http://feedback.xojo.com/case/57803>`_,"IDE » Inspector","The IDE no longer crashes on macOS 10.15 when you click on a color swatch in the inspector and then navigate to another control before closing the color picker."
+   `58156 <http://feedback.xojo.com/case/58156>`_,"IDE » Inspector","Controls added to a pre-2019r2 project using 2019r2 now transfer their property values correctly to the deprecated properties."
+   `58233 <http://feedback.xojo.com/case/58233>`_,"IDE » Inspector","SSL Connection Type property shows in the inspector again for SSLSocket and its subclasses."
+   `58122 <http://feedback.xojo.com/case/58122>`_,"IDE » Licensing","License Agreement dialog no longer fails when macOS locale set to UK with 12 hour time format."
+   `46871 <http://feedback.xojo.com/case/46871>`_,"IDE » Menu Editor","Menu editor no longer renders items fuzzy at HiDPI scale factors on Windows/Linux."
+   `57634 <http://feedback.xojo.com/case/57634>`_,"IDE » Navigator","Converting control set events to API 2 in the navigator now works."
+   `58043 <http://feedback.xojo.com/case/58043>`_,"Plugin SDK","Using shared properties and methods on a Plugin Control now compiles correctly instead of raising errors."
+
+
+
+
+.. _/resources/release_notes/2019r2.1/changes_(1_cases):
+
+
+
+Changes (1 cases)
+*****************
+
+.. csv-table::
+   :header: "Case", "Area", "Description"
+   :widths: 5, 15, 50
+
+   `58075 <http://feedback.xojo.com/case/58075>`_,"Framework » All","Added an optional parameter to DateTime.Now that lets you specifiy a TimeZone."
+
+
+
+
+.. _/resources/release_notes/2019r2.1/new_items_(5_cases):
+
+
+
+New items (5 cases)
+*******************
+
+.. csv-table::
+   :header: "Case", "Area", "Description"
+   :widths: 5, 15, 50
+
+   `56816 <http://feedback.xojo.com/case/56816>`_,"Framework » All","Added Window.Controls As Iterable. Use this in a For Each loop to iterate through all the controls on the Window."
+   `57947 <http://feedback.xojo.com/case/57947>`_,"Framework » All","Added new methods to FolderItem that will raise exceptions:
+   * CreateAsFolder => CreateFolder
+   * CopyFileTo => CopyTo
+   * MoveFileTo => MoveTo
+   * Launch => Open"
+   `58078 <http://feedback.xojo.com/case/58078>`_,"Framework » All","Removed duplicate API 2 event names."
+   `58260 <http://feedback.xojo.com/case/58260>`_,"Framework » All","DatabaseRow.Column now returns a DatabaseColumn which can be used to obtain and set the column values."
+   `57953 <http://feedback.xojo.com/case/57953>`_,"IDE » FileIO","Added compatibility flags for API 1 and API 2 to help when developing libraries which need to have elements specific to old and new APIs."
+
+
+
+
+.. _/resources/release_notes/2019r2.1/docs_and_examples_(3_cases):
+
+
+
+Docs and examples (3 cases)
+***************************
+
+.. csv-table::
+   :header: "Case", "Area", "Description"
+   :widths: 5, 15, 50
+
+   `58298 <http://feedback.xojo.com/case/58298>`_,"Documentation","Updated System Requirements page to note macOS Catalina 10.15 and iOS 13 are supported."
+   `58159 <http://feedback.xojo.com/case/58159>`_,"Language Reference » Documentation","Corrected sample code for assigning a value using ODBCDatabase.ConnectionAttribute method."
+   `58222 <http://feedback.xojo.com/case/58222>`_,"Language Reference » Documentation","Iterable page now links to Iterator page."
+
+|endnosearch|

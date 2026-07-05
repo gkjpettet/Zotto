@@ -1,0 +1,98 @@
+Method
+
+====
+Str
+====
+
+
+----
+
+
+
+Description
+-----------
+Returns the :doc:`string</api/data_types/string>` form of the value passed. When dealing with numbers you can optionally format the number using US/English notation. Use the related :doc:`Val</api/text/val>` function to convert strings to numbers. Use the :doc:`Format</api/text/format>` function to format the number using the system locale settings for numerical display.
+
+.. _/api/text/str/usage:
+
+Usage
+-----
+
+.. code:: xojo
+   
+   result = Str(value [, format ])
+
+
+.. csv-table::
+   :header: "Part", "Type", "Description"
+   :widths: auto
+
+   "result", ":doc:`String</api/data_types/string>`", "The :doc:`string</api/data_types/string>` version of the value passed. For numbers, it returns the number as a :doc:`string</api/data_types/string>`. For :doc:`dates</api/data_types/datetime>`, it returns the date as a :doc:`string</api/data_types/string>` in SQL date/time format, *YYYY-MM-DD HH:MM:SS*. For :doc:`Colors</api/data_types/color>`, it returns the string value of the :doc:`Color</api/data_types/color>` as a :doc:`Hex</api/text/hex>` number in the format, :doc:`&h</api/language/literals/h>`\RRGGBB. Result has ASCII encoding."
+   "value", "Variant", "Any numeric, :doc:`Boolean</api/data_types/boolean>`, :doc:`DateTime</api/data_types/datetime>` or :doc:`Color</api/data_types/color>` expression."
+   "format", "String", "Optional parameter to specify the format in a non-locale savvy way. For example:"
+
+
+
+
+
+
+Notes
+-----
+For real numbers, `Str` returns 7 decimal places. In most cases, this translates to 7 significant digits. For small numbers (between .01 and 0.00001) you do not get 7 significant digits because of truncation. For numbers below 0.00001, `Str` automatically switches to scientific notation and you then get 7 significant digits.  
+
+Str assumes that the period (.) is the decimal separator and the comma (,) is the thousands separator. If your application needs to recognize other separators, use the :doc:`CStr</api/text/cstr>` or :doc:`Format</api/text/format>` functions.
+
+If you pass a :doc:`Boolean</api/data_types/boolean>`, `Str` will return either the string "True" or "False". If you pass a Color, it will return the hex representation of the color as a :doc:`String</api/data_types/string>`. If you pass a :doc:`DateTime</api/data_types/datetime>`, it will return the value of the date in SQL Date-time format.
+
+Use the :doc:`Format</api/text/format>` function when you want to convert numeric values into formatted strings such as dates, times, currency, etc.
+
+
+
+Sample code
+-----------
+This example uses the `Str` function to return the :doc:`string</api/data_types/string>` form of several values:
+
+.. code:: xojo
+    
+    Var s As String
+    s = Str(123) ' returns "123"
+    s = Str(-123.44) ' returns "-123.44"
+    s = Str(123.0045) ' returns "123.0045"
+    
+    Const kPi = 3.14159265
+    s = Str(kPi) ' returns "3.141593"
+    s = Str(314159265) ' returns "314159265"
+    
+    ' Boolean conversion
+    s = Str(True) ' returns True
+    
+    ' Thousands separator
+    Var i As Integer = 123456
+    Var result As String = Str(i, "###,###") ' 123,456 regardless of locale
+    
+    ' Colors convert to a hexadecimal number
+    Var c As Color = Color.DarkTingeColor
+    MessageBox(Str(c))
+    
+    ' Dates convert to SQLDateTime
+    Var d As DateTime = DateTime.Now
+    MessageBox(Str(d))
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+     
+    :doc:`Boolean</api/data_types/boolean>`, :doc:`Color</api/data_types/color>`, :doc:`DateTime</api/data_types/datetime>` datatypes; :ref:`String.ToDouble<string.todouble>`, :doc:`CStr</api/text/cstr>`, :doc:`Format</api/text/format>`, :doc:`Val</api/text/val>` functions.

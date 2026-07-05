@@ -1,0 +1,106 @@
+Keyword
+
+=====
+CType
+=====
+
+
+----
+
+
+
+Description
+-----------
+Performs explicit type conversion (only for data types that can be implicitly converted). 
+
+.. _/api/language/ctype/usage:
+
+Usage
+-----
+
+.. code:: xojo
+   
+   result = CType(value, datatype)
+
+
+.. csv-table::
+   :header: "Name", "Type", "Description"
+   :widths: auto
+
+   "result", "Any", "The passed *value* converted to the *datatype*."
+   "value", "Any", "The value to be converted to *datatype*. This must be a value that can be implicitly converted to *datatype*."
+   "datatype", "DataType", "A built-in datatype. This must be a datatype to which *value* can be implicitly converted."
+
+
+
+
+
+
+Notes
+-----
+The `CType` operator is the explicit version of type conversion. Implicit conversion is available via the assignment (:doc:`=</api/language/operators/comparison/equals_operator>`) operator.
+
+`CType` does not necessarily preserve the value across the types. It converts the passed value source type to the destination data type. In that regard, it is identical to implicit conversion. If you are using `CType` to convert a real number data type (e.g., :doc:`single</api/data_types/single>`, :doc:`double</api/data_types/double>`, :doc:`currency</api/data_types/currency>`) to an :doc:`integer</api/data_types/integer>` data type, it truncates the value rather than rounds. Sign extension is preserved when converting from a signed data type to another signed data type. Conversion between signed and unsigned types (either way) preserves the bits but not the value.
+
+
+
+Sample code
+-----------
+The following compares implicit and explicit type conversion:
+
+.. code:: xojo
+    
+    Var s As Single
+    Var i As Integer
+    
+    i = 5
+    s = i ' implicit conversion
+    s = CType(i, Single) ' explicit conversion
+
+
+----
+
+The following illustrates loss of information in the conversion:
+
+.. code:: xojo
+    
+    Var d As Double
+    Var i As Integer
+    
+    d = 566.75
+    i = CType(d, Integer) ' i = 566
+    i = d ' i = 566
+
+
+----
+
+Convert an Integer to Boolean:
+
+.. code:: xojo
+    
+    ' Convert Integer to Boolean
+    ' 0 converts to False
+    ' non-zero converts to True
+    Var i As Integer = 42
+    
+    Var b As Boolean
+    b = CType(i, Boolean)
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`=</api/language/operators/comparison/equals_operator>` operator.

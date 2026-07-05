@@ -1,0 +1,476 @@
+Class
+
+============
+EmailMessage
+============
+
+.. rst-class:: forsearch
+
+EMail
+
+----
+
+
+
+Description
+-----------
+Used to hold the contents of an email message and its enclosures, if any. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Attachments<emailmessage.attachments>`, :doc:`EmailAttachment</api/networking/emailattachment>`,,
+   :ref:`BodyEnriched<emailmessage.bodyenriched>`, :doc:`String</api/data_types/string>`,,
+   :ref:`BodyHTML<emailmessage.bodyhtml>`, :doc:`String</api/data_types/string>`,,
+   :ref:`BodyPlainText<emailmessage.bodyplaintext>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Headers<emailmessage.headers>`, :doc:`EmailHeaders</api/networking/emailheaders>`,,
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`AddBCCRecipient<emailmessage.addbccrecipient>`, "Recipient As :doc:`String</api/data_types/string>`", "",
+   :ref:`AddCCRecipient<emailmessage.addccrecipient>`, "Recipient As :doc:`String</api/data_types/string>`", "",
+   :ref:`AddRecipient<emailmessage.addrecipient>`, "Recipient As :doc:`String</api/data_types/string>`", "",
+   :ref:`BCCAddress<emailmessage.bccaddress>`, "", :doc:`String</api/data_types/string>`
+   :ref:`CCAddress<emailmessage.ccaddress>`, "", :doc:`String</api/data_types/string>`
+   :ref:`FromAddress<emailmessage.fromaddress>`, "", :doc:`String</api/data_types/string>`
+   "", ":doc:`Assigns</api/language/assigns>` nameEmail As :doc:`String</api/data_types/string>`"
+   :ref:`RawSource<emailmessage.rawsource>`, :doc:`String</api/data_types/string>`
+   :ref:`Source<emailmessage.source>`, :doc:`String</api/data_types/string>`
+   :ref:`Subject<emailmessage.subject>`, "", :doc:`String</api/data_types/string>`
+   "", ":doc:`Assigns</api/language/assigns>` subject As :doc:`String</api/data_types/string>`"
+   :ref:`ToAddress<emailmessage.toaddress>`, "", :doc:`String</api/data_types/string>`
+
+Property descriptions
+---------------------
+
+
+.. _emailmessage.attachments:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EmailMessage.Attachments
+
+**Attachments** As :doc:`EmailAttachment</api/networking/emailattachment>`
+
+  The array of :doc:`EmailAttachments</api/networking/emailattachment>` that are attached to this email message.
+
+  .. code:: xojo
+      
+      Var mail As EmailMessage
+      Var file As EmailAttachment
+      .
+      .
+      ' add attachments
+      file = New EmailAttachment
+      file.ContentEncoding = "UTF8"
+      file.LoadFromFile(New FolderItem("MyAttachment.txt", FolderItem.PathModes.Native))
+      mail.Attachments.Add(file)
+
+.. _emailmessage.bodyenriched:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EmailMessage.BodyEnriched
+
+**BodyEnriched** As :doc:`String</api/data_types/string>`
+
+  The body text of the email message in enriched format (RTF). 
+
+  Some clients such as Mail use this format when sending styled emails. You should also include :ref:`BodyPlainText<emailmessage.bodyplaintext>` for clients that cannot display BodyEnriched content.
+
+.. _emailmessage.bodyhtml:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EmailMessage.BodyHTML
+
+**BodyHTML** As :doc:`String</api/data_types/string>`
+
+  The body text of the email as HTML.
+
+  You should also include :ref:`BodyPlainText<emailmessage.bodyplaintext>` for clients that cannot display HTML content.
+
+  .. code:: xojo
+      
+      ' populate the email message
+      mail = New EmailMessage
+      mail.FromAddress = "mary@company.com"
+      mail.Subject = "Status Report"
+      mail.BodyHTML = HtmlArea.Text ' text area
+
+
+.. _emailmessage.bodyplaintext:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EmailMessage.BodyPlainText
+
+**BodyPlainText** As :doc:`String</api/data_types/string>`
+
+  The body text of the email as plain text. 
+
+  Clients that do not support HTML or enriched format will display the message as plain text using the contents of this property. You should always include plain text when sending the email message.
+
+  .. code:: xojo
+      
+      ' populate the email message
+      mail = New EmailMessage
+      mail.FromAddress = "mary@company.com"
+      mail.Subject = "Status Report"
+      mail.BodyPlainText = MessageField.Text
+
+.. _emailmessage.headers:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EmailMessage.Headers
+
+**Headers** As :doc:`EmailHeaders</api/networking/emailheaders>`
+
+  The headers for this email message. 
+
+  .. code:: xojo
+      
+      Var mail As New EmailMessage
+      mail.Headers.AddHeader("X-Mailer","Example SMTP Demo")
+
+
+
+Method descriptions
+-------------------
+
+.. _emailmessage.addbccrecipient:
+
+----
+
+.. rst-class:: forsearch
+
+EmailMessage.AddBCCRecipient
+
+**AddBCCRecipient**\(Recipient As :doc:`String</api/data_types/string>`)
+
+  Adds a BCC recipient to the email. 
+
+  .. code:: xojo
+      
+      Var mail As New EmailMessage
+      mail.AddBCCRecipient("boss@company.com")
+      mail.AddBCCRecipient("bigboss@company.com")
+
+.. _emailmessage.addccrecipient:
+
+----
+
+.. rst-class:: forsearch
+
+EmailMessage.AddCCRecipient
+
+**AddCCRecipient**\(Recipient As :doc:`String</api/data_types/string>`)
+
+  Adds a CC recipient to the email. 
+
+  .. code:: xojo
+      
+      Var mail As New EmailMessage
+      mail.AddCCRecipient("mary@company.com")
+      mail.AddCCRecipient("mark@company.com")
+
+
+.. _emailmessage.addrecipient:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+EmailMessage.AddRecipient
+
+**AddRecipient**\(Recipient As :doc:`String</api/data_types/string>`)
+
+  Adds a recipient to the email. 
+
+  .. code:: xojo
+      
+      Var mail As New EmailMessage
+      mail.AddRecipient("mary@company.com")
+      mail.AddRecipient("mark@company.com")
+
+.. _emailmessage.bccaddress:
+
+----
+
+.. rst-class:: forsearch
+
+EmailMessage.BCCAddress
+
+**BCCAddress** As :doc:`String</api/data_types/string>`
+
+  Returns a comma-separated list of :doc:`Strings</api/data_types/string>`. Gets the BCC addresses for this email.
+
+  To add BCC addresses use the :ref:`AddBCCRecipient<emailmessage.addbccrecipient>` method.
+
+  .. code:: xojo
+      
+      Var bccAddresses = mail.BCCAddress
+
+.. _emailmessage.ccaddress:
+
+----
+
+.. rst-class:: forsearch
+
+EmailMessage.CCAddress
+
+**CCAddress** As :doc:`String</api/data_types/string>`
+
+  Returns a comma-separated list of :doc:`Strings</api/data_types/string>`. Gets the CC addresses for this email. 
+
+  To add CCAddresses, use the :ref:`AddCCRecipient<emailmessage.addccrecipient>` method.
+
+  .. code:: xojo
+      
+      Var ccAddresses = mail.CCAddress
+
+.. _emailmessage.fromaddress:
+
+----
+
+.. rst-class:: forsearch
+
+EmailMessage.FromAddress
+
+**FromAddress** As :doc:`String</api/data_types/string>`
+
+  Returns the email address from which the email was or will be sent. 
+
+**FromAddress**\(:doc:`Assigns</api/language/assigns>` nameEmail As :doc:`String</api/data_types/string>`)
+
+  Sets the email address from which the email was or will be sent. 
+
+  .. code:: xojo
+      
+      mail.FromAddress = "mary@company.com"
+
+.. _emailmessage.rawsource:
+
+----
+
+.. rst-class:: forsearch
+
+EmailMessage.RawSource
+
+**RawSource** As :doc:`String</api/data_types/string>`
+
+  A :doc:`String</api/data_types/string>` containing the raw source of the email message. 
+
+.. _emailmessage.source:
+
+----
+
+.. rst-class:: forsearch
+
+EmailMessage.Source
+
+**Source** As :doc:`String</api/data_types/string>`
+
+  A :doc:`String</api/data_types/string>` containing the source of the email message including headers. 
+
+  .. code:: xojo
+      
+      Var mail As New EmailMessage
+      mail.Source(MessageArea.Text)
+
+.. _emailmessage.subject:
+
+----
+
+.. rst-class:: forsearch
+
+EmailMessage.Subject
+
+**Subject** As :doc:`String</api/data_types/string>`
+
+  Returns the subject of the email message. 
+
+**Subject**\(:doc:`Assigns</api/language/assigns>` subject As :doc:`String</api/data_types/string>`)
+
+  Sets the subject of the email message.
+
+  .. code:: xojo
+      
+      Var mail As New EmailMessage
+      mail.Subject = "TPS Report"
+
+.. _emailmessage.toaddress:
+
+----
+
+.. rst-class:: forsearch
+
+EmailMessage.ToAddress
+
+**ToAddress** As :doc:`String</api/data_types/string>`
+
+  Gets the addresses for this email and returns a comma-separated list of :doc:`Strings</api/data_types/string>`. 
+
+  .. code:: xojo
+      
+      ' add recipients
+      Var s As String
+      s = ToAddressField.Text.ReplaceAll(",", EndOfLine.CR)
+      s = s.ReplaceAll(EndOfLineCRLF, EndOfLine.CR)
+      Var recipients() As String
+      recipients = s.ToArray(EndOfLine.CR)
+      For Each recipient As String In recipients
+        mail.AddRecipient(recipient.Trim)
+      Next
+
+
+
+Sample code
+-----------
+The following example sets the values of the From Address, Subject, Body, and Headers from the values of the Text properties of :doc:`TextFields</api/user_interface/desktop/desktoptextfield>` in a window.
+
+.. code:: xojo
+    
+    ' set up the socket--Socket1 is an SMTPSocket
+    Socket1.Address = ServerField.Text
+    Socket1.Port = 25
+    If AuthenticateBox.Text = True Then
+      Socket1.UserName = UserNameField.Text
+      Socket1.Password = PasswordField.Text
+    Else
+      Socket1.UserName = ""
+    End If
+    
+    Var mail As New EmailMessage
+    mail.FromAddress = FromAddressField.Text
+    mail.Subject = SubjectField.Text
+    mail.BodyPlainText = BodyField.Text
+    mail.BodyHTML = HtmlField.Text
+    mail.Headers.AddHeader("X-Mailer","Example SMTP Demo")
+    
+    ' add recipients
+    Var CR As String = EndOfLine.CR
+    Var LF As String = EndOfLine.LF
+    Var s As String
+    s = ToAddressField.Text.ReplaceAll(",", CR)
+    s = s.ReplaceAll(EndOfLine.CRLF, CR)
+    Var recipients() As String
+    recipients = s.ToArray(CR)
+    For Each recipient As String In recipients
+      mail.AddRecipient(recipient.Trim)
+    Next
+    
+    ' add cc recipients
+    s = CCAddress.Text.ReplaceAll(",", CR)
+    s = s.ReplaceAll(EndOfLine.CRLF, CR)
+    recipients.RemoveAllRows
+    recipients = s.ToArray(CR)
+    For Each recipient As String In recipients
+      mail.AddCCRecipient(recipient.Trim)
+    Next
+    
+    Var file As EmailAttachment
+    
+    ' add attachments
+    If Not fileField.Text.IsEmpty Then
+      file = New EmailAttachment
+      file.LoadFromFile(New FolderItem(fileField.Text, FolderItem.PathModes.Native))
+      mail.Attachments.Add(file)
+    End If
+    
+    ' send the email
+    Socket1.Messages.Add(mail)
+    Socket1.SendMail
+
+
+----
+
+The Pressed event of a :doc:`Button</api/user_interface/desktop/desktopbutton>` connects to a POP3 server and gets the email for the specified account. It reads the POP3Server, username, and password from :doc:`TextFields</api/user_interface/desktop/desktoptextfield>` on the form. Socket1 is a :doc:`POP3SecureSocket</api/networking/pop3securesocket>` object.
+
+.. code:: xojo
+    
+    If Me.Caption = "Connect" Then
+      Socket1.Address = ServerField.Text
+      Socket1.Port = 110
+    
+      Socket1.UserName = UserNameField.Text
+      Socket1.Password = PasswordField.Text
+    
+      Socket1.Connect
+      Me.Caption = "Disconnect"
+    Else
+      Socket1.DisconnectFromServer
+      Me.Caption = "Connect"
+    End If
+
+
+----
+
+The MessageReceived event of the :doc:`POP3SecureSocket</api/networking/pop3securesocket>` places the text of the message in a :doc:`TextField</api/user_interface/desktop/desktoptextfield>`.
+
+.. code:: xojo
+    
+    Var s As String
+    
+    ' display the message
+    s = Email.BodyHTML
+    If s.IsEmpty Then
+      s = Email.BodyPlainText
+    End If
+    
+    BodyField.Text = s.ReplaceAll(EndOfLine.CRLF, EndOfLine.CR)
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Console, Desktop, Web"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+    
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`EmailAttachment</api/networking/emailattachment>`, :doc:`EmailHeaders</api/networking/emailheaders>`, :doc:`URLConnection</api/networking/urlconnection>`, :doc:`URLConnection</api/networking/urlconnection>`, :doc:`POP3SecureSocket</api/networking/pop3securesocket>`, :doc:`POP3SecureSocket</api/networking/pop3securesocket>`, :doc:`SMTPSecureSocket</api/networking/smtpsecuresocket>`, :doc:`SMTPSecureSocket</api/networking/smtpsecuresocket>`, :doc:`SocketCore</api/networking/socketcore>`, :doc:`SSLSocket</api/networking/sslsocket>`, :doc:`TCPSocket</api/networking/tcpsocket>` classes.

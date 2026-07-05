@@ -1,0 +1,171 @@
+=====
+MySQL
+=====
+
+.. rst-class:: forsearch
+
+MySQL
+
+
+MySQL is a powerful, cross-platform, open-source database server. To use it, you need to ensure the MySQLCommunityServerPlugin file is in the Plugins folder (it is there by default). If you have previously deleted it, you can find it in the Extras > Database Plugins Resources folder. The plugin supports connecting to MySQL Community Edition from Windows, Mac and Linux.
+
+You can connect to MySQL from Desktop, Web and Console projects.
+
+.. note:: Connecting from a mobile app is not supported as holding a connection open is generally not supported by iOS itself due to the constant energy usage that would produce.
+
+You can learn more about MySQL at their web site: `www.MySQL.com <http://www.mysql.com>`_]
+
+
+.. _/topics/databases/supported_engines/mysql/licensing:
+
+
+
+Licensing
+---------
+
+MySQL's licensing is considerably more complex than licensing for other database servers. For more information about its licensing options, refer to their web site: `MySQL Licensing <http://www.mysql.com/about/legal/licensing/oem/>`_
+
+
+.. _/topics/databases/supported_engines/mysql/connecting_to_mysql:
+
+
+
+Connecting to MySQL
+-------------------
+
+To connect to MySQL, you need to have a MySQL server installed on either your computer or an accessible server. You 'll need to know several things about this installation, including:
+
+* The Host IP address or name
+* The Port being used (usually 3306)
+* The name of the database on the server
+* The username to use to connect to the server
+* The password to use to connect to the server
+
+With this information, you can connect to the database on the server using the MySQLCommunityServer class:
+
+
+.. code:: xojo
+    
+    Var db As New MySQLCommunityServer
+    db.Host = "192.168.1.172"
+    db.Port = 3306
+    db.DatabaseName = "BaseballLeague"
+    db.UserName = "broberts"
+    db.Password = "streborb"
+    Try
+      db.Connect
+      ' Use the database
+    Catch error As DatabaseException
+      ' Connection error
+      MessageBox(error.Message)
+    End Try
+
+
+
+.. _/topics/databases/supported_engines/mysql/secure_connections:
+
+
+
+Secure connections
+******************
+
+You can also connect to a MySQL database using SSL for a secure connection. You do this using the SSLMode property (and optionally other SSL properties) to specify the type of secure connection to use:
+
+
+.. code:: xojo
+    
+    Var db As New MySQLCommunityServer
+    db.Host = "192.168.1.172"
+    db.Port = 3306
+    db.DatabaseName = "BaseballLeague"
+    db.UserName = "broberts"
+    db.Password = "streborb"
+    db.SSLMode = True
+    
+    Var keyFile As FolderItem
+    keyFile = New FolderItem("MySQLKeyFile", FolderItem.PathModes.Native)
+    db.SSLKey = keyFile
+    
+    Var certFile As FolderItem
+    certFile = New FolderItem("MySQLCertificateFile", FolderItem.PathModes.Native)
+    db.SSLCertificate = certFile
+    
+    Var authFile As FolderItem
+    authFile = New FolderItem("MySQLAuthFileFile", FolderItem.PathModes.Native)
+    db.SSLAuthority = authFile
+    
+    Var authPath As FolderItem
+    authPath = New FolderItem("SSLCACertFile", FolderItem.PathModes.Native)
+    db.SSLAuthorityFolder = authPath
+    
+    Var cipher As String
+    cipher = "DHE-RSA-AES256-SHA"
+    db.SSLCipher = cipher
+    
+    Try
+      db.Connect
+      ' Use the database
+    Catch error As DatabaseException
+      MessageBox(error.Message)
+    End Try
+
+
+
+.. _/topics/databases/supported_engines/mysql/creating_a_table:
+
+
+
+Creating a table
+----------------
+
+This SQL creates the Team table used in previous examples:
+
+
+.. code:: SQL
+    
+    CREATE TABLE Team (ID INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY, Name TEXT, Coach TEXT, City TEXT);
+
+
+In place of the TEXT data type, which allows an unlimited length string, you might also use the VARCHAR data type which allows you to specify a maximum size for the string:
+
+
+.. code:: SQL
+    
+    CREATE TABLE Team (ID INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY, Name VARCHAR(100), Coach VARCHAR(100), City VARCHAR(100));
+
+
+
+.. _/topics/databases/supported_engines/mysql/auto-incrementing_primary_keys:
+
+
+
+Auto-incrementing primary keys
+------------------------------
+
+If a table has the AUTO_INCREMENT attribute assigned to a primary key, then that column auto-increments when a row is added to the table. When you INSERT data into a table with a primary key, you omit the primary key from the INSERT SQL:
+
+
+.. code:: SQL
+    
+    INSERT INTO Team (Name) VALUES ('Seagulls');
+
+
+After adding a row to the database, you can get the value of the last primary key value by calling the GetInsertID method:
+
+
+.. code:: xojo
+    
+    Var lastValue As Integer lastValue = db.LastInsertedRowID
+
+
+
+.. _/topics/databases/supported_engines/mysql/see_also:
+
+
+
+.. seealso::
+  
+  :doc:`MySQLCommunityServer</api/databases/mysqlcommunityserver>` class; :doc:`Database Basics for beginners</topics/databases/database_basics_for_beginners>`, :doc:`Adding, updating and deleting rows</topics/databases/adding-_updating_and_deleting_rows>` topics
+
+
+

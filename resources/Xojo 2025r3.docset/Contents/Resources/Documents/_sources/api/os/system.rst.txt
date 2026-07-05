@@ -1,0 +1,920 @@
+Module
+
+======
+System
+======
+
+
+----
+
+
+
+Description
+-----------
+The properties of the `System` module are used to get information about the computer running the application. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`CommandLine<system.commandline>`, :doc:`String</api/data_types/string>`, ✓,
+   :ref:`Cursors<system.cursors>`, :doc:`MouseCursor</api/user_interface/desktop/mousecursor>`, ✓,
+   :ref:`Keychain<system.keychain>`, :doc:`Keychain</api/macos/keychain>`, ✓,
+   :ref:`KeychainCount<system.keychaincount>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`LastFontIndex<system.lastfontindex>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`MouseDown<system.mousedown>`, :doc:`Boolean</api/data_types/boolean>`, ✓,
+   :ref:`MouseX<system.mousex>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`MouseY<system.mousey>`, :doc:`Integer</api/data_types/integer>`, ✓,
+   :ref:`Network<system.network>`, :doc:`Network</api/networking/network>`, ✓,
+   :ref:`NetworkInterfaceCount<system.networkinterfacecount>`, :doc:`Integer</api/data_types/integer>`, ✓,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Beep<system.beep>`, "", "",
+   :ref:`CoreCount<system.corecount>`,, ":doc:`Integer</api/data_types/integer>`"
+   :ref:`DebugLog<system.debuglog>`, "msg As :doc:`String</api/data_types/string>`", "",
+   :ref:`Device<system.device>`, "", ":doc:`System.DeviceData</api/mobile/system.devicedata>`",
+   :ref:`DismissKeyboard<system.dismisskeyboard>`
+   :ref:`EnvironmentVariable<system.environmentvariable>`, "Name As :doc:`String</api/data_types/string>`", ":doc:`String</api/data_types/string>`",
+   "", "Name As :doc:`String</api/data_types/string>`, :doc:`Assigns</api/language/assigns>` value As :doc:`String</api/data_types/string>`", "",
+   :ref:`FontAt<system.fontat>`, "index As :doc:`Integer</api/data_types/integer>`", ":doc:`String</api/data_types/string>`"
+   :ref:`FontCount<system.fontcount>`, "", ":doc:`Integer</api/data_types/integer>`"
+   :ref:`GotoMap<system.gotomap>`, "address As :doc:`String</api/data_types/string>`"
+   :ref:`GotoURL<system.gotourl>`, "URL As :doc:`String</api/data_types/string>`", "",
+   :ref:`IsFunctionAvailable<system.isfunctionavailable>`, "FunctionName As :doc:`String</api/data_types/string>`, LibraryName As :doc:`String</api/data_types/string>`", ":doc:`Boolean</api/data_types/boolean>`",
+   :ref:`Log<system.log>`, "level As :doc:`Integer</api/data_types/integer>`, msg As :doc:`String</api/data_types/string>`", "",
+   :ref:`Microseconds<system.microseconds>`, "", ":doc:`Double</api/data_types/double>`",
+   :ref:`NetworkInterface<system.networkinterface>`, "index As :doc:`Integer</api/data_types/integer>` = -1", ":doc:`NetworkInterface</api/networking/networkinterface>`",
+   :ref:`Random<system.random>`, "", ":doc:`Random</api/math/random>`",
+   :ref:`Speak<system.speak>`, "phrase As :doc:`String</api/data_types/string>`, allowInterrupt As :doc:`Boolean</api/data_types/boolean>` = :doc:`False</api/language/false>`", "",
+   :ref:`Ticks<system.ticks>`, "", ":doc:`Integer</api/data_types/integer>`",
+   :ref:`Version<system.version>`, "", ":doc:`System.VersionData</api/os/system.versiondata>`",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _system.commandline:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+System.CommandLine
+
+**CommandLine** As :doc:`String</api/data_types/string>`
+
+  This property contains the parameters passed to the application. 
+
+  This property is read-only.
+
+  For example, if the application "Foo.exe" was executed with the call "Foo.exe a b c", then `CommandLine` would contain "Foo.exe a b c". This is valid for Windows, macOS, and Linux applications.
+
+  .. important:: This property is not supported for Mobile projects.
+
+.. _system.cursors:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+System.Cursors
+
+**Cursors** As :doc:`MouseCursor</api/user_interface/desktop/mousecursor>`
+
+  Provides access to the cursors in the :doc:`Cursors</api/user_interface/desktop/cursors>` module. 
+
+  This property is read-only.
+
+  Use these cursors to change the current mouse pointer to any of the standard cursor shapes.
+
+  .. note:: Cursors is only supported for Desktop projects.
+
+  The following line in the MouseDown event of a :doc:`Canvas</api/user_interface/desktop/desktopcanvas>` changes the cursor to the HandOpen cursor. Returning :doc:`True</api/language/true>` allows the MouseUp event to be called.
+
+  .. code:: xojo
+      
+    Me.MouseCursor = System.Cursors.HandOpen
+    Return True
+
+
+.. _system.keychain:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+System.Keychain
+
+**Keychain** As :doc:`Keychain</api/macos/keychain>`
+
+  Returns the default :doc:`Keychain</api/macos/keychain>`.
+
+  This property is read-only.
+
+  You can assign the default :doc:`Keychain</api/macos/keychain>` by setting this to another :doc:`Keychain</api/macos/keychain>`. If no :doc:`Keychain</api/macos/keychain>` exists, it will try to create one. If you don't want it to create one, you should first call `System`.KeyChainCount and check against 0.
+
+  .. note:: Keychain is only supported for Desktop projects on macOS.
+
+  The following example adds a :doc:`KeychainItem</api/macos/keychainitem>` for an application and assigns a password.
+
+  .. code:: xojo
+      
+    Var newItem As KeychainItem
+    
+    If System.KeychainCount > 0 Then
+      newItem = New KeychainItem
+      ' Indicate the name of the application
+      newItem.ServiceName = "MyApplication"
+        
+      ' Create a new keychain item for the application and assign the password
+      System.Keychain.AddPassword(newItem, "SecretPassword")
+    Else
+      System.Beep
+      MessageBox("You don't have a key chain.")
+    End If
+      
+    Exception e As KeychainException
+      MessageBox("Can't add item: " + e.Message)
+
+
+.. _system.keychaincount:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+System.KeychainCount
+
+**KeychainCount** As :doc:`Integer</api/data_types/integer>`
+
+  Returns the number of available :doc:`Keychains</api/macos/keychain>`.
+
+  This property is read-only.
+
+  This number includes all :doc:`Keychains</api/macos/keychain>` within the Keychains folder as well as any other :doc:`Keychains</api/macos/keychain>` known to the :doc:`Keychain's</api/macos/keychain>` manager.
+
+  .. note:: KeychainCount is only supported for Desktop projects on macOS.
+
+  The following example adds a :doc:`KeychainItem</api/macos/keychainitem>` for an application and assigns a password. It first checks to make sure that there are some keychain items.
+
+  .. code:: xojo
+      
+    Var newItem As KeychainItem
+    
+    If System.KeychainCount > 0 Then
+      newItem = New KeychainItem
+      ' Indicate the name of the application
+      newItem.ServiceName = "MyApplication"
+    
+      ' Create a new keychain item for the application and assign the password
+      System.KeyChain.AddPassword(newItem, "SecretPassword")
+    Else
+      System.Beep
+      MessageBox("You don't have a key chain.")
+    End If
+      
+    Exception e As KeychainException
+      MessageBox("Can't add item: " + e.Message)
+
+
+.. _system.lastfontindex:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+System.LastFontIndex
+
+**LastFontIndex** As :doc:`Integer</api/data_types/integer>`
+
+  The index number of the last font installed on the user's computer. 
+
+  This property is read-only.
+
+  .. important:: This property is not currently supported for Android.
+
+  This example populates a top-level menu called *FontMenu* with the names of the installed fonts:
+
+  .. code:: xojo
+      
+    For i As Integer = 0 To System.LastFontIndex
+      FontMenu.AddMenu(New DesktopMenuItem(System.FontAt(i)))
+    Next
+
+
+.. _system.mousedown:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+System.MouseDown
+
+**MouseDown** As :doc:`Boolean</api/data_types/boolean>`
+
+  :doc:`True</api/language/true>` if the mouse button has been pressed. 
+
+  This property is read-only.
+
+  .. note:: ``MouseDown`` is supported for Desktop projects only.
+
+.. _system.mousex:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+System.MouseX
+
+**MouseX** As :doc:`Integer</api/data_types/integer>`
+
+  The X coordinate of the mouse (points). Measured from the top-left corner of the screen. 
+
+  This property is read-only.
+
+  .. note:: ``MouseX`` is supported for Desktop projects only.
+
+  This example gives the X and Y coordinates of the mouse when an event fires. For example, it works in a MouseDown or MouseEnter control event handler.
+
+  .. code:: xojo
+      
+    MessageBox("X=" + System.MouseX.ToString + " Y=" + System.MouseY.ToString)
+
+
+.. _system.mousey:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+System.MouseY
+
+**MouseY** As :doc:`Integer</api/data_types/integer>`
+
+  The Y coordinate of the mouse (points). Measured from the top-left corner of the screen. 
+
+  This property is read-only.
+
+  .. note:: ``MouseY`` is supported for Desktop projects only.
+
+  This example gives the X and Y coordinates of the mouse when an event fires. For example, it works in a MouseDown or MouseEnter event.
+
+  .. code:: xojo
+      
+    MessageBox("X=" + System.MouseX.ToString + " Y=" + System.MouseY.ToString)
+
+
+.. _system.network:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+System.Network
+
+**Network** As :doc:`Network</api/networking/network>`
+
+  Provides access to the methods of the :doc:`Network</api/networking/network>` module. They enable you to verify whether the computer is connected to a network and, if so, to look up DNS and IP addresses. 
+
+  This property is read-only.
+
+  .. important:: This property is not supported for mobile projects.
+
+  The following call returns the IP address for the wikipedia.org domain name.
+
+  .. code:: xojo
+      
+    Var ipAddress As String = System.Network.LookupIPAddress("wikipedia.org")
+    
+    If Not ipAddress.IsEmpty Then
+      MessageBox(ipAddress)
+    Else
+      MessageBox("An error occurred.")
+    End If
+
+
+.. _system.networkinterfacecount:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+System.NetworkInterfaceCount
+
+**NetworkInterfaceCount** As :doc:`Integer</api/data_types/integer>`
+
+  Returns the count of :doc:`NetworkInterfaces</api/networking/networkinterface>` on the computer that are actually connected to a network. 
+
+  This property is read-only.
+
+  .. important:: This property is not supported for mobile projects.
+
+  This example lists the IP addresses of the network interfaces on the computer:
+
+  .. code:: xojo
+      
+    Var count As Integer = System.NetworkInterfaceCount
+        
+    For i As Integer = 0 To count - 1
+      Listbox1.AddRow(System.NetworkInterface(i).IPAddress)
+    Next
+
+
+
+Method descriptions
+-------------------
+
+
+.. _system.beep:
+
+----
+
+.. rst-class:: forsearch
+
+System.Beep
+
+**Beep**
+
+  Plays the default `System` alert sound. 
+
+  The Beep method plays the default Beep sound selected on your computer.
+
+  .. important:: This method is not supported for Mobile and Web projects.
+
+  This code beeps if an error occurs:
+
+  .. code:: xojo
+      
+    Var isError As Boolean = True
+
+    If isError Then
+      System.Beep
+    End If
+
+.. _system.corecount:
+
+----
+
+.. rst-class:: forsearch
+
+System.CoreCount
+
+**CoreCount** As :doc:`Integer</api/data_types/integer>`
+
+  Returns the total number of `logical cores <https://techgearoid.com/articles/difference-between-physical-cores-and-logical-processors/>`_ the CPU has.
+
+  .. important:: This method is not currently supported for Android.
+  
+.. _system.debuglog:
+
+----
+
+.. rst-class:: forsearch
+
+System.DebugLog
+
+**DebugLog**\(msg As :doc:`String</api/data_types/string>`)
+
+  Outputs msg to the `System` debug log.
+
+  On Windows, it logs to the debugger, so programs like DebugView can be used to view the string. On macOS, it logs to the Console. On Linux, it prints the message to StdErr.
+
+  You can also view DebugLog output using the Messages panel in Xojo which is displayed by clicking the Messages icon at the bottom of the Xojo workspace window.
+
+.. _system.device:
+
+----
+
+.. rst-class:: forsearch
+
+System.Device
+
+**Device** As :doc:`System.DeviceData</api/mobile/system.devicedata>`
+
+  Returns a :doc:`System.DeviceData</api/mobile/system.devicedata>` object (singleton) that provides information about the device such as battery level, orientation, model name, etc. 
+
+  .. important:: This method is only supported for mobile projects.
+
+  This example displays the device's model name:
+
+  .. code:: xojo
+      
+    MessageBox(System.Device.Model)
+
+.. _system.dismisskeyboard:
+
+----
+
+.. rst-class:: forsearch
+
+System.DismissKeyboard
+
+**DismissKeyboard**
+
+  Hides the on-screen keyboard.
+
+  .. important:: This method is only supported for Android.
+
+.. _system.environmentvariable:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+System.EnvironmentVariable
+
+**EnvironmentVariable**\(Name As :doc:`String</api/data_types/string>`) As :doc:`String</api/data_types/string>`
+
+**EnvironmentVariable**\(Name As :doc:`String</api/data_types/string>`, :doc:`Assigns</api/language/assigns>` value As :doc:`String</api/data_types/string>`)
+
+  Used to get and set environment variables. *Name* is case-sensitive. 
+
+  For web applications, you can use this method to get the "ROOT" or "DOCUMENT_ROOT" environment variables used by the web server. The "env" example below can be used to list all the available environment variables on your web server.
+
+  .. important:: This method is not supported for mobile projects.
+
+  Get the value of the HOME environment variable:
+
+  .. code:: xojo
+      
+    Var s As String = System.EnvironmentVariable("HOME") 
+        
+    MessageBox(s)
+
+
+  Set the value of the HOME environment variable:
+
+  .. code:: xojo
+      
+    System.EnvironmentVariable("HOME") = "/Users/*username*"
+
+
+  To get the list of environment variables and their values (macOS and Linux), execute the "env" command from a terminal window or via the :doc:`Shell</api/os/shell>` class. On Windows, use the "set" command instead of "env".
+
+  .. code:: xojo
+      
+    Var sh As New Shell
+    Var cmd As String
+    
+    #If TargetWindows Then
+      cmd = "set"
+    #Else
+      cmd = "env"
+    #EndIf
+      
+    sh.Execute(cmd)
+    TextArea1.Text = sh.Result
+
+
+  This example gets the value of the COMPUTERNAME environment variable on Windows.
+
+  .. code:: xojo
+      
+    #If TargetWindows Then
+      TextField1.Text = System.EnvironmentVariable("COMPUTERNAME")
+    #EndIf
+
+
+.. _system.fontat:
+
+----
+
+.. rst-class:: forsearch
+
+System.FontAt
+
+.. rst-class:: forsearch
+
+Font
+
+**FontAt**\(index As :doc:`Integer</api/data_types/integer>`) As :doc:`String</api/data_types/string>`
+
+  Used to access the names the installed fonts. 
+
+  .. important:: This method is not currently supported for Android.
+
+  This is a function that determines if the font named passed is installed on the user's computer:
+
+  .. code:: xojo
+      
+    Function FontAvailable(FontName As String) As Boolean
+      For i As Integer = 0 To System.LastFontIndex
+        If System.FontAt(i) = FontName Then
+          Return True
+        End If
+      Next
+      Return False
+    End Function
+
+.. _system.fontcount:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+System.FontCount
+
+.. rst-class:: forsearch
+
+Font
+
+**FontCount** As :doc:`Integer</api/data_types/integer>`
+
+  Used to determine the number of fonts installed on the user's computer. 
+
+  FontCount is useful when you need to build a list of available fonts or need to determine if a specific font is installed.
+
+  .. important:: This method is not currently supported for Android.
+
+  This example populates a top-level menu called *FontMenu* with the names of the installed fonts:
+
+  .. code:: xojo
+      
+    For i As Integer = 0 To System.FontCount - 1
+      FontMenu.AddMenu(New DesktopMenuItem(System.FontAt(i)))
+    Next
+
+
+.. _system.gotomap:
+
+----
+
+.. rst-class:: forsearch
+
+System.GotoMap
+
+**GotoMap**\(address As :doc:`String</api/data_types/string>`)
+
+  Launches Google Maps passing it the *address* passed.
+
+  .. important:: This method is only supported for Android.
+  
+.. _system.gotourl:
+
+----
+
+.. rst-class:: forsearch
+
+System.GotoURL
+
+**GotoURL**\(URL As :doc:`String</api/data_types/string>`)
+
+  Uses the appropriate web browser application (based on the user's Internet settings) to go to the HTTP URL specified. 
+
+  Displays the supplied URL in the user's default web browser. If the browser is not open, it will launch the browser. Whether the URL opens in a new tab or a new window is controlled by the user's browser settings.
+
+  GotoURL is not global in a web app so you need to use :ref:`WebControl<webcontrol.gotourl>` instead.
+
+  A `URL <http://en.wikipedia.org/wiki/Url>`_ is an address for Internet locations such as web sites, FTP and email addresses.
+
+  When used in a web app, if a web URL is passed, the current page is replaced with the page at the URL passed.
+
+  Some web browsers have a limit on the length of a URL.  These are common prefixes:
+
+  .. csv-table::
+    :header: "URL Prefix", "Type", "Notes"
+    :widths: auto
+
+    "http://", "web site", "Displays in the default web browser."
+    "mailto:", "email", "Opens the default email client with the supplied email address filled in."
+    "ftp://", "file transfer protocol", "Opens the default FTP application to download the specified file."
+
+
+  .. important:: This method is not currently supported for Console.
+
+  This desktop code launches the user's chosen web browser and go to the Xojo web page.
+
+  .. code:: xojo
+      
+    System.GotoURL("http://www.xojo.com")
+
+
+  This desktop code launches the user's chosen FTP client application and go to an FTP site.
+
+  .. code:: xojo
+      
+    System.GotoURL("ftp://ftp.mysite.com/uploads")
+
+
+  This desktop code launches the user's chosen email application and create a new email message, with the specified email address in the "To" area.
+
+  .. code:: xojo
+      
+    System.GotoURL("mailto:diana@themyscira.org")
+
+  If the URL to a file is transferred, `GotoURL` attempts to open this file in the corresponding program.
+
+  This desktop code opens a PDF file:
+
+  .. code:: xojo
+
+    #If TargetDesktop
+      ' important to use FolderItem.URLPath
+      System.GotoURL(SpecialFolder.Desktop.Child("Invoice.pdf").URLPath)
+    #EndIf
+
+
+.. _system.isfunctionavailable:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+System.IsFunctionAvailable
+
+**IsFunctionAvailable**\(FunctionName As :doc:`String</api/data_types/string>`, LibraryName As :doc:`String</api/data_types/string>`) As :doc:`Boolean</api/data_types/boolean>`
+
+  IsFunctionAvailable will attempt to load the passed function from the specified library. 
+
+  If the function can be loaded, IsFunctionAvailable returns :doc:`True</api/language/true>`. If the operation fails, it returns :doc:`False</api/language/false>`. Calling IsFunctionAvailable or using the Soft keyword in a :doc:`Declare</api/language/declare>` statement will cache both the library loading code as well as the function itself. Multiple calls to the same function will suffer almost no overhead costs in comparison to regular ("hard") Declares. See the description of Soft Declares in the notes for the :doc:`Declare</api/language/declare>` statement.
+
+  .. important:: This method is not supported for mobile projects.
+
+.. _system.log:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+System.Log
+
+**Log**\(level As :doc:`Integer</api/data_types/integer>`, msg As :doc:`String</api/data_types/string>`)
+
+  Writes *msg* to the logging mechanism. 
+
+  On macOS and Linux, it writes to the `System` logger, which is typically at /var/log. On Windows it writes to the Event Logger, which can be viewed by the Event Viewer.
+
+  .. important:: This method is not supported for Mobile projects.
+
+  .. note:: On macOS, the following levels do not appear in the log: debug, information, and success. This is an macOS issue.
+
+  For debugging purposes, use :ref:`System.DebugLog<system.debuglog>` instead.
+
+  Use the following class constants when setting the value of the *level* parameter in calls to the Log method.
+
+  .. csv-table::
+    :header: "Constant"
+    :widths: auto
+
+    "LogLevelAlert"
+    "LogLevelCritical"
+    "LogLevelDebug"
+    "LogLevelEmergency"
+    "LogLevelError"
+    "LogLevelInformation"
+    "LogLevelNotice"
+    "LogLevelSuccess"
+    "LogLevelWarning"
+
+  For the following example writes your error message with the LogLevelError constant.
+
+  .. code:: xojo
+      
+    System.Log(System.LogLevelError, "my Error message")
+
+
+.. _system.microseconds:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+System.Microseconds
+
+**Microseconds** As :doc:`Double</api/data_types/double>`
+
+  Returns the number of microseconds (1,000,000th of a second) that have passed since the user's device was started. 
+
+  Because modern operating systems can stay running for so long, it's possible for the device's internal counters to "roll over." This means that if you are using this function to determine how much time has elapsed, you may encounter a case where this time is inaccurate.
+
+  The machine's internal counters might or might not continue to advance while the machine is asleep, or in a similar power-saving mode. Therefore, this function might not be suitable for use as a long-term timer.
+
+  This code displays in message box the number of minutes the device has been on:
+
+  .. code:: xojo
+      
+    Var minutes As Integer = System.Microseconds / 1000000 / 60
+    
+    MessageBox("Your device has been on for " + minutes.ToString + " minutes.")
+
+
+.. _system.networkinterface:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+System.NetworkInterface
+
+**NetworkInterface**\(index As :doc:`Integer</api/data_types/integer>` = -1) As :doc:`NetworkInterface</api/networking/networkinterface>`
+
+  Use the :doc:`NetworkInterface</api/networking/networkinterface>` object to obtain networking information about the user's computer. 
+
+  Use the optional parameter to specify the network interface card. If *Index* is out of bounds, an :doc:`OutOfBoundsException</api/exceptions/outofboundsexception>` is raised. NetworkInterfaceCount gives you the number of network interfaces in the computer.
+
+  .. important:: This method is not supported for mobile projects.
+
+  The following simple example displays the IP address, Subnet mask, and Mac address for the selected network interface. At start-up, the application detects all the network interfaces installed on the user's computer and loads them into a :doc:`PopupMenu</api/user_interface/desktop/desktoppopupmenu>`. The user then selects the desired network interface and the values are displayed in :doc:`TextFields</api/user_interface/desktop/desktoptextfield>`.
+
+  The :doc:`PopupMenu's</api/user_interface/desktop/desktoppopupmenu>` Opening event handler is:
+
+  .. code:: xojo
+      
+    For i As Integer = 0 To System.NetworkInterfaceCount - 1
+      PopupMenu1.AddRow(i.ToString)
+    Next
+
+
+  The SelectionChanged event handler for the :doc:`PopupMenu</api/user_interface/desktop/desktoppopupmenu>` is this:
+
+  .. code:: xojo
+      
+    Sub SelectionChanged()
+      If Me.SelectedRowIndex > -1 Then
+        ' Get the NetworkInterface object for the selected item
+        Var iface As NetworkInterface = System.NetworkInterface(Me.SelectedRowIndex)
+
+        MacAddressField.Text = iface.MACAddress
+        IPAddressField.Text = iface.IPAddress
+        SubnetMaskField.Text = iface.SubnetMask
+      End If
+    End Sub
+
+
+.. _system.random:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+System.Random
+
+**Random** As :doc:`Random</api/math/random>`
+
+  Returns the singleton instance of the :doc:`Random</api/math/random>` class for generating random numbers. 
+
+.. _system.speak:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+System.Speak
+
+**Speak**\(phrase As :doc:`String</api/data_types/string>`, allowInterrupt As :doc:`Boolean</api/data_types/boolean>` = :doc:`False</api/language/false>`)
+
+  Uses the built-in speech synthesizer to pronounce the passed text string. 
+
+  Speak takes a string (or any variant that can be expressed as a string) and uses the Windows or macOS text-to-speech engine to speak the text. The speech is asynchronous, allowing normal program flow to continue. By default, subsequent calls to Speak before the first call has finished will queue up and speak after the completion of the previous call. If the optional interrupt flag is used and set to :doc:`True</api/language/true>`, the previous Speak calls will be stopped immediately.
+
+  On Linux, Speak uses the `eSpeak <http://espeak.sourceforge.net/>`_ library which is installed by default on Ubuntu 10.04 and newer.
+
+  .. important:: This method is only supported for Desktop and Mobile projects. The ``allowInterrupt`` parameter is not supported for Android and iOS.
+
+  The following code in a :doc:`DesktopButton</api/user_interface/desktop/desktopbutton>` pronounces the phrase entered into a :doc:`DesktopTextField</api/user_interface/desktop/desktoptextfield>`.
+
+  .. code:: xojo
+      
+    If Not TextField1.Text.IsEmpty Then
+      System.Speak(TextField1.Text)
+    Else
+      System.Speak("Please enter some text in the field!")
+    End If
+
+
+.. _system.ticks:
+
+----
+
+.. rst-class:: forsearch
+
+System.Ticks
+
+**Ticks** As :doc:`Integer</api/data_types/integer>`
+
+  Returns the length of time in ticks (60th of a second) that the device has been running since it was last booted. Note that this **does not** include time while the device is asleep.
+
+  Because modern operating systems can stay running for a very long time, it's possible for the device's internal counter to reach its maximum value and then return to zero to begin counting again. This means that if you are using this function to determine how much time has elapsed between two events, you may encounter a case where it appears that the stop time is prior to the start time.
+
+  This code displays in message box the number of minutes the device has been on.
+
+  .. code:: xojo
+      
+    Var minutes As Integer = System.Ticks / 60 / 60
+    
+    MessageBox("Your device has been on for " + minutes.ToString + " minutes.")
+
+
+.. _system.version:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+System.Version
+
+**Version** As :doc:`System.VersionData</api/os/system.versiondata>`
+
+  Information about the current OS `System` version. 
+
+  * Can compare against text numbers formatted as "Major.Minor.Patch".
+
+  .. code:: xojo
+      
+    If System.Version >= "10.14.1" Then
+
+  * Automatically adds "0" to any missing segments. "14" is changed to "14.0.0" before the comparison is done.
+  * Use :doc:`System.VersionData</api/os/system.versiondata>` to display the OS version.
+
+
+
+Notes
+-----
+MouseX and MouseY return coordinates with respect to the top-left corner of the user's monitor. The :doc:`DesktopWindow</api/user_interface/desktop/desktopwindow>` class contains MouseX and MouseY properties that are referenced to the window.
+
+----
+
+.. _/api/os/system/multiple_interface_support:
+
+Multiple interface support
+**************************
+
+
+Multiple network interface support enables you to write applications that can bind to different NIC cards installed on a user's machine. For example, you can use this to write tunneling applications. To see what interfaces are installed on the user's machine, you can use the :ref:`NetworkInterface<system.networkinterface>` method and assign the obtained interface object to a :doc:`NetworkInterface</api/networking/networkinterface>` property of the :doc:`SocketCore</api/networking/socketcore>` class.
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+    
+    :doc:`DesktopApplication</api/user_interface/desktop/desktopapplication>`, :doc:`MouseCursor</api/user_interface/desktop/mousecursor>`; :doc:`App</api/language/app>`, :doc:`Cursors</api/user_interface/desktop/cursors>`, :doc:`NetworkInterface</api/networking/networkinterface>` objects.

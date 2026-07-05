@@ -1,0 +1,539 @@
+<html class="writer-html5" lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sending email from your app</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=e38b776c">
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7">
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b">
+      <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=a5c4661c">
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=ee278ae5">
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/typesense-docsearch-css@0.3.0">
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon.png">
+    <link rel="canonical" href="https://documentation.xojo.com/topics/communication/internet/sending_email_from_your_app.html">
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script data-url_root="../../../" id="documentation_options" src="../../../_static/documentation_options.js?v=b3ba4146"></script>
+      <script src="../../../_static/doctools.js?v=888ff710"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=4825356b"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../_static/js/custom.js?v=66c7f411"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/typesense-docsearch.js@3.0.1"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html">
+    <link rel="search" title="Search" href="../../../search.html">
+    <link rel="next" title="Testing a web service" href="testing_a_web_service.html">
+    <link rel="prev" title="Using non-secure URLs on macOS and iOS" href="using_non-secure_urls_on_macos_and_ios.html">
+<meta name="docsearch:docusaurus_tag" content="default">
+<meta name="docsearch:language" content="en">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0K88XP34FP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0K88XP34FP');
+</script>
+
+<style>footer {
+    display: none !important;
+}</style></head>
+
+<body class="wy-body-for-nav"> 
+  <!--   <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Xojo
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">GETTING STARTED</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/introduction/index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/quickstarts/index.html">QuickStarts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/using_the_ide/index.html">Using the IDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/using_the_xojo_language/index.html">Using the Xojo Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/object-oriented_programming/index.html">Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/example_projects/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/debugging/index.html">Debugging</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">TOPICS</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../advanced_features/index.html">Advanced features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api_design/index.html">API design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../application_deployment/index.html">Application deployment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../application_structure/index.html">Application structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../build_automation/index.html">Build automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../code_management/index.html">Code management</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Communication</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../hardware/index.html">Hardware</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Internet</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="building_a_server_into_your_app.html">Building a server into your app</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http_%28web%29_communication.html">HTTP (web) communication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="internet_communications.html">Internet communications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="communicating_via_tcp-ip.html">Communicating via TCP/IP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="communicating_via_udp.html">Communicating via UDP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="accessing_web_services.html">Accessing web services</a></li>
+<li class="toctree-l3"><a class="reference internal" href="using_non-secure_urls_on_macos_and_ios.html">Using non-secure URLs on macOS and iOS</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Sending email From your app</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#use-email-client">Use email client</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#using-smtp">Using SMTP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sending-a-simple-email">Sending a simple email</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#receiving-email">Receiving email</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#security">Security</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="testing_a_web_service.html">Testing a web service</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../custom_controls/index.html">Custom controls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../data_processing/index.html">Data processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../debugging/index.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../declares/index.html">Declares</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../file_management/index.html">File management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../graphics/index.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../linux/index.html">Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../localizing_your_apps/index.html">Localizing your apps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../migrating_from_other_tools/index.html">Migrating from other development tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../office_automation/index.html">Office Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../os_information/index.html">OS information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../raspberry_pi/index.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../text_handling/index.html">Text handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../threading/index.html">Threading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../xojo_cloud/index.html">Xojo Cloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../xojoscript/index.html">XojoScript</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/compiler_directives/index.html">Compiler directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/console/index.html">Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/cryptography/index.html">Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/data_types/index.html">Data types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/deprecated/index.html">Deprecated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/exceptions/index.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/files/index.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/graphics/index.html"><cite>Graphics</cite></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/hardware/index.html">Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/language/index.html">Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/math/index.html">Math</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/mobile/index.html">Mobile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/os/index.html">OS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/pdf/index.html">PDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/text/index.html">Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/xojocloud/index.html">Xojo Cloud</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">RESOURCES</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/deprecations.html">Deprecations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/learn_object-oriented_programming.html">Learn object-oriented programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/previous_releases/index.html">Previous releases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/programming_the_raspberry_pi_with_xojo.html">Programming the Raspberry Pi with Xojo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/release_notes/2025r3.html">Xojo 2025r3 Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/reporting_bugs_and_making_feature_requests.html">Reporting bugs and making feature requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/system_requirements_for_current_release.html">System requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/extras/index.html">Extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/updating_older_projects.html">Updating older projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/videos/index.html">Videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/xojotalk_podcast.html">XojoTalk podcast</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ESPAÑOL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../espanol/guia_rapida/index.html">Guía Rápida</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../espanol/iniciacion.html">Iniciación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../espanol/tutorial/index.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">FINE PRINT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../fine_print/copyrights_and_trademarks.html">Copyrights and trademarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../fine_print/end_user_license_agreement.html">End User License Agreement</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Xojo</a>
+      </nav>
+ -->
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+<!-- 
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Communication</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Internet</a></li>
+      <li class="breadcrumb-item active">Sending email from your app</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+ -->
+<p>             
+  </p><section id="sending-email-from-your-app">
+<a name="//apple_ref/Section/Sending%20email%20from%20your%20app" class="dashAnchor"></a><h1 id="Sendingemailfromyourapp">Sending email from your app</h1>
+<p>When your app needs to send email there are a couple techniques you can use.</p>
+<section id="use-email-client">
+<span id="topics-communication-internet-sending-email-from-your-app-use-email-client"></span><h2>Use email client</h2>
+<p>You can open a new email in the default system Email client by using the mailto: prefix with <a class="reference internal" href="../../../api/os/system.html#system-gotourl"><span class="std std-ref">System.GotoURL</span></a>.</p>
+<p>This is the simplest way to open the default Email client with the To: filled in:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell0"><span></span><span class="nv">System</span><span class="p">.</span><span class="nv">GotoURL</span><span class="p">(</span><span class="s">"mailto:paul@xojo.com"</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>You can also supply a Subject using this format:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell1"><span></span>mailto:paul@xojo.com?subject=Xojo
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Which becomes this Xojo code:
+ShowURL("<a class="reference external" href="mailto:paul%40xojo.com?subject=Xojo">mailto:paul<span>@</span>xojo<span>.</span>com?subject=Xojo</a>")</p>
+<p>You can even add both a Subject and some Body text using this format:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell2"><span></span>mailto:paul@xojo.com?subject=Xojo&amp;body=I%20love%20Xojo!
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>You need to use <a class="reference internal" href="../../../api/text/encoding_text/encodeurlcomponent.html"><span class="doc">EncodeURLComponent</span></a> on the subject and body in order for them to be properly received by the Email client.</p>
+<section id="ios-notes">
+<span id="topics-communication-internet-sending-email-from-your-app-ios-notes"></span><h3>iOS notes</h3>
+<p>On iOS you can use the <a class="reference internal" href="../../../api/user_interface/mobile/mobilesharingpanel.html"><span class="doc">MobileSharingPanel</span></a> to allow the user to choose to send the provided text or image as an email. You cannot force the user to use email for this, however.</p>
+<p>You can also use the ShowURL method on iOS by implementing ShowURL using Declares as shown on the <a class="reference internal" href="../../declares/examples_for_ios.html"><span class="doc">iOS Declares page</span></a>.</p>
+</section>
+</section>
+<section id="using-smtp">
+<span id="topics-communication-internet-sending-email-from-your-app-using-smtp"></span><h2>Using SMTP</h2>
+<p>To directly send email, you use the <a class="reference internal" href="../../../api/networking/smtpsecuresocket.html"><span class="doc">SMTPSecureSocket</span></a> class. There is also a non-secure <a class="reference internal" href="../../../api/networking/smtpsecuresocket.html"><span class="doc">SMTPSecureSocket</span></a> class but most SMTP servers are secured these days so you should just use SMTPSecureSocket.</p>
+<p>Any SMTP server will work but you will need to configure it properly so that you can connect to it.</p>
+<section id="gmail-configuration">
+<span id="topics-communication-internet-sending-email-from-your-app-gmail-configuration"></span><h3>Gmail configuration</h3>
+<p>Many people have Gmail accounts and you can use the Gmail SMTP server to send emails as long as you do a little initial setup.</p>
+<p>By default, Gmail has SMTP disabled as they consider SMTP “less secure” than their web interface and proprietary API. You can enable SMTP for Gmail by visiting this page when logged into your Google Account:</p>
+<p><a class="reference external" href="https://myaccount.google.com/lesssecureapps">Enable SMTP</a></p>
+<p>Turn the switch from OFF to ON.</p>
+<p>With this enabled you can now use Gmail with port 465 and TLS security. Set this up for an SMTPSocket added to the window like this:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell3"><span></span><span class="c">' Connect to Gmail</span>
+<span class="nv">MailSocket</span><span class="p">.</span><span class="nv">Address</span> <span class="o">=</span> <span class="s">"smtp.gmail.com"</span>
+<span class="nv">MailSocket</span><span class="p">.</span><span class="nv">Port</span> <span class="o">=</span> <span class="mi">465</span>
+<span class="nv">MailSocket</span><span class="p">.</span><span class="nv">SSLConnectionType</span> <span class="o">=</span> <span class="nv">SSLSocket</span><span class="p">.</span><span class="nv">SSLConnectionTypes</span><span class="p">.</span><span class="nv">TLSv1</span>
+<span class="nv">MailSocket</span><span class="p">.</span><span class="nv">SMTPConnectionMode</span> <span class="o">=</span> <span class="nv">SMTPSecureSocket</span><span class="p">.</span><span class="nv">SMTPConnectionTypes</span><span class="p">.</span><span class="nv">SSLTLS</span>
+<span class="nv">MailSocket</span><span class="p">.</span><span class="nv">SSLEnabled</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="nv">MailSocket</span><span class="p">.</span><span class="nv">Username</span> <span class="o">=</span> <span class="s">"YourGmailUsername"</span>
+<span class="nv">MailSocket</span><span class="p">.</span><span class="nv">Password</span> <span class="o">=</span> <span class="s">"YourGmailPassword"</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Keep in mind that Gmail's SMTP server is not designed to send bulk email. If you are sending large amounts of email you should instead consider using a bulk email server that is designed for that purpose.</p>
+</section>
+</section>
+<section id="sending-a-simple-email">
+<span id="topics-communication-internet-sending-email-from-your-app-sending-a-simple-email"></span><h2>Sending a simple email</h2>
+<p>Before you can send an email, you need to create the email message. You do this using the <a class="reference internal" href="../../../api/networking/emailmessage.html"><span class="doc">EmailMessage</span></a> class.</p>
+<p>This example creates simple email message and then sends it using an SMTPSocket:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell4"><span></span><span class="kd">Var</span> <span class="nv">email</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">EmailMessage</span>
+<span class="nv">email</span><span class="p">.</span><span class="nv">FromAddress</span> <span class="o">=</span> <span class="s">"paul@xojo.com"</span>
+<span class="nv">email</span><span class="p">.</span><span class="nv">Subject</span> <span class="o">=</span> <span class="s">"Xojo"</span>
+<span class="nv">email</span><span class="p">.</span><span class="nv">BodyPlainText</span> <span class="o">=</span> <span class="s">"I love Xojo!"</span>
+<span class="nv">email</span><span class="p">.</span><span class="nv">AddRecipient</span><span class="p">(</span><span class="s">"hello@xojo.com"</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>You then set up your SMTPSocket, add the EmailMessage to it and send it. This code uses the Gmail setup code from above to send the EmailMessage:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell5"><span></span><span class="c">' Connect to Gmail</span>
+<span class="nv">MailSocket</span><span class="p">.</span><span class="nv">Address</span> <span class="o">=</span> <span class="s">"smtp.gmail.com"</span>
+<span class="nv">MailSocket</span><span class="p">.</span><span class="nv">Port</span> <span class="o">=</span> <span class="mi">465</span>
+<span class="nv">MailSocket</span><span class="p">.</span><span class="nv">SSLConnectionType</span> <span class="o">=</span> <span class="nv">SSLSocket</span><span class="p">.</span><span class="nv">SSLConnectionTypes</span><span class="p">.</span><span class="nv">TLSv1</span>
+<span class="nv">MailSocket</span><span class="p">.</span><span class="nv">SMTPConnectionType</span> <span class="o">=</span> <span class="nv">SMTPSecureSocket</span><span class="p">.</span><span class="nv">SMTPConnectionTypes</span><span class="p">.</span><span class="nv">SSLTLS</span>
+<span class="nv">MailSocket</span><span class="p">.</span><span class="nv">SSLEnabled</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="nv">MailSocket</span><span class="p">.</span><span class="nv">Username</span> <span class="o">=</span> <span class="s">"YourGmailUsername"</span>
+<span class="nv">MailSocket</span><span class="p">.</span><span class="nv">Password</span> <span class="o">=</span> <span class="s">"YourGmailPassword"</span>
+
+<span class="nv">MailSocket</span><span class="p">.</span><span class="nv">Messages</span><span class="p">.</span><span class="nv">AddRow</span><span class="p">(</span><span class="nv">email</span><span class="p">)</span>
+<span class="nv">MailSocket</span><span class="p">.</span><span class="nv">SendMail</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell5">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The EmailMessage class has even more properties and methods to set HTML message text, headers and CC recipients.</p>
+<p>You can also add attachments to your email using the <a class="reference internal" href="../../../api/networking/emailattachment.html"><span class="doc">EmailAttachment</span></a> class.</p>
+<section id="sending-email-from-web-apps">
+<span id="topics-communication-internet-sending-email-from-your-app-sending-email-from-web-apps"></span><h3>Sending email from web apps</h3>
+<p>Sending Email from web apps works the same as above. However because a web app can have multiple connected users you will want to have a single SMTPSecureSocket that is shared by all of them to prevent your SMTP server from rejecting too many connections.</p>
+<p>One way to do this is to use a <a class="reference internal" href="../../../api/language/threading/semaphore.html"><span class="doc">Semaphore</span></a> to manage the availability of the SMTPSocket.</p>
+<p>To do this you can initialize both the Semaphore and SMTPSocket in the <a class="reference internal" href="../../../api/web/webapplication.html"><span class="doc">WebApplication.Opening</span></a> event.</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell6"><span></span><span class="c">' Semaphore is used to ensure that only one session at a time tries</span>
+<span class="c">' to send an email.</span>
+<span class="nv">MailSemaphore</span> <span class="o">=</span> <span class="kr">New</span> <span class="nv">Semaphore</span> <span class="c">' Mail Semaphore is a Property: MailSemaphore As Semaphore</span>
+
+<span class="c">' Global socket for sending emails</span>
+<span class="nv">MailSocket</span> <span class="o">=</span> <span class="kr">New</span> <span class="nv">SMTPSecureSocket</span> <span class="c">' MailSocket is a Property: MailSocket As SMTPSecureSocket</span>
+
+<span class="c">' Map the socket's error events to methods on the App object</span>
+<span class="nb">AddHandler</span> <span class="nv">MailSocket</span><span class="p">.</span><span class="nv">MailSent</span><span class="p">,</span> <span class="ow">AddressOf</span> <span class="nv">MailSentHandler</span>
+<span class="nb">AddHandler</span> <span class="nv">MailSocket</span><span class="p">.</span><span class="nv">ServerError</span><span class="p">,</span> <span class="ow">AddressOf</span> <span class="nv">MailServerErrorHandler</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell6">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>Here are the method definitions for MailSentHandler and MailServerErrorHandler:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell7"><span></span><span class="kr">Public</span> <span class="kr">Sub</span> <span class="nf">MailSentHandler</span><span class="p">(</span><span class="nv">m</span> <span class="kr">As</span> <span class="n n-XojoType">SMTPSecureSocket</span><span class="p">)</span>
+  <span class="nv">MailSemaphore</span><span class="p">.</span><span class="nv">Release</span> <span class="c">' Release the Semaphore to make the socket available for use</span>
+<span class="kr">End</span> <span class="kr">Sub</span>
+
+<span class="kr">Public</span> <span class="kr">Sub</span> <span class="nf">MailServerErrorHandler</span><span class="p">(</span><span class="nv">m</span> <span class="kr">As</span> <span class="n n-XojoType">SMTPSecureSocket</span><span class="p">,</span> <span class="nv">errorID</span> <span class="kr">As</span> <span class="n n-XojoType">Integer</span><span class="p">,</span> <span class="nv">errorMessage</span> <span class="kr">As</span> <span class="n n-XojoType">String</span><span class="p">,</span> <span class="nv">email</span> <span class="kr">As</span> <span class="n n-XojoType">EmailMessage</span><span class="p">)</span>
+  <span class="nv">MailSemaphore</span><span class="p">.</span><span class="nv">Release</span> <span class="c">' Release the Semaphore to make the socket available for use</span>
+<span class="kr">End</span> <span class="kr">Sub</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell7">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The only code in them is to release the Semaphore to make the socket available for use once you are done with it. You could also put other code in here for error logging for example.</p>
+<p>You can then create a method on the App object to send the email. This method lets you pass in the To address, a Subject and Message body:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell8"><span></span><span class="kr">Public</span> <span class="kr">Sub</span> <span class="nf">SendMail</span><span class="p">(</span><span class="nv">toAddress</span> <span class="kr">As</span> <span class="n n-XojoType">String</span><span class="p">,</span> <span class="nv">subject</span> <span class="kr">As</span> <span class="n n-XojoType">String</span><span class="p">,</span> <span class="nv">message</span> <span class="kr">As</span> <span class="n n-XojoType">String</span><span class="p">)</span>
+  <span class="nv">MailSemaphore</span><span class="p">.</span><span class="nv">Signal</span>
+
+  <span class="c">' Connect to Gmail</span>
+  <span class="nv">MailSocket</span><span class="p">.</span><span class="nv">Address</span> <span class="o">=</span> <span class="s">"smtp.gmail.com"</span>
+  <span class="nv">MailSocket</span><span class="p">.</span><span class="nv">Port</span> <span class="o">=</span> <span class="mi">465</span>
+  <span class="nv">MailSocket</span><span class="p">.</span><span class="nv">SSLConnectionType</span> <span class="o">=</span> <span class="nv">SSLSocket</span><span class="p">.</span><span class="nv">SSLConnectionTypes</span><span class="p">.</span><span class="nv">TLSv1</span>
+  <span class="nv">MailSocket</span><span class="p">.</span><span class="nv">SMTPConnectionType</span> <span class="o">=</span> <span class="nv">SMTPSecureSocket</span><span class="p">.</span><span class="nv">SMTPConnectionTypes</span><span class="p">.</span><span class="nv">SSLTLS</span>
+  <span class="nv">MailSocket</span><span class="p">.</span><span class="nv">SSLEnabled</span> <span class="o">=</span> <span class="kc">True</span>
+
+  <span class="nv">MailSocket</span><span class="p">.</span><span class="nv">Username</span> <span class="o">=</span> <span class="nv">Username</span>
+  <span class="nv">MailSocket</span><span class="p">.</span><span class="nv">Password</span> <span class="o">=</span> <span class="nv">Password</span>
+
+  <span class="c">' Create EmailMessage</span>
+  <span class="kd">Var</span> <span class="nv">mail</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">EmailMessage</span>
+  <span class="nv">mail</span><span class="p">.</span><span class="nv">FromAddress</span> <span class="o">=</span> <span class="s">"paul@logicalvue.com"</span>
+  <span class="nv">mail</span><span class="p">.</span><span class="nv">AddRecipient</span><span class="p">(</span><span class="nv">toAddress</span><span class="p">)</span>
+  <span class="nv">mail</span><span class="p">.</span><span class="nv">Subject</span> <span class="o">=</span> <span class="nv">subject</span>
+  <span class="nv">mail</span><span class="p">.</span><span class="nv">BodyPlainText</span> <span class="o">=</span> <span class="nv">message</span>
+  <span class="nv">mail</span><span class="p">.</span><span class="nv">Headers</span><span class="p">.</span><span class="nv">AddHeader</span><span class="p">(</span><span class="s">"X-Mailer"</span><span class="p">,</span><span class="s">"SMTP Test"</span><span class="p">)</span>
+
+  <span class="c">' Send it</span>
+  <span class="nv">MailSocket</span><span class="p">.</span><span class="nv">Messages</span><span class="p">.</span><span class="nv">AddRow</span><span class="p">(</span><span class="nv">mail</span><span class="p">)</span>
+  <span class="nv">MailSocket</span><span class="p">.</span><span class="nv">SendMail</span>
+<span class="kr">End</span> <span class="kr">Sub</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell8">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>You can see that this code is similar to the earlier code to send an email. The only difference is the addition of the Semaphore Signal method at the beginning. If the MailSocket is currently in use, this will cause the method to wait for the MailSocket to be available.</p>
+<p>You can then call this method from elsewhere in the web app, perhaps a web page, like this:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell9"><span></span><span class="nv">App</span><span class="p">.</span><span class="nv">SendMail</span><span class="p">(</span><span class="s">"paul@xojo.com"</span><span class="p">,</span> <span class="s">"Xojo"</span><span class="p">,</span> <span class="s">"I love Xojo!"</span><span class="p">)</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell9">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="sending-email-from-ios">
+<span id="topics-communication-internet-sending-email-from-your-app-sending-email-from-ios"></span><h3>Sending email from iOS</h3>
+<p>You cannot use SMTPSecureSocket with iOS apps. Instead you will want your iOS app to call a web service API (that is using SMTPSecureSocket) to send the email. For example, you can modify the above web project to also handle a web service call.</p>
+<p>In the web project, Add the HandleURL event to the App object. Put this code in it for it to handle an API call to "/Mail":</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell10"><span></span><span class="c">' Send an email using the provided to address, subject and message</span>
+<span class="kr">If</span> <span class="nv">Request</span><span class="p">.</span><span class="nv">Path</span> <span class="o">=</span> <span class="s">"Mail"</span> <span class="kr">Then</span>
+  <span class="c">' Convert incoming data to JSON</span>
+  <span class="kd">Var</span> <span class="nv">data</span> <span class="kr">As</span> <span class="n n-XojoType">String</span> <span class="o">=</span> <span class="nv">Request</span><span class="p">.</span><span class="nv">Body</span><span class="p">.</span><span class="nv">DefineEncoding</span><span class="p">(</span><span class="nv">Encodings</span><span class="p">.</span><span class="nv">UTF8</span><span class="p">)</span>
+  <span class="kd">Var</span> <span class="nv">json</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">JSONItem</span><span class="p">(</span><span class="nv">data</span><span class="p">)</span>
+
+  <span class="c">' Grab the parts we need</span>
+  <span class="kd">Var</span> <span class="nv">email</span> <span class="kr">As</span> <span class="n n-XojoType">String</span> <span class="o">=</span> <span class="nv">json</span><span class="p">.</span><span class="nv">Value</span><span class="p">(</span><span class="s">"Email"</span><span class="p">)</span>
+  <span class="kd">Var</span> <span class="nv">subject</span> <span class="kr">As</span> <span class="n n-XojoType">String</span> <span class="o">=</span> <span class="nv">json</span><span class="p">.</span><span class="nv">Value</span><span class="p">(</span><span class="s">"Subject"</span><span class="p">)</span>
+  <span class="kd">Var</span> <span class="nv">message</span> <span class="kr">As</span> <span class="n n-XojoType">String</span> <span class="o">=</span> <span class="nv">json</span><span class="p">.</span><span class="nv">Value</span><span class="p">(</span><span class="s">"Message"</span><span class="p">)</span>
+
+  <span class="c">' Send the email</span>
+  <span class="nv">SendMail</span><span class="p">(</span><span class="nv">email</span><span class="p">,</span> <span class="nv">subject</span><span class="p">,</span> <span class="nv">message</span><span class="p">,</span> <span class="kc">Nil</span><span class="p">)</span>
+
+  <span class="nv">Request</span><span class="p">.</span><span class="nv">Status</span> <span class="o">=</span> <span class="mi">200</span>
+
+  <span class="kr">Return</span> <span class="kc">True</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell10">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>This code call the SendMail that you already created to send the email after getting the Email address, Subject and Message from the JSON that is sent to the web service API.</p>
+<p>In the iOS project you can call the web service. First put an <a class="reference internal" href="../../../api/networking/urlconnection.html"><span class="doc">URLConnection</span></a> on a <a class="reference internal" href="../../../api/user_interface/mobile/mobilescreen.html"><span class="doc">MobileScreen</span></a>, name it eMail and call the web service like this:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell11"><span></span>Var mail As New Dictionary
+mail.Value("Email") = "paul@xojo.com"
+mail.Value("Subject") = "Xojo"
+mail.Value("Message") = "I love Xojo!"
+
+Var json As String
+json = GenerateJSON(mail)
+
+eMail.SetRequestContent(json, "application/x-www-form-urlencoded")
+
+' Use the IP address of the running web app
+Email.Send("POST", "http://10.0.1.32:8080/api/Mail%22)
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell11">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+</section>
+<section id="receiving-email">
+<span id="topics-communication-internet-sending-email-from-your-app-receiving-email"></span><h2>Receiving email</h2>
+<p>To receive email, you use the <a class="reference internal" href="../../../api/networking/pop3securesocket.html"><span class="doc">POP3SecureSocket</span></a> or <a class="reference internal" href="../../../api/networking/pop3securesocket.html"><span class="doc">POP3SecureSocket</span></a> classes. POP3 is a protocol for downloading email messages from a server. As messages are received it MessageReceived event handler is called with the EmailMessage provides as a parameter.</p>
+<p>POP3Socket has many events, properties and methods to allow you to receive POP3 email.</p>
+<p>Many email services use IMAP instead of POP. If you need IMAP, consider looking into the MonkeyBread Software Plugin.</p>
+</section>
+<section id="security">
+<span id="topics-communication-internet-sending-email-from-your-app-security"></span><h2>Security</h2>
+<p>You should stick to using the <a class="reference internal" href="../../../api/networking/smtpsecuresocket.html"><span class="doc">SMTPSecureSocket</span></a> and <a class="reference internal" href="../../../api/networking/pop3securesocket.html"><span class="doc">POP3SecureSocket</span></a> classes as they allow you to securely connect to their respective servers, which is required most everywhere these days.</p>
+<div class="admonition seealso" id="topics-communication-internet-sending-email-from-your-app-see-also">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="../../../api/networking/emailattachment.html"><span class="doc">EmailAttachment</span></a>, <a class="reference internal" href="../../../api/networking/emailheaders.html"><span class="doc">EmailHeaders</span></a>, <a class="reference internal" href="../../../api/networking/emailmessage.html"><span class="doc">EmailMessage</span></a>, <a class="reference internal" href="../../../api/networking/pop3securesocket.html"><span class="doc">POP3SecureSocket</span></a>, <a class="reference internal" href="../../../api/networking/pop3securesocket.html"><span class="doc">POP3SecureSocket</span></a>, <a class="reference internal" href="../../../api/networking/smtpsecuresocket.html"><span class="doc">SMTPSecureSocket</span></a>, <a class="reference internal" href="../../../api/networking/smtpsecuresocket.html"><span class="doc">SMTPSecureSocket</span></a>, <a class="reference internal" href="../../../api/networking/urlconnection.html"><span class="doc">URLConnection</span></a> classes</p>
+</div>
+<p>Example Projects:</p>
+<ul class="simple">
+<li><p>Example Projects/Communication/Internet/Email</p></li>
+</ul>
+<p>Video:</p>
+<div class="absolute_wrapper" style="height: 100%; margin-bottom: 25px; max-height: 100%; max-width: 100%; width: 100%">
+<div class="aspect_wrapper" style="height: 0; overflow: hidden; padding-bottom: 56.25%; padding-top: 0; position: relative">
+<iframe allowfullscreen="true" src="https://www.youtube.com/embed/kkhSzYs1RBo" style="height: 100%; left: 0; position: absolute; top: 0; width: 100%">
+</iframe></div></div></section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="using_non-secure_urls_on_macos_and_ios.html" class="btn btn-neutral float-left" title="Using non-secure URLs on macOS and iOS" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="testing_a_web_service.html" class="btn btn-neutral float-right" title="Testing a web service" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p>© Copyright 2025, Xojo, Inc.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   <p>Have a suggestion about the docs? <a href="https://www.xojo.com/newissue">Let us know.</a></p><p>Docs for the Xojo programming language and IDE</p>
+<button onclick="topFunction()" class="btn btn-neutral" id="topbutton" title="Top" accesskey="t" rel="top" style="display: none;">Top <span class="fa fa-arrow-circle-up"></span></button>
+
+
+</footer>
+        
+      
+    
+  
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+
+</body></html>

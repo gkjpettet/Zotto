@@ -1,0 +1,475 @@
+Class
+
+================
+TextOutputStream
+================
+
+.. rst-class:: forsearch
+
+Stream
+
+.. rst-class:: forsearch
+
+Textfile
+
+.. rst-class:: forsearch
+
+File
+
+.. rst-class:: forsearch
+
+Files
+
+.. rst-class:: forsearch
+
+Writing
+
+----
+
+
+
+Description
+-----------
+In order to write text to a file, you need to create a `TextOutputStream` object. `TextOutputStreams` have methods that allow to write to a file and close the file when you are done writing to it. They are created by calling the Create and Open shared methods.
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`Delimiter<textoutputstream.delimiter>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Encoding<textoutputstream.encoding>`, :doc:`TextEncoding</api/text/encoding_text/textencoding>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`Close<textoutputstream.close>`, "", "",
+   :ref:`Constructor<textoutputstream.constructor0>`, "handle As :doc:`Ptr</api/data_types/additional_types/ptr>`, type As :ref:`IOStreamHandleTypes<runtime.iostreamhandletypes>`", "",
+   :ref:`Create<textoutputstream.create>`, "file As :doc:`FolderItem</api/files/folderitem>`", "`TextOutputStream`", ✓
+   :ref:`Flush<textoutputstream.flush>`, "", "",
+   :ref:`Handle<textoutputstream.handle_method>`, "type As :ref:`IOStreamHandleTypes<runtime.iostreamhandletypes>`", ":doc:`Ptr</api/data_types/additional_types/ptr>`",
+   :ref:`Open<textoutputstream.open>`, "file As :doc:`FolderItem</api/files/folderitem>`", "`TextOutputStream`", ✓
+   :ref:`Write<textoutputstream.write>`, "Line As :doc:`String</api/data_types/string>` = \""""", "",
+   :ref:`WriteLine<textoutputstream.writeline>`, "Line As :doc:`String</api/data_types/string>` = \""""", "",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _textoutputstream.delimiter:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+TextOutputStream.Delimiter
+
+**Delimiter** As :doc:`String</api/data_types/string>`
+
+  The character used to mark the end of a line of text written to the file. The OS default for :doc:`EndOfLine</api/text/endofline>` is used. 
+
+  This example sets the Linefeed as the delimiter.
+
+  .. code:: xojo
+      
+      Var t As TextOutputStream
+      t.Delimiter = EndOfLine.LF ' linefeed
+
+
+.. _textoutputstream.encoding:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+TextOutputStream.Encoding
+
+**Encoding** As :doc:`TextEncoding</api/text/encoding_text/textencoding>`
+
+  The text encoding to be used when writing data via this output stream.
+
+  This example sets the encoding for a file:
+
+  .. code:: xojo
+      
+      Var f As FolderItem = SpecialFolder.Documents.Child("test.txt")
+      Var t As TextOutputStream = TextOutputStream.Create(f)
+      
+      t.Encoding = Encodings.UTF8
+      t.WriteLine(TextField1.Text)
+      t.Close
+
+
+
+Method descriptions
+-------------------
+
+
+.. _textoutputstream.close:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+TextOutputStream.Close
+
+**Close**
+
+  Closes the `TextOutputStream`. 
+
+  This example closes the `TextOutputStream` after the write operation is complete.
+
+  .. code:: xojo
+      
+      Var f As FolderItem
+      Var t As TextOutputStream
+      f = FolderItem.ShowOpenFileDialog(FileTypes1.Text)
+      If f <> Nil Then
+        t = TextOutputStream.Open(f)
+        t.Write(TextField1.Text)
+        t.Close
+      End If
+
+
+.. _textoutputstream.constructor0:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+TextOutputStream.Constructor
+
+**Constructor**\(handle As :doc:`Ptr</api/data_types/additional_types/ptr>`, type As :ref:`IOStreamHandleTypes<runtime.iostreamhandletypes>`)
+
+  .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an object with the :doc:`New</api/language/new>` keyword and pass in the parameters above.
+
+  Creates a `TextOutputStream` instance. 
+
+  .. important:: This method is not supported for Android.
+
+  *type* is one of the :ref:`IOStreamHandleTypes<runtime.iostreamhandletypes>` and *handle* is the appropriate handle type specified by the *type* parameter. 
+
+  For instance, you can use a Declare to open a file with whatever permissions that you wish, and then pass the Handle to a stream object's constructor.
+
+.. _textoutputstream.create:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+TextOutputStream.Create
+
+**Create**\(file As :doc:`FolderItem</api/files/folderitem>`) As `TextOutputStream`
+
+  Creates a text file for so that text can be written. The write is done by calling Write or WriteLine. Call Close when you are finished writing to the file. 
+
+  This method is :doc:`shared</api/language/shared>`.
+
+  If the file exists, it will be erased and recreated.
+
+  An IO error will trigger an :doc:`IOException</api/exceptions/ioexception>`.
+
+  This code writes text from a TextField into a file:
+
+  .. code:: xojo
+      
+      Var f As FolderItem = FolderItem.ShowSaveFileDialog(FileTypes1.Text, "Create Example.txt")
+      If f <> Nil Then
+        Try
+          Var t As TextOutputStream = TextOutputStream.Create(f)
+          t.WriteLine(TextField1.Text)
+          t.Close
+        Catch e As IOException
+          ' handle error
+        End Try
+      End If
+
+
+.. _textoutputstream.flush:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+TextOutputStream.Flush
+
+**Flush**
+
+  Immediately sends the contents of internal write buffers to disk or to the output stream. 
+
+  This function can be useful in point-to-point communication over sockets and similar connections: To optimize for transmission performance, some types of output streams try to collect small pieces of written data into one larger piece for sending instead of sending each piece out individually. By calling Flush, the data collection is stopped and the data is sent without further delay, reducing latency.
+
+  When using this on a stream that ends up as a file on disk, it is useful, too: Any short parts of previously written data are written to disk right away, ensuring the data is actually on disk if the application terminates abruptly, e.g. due to a crash.
+
+  Avoid calling this method too often. For example, do not call it between successive Write calls because you'll slow down performance without getting much benefit.
+
+  A typical use case would look like this:
+
+  .. code:: xojo
+      
+      mySocket.Write("you typed: ")
+      mySocket.Write(key)
+      mySocket.Write(".")
+      mySocket.Flush
+
+
+.. _textoutputstream.handle_method:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+TextOutputStream.Handle
+
+**Handle**\(type As :ref:`IOStreamHandleTypes<runtime.iostreamhandletypes>`) As :doc:`Ptr</api/data_types/additional_types/ptr>`
+
+  Handle returns a handle of the *type* passed or -1 if the requested *type* cannot be retrieved. 
+
+  .. important:: This method is not supported for Android.
+
+  See :ref:`IOStreamHandleTypes<runtime.iostreamhandletypes>` for all available types.
+
+.. _textoutputstream.open:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+TextOutputStream.Open
+
+**Open**\(file As :doc:`FolderItem</api/files/folderitem>`) As `TextOutputStream`
+
+  Opens the passed *file* so that text can be added to the end of the file.  
+
+  This method is :doc:`shared</api/language/shared>`.
+
+  If no *file* exists at the specified location, one is created. If the file cannot be created or opened for adding, an :doc:`IOException</api/exceptions/ioexception>` is raised. Add text by calling Write or WriteLine.
+
+  This example adds the text in :doc:`TextField1</api/user_interface/desktop/desktoptextfield>` to the text file that was opened by :ref:`FolderItem<folderitem.showopenfiledialog>`:
+
+  .. code:: xojo
+      
+      Var f As FolderItem = FolderItem.ShowOpenFileDialog(FileTypes1.Text)
+      If f <> Nil Then
+        Try
+          Var t As TextOutputStream = TextOutputStream.Open(f)
+          t.Write(TextField1.Text)
+        Catch e As IOException
+          ' handle error
+        End Try
+      End If
+
+
+.. _textoutputstream.write:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+TextOutputStream.Write
+
+**Write**\(Line As :doc:`String</api/data_types/string>` = "")
+
+  Writes the passed data ``Line`` to the output stream. 
+
+  Note that in order to make sure that the data actually ends up on disk or gets sent to the socket it is connected to, the stream must either get closed or the :ref:`Flush<writeable.flush>` method be called. Otherwise, the data, if small, may end up temporarily in a write buffer before either a certain time has passed or more data is written. This buffering increases performance when writing lots of small pieces of data, but may be causing unwanted delays when another process, e.g. the other end of a socket connection, is waiting for the data. Consider calling the :ref:`Flush<writeable.flush>` method to reduce latencies that this buffering may cause in such cases.
+
+  If Write fails, an :doc:`IOException</api/exceptions/ioexception>` will be raised.
+
+  This example displays the Save As dialog box and writes the contents of the TextArea1 to a text file.
+
+  .. code:: xojo
+      
+      Var f As FolderItem
+      Var stream As BinaryStream
+      f = FolderItem.ShowSaveFileDialog(FileTypes1.Text, "Untitled.txt")
+      If f<> Nil Then
+        stream = BinaryStream.Create(f, True)
+        stream.Write(TextArea1.Text)
+        stream.Close
+      End If
+
+
+.. _textoutputstream.writeline:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+TextOutputStream.WriteLine
+
+**WriteLine**\(Line As :doc:`String</api/data_types/string>` = "")
+
+  Writes the data ``Line`` passed to the `TextOutputStream` and appends the *Delimiter* to the end of the line. 
+
+  If WriteLine fails, an :doc:`IOException</api/exceptions/ioexception>` will be raised.
+
+  This example displays the Save As dialog box. A text file is then created and the text properties of three :doc:`TextFields</api/user_interface/desktop/desktoptextfield>` are written to the new file. Finally the file is closed.
+  
+  .. code:: xojo
+      
+      Var file As FolderItem = FolderItem.ShowSaveFileDialog(FileTypes1.Text, "MyInfo.txt")
+      If file <> Nil Then
+        Var output As TextOutputStream
+        output = TextOutputStream.Create(file)
+        output.WriteLine(NameField.Text)
+        output.WriteLine(AddressField.Text)
+        output.WriteLine(PhoneField.Text)
+        output.Close
+      End If
+
+
+.. _textoutputstream.interfaces:
+
+Interfaces
+----------
+
+This class implements the :doc:`Writeable</api/files/writeable>` class interface.
+
+
+.. _textoutputstream.notes:
+
+Notes
+-----
+
+.. _textoutputstream.notes.setting_the_text_encoding:
+
+Setting the text encoding
+*************************
+
+
+The default encoding is UTF8. If you want no encoding, use a :doc:`BinaryStream</api/files/binarystream>`. If you need to write a file using a different encoding, use the :ref:`Encoding<textoutputstream.encoding>` property before passing the text to the Write or WriteLine methods.
+
+.. code:: xojo
+    
+    Var documents As FolderItem = SpecialFolder.Documents
+    If documents <> Nil Then
+      Var file As FolderItem = Documents.Child("Sample.txt")
+      If file <> Nil Then
+        Try
+          ' TextOutputStream.Create raises an IOException if it can't open the file for some reason.
+          Var output As TextOutputStream = TextOutputStream.Create(file)
+          output.Encoding = Encodings.WindowsANSI
+          output.Write(TextField1.Text)
+          output.Close
+        Catch e As IOException
+          ' handle
+        End Try
+      End If
+    End If
+
+
+All available encodings are in the :doc:`Encodings</api/text/encoding_text/encodings>` module.
+
+----
+
+.. _textoutputstream.notes.creating_and_appending_to_a_text_file:
+
+Creating and appending to a text file
+*************************************
+
+
+Use :ref:`Open<textoutputstream.open>` when you want to open an existing text file and add text data to it. Use :ref:`Create<textoutputstream.create>` to write to a new text file. The following two examples illustrate the difference. Each example writes the text in :doc:`TextField1</api/user_interface/desktop/desktoptextfield>` to the text file.
+
+This code appends the text in :doc:`TextField1</api/user_interface/desktop/desktoptextfield>` to the text file that was opened by :ref:`FolderItem<folderitem.showopenfiledialog>`:
+
+.. code:: xojo
+    
+    Var file As FolderItem = FolderItem.ShowOpenFileDialog(FileTypes1.Text)
+
+    If file <> Nil then
+      Var output As TextOutputStream    
+      output = TextOutputStream.Open(file)
+      output.Write(TextField1.Text)
+      output.Close
+    End If
+
+
+This code writes to a new text file.
+
+.. code:: xojo
+    
+    Var file As FolderItem = FolderItem.ShowSaveFileDialog("", "CreateExample.txt")
+
+    If file <> Nil Then
+      Var output As TextOutputStream    
+      output = TextOutputStream.Create(file)
+      output.WriteLine(TextField1.Text)
+      output.Close
+    End If
+
+
+
+
+Sample code
+-----------
+This code displays the Save As dialog box. A text file is then created and the text properties of three :doc:`TextFields</api/user_interface/desktop/desktoptextfield>` are written to the new file. Finally the file is closed.
+
+.. code:: xojo
+    
+    Var file As FolderItem = FolderItem.ShowSaveFileDialog("", "MyInfo.txt")
+    If file <> Nil Then
+      Var fileStream As TextOutputStream
+      fileStream = TextOutputStream.Create(file)
+      fileStream.WriteLine(NameField.Text)
+      fileStream.WriteLine(AddressField.Text)
+      fileStream.WriteLine(PhoneField.Text)
+      fileStream.Close
+    End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "All"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+    
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`BinaryStream</api/files/binarystream>`, :doc:`FolderItem</api/files/folderitem>`, :doc:`IOException</api/exceptions/ioexception>`, :doc:`TextInputStream</api/files/textinputstream>` classes; :doc:`ConvertEncoding</api/text/encoding_text/convertencoding>` function; :doc:`Encodings</api/text/encoding_text/encodings>` module; :doc:`Writeable</api/files/writeable>` class interface.

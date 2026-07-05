@@ -1,0 +1,140 @@
+Directive
+
+============
+＃If...＃EndIf
+============
+
+
+----
+
+
+
+Description
+-----------
+Used to control conditional compilation. 
+
+.. _/api/compiler_directives/if...endif/usage:
+
+Usage
+-----
+
+.. code:: xojo
+   
+   #If TargetBoolean Then
+     ' Target-specific code
+   #ElseIf TargetBoolean Then
+     ' Other Target-specific code
+   #Else
+     ' Other Target-specific code
+   #EndIf
+
+
+**or**
+
+.. code:: xojo
+   
+   #If TargetBoolean Then Target-specific code [ #Else Target-specific code ] [ #EndIf ]
+
+
+.. csv-table::
+   :header: "Part", "Type", "Description"
+   :widths: auto
+
+   "TargetBoolean", ":doc:`Boolean</api/data_types/boolean>` constant or :doc:`Boolean</api/data_types/boolean>` constant expression.", "Constant or expression that evaluates to a boolean constant. Used to determine the operating system that will include the code that follows. The following constants are used:
+   :doc:`DebugBuild</api/compiler_directives/debugbuild>`,
+   :doc:`XojoVersion</api/language/xojoversion>`,
+   :doc:`Target32Bit</api/compiler_directives/target32bit>`,
+   :doc:`Target64Bit</api/compiler_directives/target64bit>`,
+   :doc:`TargetAndroid</api/compiler_directives/targetandroid>`,
+   :doc:`TargetARM</api/compiler_directives/targetarm>`,
+   :doc:`TargetBigEndian</api/compiler_directives/targetbigendian>`,
+   :doc:`TargetDesktop</api/compiler_directives/targetdesktop>`,
+   :doc:`TargetConsole</api/compiler_directives/targetconsole>`,
+   :doc:`TargetiOS</api/compiler_directives/targetios>`,
+   :doc:`TargetLinux</api/compiler_directives/targetlinux>`,
+   :doc:`TargetLittleEndian</api/compiler_directives/targetlittleendian>`,
+   :doc:`TargetMacOS</api/compiler_directives/targetmacos>`,
+   :doc:`TargetMachO</api/compiler_directives/targetmacho>`,
+   :doc:`TargetMobile</api/compiler_directives/targetmobile>`,
+   :doc:`TargetMobileDevice</api/compiler_directives/targetmobiledevice>`,
+   :doc:`TargetMobileSimulator</api/compiler_directives/targetmobilesimulator>`,
+   :doc:`TargetRemoteDebugger</api/compiler_directives/targetremotedebugger>`,
+   :doc:`TargetWindows</api/compiler_directives/targetwindows>`,
+   :doc:`TargetWeb</api/compiler_directives/targetweb>`,
+   :doc:`TargetX86</api/compiler_directives/targetx86>`,
+   :doc:`TargetXojoCloud</api/compiler_directives/targetxojocloud>`"
+
+
+
+
+
+
+Notes
+-----
+#If statements can be written on one line if there are no ``#Else`` or ``#ElseIf`` clauses. In this case, the ``Then`` keyword is required and the ``#EndIf`` is not part of the syntax.
+
+You can use conditional compilation to isolate platform-specific statements such as API calls, AppleEvent routines, or console application routines that are specific to Windows, macOS, or Linux. The code following the ``#If`` statement is included only in the build for that operating system. 
+
+The optional ``#ElseIf`` clause enables you to use a template such as this for handling all cases:
+
+.. code:: xojo
+    
+    #If TargetWindows Then
+      ' Windows-specific code here
+    #ElseIf TargetMacOS
+      ' Mac-specific code goes here
+    #ElseIf TargetLinux Then
+      ' Linux-specific code goes here
+    #ElseIf TargetXojoCloud Then
+      ' Xojo Cloud-specific code goes here
+    #EndIf
+
+
+The *TargetBoolean* parameter must be either a :doc:`Boolean</api/data_types/boolean>` constant or a :doc:`Boolean</api/data_types/boolean>` constant expression that evaluates to :doc:`True</api/language/true>` or :doc:`False</api/language/false>`. For example, you can use :doc:`XojoVersion</api/language/xojoversion>` or :doc:`XojoVersionString</api/language/xojoversionstring>` in a boolean expression to check the version currently being used.
+
+.. code:: xojo
+    
+    #If XojoVersionString = "2025r2" Then
+      ' Code using features new to this version
+    #EndIf
+
+
+
+
+Sample code
+-----------
+The following example assigns the file path separator character to a string based on the target platform:
+
+.. code:: xojo
+    
+    Var separator As String
+    #If TargetWindows Then
+      separator = "\" 
+    #ElseIf TargetMacOS Then
+      separator = "/" 
+    #ElseIf TargetLinux Then
+      separator = "/"
+    #EndIf
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+   :widths: auto
+   :header-rows: 0
+
+   "**Project Types**", "All"
+   "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Declare</api/language/declare>` statement, :doc:`AppleEvent</api/macos/appleevent>` class; :doc:`DebugBuild</api/compiler_directives/debugbuild>`, :doc:`Target32Bit</api/compiler_directives/target32bit>`, :doc:`Target64Bit</api/compiler_directives/target64bit>`, :doc:`TargetAndroid</api/compiler_directives/targetandroid>`, :doc:`TargetARM</api/compiler_directives/targetarm>`, :doc:`TargetBigEndian</api/compiler_directives/targetbigendian>`, :doc:`TargetLittleEndian</api/compiler_directives/targetlittleendian>`, :doc:`TargetDesktop</api/compiler_directives/targetdesktop>`, :doc:`TargetConsole</api/compiler_directives/targetconsole>`, :doc:`TargetiOS</api/compiler_directives/targetios>`, :doc:`TargetLinux</api/compiler_directives/targetlinux>`, :doc:`TargetMachO</api/compiler_directives/targetmacho>`, :doc:`TargetMacOS</api/compiler_directives/targetmacos>`, :doc:`TargetMobile</api/compiler_directives/targetmobile>` :doc:`TargetMobileDevice</api/compiler_directives/targetmobiledevice>`, :doc:`TargetMobileSimulator</api/compiler_directives/targetmobiledevice>`, :doc:`TargetRemoteDebugger</api/compiler_directives/targetremotedebugger>`, :doc:`TargetX86</api/compiler_directives/targetx86>`, :doc:`TargetWeb</api/compiler_directives/targetweb>`,  :doc:`TargetWindows</api/compiler_directives/targetwindows>`, :doc:`TargetXojoCloud</api/compiler_directives/targetxojocloud>`, :doc:`XojoVersion</api/language/xojoversion>`, :doc:`XojoVersionString</api/language/xojoversionstring>` constants.
+
+
+
+ 

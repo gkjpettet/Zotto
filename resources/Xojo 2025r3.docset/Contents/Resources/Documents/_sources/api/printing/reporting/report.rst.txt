@@ -1,0 +1,365 @@
+Class
+
+======
+Report
+======
+
+.. rst-class:: forsearch
+
+Reporting
+
+.. rst-class:: forsearch
+
+Printing
+
+.. rst-class:: forsearch
+
+Print
+
+----
+
+Description
+-----------
+
+Used to generate reports.
+
+Properties
+----------
+
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`DataSource<report.datasource>`, :doc:`Reports.Dataset</api/printing/reporting/dataset>`
+   :ref:`Footer<report.footer>`, RBReportSection
+   :ref:`FooterTop<report.footertop>`, :doc:`Integer</api/data_types/integer>`, ✓
+   :ref:`Group<report.group>`, RBReportGroup
+   :ref:`Header<report.header>`, RBReportSection
+
+Methods
+-------
+
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`AddFooter<report.addfooter>`, "sectionToAdd As RBReportSection", 
+   :ref:`AddGroup<report.addgroup>`, "groupToAdd As RBReportGroup", 
+   :ref:`AddHeader<report.addheader>`, "sectionToAdd As RBReportSection", 
+   :ref:`Close<report.close>`, , , 
+   :ref:`Constructor<report.constructor>`, "defaultunits As :ref:`Reports.Units<reports.units>` = :ref:`Reports.Units.Pixels<reports.units>`", 
+   :ref:`Document<report.document>`, , :doc:`RBReportDocument</api/printing/reporting/rbreportdocument>`
+   :ref:`Run<report.run>`, "ds As :doc:`Reports.Dataset</api/printing/reporting/dataset>`, pdf As :doc:`PDFDocument</api/pdf/pdfdocument>`", :doc:`Boolean</api/data_types/boolean>`
+   "", "ds As :doc:`Reports.Dataset</api/printing/reporting/dataset>`, printersettings As :doc:`PrinterSetup</api/printing/printersetup>`", :doc:`Boolean</api/data_types/boolean>`
+   "", "rs As :doc:`RowSet</api/databases/rowset>`, pdf As :doc:`PDFDocument</api/pdf/pdfdocument>`", :doc:`Boolean</api/data_types/boolean>`
+   "", "rs As :doc:`RowSet</api/databases/rowset>`, printerSettings As :doc:`PrinterSetup</api/printing/printersetup>`", :doc:`Boolean</api/data_types/boolean>`
+   :ref:`Units<report.units>`, , :ref:`Reports.Units<reports.units>`
+
+Property descriptions
+---------------------
+
+.. _report.datasource:
+
+----
+
+.. rst-class:: forsearch
+
+Report.DataSource
+
+**DataSource** As :doc:`Reports.Dataset</api/printing/reporting/dataset>`
+
+  The source of the data for the report.
+
+.. _report.footer:
+
+----
+
+.. rst-class:: forsearch
+
+Report.Footer
+
+**Footer** As RBReportSection
+
+  The section at the bottom of each page of a report.
+
+.. _report.footertop:
+
+----
+
+.. rst-class:: forsearch
+
+Report.FooterTop
+
+**FooterTop** As :doc:`Integer</api/data_types/integer>`
+
+  The vertical location on the page of the top of the footer.
+
+  This property is read-only.
+
+.. _report.group:
+
+----
+
+.. rst-class:: forsearch
+
+Report.Group
+
+**Group** As RBReportGroup
+
+  The last Group added to the `report` via the :ref:`AddGroup<report.addgroup>` method.
+
+.. _report.header:
+
+----
+
+.. rst-class:: forsearch
+
+Report.Header
+
+**Header** As RBReportSection
+
+  The section at the top of each page of a report.
+
+
+
+Method descriptions
+-------------------
+
+.. _report.addfooter:
+
+----
+
+.. rst-class:: forsearch
+
+Report.AddFooter
+
+**AddFooter**\(sectionToAdd As RBReportSection)
+
+  Adds the passed footer to the report.
+
+.. _report.addgroup:
+
+----
+
+.. rst-class:: forsearch
+
+Report.AddGroup
+
+**AddGroup**\(groupToAdd As RBReportGroup)
+
+  Adds the passed group to the report.
+
+.. _report.addheader:
+
+----
+
+.. rst-class:: forsearch
+
+Report.AddHeader
+
+**AddHeader**\(sectionToAdd As RBReportSection)
+
+  Adds the passed header to the report.
+
+.. _report.close:
+
+----
+
+.. rst-class:: forsearch
+
+Report.Close
+
+**Close**
+
+  Sets all `Report` controls to :doc:`Nil</api/language/nil>`.
+
+.. _report.constructor:
+
+----
+
+.. rst-class:: forsearch
+
+Report.Constructor
+
+**Constructor**\(defaultUnits As :ref:`Reports.Units<reports.units>` = :ref:`Reports.Units.Pixels<reports.units>`)
+
+  Creates a new `Report` in the passed unit. The default is :ref:`Reports.Units.Pixels<reports.units>`. 
+
+  .. Note:: :doc:`Constructors</api/language/constructor>` are special methods called when you create an Object With the :doc:`New</api/language/New>` keyword And pass In the parameters above.
+
+.. _report.document:
+
+----
+
+.. rst-class:: forsearch
+
+Report.Document
+
+**Document** As :doc:`RBReportDocument</api/printing/reporting/rbreportdocument>`
+
+  Returns the rendered pages after the `Report` is Run.
+
+  The document returned is the object you print to render the `report` to :doc:`PDF</api/pdf/pdfdocument>` or the printer.
+
+  This example runs a `Report` to obtain the rendered pages in a :doc:`Dataset</api/printing/reporting/dataset>`:
+
+  .. code:: xojo
+      
+    Var ds As New GasDataSet
+    Var ps As New PrinterSetup
+    Var rpt As New GasPricesReport
+      
+    If rpt.Run(ds, ps) Then
+      If rpt.Document <> Nil Then ReportViewer1.SetDocument(rpt.Document)
+    End If
+
+.. _report.run:
+
+----
+
+.. rst-class:: forsearch
+
+Report.Run
+
+**Run**\(ds As :doc:`Reports.Dataset</api/printing/reporting/dataset>`, pdf As :doc:`PDFDocument</api/pdf/pdfdocument>`) As :doc:`Boolean</api/data_types/boolean>`
+
+  Creates the `report` as a :doc:`PDFDocument</api/pdf/pdfdocument>` using the :doc:`Reports.Dataset</api/printing/reporting/dataset>` passed.
+
+  This eliminates the need to first convert a :doc:`Dataset</api/printing/reporting/dataset>` to a :doc:`Report</api/printing/reporting/report>`. 
+
+
+.. _report.run1:
+
+----
+
+.. rst-class:: forsearch
+
+Report.Run
+
+**Run**\(ds As :doc:`Reports.Dataset</api/printing/reporting/dataset>`, printerSettings As :doc:`PrinterSetup</api/printing/printersetup>`) As :doc:`Boolean</api/data_types/boolean>`
+
+  Creates the `report` using the :doc:`Reports.Dataset</api/printing/reporting/dataset>` passed.
+
+  This eliminates the need to first convert a :doc:`Dataset</api/printing/reporting/dataset>` to a :doc:`Report</api/printing/reporting/report>`. 
+
+.. _report.run2:
+
+----
+
+.. rst-class:: forsearch
+
+Report.Run
+
+**Run**\(rs As :doc:`RowSet</api/databases/rowset>`, pdf As :doc:`PDFDocument</api/pdf/pdfdocument>`) As :doc:`Boolean</api/data_types/boolean>`
+
+  Creates the `report` as a :doc:`PDFDocument</api/pdf/pdfdocument>` using the :doc:`RowSet</api/databases/rowset>` passed.
+
+  This eliminates the need to first convert a :doc:`RowSet</api/databases/rowset>` to a :doc:`Report</api/printing/reporting/report>`. 
+
+.. _report.run3:
+
+----
+
+.. rst-class:: forsearch
+
+Report.Run
+
+**Run**\(rs As :doc:`RowSet</api/databases/rowset>`, printerSettings As :doc:`PrinterSetup</api/printing/printersetup>`) As :doc:`Boolean</api/data_types/boolean>`
+
+  Creates the `report` using the :doc:`RowSet</api/databases/rowset>` passed.
+
+  This eliminates the need to first convert a :doc:`RowSet</api/databases/rowset>` to a :doc:`Report</api/printing/reporting/report>`. 
+
+
+.. _report.units:
+
+----
+
+.. rst-class:: forsearch
+
+Report.Units
+
+**Units** As :ref:`Reports.Units<reports.units>`
+
+  Returns the unit of measure for the report.
+
+
+
+Sample code
+-----------
+
+This example runs a `Report` to obtain the rendered pages in a :doc:`Dataset</api/printing/reporting/dataset>`:
+
+.. code:: xojo
+    
+  Var rpt As New ListOfProducts
+  Var rs As RowSet = ordersDB.SelectSQL(sql)
+  Var ps As New PrinterSetup
+    
+  If rpt.Run(rs, ps) Then
+    If rpt.Document <> Nil Then
+      ShowReport(rpt.Document)
+    End If
+  End If
+
+
+This example generates and prints a `Report`:
+
+.. code:: xojo
+    
+  Var rpt As New MyReport ' A report in the project
+  Var ps As New PrinterSetup               
+  Var g As Graphics = ps.ShowPrinterDialog(Nil)
+    
+  If g <> Nil Then
+    If Not rpt.Run(data, ps) Then ' data is the report data
+      rpt.Document.Print(g)
+    Else
+      MessageBox("There was an error generating the report.")
+    End If
+  End If
+
+
+This example generates and prints multiple copies of a `Report`:
+
+.. code:: xojo
+    
+  Var rpt As New MyReport ' A report in the project
+  Var ps As New PrinterSetup               
+  Var g As Graphics = ps.ShowPrinterDialog(Nil)
+  Var readyToPrint As Boolean = True
+
+  If g <> Nil Then
+    For copies As Integer = 1 To 2 ' Number of copies
+      If Not rpt.Run(data, ps) Then ' data is the report data
+        readyToPrint = False
+      End If
+    Next
+      
+    ' Print the results
+    If readyToPrint Then
+      rpt.Document.Print(g)
+    Else
+      MessageBox("There was an error generating the report.")
+    End If
+  End If
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Desktop"
+  "**Operating Systems**", "All"
+
+
+.. seealso::
+    
+  RBReport parent class; :doc:`Reports Module</api/printing/reporting/reports_module>` module; :doc:`RBReportDocument</api/printing/reporting/rbreportdocument>`, :doc:`ReportField</api/printing/reporting/reportfield>`, :doc:`ReportLabel</api/printing/reporting/reportlabel>`, :doc:`ReportLineShape</api/printing/reporting/reportlineshape>`, :doc:`ReportOvalShape</api/printing/reporting/reportovalshape>`, :doc:`ReportRectangleShape</api/printing/reporting/reportrectangleshape>`, :doc:`ReportRoundRetangleShape</api/printing/reporting/reportroundrectangleshape>`. :doc:`ReportPicture</api/printing/reporting/reportpicture>` classes.

@@ -1,0 +1,552 @@
+Class
+
+================
+FolderItemDialog
+================
+
+
+----
+
+Description
+-----------
+The base class for the :doc:`OpenFileDialog</api/user_interface/desktop/openfiledialog>`, :doc:`SaveFileDialog</api/user_interface/desktop/savefiledialog>`, and :doc:`SelectFolderDialog</api/user_interface/desktop/selectfolderdialog>` classes, which allow you to create customized open, save, and select folder dialog boxes. 
+
+
+
+Properties
+----------
+.. rst-class:: table-centered_columns_3_and_4
+
+.. csv-table::
+   :header: "Name", "Type", "Read-Only", "Shared"
+   :widths: auto
+
+   :ref:`ActionButtonCaption<folderitemdialog.actionbuttoncaption>`, :doc:`String</api/data_types/string>`,,
+   :ref:`CancelButtonCaption<folderitemdialog.cancelbuttoncaption>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Filter<folderitemdialog.filter>`, :doc:`String</api/data_types/string>`,,
+   :ref:`InitialFolder<folderitemdialog.initialfolder>`, :doc:`FolderItem</api/files/folderitem>`,,
+   :ref:`Left<folderitemdialog.left>`, :doc:`Integer</api/data_types/integer>`,,
+   :ref:`PromptText<folderitemdialog.prompttext>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Result<folderitemdialog.result>`, :doc:`FolderItem</api/files/folderitem>`, ✓,
+   :ref:`SuggestedFileName<folderitemdialog.suggestedfilename>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Title<folderitemdialog.title>`, :doc:`String</api/data_types/string>`,,
+   :ref:`Top<folderitemdialog.top>`, :doc:`Integer</api/data_types/integer>`,,
+
+
+
+
+Methods
+-------
+.. rst-class:: table-centered_column_4
+
+.. csv-table::
+   :header: "Name", "Parameters", "Returns", "Shared"
+   :widths: auto
+
+   :ref:`ShowModal<folderitemdialog.showmodal>`, "", ":doc:`FolderItem</api/files/folderitem>`",
+   "", "parent As :doc:`DesktopWindow</api/user_interface/desktop/desktopwindow>`", ":doc:`FolderItem</api/files/folderitem>`",
+
+
+
+
+
+
+Property descriptions
+---------------------
+
+
+.. _folderitemdialog.actionbuttoncaption:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+FolderItemDialog.ActionButtonCaption
+
+**ActionButtonCaption** As :doc:`String</api/data_types/string>`
+
+  Text of the label for the Action button (e.g., Choose, Save, Open, etc., depending on context). It is not necessarily the default button for the dialog. 
+
+  This property is not supported on Linux.
+
+  This example illustrates all the labelling properties of a `FolderItemDialog`.
+
+  .. code:: xojo
+      
+      Var dlg As OpenFileDialog
+      
+      dlg = New OpenFileDialog
+      dlg.ActionButtonCaption = "Action Button"
+      dlg.CancelButtonCaption = "Cancel Button"
+      dlg.SuggestedFileName = "Suggested Filename"
+      dlg.Title = "Title bar text"
+      dlg.PromptText = "Prompt Text"
+      dlg.Left = 50
+      dlg.Top = 50
+        
+      #If Not TargetLinux Then
+        dlg.InitialFolder = SpecialFolder.Documents
+      #Else ' open Home folder on linux
+        dlg.InitialFolder = SpecialFolder.home
+      #Endif
+
+      Var f As FolderItem = dlg.ShowModal
+
+      If f <> Nil Then
+        MessageBox("You selected: " + f.NativePath)
+      Else
+        ' User Cancelled
+      End If
+
+
+.. _folderitemdialog.cancelbuttoncaption:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+FolderItemDialog.CancelButtonCaption
+
+**CancelButtonCaption** As :doc:`String</api/data_types/string>`
+
+  Text of the label for the Cancel button. 
+
+  Supported only on Windows.
+
+  This property is ignored on macOS and Linux, since changing the caption is not supported on those operating systems.
+
+  This example illustrates all the labelling properties of a `FolderItemDialog`.
+
+  .. code:: xojo
+      
+      Var dlg As OpenFileDialog
+
+      dlg = New OpenFileDialog
+      dlg.ActionButtonCaption = "Action Button"
+      dlg.CancelButtonCaption = "Cancel Button"
+      dlg.SuggestedFileName = "Suggested Filename"
+      dlg.Title = "Title bar text"
+      dlg.PromptText = "Prompt Text"
+      dlg.Left = 50
+      dlg.Top = 50
+      
+      #If Not TargetLinux Then
+        dlg.InitialFolder = SpecialFolder.Documents
+      #Else ' open Home Folder on linux
+        dlg.InitialFolder = SpecialFolder.home
+      #Endif
+
+      Var f As FolderItem = dlg.ShowModal
+
+      If f <> Nil Then
+        MessageBox("You selected: " + f.NativePath)
+      Else
+        ' User Cancelled
+      End If
+
+
+.. _folderitemdialog.filter:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+FolderItemDialog.Filter
+
+**Filter** As :doc:`String</api/data_types/string>`
+
+  One or more File Types, separated by semicolons, previously defined via the :doc:`FileType</api/files/filetype>` class or in the File Type Sets Editor in the IDE. 
+
+  *Filter* controls which files within *InitialDirectory* are visible.
+
+  This example illustrates all the labelling properties of a `FolderItemDialog`.
+
+  .. code:: xojo
+      
+      Var dlg As New OpenFileDialog
+
+      dlg.Title = "Select an mp4 file"
+      dlg.Filter = FileTypes1.VideoMp4.Extensions ' defined in the File Types Editor...
+        
+      Var f As FolderItem = dlg.ShowModal
+
+      If f <> Nil Then
+        MoviePlayer1.movie = Movie.Open(f)
+      Else
+        ' user cancelled
+      End If
+
+
+.. _folderitemdialog.initialfolder:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+FolderItemDialog.InitialFolder
+
+**InitialFolder** As :doc:`FolderItem</api/files/folderitem>`
+
+  Full or relative path to the folder whose contents are displayed when the dialog first appears. 
+
+  The Filter property controls which files within the folder are visible. On Windows, this defaults to the My Documents directory if no :doc:`FolderItem</api/files/folderitem>` is specified.
+
+  This example illustrates all the labelling properties of a `FolderItemDialog`.
+
+  .. code:: xojo
+      
+      Var dlg As New OpenFileDialog
+        
+      #If Not (TargetLinux) then
+        dlg.InitialFolder = SpecialFolder.Documents
+      #Else //open Home directory on linux
+        dlg.InitialFolder = SpecialFolder.home
+      #Endif
+
+      Var f As FolderItem = dlg.ShowModal
+
+
+.. _folderitemdialog.left:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+FolderItemDialog.Left
+
+**Left** As :doc:`Integer</api/data_types/integer>`
+
+  Distance (in points) of the left side of the dialog from the left side of the main screen. 
+
+  This code illustrates all the labelling properties of a `FolderItemDialog`.
+
+  .. code:: xojo
+      
+      Var dlg As New OpenFileDialog
+
+      dlg.Left = 50
+      dlg.Top = 50
+      
+      Var f As FolderItem = dlg.ShowModal
+
+      If f <> Nil Then
+        MessageBox("You selected: " + f.NativePath)
+      Else
+        ' User Cancelled
+      End If
+
+
+.. _folderitemdialog.prompttext:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+FolderItemDialog.PromptText
+
+**PromptText** As :doc:`String</api/data_types/string>`
+
+  The Help text that appears within the dialog. 
+
+  PromptText is displayed on macOS for all dialog types and on Windows for :doc:`SelectFolderDialog</api/user_interface/desktop/selectfolderdialog>`.
+
+  This example illustrates all the labelling properties of a `FolderItemDialog`.
+
+  .. code:: xojo
+      
+      Var dlg As New OpenFileDialog
+
+      dlg.PromptText = "Select a file"
+      
+      Var f As FolderItem = dlg.ShowModal
+
+      If f <> Nil Then
+        MessageBox("You selected: " + f.NativePath)
+      Else
+        ' User Cancelled
+      End If
+
+
+.. _folderitemdialog.result:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+FolderItemDialog.Result
+
+**Result** As :doc:`FolderItem</api/files/folderitem>`
+
+  Holds the result of calling ShowModal or ShowModalWithin. 
+
+  This property is read-only.
+
+  If the user validates the dialog, *Result* contains the :doc:`FolderItem</api/files/folderitem>` corresponding to the selection; otherwise, *Result* is :doc:`Nil</api/language/nil>`.
+
+  This example displays the NativePath to the mp4 file that the user selects using the Result property.
+
+  .. code:: xojo
+      
+      Var dlg As New OpenFileDialog
+      
+      dlg.PromptText = "Select a file"
+      
+      Var f As FolderItem = dlg.ShowModal
+      
+      If dlg.Result <> Nil Then
+        MessageBox("You selected: " + dlg.Result.NativePath)
+      Else
+        ' User Cancelled
+      End If
+
+
+.. _folderitemdialog.suggestedfilename:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+FolderItemDialog.SuggestedFileName
+
+**SuggestedFileName** As :doc:`String</api/data_types/string>`
+
+  The default name of the file; it appears as the default text in the filename enterable area. 
+
+  :doc:`OpenFileDialog</api/user_interface/desktop/openfiledialog>` displays this value on Windows, but not other platforms.
+
+  This example illustrates all the labelling properties of a `FolderItemDialog`.
+
+  .. code:: xojo
+      
+      Var dlg As New SaveAsDialog
+
+      dlg.SuggestedFileName = "SaveFile.txt"
+      
+      Var f As FolderItem = dlg.ShowModal
+      
+      If f <> Nil Then
+        MessageBox("You selected: " + f.NativePath)
+      Else
+        ' User Cancelled
+      End If
+
+
+.. _folderitemdialog.title:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+FolderItemDialog.Title
+
+**Title** As :doc:`String</api/data_types/string>`
+
+  The string that appears in the Title bar. This property is ignored on macOS. 
+
+  This example illustrates all the labelling properties of a `FolderItemDialog`.
+
+  .. code:: xojo
+      
+      Var dlg As New OpenFileDialog
+
+      dlg.Title = "Choose a File"
+      
+      Var f As FolderItem = dlg.ShowModal
+     
+      If f <> Nil Then
+        MessageBox("You selected: " + f.NativePath)
+      Else
+        ' User Cancelled
+      End If
+
+
+.. _folderitemdialog.top:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+FolderItemDialog.Top
+
+**Top** As :doc:`Integer</api/data_types/integer>`
+
+  The distance (in points) of the top of the dialog from the top of the main screen. 
+
+  This code illustrates all the labelling properties of a `FolderItemDialog`.
+
+  .. code:: xojo
+      
+      Var dlg As New OpenFileDialog
+
+      dlg.Left = 50
+      dlg.Top = 50
+
+      Var f As FolderItem = dlg.ShowModal
+      
+      If f <> Nil Then
+        MessageBox("You selected: " + f.NativePath)
+      Else
+        ' User Cancelled
+      End If
+
+
+
+
+Method descriptions
+-------------------
+
+
+.. _folderitemdialog.showmodal:
+
+
+
+----
+
+.. rst-class:: forsearch
+
+FolderItemDialog.ShowModal
+
+**ShowModal** As :doc:`FolderItem</api/files/folderitem>`
+
+**ShowModal**\(parent As :doc:`DesktopWindow</api/user_interface/desktop/desktopwindow>`) As :doc:`FolderItem</api/files/folderitem>`
+
+  Displays the `FolderItemDialog` as a Sheet window on macOS within the window specified by *parent*. 
+
+
+
+Notes
+-----
+Not all properties are available for all three subclasses of `FolderItemDialog` and some properties are not supported on Windows.
+
+The following table clarifies the situation.
+
+.. csv-table::
+   :header: "Property", "Windows", "Windows", "Windows", "macOS", "macOS", "macOS", "Linux", "Linux", "Linux"
+   :widths: auto
+
+   "", "OpenDialog", "SaveAsDialog", "SelectFolder", "OpenDialog", "SaveAsDialog", "SelectFolder", "OpenDialog", "SaveAsDialog", "SelectFolder"
+   "Top & Left", "✓", "✓", "✓", "✓", "✓", "✓", "✓", "✓", "✓"
+   "PromptText", "", "", "✓", "✓", "✓", "✓", "", "", ""
+   "Title", "✓", "✓", "✓", "✓", "✓", "✓", "✓", "✓", "✓"
+   "ActionButtonCaption", "", "", "✓", "✓", "✓", "✓", "", "", ""
+   "CancelButtonCaption", "✓", "✓", "✓", "", "", "", "", "", ""
+   "SuggestedFileName", "✓", "✓", "", "", "✓", "", "", "✓", ""
+   "Filter", "✓", "✓", "", "✓", "✓", "", "✓", "✓", ""
+   "InitialDirectory", "✓", "✓", "✓", "✓", "✓", "✓", "✓", "✓", "✓"
+
+
+
+
+Sample code
+-----------
+The following code opens a customizable open-file dialog box and presents the Documents or Home directory in the file browser. Only MIF files are listed. The file type passed to the Filter parameter was previously defined in a File Type Set called "TextTypes" in the File Type Sets Editor or via the :doc:`FileType</api/files/filetype>` class.
+
+.. code:: xojo
+    
+    Var dlg As New OpenFileDialog
+    
+    #If Not TargetLinux Then
+      dlg.InitialFolder = SpecialFolder.Documents
+    #Else ' open Home directory on linux
+      dlg.InitialFolder = SpecialFolder.Home
+    #Endif
+    
+    dlg.Title = "Select a MIF file"
+    dlg.Filter = FileTypeGroup1.mif ' Defined as file type in FileTypeGroup1.
+    
+    Var f As FolderItem = dlg.ShowModal
+    
+    If f <> Nil Then
+      ' proceed normally
+    Else
+      ' User Cancelled
+    End If
+
+
+----
+
+The following example opens a customized save-file dialog box and displays the contents of the "Documents" directory in the browser area.
+
+.. code:: xojo
+    
+    Var dlg As New SaveFileDialog
+
+    dlg.InitialFolder = SpecialFolder.Documents
+    dlg.PromptText = "Prompt Text"
+    dlg.SuggestedFileName = "Suggested Filename"
+    dlg.Title = "Title Property"
+    dlg.Filter = FileTypeGroup1.Text ' defined as a file type in FileTypeGroup1 File Type Set
+    
+    Var f As FolderItem = dlg.ShowModal
+    
+    If f <> Nil Then
+      ' file saved
+    Else
+      ' user canceled
+    End If
+
+
+----
+
+The following example opens a select folder dialog box and presents the contents of the "Documents" or "Home" directory on the user's startup volume in the browser:
+
+.. code:: xojo
+    
+    Var dlg As New SelectFolderDialog
+
+    dlg.ActionButtonCaption = "Select"
+    dlg.Title = "Title Property"
+    dlg.PromptText = "Prompt Text"
+    
+    #If Not TargetLinux Then
+      dlg.InitialFolder = SpecialFolder.Documents
+    #Else ' open Home directory on linux
+      dlg.InitialFolder = SpecialFolder.Home
+    #Endif
+
+    Var f As FolderItem = dlg.ShowModal
+
+    If f <> Nil Then
+      ' use the folderitem here
+    Else
+      ' user cancelled
+    End If
+
+
+
+
+Compatibility
+-------------
+
+.. csv-table::
+  :widths: auto
+  :header-rows: 0
+
+  "**Project Types**", "Desktop"
+  "**Operating Systems**", "All"
+
+
+
+.. seealso::
+
+    :doc:`Object</api/data_types/additional_types/object>` parent class; :doc:`OpenFileDialog</api/user_interface/desktop/openfiledialog>`, :doc:`SaveFileDialog</api/user_interface/desktop/savefiledialog>`, :doc:`SelectFolderDialog</api/user_interface/desktop/selectfolderdialog>` classes.

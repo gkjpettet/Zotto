@@ -1,0 +1,727 @@
+<html class="writer-html5" lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quickly building a database client app for the desktop with DBKit</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e38b776c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7">
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b">
+      <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c">
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=ee278ae5">
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/typesense-docsearch-css@0.3.0">
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.png">
+    <link rel="canonical" href="https://documentation.xojo.com/getting_started/tutorials/dbkit_desktop_tutorial.html">
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=b3ba4146"></script>
+      <script src="../../_static/doctools.js?v=888ff710"></script>
+      <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/js/custom.js?v=66c7f411"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/typesense-docsearch.js@3.0.1"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html">
+    <link rel="search" title="Search" href="../../search.html">
+    <link rel="next" title="Quickly building a database client app for the web with DBKit" href="dbkit_web_tutorial.html">
+    <link rel="prev" title="Android Tutorial" href="android_tutorial.html">
+<meta name="docsearch:docusaurus_tag" content="default">
+<meta name="docsearch:language" content="en">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0K88XP34FP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0K88XP34FP');
+</script>
+
+<style>footer {
+    display: none !important;
+}</style></head>
+
+<body class="wy-body-for-nav"> 
+  <!--   <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Xojo
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">GETTING STARTED</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstarts/index.html">QuickStarts</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="desktop_tutorial.html">Desktop Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="web_tutorial.html">Web Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ios_tutorial.html">iOS Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="android_tutorial.html">Android Tutorial</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">DBKit Desktop Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#creating-the-project">Creating the project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#connecting-to-the-database">Connecting to the database</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adding-the-ability-to-search-for-customers">Adding the ability to search for customers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#displaying-the-selected-row">Displaying the selected row</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adding-more-controls-for-other-database-columns-in-the-future">Adding more controls for other database columns in the future</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adding-an-edit-button">Adding an Edit button</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adding-an-undo-button">Adding an Undo button</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adding-a-delete-button">Adding a Delete button</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adding-a-new-button">Adding a New button</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#separating-the-search-results-and-entry-controls">Separating the search results and entry controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#next-steps">Next Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="dbkit_web_tutorial.html">DBKit Web Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tip_calculator.html">Building a tip calculator to compare Xojo and Swift</a></li>
+<li class="toctree-l2"><a class="reference internal" href="creating_facebook_messenger_in_xojo.html">Recreating Facebook Messenger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="connecting_to_a_serial_device.html">Connecting to a serial device</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../using_the_ide/index.html">Using the IDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../using_the_xojo_language/index.html">Using the Xojo Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../object-oriented_programming/index.html">Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../example_projects/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debugging/index.html">Debugging</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">TOPICS</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/advanced_features/index.html">Advanced features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/api_design/index.html">API design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/application_deployment/index.html">Application deployment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/application_structure/index.html">Application structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/build_automation/index.html">Build automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/code_management/index.html">Code management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/communication/index.html">Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/custom_controls/index.html">Custom controls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/data_processing/index.html">Data processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/debugging/index.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/declares/index.html">Declares</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/file_management/index.html">File management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/graphics/index.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/linux/index.html">Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/localizing_your_apps/index.html">Localizing your apps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/migrating_from_other_tools/index.html">Migrating from other development tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/office_automation/index.html">Office Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/os_information/index.html">OS information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/raspberry_pi/index.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/text_handling/index.html">Text handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/threading/index.html">Threading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/xojo_cloud/index.html">Xojo Cloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topics/xojoscript/index.html">XojoScript</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/android/index.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/compiler_directives/index.html">Compiler directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/console/index.html">Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/cryptography/index.html">Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/data_types/index.html">Data types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/databases/index.html">Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/deprecated/index.html">Deprecated</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/exceptions/index.html">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/files/index.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/graphics/index.html"><cite>Graphics</cite></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/hardware/index.html">Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/ios/index.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/language/index.html">Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/macos/index.html">macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/math/index.html">Math</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/mobile/index.html">Mobile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/os/index.html">OS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/pdf/index.html">PDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/printing/index.html">Printing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/text/index.html">Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/user_interface/index.html">User interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/web/index.html">Web</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/windows/index.html">Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/xojocloud/index.html">Xojo Cloud</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">RESOURCES</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/deprecations.html">Deprecations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/learn_object-oriented_programming.html">Learn object-oriented programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/previous_releases/index.html">Previous releases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/programming_the_raspberry_pi_with_xojo.html">Programming the Raspberry Pi with Xojo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/release_notes/2025r3.html">Xojo 2025r3 Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/reporting_bugs_and_making_feature_requests.html">Reporting bugs and making feature requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/roadmap.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/system_requirements_for_current_release.html">System requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/extras/index.html">Extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/updating_older_projects.html">Updating older projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/videos/index.html">Videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/xojotalk_podcast.html">XojoTalk podcast</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ESPAÑOL</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/guia_rapida/index.html">Guía Rápida</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/iniciacion.html">Iniciación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../espanol/tutorial/index.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">FINE PRINT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/copyrights_and_trademarks.html">Copyrights and trademarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../fine_print/end_user_license_agreement.html">End User License Agreement</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Xojo</a>
+      </nav>
+ -->
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+<!-- 
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Tutorials</a></li>
+      <li class="breadcrumb-item active">Quickly building a database client app for the desktop with DBKit</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+ -->
+<p>             
+  </p><section id="quickly-building-a-database-client-app-for-the-desktop-with-dbkit">
+<a name="//apple_ref/Section/Quickly%20building%20a%20database%20client%20app%20for%20the%20desktop%20with%20DBKit" class="dashAnchor"></a><h1 id="QuicklybuildingadatabaseclientappforthedesktopwithDBKit">Quickly building a database client app for the desktop with DBKit</h1>
+<p>In this tutorial, you will recreate the single window example in the DBKit-Desktop example project. The tutorial takes about 20 minutes to complete.  There is a <a class="reference internal" href="dbkit_web_tutorial.html"><span class="doc">web tutorial</span></a> as well.</p>
+<section id="creating-the-project">
+<h2>Creating the project</h2>
+<ol class="arabic simple">
+<li><p>Download the <a class="reference download internal" download="" href="../../_downloads/f2de7474edb2a666de9305f5bd45db43/dbkit_resources.tar.gz"><code class="xref download docutils literal notranslate"><span class="pre">DBKitResources</span></code></a> file. This contains the database and icons you'll need to complete the tutorial.</p></li>
+<li><p>Uncompress the file which will create the DBKit Resources folder.</p></li>
+<li><p>Create a <strong>new desktop project</strong>.</p></li>
+<li><p><strong>Save</strong> the project.</p></li>
+<li><p>From the DBKit Resources folder you downloaded, drag the <strong>Icons folder</strong> onto the Navigator in your project.</p></li>
+<li><p>Open the DBKit-Desktop example project (New Project &gt; Examples &gt; Databases &gt; DBKit) then copy the <strong>DBKit module</strong> from the example into your project.</p></li>
+</ol>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Always copy DBKit from the <strong>DBKit-Desktop</strong> example project when using it with desktop projects.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The Icons folder includes icons you can use for toolbar buttons that DBKit will then manage for you.</p>
+</div>
+<p>Next we need to copy the EddieElectronics.sqlite database file into your app when it is built.</p>
+<ol class="arabic simple">
+<li><p>In the Build Settings section of the Navigator, select the OS your are going to build for (Linux, macOS or Windows).</p></li>
+<li><p>Add a <strong>Copy Files Build Step</strong> (Insert &gt; Build Step &gt; Copy Files).</p></li>
+<li><p>In the Inspector, change the <strong>name</strong> to <code class="docutils literal notranslate"><span class="pre">CopyDB</span></code>.</p></li>
+<li><p>From the DBKit Resources folder you downloaded, drag the <strong>EddieElectronics.sqlite database</strong> file into the area in the middle of the IDE below where it says "Drag files into the list below for this step".</p></li>
+<li><p>In the Inspector, change the <strong>Destination</strong> to Resources Folder.</p></li>
+<li><p>If you're on a Mac, drag <strong>CopyDB</strong> so that it's immediately after the Build item as the app must be built before the database can be copied to it.</p></li>
+</ol>
+<p>Because the database is being copied each time you run your project, you will be able to edit it all you'd like without worrying that your changes are permanent. So add, edit and delete to your heart's content.</p>
+</section>
+<section id="connecting-to-the-database">
+<h2>Connecting to the database</h2>
+<p>Now let's get connected to the database.</p>
+<ol class="arabic simple">
+<li><p>In the Navigator, click on the App object.</p></li>
+<li><p>In the Inspector, set the <strong>App.DefaultWindow</strong> to None.</p></li>
+<li><p>In the <strong>App object</strong> in the Navigator, create a property:</p></li>
+</ol>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Name</p></td>
+<td><p>db</p></td>
+</tr>
+<tr class="row-odd"><td><p>Type</p></td>
+<td><p>DBKit.TableConnection</p></td>
+</tr>
+<tr class="row-even"><td><p>Scope</p></td>
+<td><p>Public</p></td>
+</tr>
+</tbody>
+</table></div>
+<ol class="arabic simple" start="3">
+<li><p>In the <strong>App.Opening</strong> event, add the following code to connect to the SQLiteDatabase:</p></li>
+</ol>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell0"><span></span><span class="nv">db</span> <span class="o">=</span> <span class="kr">New</span> <span class="nv">DBKit</span><span class="p">.</span><span class="nv">TableConnection</span>
+<span class="kr">If</span> <span class="nv">db</span><span class="p">.</span><span class="nv">Connected</span><span class="p">(</span><span class="nv">SpecialFolder</span><span class="p">.</span><span class="nv">Resources</span><span class="p">.</span><span class="nv">child</span><span class="p">(</span><span class="s">"EddiesElectronics.sqlite"</span><span class="p">))</span> <span class="kr">Then</span>
+  <span class="kd">Var</span> <span class="nv">w</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">Window1</span>
+<span class="kr">Else</span>
+  <span class="nv">System</span><span class="p">.</span><span class="nv">Beep</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="s">"The database could not be reached due to an error."</span><span class="p">)</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In your own apps, you should consider the Resources folder to be read-only. If you are providing the user with a database, even an empty one, your code should copy the database file from Resources to another location outside the application itself before writing to it.</p>
+</div>
+</section>
+<section id="adding-the-ability-to-search-for-customers">
+<h2>Adding the ability to search for customers</h2>
+<p>Now let's add the ability to search for customers and display the results in a Listbox.</p>
+<ol class="arabic simple">
+<li><p>Expand DBKit in the Navigator then expand Classes and drag a <strong>TableConnection</strong> to the Window1.</p></li>
+<li><p>In the Inspector, set the <strong>Table property</strong> to <code class="docutils literal notranslate"><span class="pre">customers</span></code>.</p></li>
+<li><p>From the DBKit module in the Navigator, drag a <strong>SearchField</strong> to Window1. Position it at the top and make it fill the entire width.</p></li>
+<li><p>Rename the <strong>SearchField</strong> to <code class="docutils literal notranslate"><span class="pre">SearchCustomers</span></code>.</p></li>
+<li><p>Add a ListBox to Window1. Position it on the left side below the SearchField.</p></li>
+<li><p>To tell DBKit that this ListBox will show search results, you'll need to make it a DBKit.QueryRowsListBox control. Let's do it a different way this time. Click on the <strong>pencil icon</strong> next to the Super property in the Inspector.</p></li>
+<li><p>When the dialog appears, select <strong>DBKit.QueryRowsListBox</strong> then click the <strong>Select button</strong>.</p></li>
+<li><p>Position the ListBox on the left side of the layout and stretch the bottom so that it fills the available space.</p></li>
+<li><p>Set the Width property to <code class="docutils literal notranslate"><span class="pre">230</span></code>.</p></li>
+<li><p>Use the Inspector to configure the ListBox as follows:</p></li>
+</ol>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Name</p></td>
+<td><p>SearchResults</p></td>
+</tr>
+<tr class="row-odd"><td><p>ColumnCount</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>Initial Value</p></td>
+<td><p>First Name <kbd class="kbd docutils literal notranslate">TAB</kbd> Last Name</p></td>
+</tr>
+<tr class="row-odd"><td><p>Requires Selection</p></td>
+<td><p>True</p></td>
+</tr>
+<tr class="row-even"><td><p>Columns</p></td>
+<td><p>FirstName, LastName</p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><kbd class="kbd docutils literal notranslate">TAB</kbd> means to press the Tab key on the keyboard rather than literally type &lt;tab&gt;.</p>
+</div>
+<p>The Columns property indicates the names of the database columns from your table that you want displayed in the SearchResults Listbox.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>You might want to drag the bottom all the way to the bottom of the window and lock it so that it expands when the user expands the window.</p>
+</div>
+<ol class="arabic simple" start="11">
+<li><p>Run your project and try searching for names by typing a few characters.</p></li>
+</ol>
+</section>
+<section id="displaying-the-selected-row">
+<h2>Displaying the selected row</h2>
+<p>Next we will add some controls that can display other database columns (address, city, etc.) when the user clicks on a customer in the SearchResults ListBox. By naming the controls to match the column names in the customers table of the database, DBKit will automatically populate them.</p>
+<p>The finished layout should look something like the one:</p>
+<a class="reference internal image-reference" href="../../_images/desktop_finished_layout.png"><img alt="../../_images/desktop_finished_layout.png" class="align-center" src="../../_images/desktop_finished_layout.png" style="width: 666.0px; height: 485.0px;"></a>
+<p>Of course you can of course arrange it any way you want.</p>
+<ol class="arabic simple">
+<li><p>Drag a <strong>TextField</strong> to Window1.</p></li>
+<li><p>Set the following properties in the Inspector.</p></li>
+</ol>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Name</p></td>
+<td><p>FirstName</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hint</p></td>
+<td><p>First name</p></td>
+</tr>
+</tbody>
+</table></div>
+<ol class="arabic simple" start="3">
+<li><p>To tell DBKit that this TextField will display data from the selected row in the SearchResults ListBox, click on the <strong>pencil icon</strong> next to the Super property in the Inspector. In the dialog box that appears, select <strong>DBKit.TextField</strong> then click the <strong>Select</strong> button.</p></li>
+<li><p>Duplicate the <strong>FirstName control</strong> to create TextFields for LastName, Address, City, PostalCode and Email. Make sure to change the Name and Hint properties for each one.</p></li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>You might want to set the control locking for these controls so they user can resize the window and have the controls properly resize with it.</p>
+</div>
+<ol class="arabic simple" start="5">
+<li><p>Drag out a <strong>PopupMenu</strong> to display the State/Region and set the following properties:</p></li>
+</ol>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Name</p></td>
+<td><p>StateOrRegion</p></td>
+</tr>
+<tr class="row-odd"><td><p>Super</p></td>
+<td><p>DBKit.PopupMenu</p></td>
+</tr>
+<tr class="row-even"><td><p>Selected Row Index</p></td>
+<td><p>-1</p></td>
+</tr>
+</tbody>
+</table></div>
+<ol class="arabic simple" start="6">
+<li><p>In the DBKit section of the Inspector, click the <strong>AutoPopulate</strong> checkbox.</p></li>
+<li><p>In that same section, set the Auto Populate Table property to <code class="docutils literal notranslate"><span class="pre">States</span></code> and the Auto Populate Column property to <code class="docutils literal notranslate"><span class="pre">Abbreviation</span></code> to populate the popup menu from the Abbreviation column of the States table in the database.</p></li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Feel free to add a label for the PopupMenu.</p>
+</div>
+<ol class="arabic simple" start="8">
+<li><p>Add a <strong>DateTimePicker</strong> control below the TextFields and set the following properties:</p></li>
+</ol>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Name</p></td>
+<td><p>LastContact</p></td>
+</tr>
+<tr class="row-odd"><td><p>Super</p></td>
+<td><p>DBKit.DateTimePicker</p></td>
+</tr>
+<tr class="row-even"><td><p>Display Mode</p></td>
+<td><p>DateOnly</p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Make sure you set the DisplayMode of the DateTimePicker to DateOnly. If you miss this step, every time you switch records, DBKit will think you've edited the row because it will be comparing a date to a value that includes both the date and the time.</p>
+</div>
+<ol class="arabic simple" start="9">
+<li><p>Add a <strong>CheckBox</strong> to the window and set the following properties:</p></li>
+</ol>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Name</p></td>
+<td><p>Taxable</p></td>
+</tr>
+<tr class="row-odd"><td><p>Super</p></td>
+<td><p>DBKit.CheckBox</p></td>
+</tr>
+<tr class="row-even"><td><p>Caption</p></td>
+<td><p>Taxable</p></td>
+</tr>
+</tbody>
+</table></div>
+<ol class="arabic simple" start="10">
+<li><p>Add an <strong>ImageViewer</strong> to the layout and set the following properties:.</p></li>
+</ol>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Name</p></td>
+<td><p>Photo</p></td>
+</tr>
+<tr class="row-odd"><td><p>Super</p></td>
+<td><p>DBKit.ImageViewer</p></td>
+</tr>
+</tbody>
+</table></div>
+<ol class="arabic simple" start="11">
+<li><p>Now it's time to see your work (and DBKit) in action. Run your project. If you have any errors, you probably didn't name your controls properly so double check those. If all went well, try searching again and clicking on rows in the SearchResults ListBox. You should see the customer information appear in the various controls.</p></li>
+</ol>
+</section>
+<section id="adding-more-controls-for-other-database-columns-in-the-future">
+<h2>Adding more controls for other database columns in the future</h2>
+<p>Now that DBKit is set up and configured, if you needed to add more columns you'd only need to do the following 3 steps:</p>
+<ol class="arabic simple">
+<li><p>Drag out a <strong>control</strong>.</p></li>
+<li><p><strong>Name it</strong> the same as the database column.</p></li>
+<li><p>Set the <strong>Super</strong> property in the Inspector to make it a DBKit control.</p></li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If you prefer not to match the name of the control to the name of the column, you can instead indicate the column name using the Column property in the DBKit section of the Inspector.</p>
+</div>
+</section>
+<section id="adding-an-edit-button">
+<h2>Adding an Edit button</h2>
+<p>Now we need to add an Edit button so quit your app and head back to the Layout Editor.</p>
+<ol class="arabic simple">
+<li><p>Make some room at the bottom (if necessary) for some buttons.</p></li>
+<li><p>Add a <strong>Button</strong> to the lower-right corner of Window1:</p></li>
+</ol>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Name</p></td>
+<td><p>EditButton</p></td>
+</tr>
+<tr class="row-odd"><td><p>Super</p></td>
+<td><p>DBKit.EditButton</p></td>
+</tr>
+<tr class="row-even"><td><p>Caption</p></td>
+<td><p>Edit</p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Make sure to set the locking properties appropriately.</p>
+</div>
+<ol class="arabic simple" start="3">
+<li><p>Run your project. Notice that clicking Edit button makes the entry controls editable and changes the Edit button caption to <em>Done</em>. Make some changes and test out the Edit/Done button. Notice that if you are in the middle of editing and try to switch to another row, DBKit automatically confirms you wish to continue as you will lose your edits if you do.</p></li>
+</ol>
+</section>
+<section id="adding-an-undo-button">
+<h2>Adding an Undo button</h2>
+<p>Now let's add an Undo button the user can use to undo any changes they make.</p>
+<ol class="arabic simple">
+<li><p>Add a <strong>Button control</strong> to the left of the Edit button:</p></li>
+</ol>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Name</p></td>
+<td><p>UndoButton</p></td>
+</tr>
+<tr class="row-odd"><td><p>Super</p></td>
+<td><p>DBKit.UndoButton</p></td>
+</tr>
+<tr class="row-even"><td><p>Caption</p></td>
+<td><p>Undo</p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Set the locking properties so it moves as the window is resized.</p>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>Run your project. Try changing a customer record and then pressing the Undo button. Notice the button enables/disables automatically.</p></li>
+</ol>
+</section>
+<section id="adding-a-delete-button">
+<h2>Adding a Delete button</h2>
+<p>Now let's add a Delete button so the user can delete rows.</p>
+<ol class="arabic simple">
+<li><p>Add a <strong>button</strong> to the layout. Align it with the other buttons but position it over next to the SearchResults ListBox:</p></li>
+</ol>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Name</p></td>
+<td><p>DeleteButton</p></td>
+</tr>
+<tr class="row-odd"><td><p>Super</p></td>
+<td><p>DBKit.DeleteButton</p></td>
+</tr>
+<tr class="row-even"><td><p>Caption</p></td>
+<td><p>Delete</p></td>
+</tr>
+</tbody>
+</table></div>
+<ol class="arabic simple" start="2">
+<li><p>Run your project then test out the delete button. Notice that DBKit.TableConnection automatically confirms with the user that they wish to delete the row. Try using both the Cancel and Delete buttons in the confirmation dialog box.</p></li>
+</ol>
+</section>
+<section id="adding-a-new-button">
+<h2>Adding a New button</h2>
+<p>The user needs to be able to add new customers. Let's add a New button.</p>
+<ol class="arabic simple">
+<li><p>Add a <strong>button</strong> to the layout. Position it between the Delete button and the Undo button. You may need to make your window bigger to make room for it:</p></li>
+</ol>
+<div class="wy-table-responsive"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Name</p></td>
+<td><p>NewButton</p></td>
+</tr>
+<tr class="row-odd"><td><p>Super</p></td>
+<td><p>DBKit.NewButton</p></td>
+</tr>
+<tr class="row-even"><td><p>Caption</p></td>
+<td><p>New</p></td>
+</tr>
+</tbody>
+</table></div>
+<ol class="arabic simple" start="2">
+<li><p>Run the project and test out the New button.</p></li>
+</ol>
+</section>
+<section id="separating-the-search-results-and-entry-controls">
+<h2>Separating the search results and entry controls</h2>
+<p>In this tutorial you created a single window app. The SearchResults Listbox is on the same window as the various entry controls. DBKit also supports multi-window user interfaces where the SearchResults ListBox and entry controls are on separate windows. You can see this in the DBKit-Desktop example project. Run it and click the Separate button. What appears is a search window. After doing a search, double-click on a row to open the entry window.</p>
+<p>If you examine the SearchWindow layout, you will see a few important changes from the window you created in this tutorial:</p>
+<p>Since the SearchResults ListBox displays more columns, the SearchForCustomers method includes the additional columns.</p>
+<p>Since the user double-clicks on a row in the SearchResults ListBox, instead of using the SelectionChanged event, the DoublePressed is used and the code is different:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell1"><span></span><span class="kr">If</span> <span class="bp">Me</span><span class="p">.</span><span class="nv">SelectedRowIndex</span> <span class="o">&gt;</span> <span class="o">-</span><span class="mi">1</span> <span class="kr">Then</span> <span class="c">'If there is a row selected</span>
+  <span class="kd">Var</span> <span class="nv">w</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">EntryWindow</span>
+  <span class="nv">w</span><span class="p">.</span><span class="nv">TableConnection1</span><span class="p">.</span><span class="nv">BindListBoxControl</span><span class="p">(</span><span class="bp">Me</span><span class="p">)</span>
+  <span class="nv">w</span><span class="p">.</span><span class="nv">Show</span>
+<span class="kr">End</span> <span class="kr">If</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>This code:</p>
+<ol class="arabic simple">
+<li><p>Makes sure a row is selected then creates a new window.</p></li>
+<li><p>Binds the DBKit.TableConnection on the new window to the listBox.</p></li>
+<li><p>Shows the new window.</p></li>
+</ol>
+<p>You will also notice that the SearchWindow has a New button on it for creating new customers. It's Pressed event code looks like this:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell2"><span></span><span class="kr">Try</span>
+  <span class="kd">Var</span> <span class="nv">w</span> <span class="kr">As</span> <span class="n n-XojoType">New</span> <span class="nv">EntryWindow</span>
+  <span class="nv">w</span><span class="p">.</span><span class="nv">TableConnection1</span><span class="p">.</span><span class="nv">CreateNewRow</span> <span class="o">=</span> <span class="kc">True</span> <span class="c">'Set to true to create a new row</span>
+  <span class="nv">w</span><span class="p">.</span><span class="nv">Show</span>
+<span class="kr">Catch</span> <span class="nv">error</span> <span class="kr">As</span> <span class="n n-XojoType">DatabaseException</span>
+  <span class="nv">System</span><span class="p">.</span><span class="nv">Beep</span>
+  <span class="nv">MessageBox</span><span class="p">(</span><span class="s">"An error occurred while attempting create a customer."</span><span class="p">)</span>
+<span class="kr">End</span> <span class="kr">Try</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>This code:</p>
+<ol class="arabic simple">
+<li><p>Creates a new EntryWindow instance.</p></li>
+<li><p>Sets the CreateNewRow property to True so that the EntryWindow will know to set itself up for a new row.</p></li>
+<li><p>Shows the new EntryWindow.</p></li>
+</ol>
+<p>The EntryWindow also has a DBKit.TableConnection class instance. Because it's only managing the entry controls, it's Opening event is just the code that was missing from the Opening event of the DBKit.TableConnection on the SearchWindow:</p>
+<div class="highlight-xojo notranslate"><div class="highlight"><pre id="codecell3"><span></span><span class="c">'Create a new row (if that property was set to true before the window opened) or load the selected one</span>
+<span class="kr">If</span> <span class="bp">Me</span><span class="p">.</span><span class="nv">CreateNewRow</span> <span class="kr">Then</span>
+  <span class="bp">Me</span><span class="p">.</span><span class="nv">NewRow</span>
+<span class="kr">Else</span>
+  <span class="bp">Me</span><span class="p">.</span><span class="nv">LoadSelectedRow</span>
+<span class="kr">End</span> <span class="kr">If</span>
+<span class="nv">FirstName</span><span class="p">.</span><span class="nv">SetFocus</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p>The extra code at the end checks to see if CreateNewRow was set to True and if so, calls the NewRow method to create a new customer. If it's False, then the EntryWindow loads the selected row.</p>
+<p>You will also notice that the EntryWindow uses a toolbar rather than individual buttons. This is just to show that DBKit can use Toolbar buttons as easily as regular buttons.</p>
+</section>
+<section id="next-steps">
+<h2>Next Steps</h2>
+<ol class="arabic simple">
+<li><p>Explore the Separate window and Rows Only examples in the DBKit-Desktop example project.</p></li>
+<li><p>Explore the DBKit-Web example project.</p></li>
+<li><p>Review the <a class="reference internal" href="../../topics/databases/dbkit.html"><span class="doc">DBKit Introduction</span></a>.</p></li>
+<li><p>Start using DBKit in your own projects.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="android_tutorial.html" class="btn btn-neutral float-left" title="Android Tutorial" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="dbkit_web_tutorial.html" class="btn btn-neutral float-right" title="Quickly building a database client app for the web with DBKit" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p>© Copyright 2025, Xojo, Inc.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   <p>Have a suggestion about the docs? <a href="https://www.xojo.com/newissue">Let us know.</a></p><p>Docs for the Xojo programming language and IDE</p>
+<button onclick="topFunction()" class="btn btn-neutral" id="topbutton" title="Top" accesskey="t" rel="top" style="display: none;">Top <span class="fa fa-arrow-circle-up"></span></button>
+
+
+</footer>
+        
+      
+    
+  
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+
+</body></html>
