@@ -215,6 +215,9 @@ var expandThinkingDefault = false;
 // Whether tool call blocks should be expanded by default (set by Xojo).
 var expandToolCallsDefault = false;
 
+// Whether copied messages should preserve their original Markdown source.
+var copyResponsesAsMarkdown = false;
+
 // Track raw content during streaming for markdown rendering.
 var streamingRawContent = '';
 var streamingRawThinking = '';
@@ -267,6 +270,7 @@ function appendUserMessage(message, timestamp) {
 
   var messageDiv = document.createElement('div');
   messageDiv.className = 'message';
+  messageDiv.rawContent = message;
   messageDiv.innerHTML =
     '<div class="message-header">' +
       '<span class="message-role user">you</span>' +
@@ -334,6 +338,7 @@ function appendAssistantMessage(message, timestamp, modelName) {
 
   var messageDiv = document.createElement('div');
   messageDiv.className = 'message';
+  messageDiv.rawContent = message;
   messageDiv.innerHTML =
     '<div class="message-header">' +
       '<span class="message-role assistant">' + escapeHtml(displayName) + '</span>' +
@@ -392,6 +397,7 @@ function startAssistantMessage(timestamp, modelName) {
   // Create the message container.
   var messageDiv = document.createElement('div');
   messageDiv.className = 'message streaming';
+  messageDiv.rawContent = '';
   messageDiv.innerHTML =
     '<div class="message-header">' +
       '<span class="message-role assistant">' + escapeHtml(displayName) + '</span>' +
@@ -419,6 +425,7 @@ function appendToAssistantMessage(chunk) {
 
   // Accumulate raw content and render markdown on each chunk.
   streamingRawContent += chunk;
+  currentStreamingMessage.rawContent = streamingRawContent;
 
   var contentDiv = currentStreamingMessage.querySelector('.message-content');
   if (contentDiv) {
@@ -808,7 +815,11 @@ function escapeHtml(text) {
  * @returns {string} The HTML string for the copy button.
  */
 function createCopyButtonHtml() {
-  return '<button class="copy-message-btn" title="Copy to clipboard" onclick="copyMessageContent(this)">' +
+  var tooltip = copyResponsesAsMarkdown
+    ? 'Copy as Markdown'
+    : 'Copy as plain text';
+
+  return '<button class="copy-message-btn" title="' + tooltip + '" onclick="copyMessageContent(this)">' +
     '<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">' +
       '<path d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H6z"/>' +
       '<path d="M2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1H2z"/>' +
@@ -831,8 +842,14 @@ function copyMessageContent(button) {
   var contentDiv = messageDiv.querySelector('.message-content');
   if (!contentDiv) return;
 
-  // Get the text content (strips HTML tags).
-  var textContent = contentDiv.textContent || contentDiv.innerText;
+  // Use the original Markdown when enabled. Otherwise copy the rendered plain text.
+  var textContent;
+
+  if (copyResponsesAsMarkdown && messageDiv.rawContent != null) {
+    textContent = messageDiv.rawContent;
+  } else {
+    textContent = contentDiv.textContent || contentDiv.innerText || '';
+  }
 
   // Log clipboard attempt for debugging.
   jsLog('info', 'Attempting clipboard write, content length: ' + textContent.length);
@@ -1011,6 +1028,26 @@ function setExpandThinkingDefault(expand) {
  */
 function setExpandToolCallsDefault(expand) {
   expandToolCallsDefault = expand;
+}
+
+/**
+ * Sets whether responses should be copied as their original Markdown source.
+ * Called from Xojo when the chat window loads to apply the user's preference.
+ *
+ * @param {boolean} enabled - True to copy Markdown, false to copy plain text.
+ */
+function setCopyResponsesAsMarkdown(enabled) {
+  copyResponsesAsMarkdown = enabled;
+
+  var tooltip = enabled
+    ? 'Copy as Markdown'
+    : 'Copy as plain text';
+
+  var buttons = document.querySelectorAll('.copy-message-btn');
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].title = tooltip;
+  }
 }
 
 // ============================================================================

@@ -155,20 +155,20 @@ End
 	#tag MenuHandler
 		Function EditFind() As Boolean Handles EditFind.Action
 		  /// Opens the find bar in the conversation.
-
+		  
 		  ConversationViewer.ExecuteJavaScript("showFindBar();")
 		  Return True
-
+		  
 		End Function
 	#tag EndMenuHandler
 
 	#tag MenuHandler
 		Function FileClose() As Boolean Handles FileClose.Action
 		  /// Closes this window when Cmd-W is pressed.
-
+		  
 		  Self.Close
 		  Return True
-
+		  
 		End Function
 	#tag EndMenuHandler
 
@@ -326,27 +326,6 @@ End
 		End Sub
 	#tag EndMethod
 
-	#tag Method, Flags = &h21, Description = 446973636F6E6E656374732066726F6D2074686520586F6A6F20494445207768656E207265717565737465642066726F6D2074686520554922E
-		Private Sub DisconnectFromIDEFromUI()
-		  /// Disconnects from the Xojo IDE when requested from the UI.
-		  ///
-		  /// Called when the user clicks the "Disconnect IDE" button in the sidebar popup.
-		  /// Updates the UI status indicator after disconnecting.
-
-		  // Disconnect via the App's IDEClient.
-		  If App.IDEClient <> Nil Then
-		    App.IDEClient.Disconnect
-		  End If
-
-		  // Clear the parsed project reference.
-		  App.ParsedProject = Nil
-
-		  // Update the IDE status indicator to reflect the disconnected state.
-		  UpdateIDEStatusIndicator
-
-		End Sub
-	#tag EndMethod
-
 	#tag Method, Flags = &h21, Description = 4372656174657320746865204C4C4D436F6E766572736174696F6E20696E7374616E636520666F72207468697320636861742073657373696F6E2E
 		Private Sub CreateConversation()
 		  /// Creates the LLMConversation instance for this chat session.
@@ -387,7 +366,7 @@ End
 		    ConversationViewer.ExecuteJavaScript("showStreamError('Unable to connect to " + EscapeJSString(mProvider.Name) + ". Please check that the provider is running or change provider in Settings.');")
 		    Return
 		  End Try
-
+		  
 		  // Apply max context length cap from provider settings.
 		  If mProvider.MaxContextLength > 0 Then
 		    mConversation.MaxAllowedContextLength = mProvider.MaxContextLength
@@ -396,7 +375,7 @@ End
 		      mConversation.ContextLength = mProvider.MaxContextLength
 		    End If
 		  End If
-
+		  
 		  // Add enabled tools from MCP registry.
 		  For Each tool As LLMTool In MCPRegistry.AvailableTools
 		    mConversation.AddTool(tool)
@@ -537,15 +516,36 @@ End
 		  /// Called when provider connection fails.
 		  ///
 		  /// @param errorMessage The error message to display in the input placeholder.
-
+		  
 		  mHasValidProvider = False
 		  mConnectionError = errorMessage
-
+		  
 		  // Disable input and show error in placeholder.
 		  // Use setDisconnectedMode instead of setInputEnabled to show "Disconnected" rather than "Stop".
 		  ConversationViewer.ExecuteJavaScript("setDisconnectedMode(true);")
 		  ConversationViewer.ExecuteJavaScript("setInputPlaceholder('" + EscapeJSString(errorMessage) + "');")
+		  
+		End Sub
+	#tag EndMethod
 
+	#tag Method, Flags = &h21, Description = 446973636F6E6E656374732066726F6D2074686520586F6A6F20494445207768656E207265717565737465642066726F6D2074686520554922
+		Private Sub DisconnectFromIDEFromUI()
+		  /// Disconnects from the Xojo IDE when requested from the UI.
+		  ///
+		  /// Called when the user clicks the "Disconnect IDE" button in the sidebar popup.
+		  /// Updates the UI status indicator after disconnecting.
+		  
+		  // Disconnect via the App's IDEClient.
+		  If App.IDEClient <> Nil Then
+		    App.IDEClient.Disconnect
+		  End If
+		  
+		  // Clear the parsed project reference.
+		  App.ParsedProject = Nil
+		  
+		  // Update the IDE status indicator to reflect the disconnected state.
+		  UpdateIDEStatusIndicator
+		  
 		End Sub
 	#tag EndMethod
 
@@ -599,7 +599,7 @@ End
 		  ConversationViewer.ExecuteJavaScript("setInputEnabled(true);")
 		  Var providerPrefix As String = If(mProvider <> Nil And mProvider.Name <> "", mProvider.Name + ": ", "")
 		  ConversationViewer.ExecuteJavaScript("setInputPlaceholder('Ask " + providerPrefix + mModelName + "...');")
-
+		  
 		End Sub
 	#tag EndMethod
 
@@ -627,20 +627,72 @@ End
 		End Function
 	#tag EndMethod
 
+	#tag Method, Flags = &h21, Description = 457874726163747320612073206E69707065742066726F6D2074657874206172726F756E64206120736561726368207465726D2E
+		Private Function ExtractSnippet(text As String, query As String, maxLength As Integer = 80) As String
+		  /// Extracts a snippet from text around a search term.
+		  /// Returns a portion of the text centered on the first occurrence of the query,
+		  /// with ellipsis added if truncated.
+		  ///
+		  /// @param text The full text to extract from.
+		  /// @param query The search term to center the snippet around.
+		  /// @param maxLength Maximum length of the returned snippet.
+		  /// @return A snippet of text around the search term.
+		  
+		  If text.Trim = "" Or query.Trim = "" Then Return ""
+		  
+		  // Clean up the text - remove newlines and extra whitespace.
+		  Var cleanText As String = text.ReplaceAll(Chr(10), " ").ReplaceAll(Chr(13), " ")
+		  While cleanText.IndexOf("  ") >= 0
+		    cleanText = cleanText.ReplaceAll("  ", " ")
+		  Wend
+		  cleanText = cleanText.Trim
+		  
+		  // Find the position of the query (case-insensitive).
+		  Var matchPos As Integer = cleanText.IndexOf(query, ComparisonOptions.CaseInsensitive)
+		  If matchPos < 0 Then
+		    // Query not found, return beginning of text.
+		    If cleanText.Length <= maxLength Then
+		      Return cleanText
+		    Else
+		      Return cleanText.Left(maxLength - 3) + "..."
+		    End If
+		  End If
+		  
+		  // Calculate snippet boundaries centered on the match.
+		  Var halfLength As Integer = (maxLength - query.Length) / 2
+		  Var startPos As Integer = Max(0, matchPos - halfLength)
+		  Var endPos As Integer = Min(cleanText.Length, matchPos + query.Length + halfLength)
+		  
+		  // Extract the snippet.
+		  Var snippet As String = cleanText.Middle(startPos, endPos - startPos)
+		  
+		  // Add ellipsis if truncated.
+		  If startPos > 0 Then
+		    snippet = "..." + snippet
+		  End If
+		  If endPos < cleanText.Length Then
+		    snippet = snippet + "..."
+		  End If
+		  
+		  Return snippet
+		  
+		End Function
+	#tag EndMethod
+
 	#tag Method, Flags = &h0, Description = 46696E616C69736573207468652063757272656E74206173736973746174206D65737361676520616674657220737265616D696E6720636F6D706C657465732E
 		Sub FinalizeAssistantMessage()
 		  /// Finalises the current assistant message after streaming completes.
 		  
 		  ConversationViewer.ExecuteJavaScript("finalizeAssistantMessage();")
-
+		  
 		  // Re-enable input.
 		  ConversationViewer.ExecuteJavaScript("setInputEnabled(true);")
 		  Var providerPrefix As String = If(mProvider <> Nil And mProvider.Name <> "", mProvider.Name + ": ", "")
 		  ConversationViewer.ExecuteJavaScript("setInputPlaceholder('Ask " + providerPrefix + mModelName + "...');")
-
+		  
 		  // Mark streaming as complete.
 		  mIsStreaming = False
-
+		  
 		End Sub
 	#tag EndMethod
 
@@ -746,22 +798,6 @@ End
 		  Var usagePercentInt As Integer = Floor(usagePercent * 100)
 		  ConversationViewer.ExecuteJavaScript("showCompactionDialog(" + usagePercentInt.ToString + ", " + messagesToArchive.ToString + ", false);")
 		  
-		End Sub
-	#tag EndMethod
-
-	#tag Method, Flags = &h21, Description = 48616E646C6573207468652F726566726573682073C617368206F6D6D616E642E
-		Private Sub HandleRefreshCommand()
-		  /// Handles the /refresh slash command.
-		  /// Sends a message to the LLM asking it to call ProjectOverview to refresh its project knowledge.
-
-		  // Show a system notice to confirm the command was received.
-		  ShowSystemNotice("Requesting project refresh...")
-
-		  // Send a predefined message to the LLM.
-		  // This will be displayed in the conversation and trigger the LLM to call ProjectOverview.
-		  Var refreshPrompt As String = "I have made changes to my project. Please call the ProjectOverview tool to refresh your understanding of the current project structure."
-		  HandleSendMessage(refreshPrompt)
-
 		End Sub
 	#tag EndMethod
 
@@ -872,25 +908,25 @@ End
 		  /// - Conversation has no project: Associate with the new project.
 		  /// - Same project: Just update the status indicator.
 		  /// - Different project: Show warning dialog.
-
+		  
 		  #Pragma Unused data
-
+		  
 		  // Always update the status indicator first.
 		  UpdateIDEStatusIndicator
-
+		  
 		  // Get the selected project info.
 		  If App.IDEClient = Nil Or App.IDEClient.SelectedProject = Nil Then
 		    Return
 		  End If
-
+		  
 		  Var newProjectPath As String = App.IDEClient.SelectedProject.ShellPath
 		  Var newProjectName As String = App.IDEClient.SelectedProject.DisplayName
-
+		  
 		  // If no active conversation (unsaved), no association needed yet.
 		  If mConversationDBID = -1 Then
 		    Return
 		  End If
-
+		  
 		  // If conversation has no project yet, associate it now.
 		  If mOriginalProjectPath = "" Then
 		    mOriginalProjectPath = newProjectPath
@@ -898,18 +934,85 @@ End
 		    Call DatabaseManager.UpdateConversationProject(mConversationDBID, newProjectPath, newProjectName)
 		    Return
 		  End If
-
+		  
 		  // If same project (reconnecting), nothing to do.
 		  If newProjectPath = mOriginalProjectPath Or newProjectName = mOriginalProjectName Then
 		    Return
 		  End If
-
+		  
 		  // Different project - show warning dialog.
 		  Var escapedOriginalName As String = EscapeJSString(mOriginalProjectName)
 		  Var escapedNewPath As String = EscapeJSString(newProjectPath)
 		  Var escapedNewName As String = EscapeJSString(newProjectName)
 		  ConversationViewer.ExecuteJavaScript("showProjectConnectDialog('" + escapedOriginalName + "', '" + escapedNewPath + "', '" + escapedNewName + "');")
+		  
+		End Sub
+	#tag EndMethod
 
+	#tag Method, Flags = &h21, Description = 48616E646C6573207468652F726566726573682073C617368206F6D6D616E642
+		Private Sub HandleRefreshCommand()
+		  /// Handles the /refresh slash command.
+		  /// Sends a message to the LLM asking it to call ProjectOverview to refresh its project knowledge.
+		  
+		  // Show a system notice to confirm the command was received.
+		  ShowSystemNotice("Requesting project refresh...")
+		  
+		  // Send a predefined message to the LLM.
+		  // This will be displayed in the conversation and trigger the LLM to call ProjectOverview.
+		  Var refreshPrompt As String = "I have made changes to my project. Please call the ProjectOverview tool to refresh your understanding of the current project structure."
+		  HandleSendMessage(refreshPrompt)
+		  
+		End Sub
+	#tag EndMethod
+
+	#tag Method, Flags = &h21, Description = 48616E646C6573206120636F6E766572736174696F6E207365617263682072657175657374206672726F6D207468652055492E
+		Private Sub HandleSearchConversations(query As String)
+		  /// Handles a conversation search request from the UI.
+		  /// Searches the database and sends results back to JavaScript.
+		  ///
+		  /// @param query The search term to find in conversations.
+		  
+		  // Keep search results aligned with the sidebar's conversation history range.
+		  Var limit As Integer = CONVERSATION_DISPLAY_LIMIT
+		  
+		  // Search the database.
+		  Var results() As Dictionary = DatabaseManager.SearchConversations(query, limit)
+		  
+		  // Build JSON array of results.
+		  Var json As New JSONItem("[]")
+		  For Each result As Dictionary In results
+		    Var conv As DBConversation = result.Value("conversation")
+		    Var matchContent As String = result.Value("matchContent")
+		    Var matchRole As String = result.Value("matchRole")
+		    
+		    Var item As New JSONItem
+		    item.Value("id") = conv.ID
+		    
+		    // Display title or "Untitled" with date.
+		    If conv.Title <> "" Then
+		      item.Value("title") = conv.Title
+		    Else
+		      item.Value("title") = DatabaseManager.DefaultConversationTitle(conv.UpdatedAt)
+		    End If
+		    
+		    If conv.UpdatedAt <> Nil Then
+		      item.Value("updatedAt") = conv.UpdatedAt.ToString("yyyy-MM-dd HH:mm")
+		    Else
+		      item.Value("updatedAt") = ""
+		    End If
+		    
+		    // Extract and add the snippet.
+		    Var snippet As String = ExtractSnippet(matchContent, query)
+		    item.Value("snippet") = snippet
+		    item.Value("matchRole") = matchRole
+		    
+		    json.Add(item)
+		  Next result
+		  
+		  // Send results to JavaScript.
+		  Var escapedQuery As String = EscapeJSString(query)
+		  ConversationViewer.ExecuteJavaScript("setSearchResults(" + json.ToString + ", """ + escapedQuery + """);")
+		  
 		End Sub
 	#tag EndMethod
 
@@ -1027,11 +1130,11 @@ End
 		    // Start a new conversation.
 		    StartNewConversation
 		    ShowSystemNotice("Conversation cleared.")
-
+		    
 		  Case "/refresh"
 		    // Request the LLM to refresh its project context.
 		    HandleRefreshCommand
-
+		    
 		  Case "/help"
 		    // Show available commands.
 		    ShowSystemNotice("Available commands:" + Chr(10) + _
@@ -1039,7 +1142,7 @@ End
 		    "  /compact - Summarize older messages to reduce context usage" + Chr(10) + _
 		    "  /refresh - Ask the assistant to refresh its knowledge of the project" + Chr(10) + _
 		    "  /help - Show this help message")
-
+		    
 		  Else
 		    // Unknown command.
 		    ShowSystemNotice("Unknown command: " + commandName + Chr(10) + "Type /help for available commands.")
@@ -1096,15 +1199,15 @@ End
 		  
 		  Var escapedMessage As String = EscapeJSString(errorMessage)
 		  ConversationViewer.ExecuteJavaScript("showStreamError('" + escapedMessage + "');")
-
+		  
 		  // Re-enable input.
 		  ConversationViewer.ExecuteJavaScript("setInputEnabled(true);")
 		  Var providerPrefix As String = If(mProvider <> Nil And mProvider.Name <> "", mProvider.Name + ": ", "")
 		  ConversationViewer.ExecuteJavaScript("setInputPlaceholder('Ask " + providerPrefix + mModelName + "...');")
-
+		  
 		  // Mark streaming as complete.
 		  mIsStreaming = False
-
+		  
 		End Sub
 	#tag EndMethod
 
@@ -1113,15 +1216,15 @@ End
 		  /// Handles the user stopping the stream.
 		  
 		  ConversationViewer.ExecuteJavaScript("showStreamStopped();")
-
+		  
 		  // Re-enable input.
 		  ConversationViewer.ExecuteJavaScript("setInputEnabled(true);")
 		  Var providerPrefix As String = If(mProvider <> Nil And mProvider.Name <> "", mProvider.Name + ": ", "")
 		  ConversationViewer.ExecuteJavaScript("setInputPlaceholder('Ask " + providerPrefix + mModelName + "...');")
-
+		  
 		  // Mark streaming as complete.
 		  mIsStreaming = False
-
+		  
 		End Sub
 	#tag EndMethod
 
@@ -1430,7 +1533,7 @@ End
 		      End If
 		    Next p
 		  End If
-
+		  
 		  // Create a new LLMConversation with the saved model.
 		  mModelName = conv.ModelName
 		  mConversation = Nil
@@ -1561,11 +1664,11 @@ End
 		      ConversationViewer.ExecuteJavaScript("showProjectMismatchBanner('" + escapedName + "');")
 		    End If
 		  End If
-
+		  
 		  // Update the input placeholder to show the conversation's provider and model.
 		  Var providerPrefix As String = If(mProvider <> Nil And mProvider.Name <> "", mProvider.Name + ": ", "")
 		  ConversationViewer.ExecuteJavaScript("setInputPlaceholder('Ask " + providerPrefix + mModelName + "...');")
-
+		  
 		End Sub
 	#tag EndMethod
 
@@ -1600,12 +1703,12 @@ End
 		      mProvider = newProvider
 		      mModelName = newProvider.DefaultModel
 		      mClient = LLMClientFactory.CreateClient(mProvider)
-
+		      
 		      // Invalidate the current conversation so it gets recreated with the new provider/client.
 		      // Without this, mConversation would still reference the old provider and send requests
 		      // to the wrong endpoint with the wrong model name.
 		      mConversation = Nil
-
+		      
 		      If mClient <> Nil Then
 		        // Client created successfully.
 		        If wasDisconnected Then
@@ -1635,7 +1738,7 @@ End
 		  Case Notifications.IDE_CONNECTED, Notifications.IDE_DISCONNECTED, Notifications.IDE_ERROR
 		    // IDE connection state changed - update the status indicator.
 		    UpdateIDEStatusIndicator
-
+		    
 		  Case Notifications.IDE_PROJECT_SELECTED
 		    // A project was selected/connected in the IDE.
 		    HandleIDEProjectSelected(n.Data)
@@ -1646,109 +1749,6 @@ End
 		    
 		  End Select
 		  
-		End Sub
-	#tag EndMethod
-
-	#tag Method, Flags = &h21, Description = 457874726163747320612073206E69707065742066726F6D2074657874206172726F756E64206120736561726368207465726D2E
-		Private Function ExtractSnippet(text As String, query As String, maxLength As Integer = 80) As String
-		  /// Extracts a snippet from text around a search term.
-		  /// Returns a portion of the text centered on the first occurrence of the query,
-		  /// with ellipsis added if truncated.
-		  ///
-		  /// @param text The full text to extract from.
-		  /// @param query The search term to center the snippet around.
-		  /// @param maxLength Maximum length of the returned snippet.
-		  /// @return A snippet of text around the search term.
-
-		  If text.Trim = "" Or query.Trim = "" Then Return ""
-
-		  // Clean up the text - remove newlines and extra whitespace.
-		  Var cleanText As String = text.ReplaceAll(Chr(10), " ").ReplaceAll(Chr(13), " ")
-		  While cleanText.IndexOf("  ") >= 0
-		    cleanText = cleanText.ReplaceAll("  ", " ")
-		  Wend
-		  cleanText = cleanText.Trim
-
-		  // Find the position of the query (case-insensitive).
-		  Var matchPos As Integer = cleanText.IndexOf(query, ComparisonOptions.CaseInsensitive)
-		  If matchPos < 0 Then
-		    // Query not found, return beginning of text.
-		    If cleanText.Length <= maxLength Then
-		      Return cleanText
-		    Else
-		      Return cleanText.Left(maxLength - 3) + "..."
-		    End If
-		  End If
-
-		  // Calculate snippet boundaries centered on the match.
-		  Var halfLength As Integer = (maxLength - query.Length) / 2
-		  Var startPos As Integer = Max(0, matchPos - halfLength)
-		  Var endPos As Integer = Min(cleanText.Length, matchPos + query.Length + halfLength)
-
-		  // Extract the snippet.
-		  Var snippet As String = cleanText.Middle(startPos, endPos - startPos)
-
-		  // Add ellipsis if truncated.
-		  If startPos > 0 Then
-		    snippet = "..." + snippet
-		  End If
-		  If endPos < cleanText.Length Then
-		    snippet = snippet + "..."
-		  End If
-
-		  Return snippet
-
-		End Function
-	#tag EndMethod
-
-	#tag Method, Flags = &h21, Description = 48616E646C6573206120636F6E766572736174696F6E207365617263682072657175657374206672726F6D207468652055492E
-		Private Sub HandleSearchConversations(query As String)
-		  /// Handles a conversation search request from the UI.
-		  /// Searches the database and sends results back to JavaScript.
-		  ///
-		  /// @param query The search term to find in conversations.
-
-		  // Keep search results aligned with the sidebar's conversation history range.
-		  Var limit As Integer = CONVERSATION_DISPLAY_LIMIT
-
-		  // Search the database.
-		  Var results() As Dictionary = DatabaseManager.SearchConversations(query, limit)
-
-		  // Build JSON array of results.
-		  Var json As New JSONItem("[]")
-		  For Each result As Dictionary In results
-		    Var conv As DBConversation = result.Value("conversation")
-		    Var matchContent As String = result.Value("matchContent")
-		    Var matchRole As String = result.Value("matchRole")
-
-		    Var item As New JSONItem
-		    item.Value("id") = conv.ID
-
-		    // Display title or "Untitled" with date.
-		    If conv.Title <> "" Then
-		      item.Value("title") = conv.Title
-		    Else
-		      item.Value("title") = DatabaseManager.DefaultConversationTitle(conv.UpdatedAt)
-		    End If
-
-		    If conv.UpdatedAt <> Nil Then
-		      item.Value("updatedAt") = conv.UpdatedAt.ToString("yyyy-MM-dd HH:mm")
-		    Else
-		      item.Value("updatedAt") = ""
-		    End If
-
-		    // Extract and add the snippet.
-		    Var snippet As String = ExtractSnippet(matchContent, query)
-		    item.Value("snippet") = snippet
-		    item.Value("matchRole") = matchRole
-
-		    json.Add(item)
-		  Next result
-
-		  // Send results to JavaScript.
-		  Var escapedQuery As String = EscapeJSString(query)
-		  ConversationViewer.ExecuteJavaScript("setSearchResults(" + json.ToString + ", """ + escapedQuery + """);")
-
 		End Sub
 	#tag EndMethod
 
@@ -1936,6 +1936,14 @@ End
 		End Sub
 	#tag EndMethod
 
+	#tag Method, Flags = &h0
+		Sub SetCopyResponsesAsMarkdown(enabled As Boolean)
+		  ConversationViewer.ExecuteJavaScript( _
+		  "setCopyResponsesAsMarkdown(" + enabled.ToString.Lowercase + ");" _
+		  )
+		End Sub
+	#tag EndMethod
+
 	#tag Method, Flags = &h21, Description = 53686F7773206120747261617069656E742073797374656D206E6F7469636520696E2074686520636861742055492E
 		Private Sub ShowSystemNotice(message As String)
 		  /// Shows a transient system notice in the chat UI.
@@ -2033,10 +2041,10 @@ End
 		  
 		  // Clear the UI.
 		  ConversationViewer.ExecuteJavaScript("clearConversation();")
-
+		  
 		  // Clear any active search (skip callback to avoid recursion).
 		  ConversationViewer.ExecuteJavaScript("clearSearch(true);")
-
+		  
 		  // Deselect in sidebar.
 		  ConversationViewer.ExecuteJavaScript("clearConversationSelection();")
 		  
@@ -2092,10 +2100,6 @@ End
 		  
 		End Sub
 	#tag EndMethod
-
-
-	#tag Constant, Name = CONVERSATION_DISPLAY_LIMIT, Type = Double, Dynamic = False, Default = "1000000", Scope = Private, Description = 4D6178696D756D206E756D626572206F6620636F6E766572736174696F6E7320746F2073686F7720696E20746865207369646562617220616E642073656172636820726573756C74732E
-	#tag EndConstant
 
 
 	#tag Property, Flags = &h21, Description = 546865204C4C4D20636C69656E7420666F72207468652063757272656E742070726F76696465722E
@@ -2173,6 +2177,10 @@ End
 	#tag Property, Flags = &h21, Description = 54686520776562207265736F7572636573666F6C64657220636F6E7461696E696E67204854544D4C2F4353532066696C65732E
 		Private mWebFolder As FolderItem
 	#tag EndProperty
+
+
+	#tag Constant, Name = CONVERSATION_DISPLAY_LIMIT, Type = Double, Dynamic = False, Default = \"000000", Scope = Private, Description = 4D6178696D756D206E756D626572206F6620636F6E766572736174696F6E7320746F2073686F7720696E20746865207369646562617220616E642073656172636820726573756C74732E
+	#tag EndConstant
 
 
 #tag EndWindowCode
@@ -2262,31 +2270,31 @@ End
 		      Var projectIndex As Integer = parameters(0).IntegerValue
 		      CheckProjectSwitch(projectIndex)
 		    End If
-
+		    
 		  Case "disconnectFromIDE"
 		    // User clicked the Disconnect button.
 		    DisconnectFromIDEFromUI
-
+		    
 		  Case "projectConnectNewConversation"
 		    // User chose to create new conversation for a newly connected project.
 		    // First parameter is the project path, second is the project name.
-
+		    
 		    // Get project info from parameters.
 		    Var projectPath As String = ""
 		    Var projectName As String = ""
 		    If parameters.Count > 0 Then projectPath = parameters(0).StringValue
 		    If parameters.Count > 1 Then projectName = parameters(1).StringValue
-
+		    
 		    // Start new conversation.
 		    StartNewConversation
-
+		    
 		    // Associate with the new project.
 		    mOriginalProjectPath = projectPath
 		    mOriginalProjectName = projectName
-
+		    
 		    // Update status indicator.
 		    UpdateIDEStatusIndicator
-
+		    
 		  Case "stopStream"
 		    // User clicked the Stop button to cancel the streaming response.
 		    If mIsStreaming And mClient <> Nil And mStreamHandler <> Nil Then
@@ -2338,7 +2346,7 @@ End
 		        System.GotoURL(url)
 		      End If
 		    End If
-
+		    
 		  Case "searchConversations"
 		    // User is searching for conversations.
 		    // First parameter is the search query.
@@ -2346,11 +2354,11 @@ End
 		      Var query As String = parameters(0).StringValue
 		      HandleSearchConversations(query)
 		    End If
-
+		    
 		  Case "clearSearch"
 		    // User cleared the search - restore the full conversation list.
 		    RefreshConversationsList
-
+		    
 		  End Select
 		  
 		  Return ""
@@ -2376,6 +2384,9 @@ End
 		  // Set the expand tool calls preference from user settings.
 		  Var expandToolCalls As Boolean = App.Preferences.ExpandToolCallsByDefault
 		  ConversationViewer.ExecuteJavaScript("setExpandToolCallsDefault(" + If(expandToolCalls, "true", "false") + ");")
+		  
+		  // Set whether responses should be copied as their original Markdown source.
+		  Me.ExecuteJavaScript("setCopyResponsesAsMarkdown(" + App.Preferences.CopyResponsesAsMarkdown.ToString.Lowercase + ");")
 		  
 		  // Check if we have a valid provider before attempting connection.
 		  If mHasValidProvider And mClient <> Nil Then

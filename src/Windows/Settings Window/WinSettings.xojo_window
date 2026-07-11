@@ -54,7 +54,7 @@ Begin DesktopWindow WinSettings Implements NotificationListener
       Tooltip         =   ""
       Top             =   0
       Transparent     =   False
-      Value           =   1
+      Value           =   0
       Visible         =   True
       Width           =   701
       Begin DesktopCheckBox CheckBoxExpandThinking
@@ -1939,6 +1939,37 @@ Begin DesktopWindow WinSettings Implements NotificationListener
          Visible         =   True
          Width           =   80
       End
+      Begin DesktopCheckBox CheckBoxCopyResponsesAsMarkdown
+         AllowAutoDeactivate=   True
+         Bold            =   False
+         Caption         =   "Copy assistant responses as Markdown"
+         Enabled         =   True
+         FontName        =   "System"
+         FontSize        =   0.0
+         FontUnit        =   0
+         Height          =   20
+         Index           =   -2147483648
+         InitialParent   =   "Panel"
+         Italic          =   False
+         Left            =   19
+         LockBottom      =   False
+         LockedInPosition=   False
+         LockLeft        =   True
+         LockRight       =   False
+         LockTop         =   True
+         Scope           =   2
+         TabIndex        =   11
+         TabPanelIndex   =   1
+         TabStop         =   True
+         Tooltip         =   "When enabled, copied AI responses preserve their original Markdown formatting instead of plain text."
+         Top             =   124
+         Transparent     =   False
+         Underline       =   False
+         Value           =   False
+         Visible         =   True
+         VisualState     =   0
+         Width           =   300
+      End
    End
 End
 #tag EndDesktopWindow
@@ -2632,6 +2663,9 @@ End
 		  // Load the compaction threshold preference (convert from 0.0-1.0 to 1-99).
 		  Var thresholdPercent As Integer = Floor(App.Preferences.CompactionWarningThreshold * 100)
 		  TextFieldCompactThreshold.Text = thresholdPercent.ToString
+		  
+		  // Load the copy responses as markdown preference.
+		  CheckBoxCopyResponsesAsMarkdown.Value = App.Preferences.CopyResponsesAsMarkdown
 		  
 		  // Display the database file path.
 		  If DatabaseManager.DatabaseFile <> Nil Then
@@ -3969,6 +4003,26 @@ End
 		    
 		  #EndIf
 		  
+		End Sub
+	#tag EndEvent
+#tag EndEvents
+#tag Events CheckBoxCopyResponsesAsMarkdown
+	#tag Event
+		Sub ValueChanged()
+		  /// Called when the auto-compact checkbox value changes.
+		  /// Saves the preference immediately.
+		  
+		  If UpdatingControls Then Return
+		  
+		  App.Preferences.CopyResponsesAsMarkdown = CheckBoxCopyResponsesAsMarkdown.Value
+		  
+		  If App.WindowCount > 0 Then
+		    For i As Integer = 0 To (App.WindowCount - 1)
+		      If App.WindowAt(i) IsA WinChat Then
+		        WinChat(App.WindowAt(i)).SetCopyResponsesAsMarkdown(App.Preferences.CopyResponsesAsMarkdown)
+		      End If
+		    Next
+		  End If
 		End Sub
 	#tag EndEvent
 #tag EndEvents
