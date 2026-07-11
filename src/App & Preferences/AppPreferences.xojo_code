@@ -949,6 +949,50 @@ Protected Class AppPreferences
 		CompactionWarningThreshold As Double
 	#tag EndComputedProperty
 
+	#tag ComputedProperty, Flags = &h0, Description = 5768657468657220746F206175746F6D617469636106C79636EFBFBDEFBFBD1637420776EFBFBDEFBFBD46EFBFBD265736EFBFBDEFBFBDEFBFBD06EFBFBD320657EFBFBD36565646564202EFBFBD76EFBFBD46EFBFBD6F75742070726F6D7074696E6720746865207573657229
+		#tag Getter
+			Get
+			  /// Returns whether copy responses as markdown is enabled.
+			  /// Defaults to False if not set.
+			  /// Writes the default to the preferences file if not present.
+			  
+			  If mRoot = Nil Then Return False
+			  
+			  // Ensure general section exists.
+			  If Not mRoot.HasKey(KEY_GENERAL) Then
+			    mRoot.Value(KEY_GENERAL) = ParseJSON("{}")
+			  End If
+			  
+			  Var general As Dictionary = mRoot.Value(KEY_GENERAL)
+			  If Not general.HasKey(KEY_COPY_RESPONSES_AS_MARKDOWN) Then
+			    // Write the default value to the file.
+			    general.Value(KEY_COPY_RESPONSES_AS_MARKDOWN) = False
+			    Save
+			  End If
+			  
+			  Return general.Value(KEY_COPY_RESPONSES_AS_MARKDOWN)
+			  
+			End Get
+		#tag EndGetter
+		#tag Setter
+			Set
+			  /// Sets whether copy responses as markdown is enabled.
+			  
+			  If mRoot = Nil Then Return
+			  
+			  If Not mRoot.HasKey(KEY_GENERAL) Then
+			    mRoot.Value(KEY_GENERAL) = ParseJSON("{}")
+			  End If
+			  
+			  Var general As Dictionary = mRoot.Value(KEY_GENERAL)
+			  general.Value(KEY_COPY_RESPONSES_AS_MARKDOWN) = value
+			  Save
+			  
+			End Set
+		#tag EndSetter
+		CopyResponsesAsMarkdown As Boolean
+	#tag EndComputedProperty
+
 	#tag ComputedProperty, Flags = &h0, Description = 437573746F6D20696E737472756374696F6E7320746F20617070656E6420746F207468652073797374656D2070726F6D7074
 		#tag Getter
 			Get
@@ -1225,6 +1269,9 @@ Protected Class AppPreferences
 	#tag EndConstant
 
 	#tag Constant, Name = KEY_COMPACTION_THRESHOLD, Type = String, Dynamic = False, Default = \"compactionWarningThreshold", Scope = Private, Description = 4B657920666F722074686520636F6D706163746E207761726E696E67207468726573686F6C64202830202D203129
+	#tag EndConstant
+
+	#tag Constant, Name = KEY_COPY_RESPONSES_AS_MARKDOWN, Type = String, Dynamic = False, Default = \"copyResponsesAsMarkdown", Scope = Private, Description = 4B657920666F722077686574686572206175746F2D636F6D706163746E20697320656E61626C6564
 	#tag EndConstant
 
 	#tag Constant, Name = KEY_CUSTOM_INSTRUCTIONS, Type = String, Dynamic = False, Default = \"customInstructions", Scope = Private, Description = 4B657920666F72206375736F746D20696E737472756374696F6E7320746F20617070656E6420746F2073797374656D2070726F6D70742E
